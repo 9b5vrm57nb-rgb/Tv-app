@@ -31,6 +31,12 @@ http://s7.merlive.am/Amedia2/index.m3u8
 https://jmp2.uk/plu-61a52615cbef2500072876e2.m3u8
 #EXTINF:-1 group-title="Series" tvg-id="AcapulcoShore.us@US" tvg-logo="https://images.pluto.tv/channels/61a52615cbef2500072876e2/colorLogoPNG_1756972226445.png",Acapulco Shore US
 https://jmp2.uk/plu-64dab1f835425100080e1e7b.m3u8
+#EXTINF:-1 group-title="Series" tvg-id="AdultSwimBlackJesus.us@SD" tvg-logo="https://i.imgur.com/QWzEK8i.png",Adult Swim Black Jesus (1080p) [Not 24/7;Geo-blocked]
+https://adultswim-vodlive.cdn.turner.com/live/black-jesus/stream.m3u8
+#EXTINF:-1 group-title="Series" tvg-id="AdultSwimTheEricAndreShow.us@SD" tvg-logo="https://i.imgur.com/47za7Yq.png",Adult Swim The Eric Andre Show (1080p) [Not 24/7;Geo-blocked]
+https://adultswim-vodlive.cdn.turner.com/live/eric-andre/stream.m3u8
+#EXTINF:-1 group-title="Series" tvg-id="AdultSwimYourPrettyFaceIsGoingToHell.us@SD" tvg-logo="https://i.imgur.com/uLoRE4F.png",Adult Swim Your Pretty Face Is Going To Hell (1080p) [Geo-blocked]
+https://adultswim-vodlive.cdn.turner.com/live/ypf/stream.m3u8
 #EXTINF:-1 group-title="Series" tvg-id="AfraSeries.ir@SD" tvg-logo="",Afra Series
 https://afrashls.wns.live/hls/stream.m3u8
 #EXTINF:-1 group-title="Series" tvg-id="AlerteaMalibu.us@France" tvg-logo="https://i.imgur.com/hBiB6uk.png",Alerte a Malibu
@@ -1347,6 +1353,8 @@ https://zfmzoetermeer.nl/live/master.m3u8
 https://video.uitzending.tv:19360/zo34/zo34.m3u8
 #EXTINF:-1 group-title="Nederland" tvg-id="TVRain.nl@SD",Дождь (1080p) [Geo-blocked]
 https://wl.tvrain.tv/transcode/ngrp:ses_all/playlist.m3u8
+#EXTINF:-1 group-title="Nederland" tvg-id="DocuBox.nl@Russia",DocuBox Russia
+http://194.213.121.1:4321/udp/228.0.0.226:1234
 #EXTINF:-1 group-title="België" tvg-id="ACTV.be@SD",ACTV (504p)
 https://dlgt0tdl2hpq3.cloudfront.net/rtbf/clr-rtbf/4db788c7/index.m3u8
 #EXTINF:-1 group-title="België" tvg-id="ACTV.be@SD",ACTV [Geo-blocked]
