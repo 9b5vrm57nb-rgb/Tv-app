@@ -21,3 +21,8 @@ Lokaal kan het ook met `python bouw.py`.
 Meer gratis lijsten: https://github.com/iptv-org/iptv/blob/master/PLAYLISTS.md
 
 Zet hier alleen streams in die je legaal mag kijken.
+
+## Pokémon packs openen
+
+In de map `pokepacks/` staat een losse web-app: open `pokepacks/index.html` in je browser.
+Je opent packs, elke kaart krijgt zijn echte Cardmarket-waarde, en je verkoopt kaarten voor krediet om duurdere packs te kopen.
