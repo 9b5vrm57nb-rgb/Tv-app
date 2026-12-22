@@ -823,7 +823,8 @@ const MISSIONS = [
   {id:'battle', t:'Speel 2 battles', n:2, e:5, d:15}, {id:'batwin', t:'Win een battle', n:1, e:6, d:15},
   {id:'spend50', t:'Geef €50 uit aan packs', n:50, e:10, d:25}, {id:'sell10', t:'Verkoop 10 kaarten', n:10, e:3, d:10},
   {id:'wheel', t:'Draai aan het rad', n:1, e:2, d:10}, {id:'grade', t:'Laat een kaart beoordelen', n:1, e:5, d:30}];
-const MIS_BONUS = [10, 30];   // extra als je alle 4 missies van de dag claimt
+const MIS_BONUS = [10, 30];
+const NEWMIS = new Set();   // net vervangen missies, voor de animatie   // extra als je alle 4 missies van de dag claimt
 // [id, titel, omschrijving, diamanten, test, euro]
 const ACH = [
   ['first', 'Eerste rip', 'Open je eerste pack', 10, s => s.opened >= 1, 5],
@@ -2387,7 +2388,7 @@ function renderRew(){
   $('dshop').innerHTML = SHOP.map(s => `<button class="si ${s.hot?'hot':''}" data-shop="${s.id}" ${S.dia < s.cost ? 'disabled' : ''}><b>${s.t}</b><span class="small">${s.d}</span><span class="cost">${GEM} ${s.cost}</span></button>`).join('');
   const nc = S.mis.n ?? S.mis.list.filter(m => m.c).length;
   $('ms').innerHTML = S.mis.list.map((m,k) => { const d = MISSIONS.find(x=>x.id===m.id), done = m.p >= d.n;
-    const isNew = m.nw; delete m.nw;
+    const isNew = NEWMIS.delete(m.id);
     return `<div class="m ${done?'done':''} ${isNew?'new':''}"><div><b>${esc(d.t)}</b><div class="soft small">${d.id==='spend50' ? eur(m.p)+' / '+eur(d.n) : m.p+' / '+d.n} · ${d.e ? '€'+d.e+' + ' : ''}${d.d} ◆</div></div>
       <button class="${done && !m.c ? 'b-green' : 'b-ghost'}" data-claim="${k}" ${!done || m.c ? 'disabled' : ''}>${m.c ? 'Gedaan' : 'Claim'}</button>
       <div class="bar"><i style="width:${m.p/d.n*100}%"></i></div></div>`; }).join('')
@@ -2417,7 +2418,7 @@ $('ms').addEventListener('click', e => { const b = e.target.closest('[data-claim
   S.mis.n = (S.mis.n ?? S.mis.list.filter(x => x.c).length - 1) + 1;
   // meteen een nieuwe missie in de plaats, een andere dan de missies die er al staan
   const busy = new Set(S.mis.list.map(x => x.id)), cand = MISSIONS.filter(x => !busy.has(x.id));
-  const nw = cand[Math.floor(Math.random() * cand.length)]; if (nw) S.mis.list[+b.dataset.claim] = {id:nw.id, p:0, c:false, nw:1};
+  const nw = cand[Math.floor(Math.random() * cand.length)]; if (nw){ S.mis.list[+b.dataset.claim] = {id:nw.id, p:0, c:false}; NEWMIS.add(nw.id); }
   if (!S.mis.bonus && S.mis.n >= 4){ S.mis.bonus = true; addEur(MIS_BONUS[0]); addDia(MIS_BONUS[1]);
     setTimeout(() => { fanfare(4); confetti(200); toast(`Alle missies klaar! +€${MIS_BONUS[0]} en +${MIS_BONUS[1]} ${GEM}`); }, 900); }
   save(); renderAll(); });
