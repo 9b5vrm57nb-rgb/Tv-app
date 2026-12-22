@@ -30,3 +30,7 @@ Speel online: https://9b5vrm57nb-rgb.github.io/Tv-app/pokepacks/ (of open `pokep
 en veeg kaart voor kaart door de stapel. Elke kaart heeft zijn echte Cardmarket-waarde; verkopen levert 85% op.
 Koop ook booster bundels, Elite Trainer Boxen en booster boxen (goedkoper per pack) en vul per set je verzamelalbum. Alles is ook met diamanten te kopen (12 diamanten per euro).
 Daarnaast: mystery packs, slabs, pack battles, upgrades, fortuinrad, dagelijkse streak, missies, prestaties en diamanten.
+
+**Nieuw: Magic: The Gathering.** Wissel bovenaan tussen Pokémon en Magic. Magic heeft een eigen thema en 17 echte boosters
+(Play, Draft, Collector en Vintage, met kaarten en Cardmarket-prijzen via Scryfall), eigen mystery packs en een album per set.
+Krediet, diamanten, level en missies zijn gedeeld; kluis en album zijn per spel.
