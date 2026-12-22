@@ -55,3 +55,8 @@ geclaimde missie wordt meteen vervangen door een nieuwe.
 **Levels en gratis packs.** Je verdient XP half zo snel als eerst. Elk nieuw level geeft een gratis verzamelpack (een
 willekeurig mystery pack dat je op dat level kunt openen); de kaarten daaruit zijn alleen om te verzamelen en kun je niet
 verkopen, omzetten of upgraden. Op het fortuinrad zit een zwart PACK-vak (1 op 500) met een gratis mystery pack.
+
+**Nieuw: Pokémon Japan.** In het Pokémon-gedeelte schakel je bij de boosters tussen Internationaal en Japans. Er zijn 63
+Japanse sets (Sword & Shield, Scarlet & Violet en Mega), met de Japanse packopbouw: 5 kaarten per pack, high class packs
+met 10 kaarten, art rares, special art rares en Master Ball-patronen. Er is ook een mystery pack "Japan". Prijzen komen
+dagelijks via TCGCSV (`pokepacks/pokemonjp.py`).

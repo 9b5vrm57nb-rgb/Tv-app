@@ -22,11 +22,12 @@ jobs:
         run: |
           python pokepacks/onepiece.py pokepacks/onepiece.json
           python pokepacks/riftbound.py pokepacks/riftbound.json
+          python pokepacks/pokemonjp.py pokepacks/pokemonjp.json
       - name: Opslaan
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add pokepacks/onepiece.json pokepacks/riftbound.json
+          git add pokepacks/onepiece.json pokepacks/riftbound.json pokepacks/pokemonjp.json
           git diff --cached --quiet && exit 0
           git commit -m "Kaartprijzen bijgewerkt"
           git push
