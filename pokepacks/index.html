@@ -158,6 +158,12 @@ h1,h2,h3{margin:0;line-height:1.1}
 .win .cards{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;width:100%}
 .wc{width:min(230px,60vw);border-radius:14px;padding:5px;background:var(--tc);box-shadow:0 0 60px 10px color-mix(in srgb,var(--tc) 65%,transparent);animation:pop .5s cubic-bezier(.2,1.6,.4,1)}
 .wc.sm{width:min(150px,29vw)}
+.wc.xs{position:relative;width:min(104px,21vw);padding:3px;border-radius:9px;box-shadow:0 0 22px 2px color-mix(in srgb,var(--tc) 55%,transparent)}
+.qty{background:var(--panel);border-radius:16px;padding:12px 14px;margin-top:10px}
+.qty .qh{display:flex;justify-content:space-between;align-items:baseline;font-weight:800}
+.qty .qh b{font-size:26px;color:var(--yellow)}
+.qty input{width:100%;margin:10px 0 2px;accent-color:var(--pink);height:28px}
+.qty .ticks{display:flex;justify-content:space-between;font-size:11px;color:var(--soft);padding:0 6px}
 @keyframes pop{from{transform:scale(.3) rotate(-8deg);opacity:0}}
 .tierlbl{font-weight:900;font-size:20px;color:var(--tc);text-shadow:0 0 18px var(--tc)}
 .wv{font-size:46px;font-weight:900;line-height:1}
@@ -385,7 +391,7 @@ h1,h2,h3{margin:0;line-height:1.1}
       <div class="sect"><h2>Mystery packs</h2><span class="soft small">1 kaart per pack</span></div>
       <div class="packs" id="packs"></div>
     </div>
-    <p class="disc">Prijzen: Cardmarket-trendprijs via de Pokémon TCG API, elke 24 uur ververst. Boosterprijzen zijn vaste richtprijzen. Verkopen levert 85% van de marktwaarde op. Slabs zijn fictieve beoordelingen. Alles is nepgeld; je wint geen echte kaarten. <b>Versie 6.1</b> (betalen met diamanten).</p>
+    <p class="disc">Prijzen: Cardmarket-trendprijs via de Pokémon TCG API, elke 24 uur ververst. Boosterprijzen zijn vaste richtprijzen. Verkopen levert 85% van de marktwaarde op. Slabs zijn fictieve beoordelingen. Alles is nepgeld; je wint geen echte kaarten. <b>Versie 6.2</b> (1 tot 10 packs tegelijk).</p>
   </section>
 
   <section id="v-battle" hidden>
@@ -563,7 +569,7 @@ const store = {
 };
 const fresh = () => ({bal:START, dia:START_DIA, xp:0, vault:[], uid:1, opened:0, spent:0, sold:0, ups:0, upWins:0, bats:0, batWins:0, slabs:0, g10:false,
   best:null, hist:[], feed:[], dex:[], wheelAt:0, daily:{last:'', streak:0}, mis:{day:'', list:[]}, ach:{}, sound:true, fast:false, thrill:{},
-  boost:0, auto:0, deal:{day:'', n:0}, dFrac:0, rounds:1, bpack:'brons', shop:'boost', sealed:{}, albumRew:{}, keepAlbum:true, vtab:'cards'});
+  boost:0, auto:0, deal:{day:'', n:0}, dFrac:0, rounds:1, bpack:'brons', shop:'boost', sealed:{}, albumRew:{}, keepAlbum:true, vtab:'cards', qty:1});
 let S = store.get('pk3', null);
 if (!S){ // overstap vanaf vorige versie: kluis en level blijven, krediet minstens €100
   const o = store.get('pk2', null); S = fresh();
@@ -848,12 +854,22 @@ function drawSheet(){
     ${S.boost ? `<div class="boostline"><b>Geluksboost actief</b> · dubbele kans op hits · nog ${S.boost} pack${S.boost>1?'s':''}</div>` : ''}
     <div class="odds">${rows.reverse().map(r => `<div><i style="background:${tc(r.k)};color:${tc(r.k)}"></i><span>${TIERS[r.k][0]} · ${eur(r.lo)} – ${eur0(r.hi)}</span><b>${fmtPct(r.w)}</b></div>`).join('')}</div>
     <div class="soft small">${B.slab ? 'Elke kaart komt als slab: cijfer 10 (×3,5), 9 (×1,7), 8 (×1,2) of 7 (×0,95).' : 'Plus 5% kans dat je kaart als slab komt: tot 3,5× de waarde.'}</div>
-    <div class="buy"><button class="b-pink" data-buy="1" ${S.bal < price ? 'disabled' : ''}>Open · ${eur(price)}</button>
-      <button class="b-gold" data-buy="3" ${S.bal < price*3 ? 'disabled' : ''}>3× · ${eur(price*3)}</button></div>
-    <div class="buy"><button class="b-dia" data-dbuy="1" ${S.dia < diaCost(priceFor(B, false)) ? 'disabled' : ''}>Open · ${dia(diaCost(priceFor(B, false)))}</button>
-      <button class="b-dia" data-dbuy="3" ${S.dia < diaCost(priceFor(B, false) * 3) ? 'disabled' : ''}>3× · ${dia(diaCost(priceFor(B, false) * 3))}</button></div>
-    <p class="dnote">Je hebt ${dia(S.dia)}. Met diamanten betaal je ${DIA_RATE} per euro, dus duurder dan met krediet.</p>
-    ${S.bal < price ? `<p class="soft small" style="text-align:center">Niet genoeg krediet. Verkoop kaarten, draai het rad of wissel diamanten in.</p>` : ''}`;
+    <div class="qty"><div class="qh"><span>Aantal packs</span><b id="qN"></b></div>
+      <input type="range" id="qR" min="1" max="10" step="1" value="${S.qty}" aria-label="Aantal packs, 1 tot 10">
+      <div class="ticks">${Array.from({length:10}, (_, k) => `<span>${k+1}</span>`).join('')}</div></div>
+    <div class="buy"><button class="b-pink" id="qE" data-buy></button><button class="b-dia" id="qD" data-dbuy></button></div>
+    <p class="dnote" id="qDeal"></p>
+    <p class="dnote">Je hebt ${dia(S.dia)}. Met diamanten betaal je ${DIA_RATE} per euro, dus duurder dan met krediet.</p>`;
+  const upd = () => {
+    const n = S.qty, dl = cur.deal && dealLeft() >= n, pe = r2(priceFor(B, dl) * n), pd = diaCost(B.price * n);
+    $('qN').textContent = n + (n > 1 ? ' packs' : ' pack');
+    $('qE').dataset.buy = n; $('qE').disabled = S.bal < pe; $('qE').innerHTML = `Open ${n > 1 ? n + '× ' : ''}· ${eur(pe)}`;
+    $('qD').dataset.dbuy = n; $('qD').disabled = S.dia < pd; $('qD').innerHTML = `${n > 1 ? n + '× ' : 'Open '}· ${dia(pd)}`;
+    $('qDeal').textContent = cur.deal ? (dl ? `Deal van de dag: -${DEAL_OFF * 100}% op deze ${n} packs` : `De deal geldt nog voor ${dealLeft()} pack${dealLeft() > 1 ? 's' : ''}; kies minder voor korting`) : '';
+  };
+  upd();
+  $('qR').oninput = () => { const v = +$('qR').value; if (v !== S.qty){ S.qty = v; tick(); upd(); } };
+  $('qR').onchange = save;
 }
 $('sheet').addEventListener('click', e => {
   if (e.target === $('sheet') || e.target.closest('[data-close]')) return $('sheet').classList.remove('on');
@@ -875,8 +891,9 @@ $('sheet').addEventListener('click', e => {
 function runReels(B, rows, titleHTML, labels){
   return new Promise(done => {
     const ov = $('ov'); ov.classList.add('on'); ov.classList.remove('gold'); document.body.style.overflow = 'hidden';
-    const n = rows.length, W = Math.min(innerWidth * (n > 1 ? .25 : .34), n > 1 ? 112 : 160), G = 8, H = W * 88/63 + 8, N = 54, WIN = 46;
-    ov.innerHTML = `<div class="ovtitle">${titleHTML}</div><div class="reels">${rows.map((_,r) => `${labels ? `<div class="rl">${labels[r]}</div>` : ''}<div class="reel" style="--w:${W}px;--g:${G}px;--h:${H}px"><div class="strip"></div></div>`).join('')}</div>`;
+    const n = rows.length, gap = n > 4 ? 5 : 12, fit = ((innerHeight - 110 - gap * (n - 1)) / n - 8) * 63/88;
+    const W = Math.max(34, Math.min(innerWidth * (n > 1 ? .25 : .34), n > 1 ? 112 : 160, fit)), G = n > 4 ? 5 : 8, H = W * 88/63 + 8, N = 54, WIN = 46;
+    ov.innerHTML = `<div class="ovtitle">${titleHTML}</div><div class="reels" style="gap:${gap}px">${rows.map((_,r) => `${labels ? `<div class="rl">${labels[r]}</div>` : ''}<div class="reel" style="--w:${W}px;--g:${G}px;--h:${H}px"><div class="strip"></div></div>`).join('')}</div>`;
     const reels = [...ov.querySelectorAll('.reel')];
     const maxT = Math.max(...rows.map(c => c.t));
     const dur = (S.fast ? 1500 : 5000) + (maxT >= 4 && !S.fast ? 1400 : 0);   // spanning: langer remmen bij een topkaart
@@ -892,7 +909,7 @@ function runReels(B, rows, titleHTML, labels){
       let last = 0, t0 = 0;
       const ease = t => 1 - (1 - t) ** 4;
       const frame = ts => {
-        t0 ||= ts; const t = Math.min(1, (ts - t0) / (dur + r * 300));
+        t0 ||= ts; const t = Math.min(1, (ts - t0) / (dur + r * (n > 3 ? 110 : 300)));
         const x = target * ease(t);
         strip.style.transform = `translateX(${-x}px)`;
         const idx = Math.floor((x + center) / step);
@@ -944,8 +961,8 @@ function result(B, cards, price, deal){
   $('ov').innerHTML = `<div class="win">
     <div class="tierlbl" style="--tc:${tc(topT)}">${TIERS[topT][0].toUpperCase()}</div>
     ${slabs.length ? `<div class="slabnote">SLAB! +${3*slabs.length} diamanten</div>` : ''}
-    <div class="cards">${cards.map(c => `<div class="wc ${cards.length>1?'sm':''}" style="--tc:${tc(c.t)}">${cardEl(c)}</div>`).join('')}</div>
-    <div><b style="font-size:18px">${cards.map(c=>esc(c.n) + (c.g ? ' · slab ' + c.g : '')).join(' · ')}</b><div class="soft small">${esc(SETS[cards[0].set] || '')}${cards.length>1?' e.a.':''}</div></div>
+    <div class="cards">${[...cards].sort((a,b) => cards.length > 3 ? b.v - a.v : 0).map(c => `<div class="wc ${cards.length>3?'xs':cards.length>1?'sm':''}" style="--tc:${tc(c.t)}">${cardEl(c)}${cards.length > 3 ? `<span class="tagv">${eur0(c.v)}</span>` : ''}</div>`).join('')}</div>
+    <div><b style="font-size:18px">${cards.length > 3 ? (() => { const b = cards.reduce((a,x) => x.v > a.v ? x : a); return 'Beste: ' + esc(b.n) + (b.g ? ' · slab ' + b.g : '') + ' · ' + cards.length + ' kaarten'; })() : cards.map(c=>esc(c.n) + (c.g ? ' · slab ' + c.g : '')).join(' · ')}</b><div class="soft small">${esc(SETS[cards[0].set] || '')}${cards.length>1?' e.a.':''}</div></div>
     <div class="wv" style="color:${diff>=0?'var(--green)':'#fff'}">${eur(tot)}</div>
     <div class="soft">${diff >= 0 ? `+${eur(diff)} winst!` : `Betaald ${eur(cost)}`}${auto.length ? ` · ${auto.length} auto-verkocht (+${eur(autoV)})` : ''}</div>
     <div class="acts">
