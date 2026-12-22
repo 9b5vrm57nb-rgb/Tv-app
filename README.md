@@ -66,3 +66,8 @@ Disney, Marvel, DC, Star Wars, Harry Potter, Game of Thrones, Sport, Muziek en I
 verrassingsslot met kans op een exclusive, limited edition of chase. Ook losse mystery packs (Vinyl, Bobble-Head, Glow,
 Exclusive, Chase, Grail). De figuren komen uit de TCGplayer-catalogus via TCGCSV (`pokepacks/funko.py`). TCGplayer heeft
 maar voor een deel van de Pops een marktprijs; de rest krijgt een schatting op basis van zeldzaamheid en uitvoering.
+
+**Nieuw: Palworld.** Zevende spel in het menu linksboven, met de echte boosters Dawn of Palpagos en Legends Awaken.
+Een pack heeft 10 kaarten: 5 commons, 3 uncommons, 1 rare en een hit-slot met double rare, super rare, over super rare,
+special, super special en heel soms de Soul. Prijzen komen dagelijks via TCGCSV (`pokepacks/palworld.py`); nieuwe
+Palworld-boosters verschijnen vanzelf zodra er een prijs voor een los pack is.

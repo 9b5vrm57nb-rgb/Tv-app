@@ -8,7 +8,7 @@
 <meta name="description" content="Open Pokémon-, Magic-, Disney Lorcana-, One Piece- en Riftbound-packs, mystery packs met een draaiende rol, win kaarten en slabs met hun echte Cardmarket-waarde, verdien diamanten, draai aan het fortuinrad, battle en upgrade.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Marcellus&family=Bangers&family=Oxanium:wght@500;700;800&family=Lilita+One&family=Rubik:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Marcellus&family=Bangers&family=Oxanium:wght@500;700;800&family=Lilita+One&family=Fredoka:wght@600;700&family=Rubik:wght@400;500;700;800;900&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#12072e;--bg2:#1b0b45;--panel:#24115c;--panel2:#331a7a;--line:#432591;--ink:#fff;--soft:#c8b8ff;
   --pink:#ff2e88;--cyan:#19e3ff;--yellow:#ffd000;--green:#3dff8f;--orange:#ff7a1a;--red:#ff3355;
@@ -523,6 +523,34 @@ body.g-op{--bg:#04141b;--bg2:#08222c;--panel:#0c2a35;--panel2:#123a48;--line:#1d
 .box.o b{font-family:Bangers,Impact,sans-serif;font-weight:400;letter-spacing:.06em;color:#ffe58a}
 .alb .lgo .ocode{font-size:13px;padding:2px 6px}
 
+/* ======== Palworld-thema ======== */
+body.g-pw{--bg:#0a1f1a;--bg2:#10302a;--panel:#143a32;--panel2:#1b4a40;--line:#2a6455;--soft:#c8ead9;
+  --pink:#ffb347;--cyan:#7ee0ff;--yellow:#ffd84a;--green:#7ee081;--orange:#ff8a3c;--red:#ff5a5a;
+  --t0:#8fb3a6;--t1:#7ee0ff;--t2:#7ee081;--t3:#ffb347;--t4:#ffd84a;
+  background:radial-gradient(120% 60% at 0% 0%,#1f5a3a 0%,transparent 60%),radial-gradient(100% 55% at 100% 35%,#0e3a6b 0%,transparent 60%),var(--bg);background-attachment:fixed}
+.g-pw h1,.g-pw h2,.g-pw h3,.g-pw .brand,.g-pw .tierlbl,.g-pw .ovtitle,.g-pw .bt h3,.g-pw .pk h3,.g-pw .gbtn b{font-family:Fredoka,Rubik,sans-serif;font-weight:700;letter-spacing:.01em}
+.g-pw .b-pink{background:linear-gradient(180deg,#a8f08a,#2f9a4a);color:#06230f;box-shadow:0 6px 0 #145a2a,0 10px 24px rgba(126,224,129,.4)}
+.g-pw .seg button[aria-pressed=true]{background:linear-gradient(135deg,#2f9a4a,#1c6fb0)}
+.g-pw .hero{background:linear-gradient(120deg,#1f7a4a,#1c6fb0,#3a9a5a,#1f7a4a);background-size:300% 100%}
+.g-pw .qk.a{background:linear-gradient(150deg,#ffd84a,#ff8a3c)}
+.g-pw .qk.b{background:linear-gradient(150deg,#7ee0ff,#1c4f8a)}
+.g-pw .qk.c{background:linear-gradient(150deg,#7ee081,#1f5a2a)}
+.g-pw .lvl b{background:linear-gradient(135deg,#2f9a4a,#1c6fb0)}
+.g-pw .pbar i{background:linear-gradient(90deg,#7ee081,#7ee0ff)}
+.g-pw .alb.full,.g-pw .ach div.ok{background:linear-gradient(135deg,#2f9a4a,#1c6fb0)}
+.g-pw .ov{background:radial-gradient(90% 60% at 50% 40%,#1f5a3a,#0a1f1a 80%)}
+.g-pw .sc .bk{background:radial-gradient(circle at 50% 50%,#ffd84a 0 10%,#0a1f1a 10.5% 14%,#7ee081 14.5% 30%,#1f5a3a 30.5%)}
+.wcode{display:inline-block;padding:2px 8px;border-radius:8px;background:#ffd84a;color:#0a1f1a;font:700 13px Fredoka,Rubik,sans-serif;letter-spacing:.04em;white-space:nowrap}
+.bst.w{background:radial-gradient(90% 45% at 50% 100%,color-mix(in srgb,var(--c2) 45%,transparent),transparent 70%),linear-gradient(170deg,var(--c1),color-mix(in srgb,var(--c1) 50%,#000))}
+.bst.w .lg{top:6%;height:19%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
+.bst.w .lg .wcode,.box.w .lg .wcode{background:#ffd84a!important;color:#0a1f1a!important;text-shadow:none!important;font:700 clamp(9px,2.3vw,13px) Fredoka,Rubik,sans-serif!important;padding:1px 6px;border-radius:7px}
+.bst.w .lg .ln{font:700 clamp(10px,2.5vw,15px) Fredoka,Rubik,sans-serif;color:#fff;text-align:center;line-height:1.05;text-shadow:0 2px 4px rgba(0,0,0,.6);padding:0 5%}
+.bst.w .ar{top:27%;border-radius:18px;box-shadow:0 0 0 3px var(--c2),0 8px 18px rgba(0,0,0,.5)}
+.bst.w .ar img{transform:scale(1.7);transform-origin:50% 10%}
+.bst.w .nm{font:700 clamp(9px,2.2vw,13px) Fredoka,Rubik,sans-serif;letter-spacing:.12em;color:var(--c2)}
+.box.w .lg .wcode{font-size:16px}
+.alb .lgo .wcode{font-size:12px}
+
 /* ======== Funko-thema ======== */
 body.g-fk{--bg:#140c24;--bg2:#1d1233;--panel:#241640;--panel2:#2f1d52;--line:#45306e;--soft:#d6c9f0;
   --pink:#ff4fd8;--cyan:#3ec7ff;--yellow:#ffd23f;--green:#9dff5c;--orange:#ff7a1a;--red:#ff4d5e;
@@ -637,6 +665,7 @@ body.g-rb{--bg:#090a14;--bg2:#10142a;--panel:#161c33;--panel2:#1e2747;--line:#2c
   <symbol id="helm" viewBox="0 0 40 40"><g stroke="#f6c945" stroke-width="3" stroke-linecap="round"><path d="M20 2v36M2 20h36M7.3 7.3l25.4 25.4M32.7 7.3 7.3 32.7"/></g><circle cx="20" cy="20" r="12.5" fill="none" stroke="#7a1018" stroke-width="5"/><circle cx="20" cy="20" r="12.5" fill="none" stroke="#e0333f" stroke-width="3"/><circle cx="20" cy="20" r="5" fill="#f6c945" stroke="#7a1018" stroke-width="2"/><g fill="#f6c945"><circle cx="20" cy="2.8" r="2.6"/><circle cx="20" cy="37.2" r="2.6"/><circle cx="2.8" cy="20" r="2.6"/><circle cx="37.2" cy="20" r="2.6"/><circle cx="7.8" cy="7.8" r="2.4"/><circle cx="32.2" cy="32.2" r="2.4"/><circle cx="32.2" cy="7.8" r="2.4"/><circle cx="7.8" cy="32.2" r="2.4"/></g></symbol>
   <symbol id="rift" viewBox="0 0 40 40"><path d="M20 1.5 36 10.75v18.5L20 38.5 4 29.25v-18.5z" fill="#10142a" stroke="#e8c675" stroke-width="2.4"/><path d="M20 7.5 30.8 13.75v12.5L20 32.5 9.2 26.25v-12.5z" fill="none" stroke="#0ac8b9" stroke-width="1.6" opacity=".8"/><path d="M20 10l5.5 10L20 30l-5.5-10z" fill="#0ac8b9"/><path d="M20 10l5.5 10L20 20z" fill="#7ff0e6"/><path d="M20 14.5l2.6 5.5L20 25.5l-2.6-5.5z" fill="#f5dea0"/><g fill="#b84dff"><circle cx="20" cy="4.6" r="1.4"/><circle cx="20" cy="35.4" r="1.4"/></g></symbol>
   <symbol id="vinyl" viewBox="0 0 40 40"><rect x="5" y="2.5" width="30" height="24" rx="10" fill="#ff7a1a" stroke="#1a1030" stroke-width="2.4"/><circle cx="14.5" cy="15" r="3.4" fill="#1a1030"/><circle cx="25.5" cy="15" r="3.4" fill="#1a1030"/><path d="M12.5 26.5h15l2 10h-19z" fill="#3ec7ff" stroke="#1a1030" stroke-width="2.4" stroke-linejoin="round"/></symbol>
+  <symbol id="paw" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18.5" fill="#0f3d2e" stroke="#7ee081" stroke-width="2.4"/><ellipse cx="20" cy="25" rx="7.5" ry="6.2" fill="#7ee081"/><circle cx="11.5" cy="17" r="3" fill="#7ee081"/><circle cx="16.5" cy="12" r="3" fill="#7ee081"/><circle cx="23.5" cy="12" r="3" fill="#7ee081"/><circle cx="28.5" cy="17" r="3" fill="#7ee081"/></symbol>
   <symbol id="ball" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#fff" stroke="#111" stroke-width="3"/><path d="M2 20a18 18 0 0 1 36 0z" fill="#ff2e88" stroke="#111" stroke-width="3"/><circle cx="20" cy="20" r="6" fill="#fff" stroke="#111" stroke-width="3"/></symbol>
 </defs></svg>
 
@@ -682,7 +711,7 @@ body.g-rb{--bg:#090a14;--bg2:#10142a;--panel:#161c33;--panel2:#1e2747;--line:#2c
       <div class="sect"><h2>Mystery packs</h2><span class="soft small">1 kaart per pack</span></div>
       <div class="packs" id="packs"></div>
     </div>
-    <p class="disc"><span id="discSrc">Prijzen: Cardmarket-trendprijs via de Pokémon TCG API, elke 24 uur ververst.</span> Boosterprijzen zijn vaste richtprijzen. Verkopen levert 85% van de marktwaarde op. Slabs zijn fictieve beoordelingen. Alles is nepgeld; je wint geen echte kaarten. <b>Versie 12</b> (Funko Pop!).</p>
+    <p class="disc"><span id="discSrc">Prijzen: Cardmarket-trendprijs via de Pokémon TCG API, elke 24 uur ververst.</span> Boosterprijzen zijn vaste richtprijzen. Verkopen levert 85% van de marktwaarde op. Slabs zijn fictieve beoordelingen. Alles is nepgeld; je wint geen echte kaarten. <b>Versie 13</b> (Palworld).</p>
   </section>
 
   <section id="v-battle" hidden>
@@ -839,6 +868,17 @@ const PACKS = [
   {gm:'op', id:'o-sp', name:'SP', price:50, lvl:10, c:['#a0561a','#ffe066'], f:c => /[smt]/.test(c.fl), tag:'SP, manga en TR'},
   {gm:'op', id:'o-schat', name:'Schatkist', price:100, lvl:13, c:['#3a2006','#f6c945']},
   {gm:'op', id:'o-onepiece', name:'De One Piece', price:250, lvl:18, c:['#04141b','#ffe066']},
+  {gm:'pw', id:'w-gras', name:'Grasland', price:1, lvl:1, c:['#3a7a3a','#bff27e']},
+  {gm:'pw', id:'w-bivak', name:'Bivak', price:2.5, lvl:1, c:['#1c4f8a','#7ee0ff']},
+  {gm:'pw', id:'w-vuur', name:'Vulkaan', price:5, lvl:1, c:['#8a2a1c','#ffb347'], f:c => c.col === 'R', tag:'Rode kaarten'},
+  {gm:'pw', id:'w-zee', name:'Zee', price:5, lvl:2, c:['#0e3a6b','#7ee0ff'], f:c => c.col === 'B', tag:'Blauwe kaarten'},
+  {gm:'pw', id:'w-woud', name:'Woud', price:5, lvl:2, c:['#1f5a2a','#d8f27e'], f:c => c.col === 'G', tag:'Groene kaarten'},
+  {gm:'pw', id:'w-nacht', name:'Nacht', price:5, lvl:2, c:['#2a1450','#c69bff'], f:c => c.col === 'P', tag:'Paarse kaarten'},
+  {gm:'pw', id:'w-over', name:'Over Super', price:12, lvl:3, c:['#c8a052','#1f3a2a'], f:c => /^(OSR|SP|SSP|SSS)$/.test(c.rc), tag:'Over super rare en hoger'},
+  {gm:'pw', id:'w-slab', name:'Slab', price:30, lvl:6, c:['#c9d6ea','#6f86a8'], f:c => c.p >= 2, slab:true, tag:'Alleen slabs'},
+  {gm:'pw', id:'w-special', name:'Special', price:40, lvl:8, c:['#ffd84a','#8a2a1c'], f:c => /^(SP|SSP|SSS)$/.test(c.rc), tag:'Special en hoger'},
+  {gm:'pw', id:'w-legend', name:'Legende', price:150, lvl:15, c:['#0a1f1a','#ffd84a'], f:c => /^(SSP|SSS)$/.test(c.rc), tag:'Super special en Soul'},
+  {gm:'pw', id:'w-palpagos', name:'Palpagos', price:250, lvl:18, c:['#1f7a4a','#ffd84a']},
   {gm:'fk', id:'f-vinyl', name:'Vinyl', price:12, lvl:1, c:['#ff7a1a','#1a1030']},
   {gm:'fk', id:'f-bobble', name:'Bobble-Head', price:14, lvl:2, c:['#9dff5c','#0f5132'], f:c => c.fl.includes('b'), tag:'Alleen bobble-heads'},
   {gm:'fk', id:'f-glow', name:'Glow', price:18, lvl:3, c:['#0b0b0b','#b6ff3b'], f:c => /[gfm]/.test(c.fl), tag:'Glow, flocked of metallic'},
@@ -926,6 +966,9 @@ const GAMES = {
   fk:{name:'Funko Pop!', sub:'Vinyl figuren', icon:'vinyl', rivals:['Verzamelaar Kim','Doosjesjager Rik','Chase-koning Bo','Vitrinekast Sam','Plankvuller Noor','Vinylfan Jay'],
     hero:['Open je eerste mystery box!','Koop mystery boxen vol echte Pops, pak ze uit en jaag op exclusives en chases.'],
     src:'Figuren: TCGplayer-catalogus via TCGCSV. Waar TCGplayer een marktprijs heeft telt die, anders een schatting op basis van zeldzaamheid en uitvoering.', rev:'Glow', def:'f-vinyl', theme:'#140c24', load:'Pops uit de TCGplayer-catalogus.'},
+  pw:{name:'Palworld', sub:'Official Card Game', icon:'paw', rivals:['Pal-temmer Rook','Bivakbaas Lina','Ruïnejager Tom','Basisbouwer Elif','Sferenwerper Max','Eilandverkenner Zoë'],
+    hero:['Verken Palpagos!','Koop echte Palworld-boosters, scheur ze open en ontdek wat je kaarten echt waard zijn.'],
+    src:'Prijzen: TCGplayer-marktprijs (omgerekend naar euro) via TCGCSV, dagelijks ververst.', rev:'Foil', def:'w-bivak', theme:'#0a1f1a', load:'Echte marktprijzen via TCGplayer.'},
 };
 const gmOf = x => (x && x.gm) || 'pkm';
 const inGame = x => gmOf(x) === S.game;
@@ -940,8 +983,8 @@ const LPROMO = {P1:'Promo Set 1', P2:'Promo Set 2', P3:'Promo Set 3', D23:'D23 C
 const FAB = /^(Mickey Mouse|Minnie Mouse|Donald Duck|Daisy Duck|Goofy|Pluto)\b/;
 const OSETS = {'OP-PR':'One Piece-promo\'s'};   // wordt gevuld bij het laden
 const RSETS = {'RB-PR':'Riftbound-promo\'s'};   // wordt gevuld bij het laden
-const FSETS = {};   // wordt gevuld bij het laden
-const setName = id => FSETS[id] || JSETS[id] || SETS[id] || MSETS[id] || LSETS[id] || LPROMO[id] || OSETS[id] || RSETS[id] || '';
+const FSETS = {}, WSETS = {};   // worden gevuld bij het laden
+const setName = id => WSETS[id] || FSETS[id] || JSETS[id] || SETS[id] || MSETS[id] || LSETS[id] || LPROMO[id] || OSETS[id] || RSETS[id] || '';
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -971,7 +1014,7 @@ S = Object.assign(fresh(), S);
 const save = () => store.set('pk3', S);
 
 let POOL = [], MP = [], BYID = new Map(), PK = {};
-const MPG = {pkm:[], mtg:[], lor:[], op:[], rb:[], fk:[]}, LOADED = {pkm:false, mtg:false, lor:false, op:false, rb:false, fk:false};
+const MPG = {pkm:[], mtg:[], lor:[], op:[], rb:[], fk:[], pw:[]}, LOADED = {pkm:false, mtg:false, lor:false, op:false, rb:false, fk:false, pw:false};
 const SELL = .85;
 
 // ---------- geluid & effecten ----------
@@ -1231,7 +1274,27 @@ async function loadFk(onProg){
     return true;
   } catch { return false; }
 }
-const LOADERS = {mtg:loadMtg, lor:loadLor, op:loadOp, rb:loadRb, fk:loadFk};
+// ---------- Palworld via TCGCSV (dagelijks bestand naast de app) ----------
+const WRN = {C:'Common', U:'Uncommon', R:'Rare', RR:'Double Rare', SR:'Super Rare', OSR:'Over Super Rare', SP:'Special Rare', SSP:'Super Special Rare', SSS:'Soul'};
+const WCOL = [['#1f7a4a','#ffd84a'],['#1c4f8a','#7ee0ff'],['#8a2a1c','#ffb347'],['#4a2a8a','#7ee081']];
+async function loadPw(onProg){
+  try {
+    onProg?.(.2);
+    const r = await fetch('palworld.json', {cache:'no-cache'});
+    if (!r.ok) throw new Error(r.status);
+    const j = await r.json(); onProg?.(.7);
+    j.sets.forEach((x, k) => { WSETS[x.id] = x.name;
+      if (!BOOSTERS.some(b => b.id === 'w' + x.id)) BOOSTERS.push({gm:'pw', id:'w' + x.id, set:x.id, name:x.name, year:+x.date.slice(0, 4),
+        price:Math.max(2, Math.round(x.pack * .92 * 2) / 2), era:'pw', c:WCOL[k % WCOL.length]}); });
+    for (const [pid, n, usd, usdf, rc, col, cn, set, typ] of j.cards){
+      const p = r2(Math.max(.02, (usd || usdf) * .92));
+      POOL.push({gm:'pw', i:'w' + pid, n, s:oimg(pid), p, rp:p, r:WRN[rc] || rc, rc, col, cn, set, fl:typ});
+    }
+    onProg?.(1);
+    return true;
+  } catch { return false; }
+}
+const LOADERS = {mtg:loadMtg, lor:loadLor, op:loadOp, rb:loadRb, fk:loadFk, pw:loadPw};
 const RVAR = /[aog]/;
 const OVAR = /[amst]/;
 const LBIG = /Enchanted|Epic|Iconic/;
@@ -1242,6 +1305,8 @@ function setupGame(gm){
   if (gm === 'pkm') MP = MPG.pkm;
   for (const c of mine) BYID.set(c.i, c);
   if (gm === 'pkm'){ for (const c of mine) if (!c.fl?.includes('M')) (SETCARDS[c.set] ||= []).push(c); }   // Japanse Master Ball-patronen tellen niet voor het album
+  else if (gm === 'pw'){ const seen = new Set();   // album: de basisversie van elke kaart
+    for (const c of mine) if (/^(C|U|R|RR)$/.test(c.rc) && !seen.has(c.set + '|' + c.cn)){ seen.add(c.set + '|' + c.cn); (SETCARDS[c.set] ||= []).push(c); } }
   else if (gm === 'fk'){ for (const c of mine) (SETCARDS[c.set] ||= []).push(c); }   // album: elke Pop van de box
   else if (gm === 'rb'){ const seen = new Set();   // album: de basisversie van elke kaart (geen runes, alt-arts of signatures)
     for (const c of mine) if (RSETS[c.set] && c.set !== 'RB-PR' && !RVAR.test(c.fl) && !c.fl.includes('r') && !seen.has(c.set + '|' + c.cn)){ seen.add(c.set + '|' + c.cn); (SETCARDS[c.set] ||= []).push(c); } }
@@ -1363,11 +1428,12 @@ const GACH_T = {
   lor:['Eerste inkt','Illumineer','Meester-illumineer','Gouden glimmer','Drakenschat','Legendarisch','Enchanted!','Ingelijste magie','Trove-verzamelaar','Inktboek 100','Lorebook vol'],
   op:['Eerste buit','Piraat','Keizer der zeeën','Premiejager','Schatkaart','Secret aan boord','Manga-legende','Gouden kist','Vloot-eigenaar','Logboek 100','Vlag gehesen'],
   rb:['Eerste rift','Uitdager','Rift-legende','Runen-geluk','Hextech-schat','Epische pull','Gesigneerd','Kristalslab','Display-meester','Codex 100','Domein veroverd'],
+  pw:['Eerste Pal','Temmer','Palpagos-held','Zeldzame vangst','Alfa-Pal','Over Super!','Super Special','Pal in een slab','Boxbaas','Paldeck 100','Paldeck compleet'],
   fk:['Eerste doosje','Plankvuller','Vitrinekast','Waardevolle Pop','Grail gevonden','Exclusive!','Chase gepakt','Beschermhoes','Case-koper','100 Pops','Box compleet']};
 const GACH_R = {pkm:[/Illustration Rare|Ultra Rare|Double Rare|Art Rare|Super Rare/, /Special Illustration|Hyper Rare|Secret|Special Art|Mega Ultra|Master Ball/], mtg:[/Mythic/, /Special|Borderless|Showcase/],
-  lor:[/Legendary|Epic/, /Enchanted|Iconic/], op:[/Secret Rare|Parallel/, /Manga|Treasure|Special Card/], rb:[/Epic|Alternate Art|Showcase/, /Signature|Overnumbered/], fk:[/Exclusive|Limited|Specialty/, /Chase/]};
+  lor:[/Legendary|Epic/, /Enchanted|Iconic/], op:[/Secret Rare|Parallel/, /Manga|Treasure|Special Card/], rb:[/Epic|Alternate Art|Showcase/, /Signature|Overnumbered/], fk:[/Exclusive|Limited|Specialty/, /Chase/], pw:[/Over Super|^Special Rare/, /Super Special|Soul/]};
 const GACH_D = {pkm:['een Illustration Rare of Ultra Rare','een Special Illustration of Hyper Rare'], mtg:['een Mythic Rare','een borderless of speciale kaart'],
-  lor:['een Legendary of Epic','een Enchanted of Iconic'], op:['een Secret Rare of Parallel','een Manga Rare, SP of Treasure Rare'], rb:['een Epic of Alternate Art','een Overnumbered of Signature'], fk:['een Exclusive of Limited Edition','een Chase']};
+  lor:['een Legendary of Epic','een Enchanted of Iconic'], op:['een Secret Rare of Parallel','een Manga Rare, SP of Treasure Rare'], rb:['een Epic of Alternate Art','een Overnumbered of Signature'], fk:['een Exclusive of Limited Edition','een Chase'], pw:['een Over Super Rare of Special','een Super Special of de Soul']};
 function gameAch(gm){
   const T = GACH_T[gm], D = GACH_D[gm], g = () => GS(gm);
   return [
@@ -1396,11 +1462,11 @@ let SETCARDS = {};
 function albums(all){
   const out = [], seen = new Set();
   for (const B of BOOSTERS){ if (!all && !inGame(B)) continue;
-    if (B.gm === 'mtg' || B.gm === 'lor' || B.gm === 'op' || B.gm === 'rb' || B.gm === 'fk'){ const id = bset(B); if (!seen.has(id) && SETCARDS[id]?.length){ seen.add(id); out.push({id, name:setName(id), gm:B.gm}); } continue; } for (const [id, name] of [[B.id, B.name], ...(B.sub ? [[B.sub, B.sub === 'swsh12pt5gg' ? 'Galarian Gallery' : B.sub === 'sma' ? 'Hidden Fates Shiny Vault' : 'Shining Fates Shiny Vault']] : [])])
+    if (B.gm === 'mtg' || B.gm === 'lor' || B.gm === 'op' || B.gm === 'rb' || B.gm === 'fk' || B.gm === 'pw'){ const id = bset(B); if (!seen.has(id) && SETCARDS[id]?.length){ seen.add(id); out.push({id, name:setName(id), gm:B.gm}); } continue; } for (const [id, name] of [[B.id, B.name], ...(B.sub ? [[B.sub, B.sub === 'swsh12pt5gg' ? 'Galarian Gallery' : B.sub === 'sma' ? 'Hidden Fates Shiny Vault' : 'Shining Fates Shiny Vault']] : [])])
     if (SETCARDS[id]?.length) out.push({id, name}); }
   return out;
 }
-const ownKey = c => c.gm === 'mtg' ? 'm|' + c.set + '|' + c.n : c.gm === 'lor' ? 'l|' + c.set + '|' + c.n : c.gm === 'op' ? 'o|' + c.set + '|' + (c.cn || c.n) : c.gm === 'rb' ? 'r|' + c.set + '|' + (c.cn || c.n) : c.gm === 'fk' ? c.i : c.i;   // Magic: elke versie van een kaart telt voor het album
+const ownKey = c => c.gm === 'mtg' ? 'm|' + c.set + '|' + c.n : c.gm === 'lor' ? 'l|' + c.set + '|' + c.n : c.gm === 'op' ? 'o|' + c.set + '|' + (c.cn || c.n) : c.gm === 'rb' ? 'r|' + c.set + '|' + (c.cn || c.n) : c.gm === 'pw' ? 'w|' + c.set + '|' + (c.cn || c.n) : c.i;   // Magic: elke versie van een kaart telt voor het album
 function ownMap(){ const m = {}; for (const c of S.vault) m[ownKey(c)] = (m[ownKey(c)] || 0) + 1; return m; }
 function checkAlbum(){
   if (!Object.keys(SETCARDS).length) return;
@@ -1691,8 +1757,8 @@ const BOOSTERS = [
   {gm:'lor', id:'l14', set:'14', name:'Hyperia City', year:2026, price:4.5, era:'lor', c:['#d17a2f','#1a1a5a']},
 ];
 const bset = B => B.set || B.id;
-const ERA = {sv:'Scarlet & Violet', swsh:'Sword & Shield', wotc:'Vintage', play:'Play Booster', draft:'Draft Booster', vint:'Vintage', coll:'Collector Booster', lor:'Booster', op:'Booster', rb:'Booster', jp:'Japans pack', fk:'Mystery box'};
-const MCOUNT = {play:14, draft:15, vint:15, coll:15, lor:12, op:12, rb:14, fk:3};
+const ERA = {sv:'Scarlet & Violet', swsh:'Sword & Shield', wotc:'Vintage', play:'Play Booster', draft:'Draft Booster', vint:'Vintage', coll:'Collector Booster', lor:'Booster', op:'Booster', rb:'Booster', jp:'Japans pack', fk:'Mystery box', pw:'Booster'};
+const MCOUNT = {play:14, draft:15, vint:15, coll:15, lor:12, op:12, rb:14, fk:3, pw:10};
 // kans per pack (benadering van echte pull rates)
 const RS_SV = {'Double Rare':.16, 'Ultra Rare':.065, 'ACE SPEC Rare':.05};
 const SS_SV = {'Special Illustration Rare':.012, 'Hyper Rare':.006, 'Mega Hyper Rare':.002, 'Illustration Rare':.08, 'Shiny Ultra Rare':.03, 'Shiny Rare':.22};
@@ -1827,6 +1893,32 @@ function jev(d, hc){
   const mb = d.M.length ? JMB * d.k : 0;
   return (hc ? 4 : 2) * a(d.C) + (hc ? 2 : 1) * a(d.U) + mb * a(d.M) + (1 - mb) * a(d.MI, 1) + (hc ? 2 * a(d.RR) : 0) + hit;
 }
+// Palworld: 5 commons, 3 uncommons, 1 rare (foil) en 1 hit-slot (double rare t/m Soul)
+function wdata(B){
+  const all = POOL.filter(c => c.gm === 'pw' && c.set === bset(B)), d = {all, k:1};
+  for (const r of Object.keys(WRN)) d[r] = all.filter(c => c.rc === r);
+  if (!d.U.length) d.U = d.C; if (!d.R.length) d.R = d.U;
+  const seen = new Set();
+  d.top = [...all].sort((a,b) => b.p - a.p).filter(c => !seen.has(c.n) && seen.add(c.n)).slice(0, 5);
+  d.art = [...d.SP, ...d.OSR].filter(c => c.fl === 'P').sort((a,b) => b.p - a.p)[0] || d.top[0];
+  return d;
+}
+// [groep, kans, telt mee met k]
+const WODDS = [['SSS', 1/2000, 1], ['SSP', 1/300, 1], ['SP', 1/40, 1], ['OSR', 1/10, 1], ['SR', 1/4, 0], ['RR', 1/4, 0]];
+function wth(d){ const t = []; let x = 0; for (const [g, a, kk] of WODDS){ x += d[g].length ? a * (kk ? d.k : 1) : 0; t.push([g, x]); } return t; }
+function genPw(B){
+  const d = BD[B.id], out = [];
+  const add = (c, slot, foil) => c && out.push({gm:'pw', i:c.i, n:c.n, s:c.s, r:c.r, set:c.set, v:c.p, rev:!!foil && /^(C|U)$/.test(c.rc), slot});
+  for (let j=0;j<5;j++) add(pick(d.C), 'c');
+  for (let j=0;j<3;j++) add(pick(d.U), 'u');
+  add(pick(d.R), 'r');
+  const x = Math.random(), hit = wth(d).find(([, v]) => x < v);
+  add(pick(hit ? d[hit[0]] : d.R), 'h');
+  return out;
+}
+function wev(d){ const a = g => g.length ? g.reduce((s,c)=>s+c.p,0) / g.length : 0;
+  let hit = 0, prev = 0; for (const [g, v] of wth(d)){ hit += (v - prev) * a(d[g]); prev = v; } hit += (1 - prev) * a(d.R);
+  return 5 * a(d.C) + 3 * a(d.U) + a(d.R) + hit; }
 // Funko: mystery box met 3 Pops. 2 gewone Pops en 1 verrassingsslot (exclusive, limited, specialty of chase)
 function fdata(B){
   const all = POOL.filter(c => c.gm === 'fk' && c.set === bset(B)), by = (...r) => all.filter(c => r.includes(c.rc));
@@ -1910,9 +2002,9 @@ function lev(d){
 }
 function bdata(B){
   if (BD[B.id]) return BD[B.id];
-  if (B.gm === 'op' || B.gm === 'rb' || B.gm === 'fk' || B.era === 'jp'){
-    const d = BD[B.id] = B.era === 'jp' ? jdata(B) : B.gm === 'fk' ? fdata(B) : B.gm === 'rb' ? rdata(B) : odata(B),
-      sim = () => B.era === 'jp' ? jev(d, B.hc) : B.gm === 'fk' ? fev(d) : B.gm === 'rb' ? rbev(d) : oev(d);
+  if (B.gm === 'op' || B.gm === 'rb' || B.gm === 'fk' || B.gm === 'pw' || B.era === 'jp'){
+    const d = BD[B.id] = B.era === 'jp' ? jdata(B) : B.gm === 'pw' ? wdata(B) : B.gm === 'fk' ? fdata(B) : B.gm === 'rb' ? rdata(B) : odata(B),
+      sim = () => B.era === 'jp' ? jev(d, B.hc) : B.gm === 'pw' ? wev(d) : B.gm === 'fk' ? fev(d) : B.gm === 'rb' ? rbev(d) : oev(d);
     d.ev = sim();
     if (!B.price) B.price = Math.max(2, Math.ceil(d.ev / .85 * 2) / 2);   // nog geen marktprijs voor een los pack
     if (d.ev > .95 * B.price){
@@ -1959,6 +2051,7 @@ function genBooster(B){
   if (B.gm === 'op') return genOp(B);
   if (B.gm === 'rb') return genRb(B);
   if (B.gm === 'fk') return genFk(B);
+  if (B.gm === 'pw') return genPw(B);
   if (B.era === 'jp') return genJp(B);
   const d = BD[B.id], g = d.g, out = [];
   const com = g.Common || d.cards, unc = g.Uncommon || com, rare = g.Rare || g['Rare Holo'] || unc;
@@ -1981,6 +2074,7 @@ function genBooster(B){
   return out;
 }
 function setLogo(id, name, gm){
+  if (gm === 'pw') return `<span class="wcode">${esc(id)}</span>`;
   if (gm === 'fk' || FSETS[id] && !SETS[id]) return `<span class="fcode">${esc(FSETS[id] || id)}</span>`;
   if (JSETS[id]) return `<span class="jcode">${esc(id.slice(2))}</span>`;
   if (gm === 'op') return `<span class="ocode">${esc(id)}</span>`;
@@ -1990,6 +2084,13 @@ function setLogo(id, name, gm){
     : `<img src="https://images.pokemontcg.io/${id}/logo.png" alt="${esc(name)}" onerror="this.outerHTML='<span>'+this.alt+'</span>'">`;
 }
 function bstHTML(B, big){
+  if (B.gm === 'pw'){
+    const a = BD[B.id]?.art, flap = big ? '<div class="fl r"></div><div class="fl l"></div><i class="tline"></i>' : '';
+    return `<div class="bst w" style="--c1:${B.c[0]};--c2:${B.c[1]}">
+      <div class="lg"><span class="wcode">${esc(bset(B))}</span><span class="ln">${esc(B.name)}</span></div>
+      <div class="ar">${a ? `<img src="${esc(hires(a.s))}" alt="" onerror="this.remove()">` : ''}</div>
+      <div class="nm">${big ? '10 KAARTEN' : 'BOOSTER PACK'}</div><div class="sh"></div>${flap}</div>`;
+  }
   if (B.gm === 'fk'){
     const a = BD[B.id]?.art, flap = big ? '<div class="fl r"></div><div class="fl l"></div><i class="tline"></i>' : '';
     return `<div class="bst f" style="--c1:${B.c[0]};--c2:${B.c[1]}">
@@ -2055,13 +2156,15 @@ function products(B){
     else L.push({k:'box', name:B.era === 'draft' ? 'Draft Booster Display' : 'Booster box', n:36, f:B.era === 'vint' ? .9 : .8});
     return L.map(x => ({...x, price:Math.round(B.price * x.n * x.f)}));
   }
+  if (B.gm === 'pw'){ L.push({k:'bundle', name:'Halve box', n:6, f:.94}, {k:'box', name:'Booster box', n:12, f:.88}); return L.map(x => ({...x, price:Math.round(B.price * x.n * x.f)})); }
   if (B.gm === 'fk'){ L.push({k:'box', name:'Mystery case', n:6, f:.88}); return L.map(x => ({...x, price:Math.round(B.price * x.n * x.f)})); }
   if (B.era === 'jp'){ L.push({k:'box', name:'Japanse booster box', n:B.hc ? 10 : 30, f:.85}); return L.map(x => ({...x, price:Math.round(B.price * x.n * x.f)})); }
   if (B.era === 'wotc') L.push({k:'box', name:'Booster box', n:36, f:.85});
   else { L.push({k:'bundle', name:'Booster bundel', n:6, f:.9}); L.push(MAIN.includes(B.id) ? {k:'box', name:'Booster box', n:36, f:.72} : {k:'etb', name:'Elite Trainer Box', n:9, f:.95}); }
   return L.map(x => ({...x, price:Math.round(B.price * x.n * x.f)}));
 }
-function boxHTML(B, x){ if (B.gm === 'fk') return `<div class="box f" style="--c1:${B.c[0]};--c2:${B.c[1]}"><div class="lg"><span class="fq">?</span></div><b>${x.n} BOXEN</b><div class="sh"></div></div>`;
+function boxHTML(B, x){ if (B.gm === 'pw') return `<div class="box w" style="--c1:${B.c[0]};--c2:${B.c[1]}"><div class="lg"><span class="wcode">${esc(bset(B))}</span></div><b>${x.n} BOOSTERS</b><div class="sh"></div></div>`;
+  if (B.gm === 'fk') return `<div class="box f" style="--c1:${B.c[0]};--c2:${B.c[1]}"><div class="lg"><span class="fq">?</span></div><b>${x.n} BOXEN</b><div class="sh"></div></div>`;
   if (B.gm === 'rb') return `<div class="box r" style="--c1:${B.c[0]};--c2:${B.c[1]}"><div class="lg">${setLogo(bset(B), B.name, 'rb')}</div><b>${x.n} BOOSTERS</b><div class="sh"></div></div>`;
   if (B.gm === 'op') return `<div class="box o" style="--c1:${B.c[0]};--c2:${B.c[1]}"><div class="lg">${setLogo(bset(B), B.name, 'op')}</div><b>${x.n} BOOSTERS</b><div class="sh"></div></div>`;
   if (B.gm === 'lor') return `<div class="box l" style="--c1:${B.c[0]};--c2:${B.c[1]}"><div class="lg">${setLogo(bset(B), B.name, 'lor')}</div><b>${x.k === 'bundle' ? 'TROVE' : x.n + ' BOOSTERS'}</b><div class="sh"></div></div>`;
@@ -2097,9 +2200,10 @@ function boosterSheet(id){
   const B = BOOSTERS.find(b => b.id === id), d = bdata(B);
   const MSLOT = {play:'7 commons, 3 uncommons, 1 land, 1 wildcard (elke zeldzaamheid), 1 foil en 1 rare of mythic', draft:'10 commons, 3 uncommons, 1 rare of mythic en soms een foil',
     vint:'11 commons, 3 uncommons en 1 rare', coll:'9 foils, 2 showcase- of borderless-kaarten en 4 rares of mythics (2 daarvan foil)'};
-  const slots = B.gm === 'fk' ? '2 gewone Pops en 1 verrassingsslot: kans op een exclusive, limited edition of chase (3 Pops)' : B.era === 'jp' ? (B.hc ? 'High class pack: 4 commons, 2 uncommons, 1 spiegelkaart, 2 double rares en 1 hit-slot met veel betere kansen (10 kaarten)' : '2 commons, 1 uncommon, 1 spiegelkaart (soms een Master Ball-patroon) en 1 rare-slot: double rare, art rare, super rare, special art rare of ultra rare (5 kaarten, Japans)') : B.gm === 'rb' ? '7 commons, 3 uncommons, 1 rune, 2 rares (soms een epic) en 1 foil van elke zeldzaamheid: soms een alternate art, overnumbered of signature (14 kaarten)' : B.gm === 'op' ? '7 commons, 3 uncommons (soms een leader), 1 rare en 1 hit-slot: super rare, secret rare, parallel, SP, treasure rare of manga (12 kaarten)' : B.gm === 'lor' ? '6 commons, 3 uncommons, 2 rares of hoger en 1 foil van elke zeldzaamheid (12 kaarten)' : B.gm === 'mtg' ? MSLOT[B.era] + ` (${MCOUNT[B.era]} kaarten)` : B.era === 'wotc' ? '7 commons, 3 uncommons en 1 rare (1 op 3 is holo)' : B.era === 'swsh' ? '5 commons, 3 uncommons, 1 reverse holo en 1 rare' : '4 commons, 3 uncommons, 2 reverse holo’s en 1 rare';
+  const slots = B.gm === 'pw' ? '5 commons, 3 uncommons, 1 rare en 1 hit-slot: double rare, super rare, over super rare, special, super special of zelfs de Soul (10 kaarten)' : B.gm === 'fk' ? '2 gewone Pops en 1 verrassingsslot: kans op een exclusive, limited edition of chase (3 Pops)' : B.era === 'jp' ? (B.hc ? 'High class pack: 4 commons, 2 uncommons, 1 spiegelkaart, 2 double rares en 1 hit-slot met veel betere kansen (10 kaarten)' : '2 commons, 1 uncommon, 1 spiegelkaart (soms een Master Ball-patroon) en 1 rare-slot: double rare, art rare, super rare, special art rare of ultra rare (5 kaarten, Japans)') : B.gm === 'rb' ? '7 commons, 3 uncommons, 1 rune, 2 rares (soms een epic) en 1 foil van elke zeldzaamheid: soms een alternate art, overnumbered of signature (14 kaarten)' : B.gm === 'op' ? '7 commons, 3 uncommons (soms een leader), 1 rare en 1 hit-slot: super rare, secret rare, parallel, SP, treasure rare of manga (12 kaarten)' : B.gm === 'lor' ? '6 commons, 3 uncommons, 2 rares of hoger en 1 foil van elke zeldzaamheid (12 kaarten)' : B.gm === 'mtg' ? MSLOT[B.era] + ` (${MCOUNT[B.era]} kaarten)` : B.era === 'wotc' ? '7 commons, 3 uncommons en 1 rare (1 op 3 is holo)' : B.era === 'swsh' ? '5 commons, 3 uncommons, 1 reverse holo en 1 rare' : '4 commons, 3 uncommons, 2 reverse holo’s en 1 rare';
   const odds = B.era === 'jp' || (B.gm !== 'pkm' && B.gm) ? [] : [...d.ssT, ...d.rsT.filter(([r]) => r !== 'Rare Holo' || B.era !== 'sv')].sort((a,b) => a[1] - b[1]);
   if (B.sub) odds.push([B.sub === 'swsh12pt5gg' ? 'Galarian Gallery' : 'Shiny Vault', B.subRate]);
+  if (B.gm === 'pw'){ let prev = 0; for (const [g, v] of wth(d)){ if (v > prev) odds.push([WRN[g], v - prev]); prev = v; } odds.reverse(); }
   if (B.gm === 'fk'){ const [t1, t2, t3] = fth(d); odds.push(['Exclusive of Specialty', t3 - t2], ['Limited Edition', t2 - t1]); if (t1) odds.push(['Chase', t1]); }
   if (B.era === 'jp'){ let prev = 0; for (const [g, v] of jth(d, B.hc)){ if (v > prev) odds.push([JRN[g], v - prev]); prev = v; }
     if (d.M.length) odds.push(['Master Ball-patroon', JMB * d.k]); if (B.hc) odds.push(['Double Rare', 1]); }
@@ -2129,7 +2233,7 @@ function boosterSheet(id){
     <div class="sect" style="margin:14px 0 4px"><h3>Topkaarten</h3></div>
     <div class="chase">${d.top.map(c => `<div>${imgEl(c)}<span class="tagv">${eur0(c.p)}</span></div>`).join('')}</div>
     <h3>Kansen per pack</h3>
-    <div class="odds">${odds.map(([r, w]) => `<div><i style="background:${SPECIAL.has(r) || /Secret|Rainbow|Gallery|Vault|Hyper|Borderless|Enchanted|Iconic|Manga|Treasure|SP-kaart|Signature|Overnumbered|Alternate Art|Special Art|Mega Ultra|Shiny Super|Master Ball|Chase/.test(r) ? 'var(--t4)' : /Ultra|VMAX|VSTAR|Double|ACE|Radiant|Amazing|Mythic|Foil|Epic|Legendary|Parallel|Showcase|Art Rare|Super Rare|Triple|Shiny|Limited/.test(r) ? 'var(--t3)' : 'var(--t2)'}"></i><span>${esc(r)}</span><b>${w >= 1 ? 'elk pack' : ago(0, w)}</b></div>`).join('')}</div>
+    <div class="odds">${odds.map(([r, w]) => `<div><i style="background:${SPECIAL.has(r) || /Secret|Rainbow|Gallery|Vault|Hyper|Borderless|Enchanted|Iconic|Manga|Treasure|SP-kaart|Signature|Overnumbered|Alternate Art|Special Art|Mega Ultra|Shiny Super|Master Ball|Chase|Super Special|Soul|Special Rare/.test(r) ? 'var(--t4)' : /Ultra|VMAX|VSTAR|Double|ACE|Radiant|Amazing|Mythic|Foil|Epic|Legendary|Parallel|Showcase|Art Rare|Super Rare|Triple|Shiny|Limited/.test(r) ? 'var(--t3)' : 'var(--t2)'}"></i><span>${esc(r)}</span><b>${w >= 1 ? 'elk pack' : ago(0, w)}</b></div>`).join('')}</div>
     ${S.sealed[B.id]?.n ? `<div class="boostline" style="flex-wrap:wrap"><b>${S.sealed[B.id].n} ongeopende packs</b><span class="soft small">uit je boxen</span></div>
       <div class="buy"><button class="b-green" data-bseal="${B.id}">Scheur 1 open</button><button class="b-cyan" data-bquick="${B.id}">Open alle ${S.sealed[B.id].n} snel</button></div>` : ''}
     <div class="buy" style="grid-template-columns:1fr"><button class="b-pink" data-bbuy="${B.id}" ${S.bal < B.price ? 'disabled' : ''}>Koop 1 pack en open · ${eur(B.price)}</button>
@@ -2204,7 +2308,7 @@ function stackScreen(B, cards){
   const N = cards.length, faceDown = new Set([N - 1]);
   if (B.era === 'sv' && cards[N-2]?.slot === 'h') faceDown.add(N - 2);
   if (B.era === 'swsh' && cards[N-2]?.slot === 'h') faceDown.add(N - 2);
-  if ((B.gm === 'mtg' && B.era !== 'vint') || B.gm === 'lor' || B.gm === 'op' || B.gm === 'rb') faceDown.add(N - 2);
+  if ((B.gm === 'mtg' && B.era !== 'vint') || B.gm === 'lor' || B.gm === 'op' || B.gm === 'rb' || B.gm === 'pw') faceDown.add(N - 2);
   if (B.gm === 'fk') faceDown.clear(), faceDown.add(N - 1);
   const ov = $('ov');
   ov.innerHTML = `<div class="stk">
@@ -2221,7 +2325,7 @@ function stackScreen(B, cards){
     const c = cards[i], down = els[i].querySelector('.fp').classList.contains('down');
     $('sCnt').textContent = `Kaart ${i+1} van ${N}`;
     $('sTot').textContent = eur(cards.slice(0, shown).reduce((s,x)=>s+x.v,0));
-    $('scap').innerHTML = down ? `<b>${B.gm === 'fk' ? 'Het verrassingsdoosje…' : B.gm === 'rb' ? (i === N-1 ? 'De foil…' : 'De rare…') : B.gm === 'op' ? (i === N-1 ? 'De hit-slot…' : 'De rare…') : B.gm === 'lor' ? (i === N-1 ? 'De foil…' : 'De rare…') : i === N-1 ? (B.gm === 'mtg' ? 'De rare-slot…' : 'De rare…') : (B.gm === 'mtg' && B.era !== 'coll' ? 'De foil…' : 'Een speciale kaart…')}</b><span class="soft">Tik om om te draaien</span>`
+    $('scap').innerHTML = down ? `<b>${B.gm === 'pw' ? (i === N-1 ? 'De hit-slot…' : 'De rare…') : B.gm === 'fk' ? 'Het verrassingsdoosje…' : B.gm === 'rb' ? (i === N-1 ? 'De foil…' : 'De rare…') : B.gm === 'op' ? (i === N-1 ? 'De hit-slot…' : 'De rare…') : B.gm === 'lor' ? (i === N-1 ? 'De foil…' : 'De rare…') : i === N-1 ? (B.gm === 'mtg' ? 'De rare-slot…' : 'De rare…') : (B.gm === 'mtg' && B.era !== 'coll' ? 'De foil…' : 'Een speciale kaart…')}</b><span class="soft">Tik om om te draaien</span>`
       : `<b>${esc(c.n)}</b><span class="soft small">${esc(c.r)}${c.rev ? ' · ' + GAMES[gmOf(c)].rev : ''}</span><div class="v" style="color:${c.v >= 1 ? 'var(--yellow)' : '#fff'}">${eur(c.v)}</div>`;
   };
   const reveal = () => {
@@ -2688,11 +2792,12 @@ function applyTheme(){
   document.body.classList.toggle('g-op', S.game === 'op');
   document.body.classList.toggle('g-rb', S.game === 'rb');
   document.body.classList.toggle('g-fk', S.game === 'fk');
+  document.body.classList.toggle('g-pw', S.game === 'pw');
   $('gameName').textContent = G.name;
   document.querySelectorAll('use[data-gi]').forEach(u => u.setAttribute('href', '#' + G.icon));
   document.querySelector('meta[name=theme-color]').content = G.theme;
   $('discSrc').textContent = G.src;
-  $('boostSub').textContent = S.game === 'fk' ? '3 Pops per box · pak zelf uit' : S.game === 'rb' ? '14 kaarten per pack · scheur zelf open' : S.game === 'lor' || S.game === 'op' ? '12 kaarten per pack · scheur zelf open' : S.game === 'mtg' ? '14–15 kaarten per pack · scheur zelf open' : '10 kaarten per pack · scheur zelf open';
+  $('boostSub').textContent = S.game === 'pw' ? '10 kaarten per pack · scheur zelf open' : S.game === 'fk' ? '3 Pops per box · pak zelf uit' : S.game === 'rb' ? '14 kaarten per pack · scheur zelf open' : S.game === 'lor' || S.game === 'op' ? '12 kaarten per pack · scheur zelf open' : S.game === 'mtg' ? '14–15 kaarten per pack · scheur zelf open' : '10 kaarten per pack · scheur zelf open';
   document.title = 'Packkist · ' + G.name;
 }
 const gameBtn = (k, pressed) => `<button class="gbtn" data-game="${k}" role="menuitem" aria-pressed="${pressed}"><svg><use href="#${GAMES[k].icon}"/></svg><div><b>${GAMES[k].name}</b><span>${GAMES[k].sub}</span></div></button>`;
