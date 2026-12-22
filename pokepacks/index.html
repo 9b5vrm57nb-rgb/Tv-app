@@ -261,6 +261,25 @@ h1,h2,h3{margin:0;line-height:1.1}
 .sw{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--panel);border-radius:14px;padding:6px 6px 6px 14px;margin-bottom:8px}
 .m.new{animation:mnew .7s ease-out}
 @keyframes mnew{0%{transform:scale(.9);opacity:0;box-shadow:0 0 0 3px var(--yellow)}60%{transform:scale(1.02);opacity:1}100%{transform:none}}
+.evt{width:100%;display:flex;align-items:center;gap:12px;margin:0 0 14px;padding:12px 14px;border-radius:18px;text-align:left;color:#fff;background:linear-gradient(120deg,#1a1240,#3a1a6a);box-shadow:inset 0 0 0 2px rgba(255,216,74,.55),0 8px 22px rgba(0,0,0,.35)}
+.evt.rdy{animation:pulse 1.6s ease-in-out infinite}
+.evt>svg{width:46px;height:46px;flex:none}
+.evt span{flex:1;display:flex;flex-direction:column;min-width:0;gap:1px}.evt small{font-size:12px;font-weight:700;opacity:.85}
+.evt b{font-size:18px;font-weight:900}.evt em{font-style:normal;font-weight:800;color:#ffd84a;font-size:14px}
+.evt>i{font-style:normal;font-weight:900;background:#ffd84a;color:#2a1a00;padding:8px 12px;border-radius:12px;white-space:nowrap}
+.evbar{position:relative;height:8px;border-radius:6px;background:rgba(255,255,255,.15);margin:6px 8px 4px 0}
+.evbar i{position:absolute;inset:0 auto 0 0;border-radius:6px;background:linear-gradient(90deg,#ffd84a,#ff8c1a)}
+.evbar u{position:absolute;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:#3a1a6a;box-shadow:0 0 0 2px #ffd84a}
+.evbar u.go{background:#ffd84a}.evbar u.ok{background:#7dff7a;box-shadow:0 0 0 2px #7dff7a}
+.evtiers{display:grid;gap:8px;margin:12px 0}
+.evt1{display:grid;grid-template-columns:90px 1fr auto;align-items:center;gap:10px;background:var(--panel);border-radius:14px;padding:10px 12px}
+.evt1 b{font-size:16px}.evt1 span{font-size:14px}.evt1 em{font-style:normal;font-weight:800;color:var(--soft)}
+.evt1.go{box-shadow:inset 0 0 0 2px var(--yellow)}.evt1.ok{opacity:.65}
+.evt1 button{padding:8px 14px}
+.evtag{font-style:normal;font-size:11px;font-weight:900;background:#ffd84a;color:#2a1a00;border-radius:6px;padding:1px 6px;margin-left:4px;vertical-align:2px}
+.bdg{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.bdg span{display:flex;align-items:center;gap:8px;background:var(--panel);border-radius:14px;padding:8px 12px;font-weight:800;box-shadow:inset 0 0 0 2px rgba(255,216,74,.5)}
+.bdg svg{width:26px;height:26px}.bdg small{color:var(--soft);font-weight:600}
 .potd{width:100%;display:flex;align-items:center;gap:12px;margin:0 0 14px;padding:10px 14px 10px 10px;border-radius:18px;text-align:left;color:#fff;position:relative;overflow:hidden;
   background:linear-gradient(120deg,#ff2e88,#7a2cff 55%,#19b8ff);box-shadow:0 8px 22px rgba(122,44,255,.4)}
 .potd::after{content:'';position:absolute;inset:0;background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.35) 45%,transparent 60%);background-size:250% 100%;animation:shine 3.2s linear infinite;pointer-events:none}
@@ -779,6 +798,7 @@ body.g-rb{--bg:#090a14;--bg2:#10142a;--panel:#161c33;--panel2:#1e2747;--line:#2c
   <section id="v-packs">
     <button class="freeb" id="freeB" hidden></button>
     <button class="potd" id="potd" hidden></button>
+    <button class="evt" id="evt" hidden></button>
     <div class="hero">
       <svg class="ball"><use data-gi href="#ball"/></svg>
       <h1 id="herot">Rip je eerste pack!</h1>
@@ -803,7 +823,7 @@ body.g-rb{--bg:#090a14;--bg2:#10142a;--panel:#161c33;--panel2:#1e2747;--line:#2c
       <div class="sect"><h2>Mystery packs</h2><span class="soft small">1 kaart per pack</span></div>
       <div class="packs" id="packs"></div>
     </div>
-    <p class="disc"><span id="discSrc">Prijzen: Cardmarket-trendprijs via de Pokémon TCG API, elke 24 uur ververst.</span> Boosterprijzen zijn vaste richtprijzen. Verkopen levert 85% van de marktwaarde op. Slabs zijn fictieve beoordelingen. Alles is nepgeld; je wint geen echte kaarten. <b>Versie 16</b> (pack van de dag).</p>
+    <p class="disc"><span id="discSrc">Prijzen: Cardmarket-trendprijs via de Pokémon TCG API, elke 24 uur ververst.</span> Boosterprijzen zijn vaste richtprijzen. Verkopen levert 85% van de marktwaarde op. Slabs zijn fictieve beoordelingen. Alles is nepgeld; je wint geen echte kaarten. <b>Versie 17</b> (weekevents).</p>
   </section>
 
   <section id="v-battle" hidden>
@@ -868,6 +888,7 @@ body.g-rb{--bg:#090a14;--bg2:#10142a;--panel:#161c33;--panel2:#1e2747;--line:#2c
     <div class="sect"><h2>Profiel</h2></div>
     <div class="kpis" id="pk"></div>
     <div id="best"></div>
+    <div id="badges"></div>
     <div class="sect"><h2>Geschiedenis</h2></div>
     <div class="list" id="hist"></div>
     <div class="sect"><h2>Instellingen</h2></div>
@@ -1139,7 +1160,11 @@ function snapVal(){
   const g = {}; let v = 0;
   for (const c of S.vault){ v += c.v || 0; const k = gmOf(c); g[k] = (g[k] || 0) + (c.v || 0); }
   for (const k in g) g[k] = r2(g[k]);
-  const H = S.hist ||= [], d = dayKey(), e = {d, v:r2(v), g};
+  if (!Array.isArray(S.vh)){   // versie 15 bewaarde de dagwaarden per ongeluk in de packgeschiedenis: uit elkaar halen
+    const old = Array.isArray(S.hist) ? S.hist : [];
+    S.vh = old.filter(h => h && h.d && !h.p); S.hist = old.filter(h => h && h.p);
+  }
+  const H = S.vh, d = dayKey(), e = {d, v:r2(v), g};
   if (H.length && H[H.length - 1].d === d) H[H.length - 1] = e; else H.push(e);
   if (H.length > 400) H.splice(0, H.length - 400);
 }
@@ -1563,7 +1588,7 @@ const XPR = .5;   // XP per euro: levels gaan half zo snel als vroeger
 const freeList = () => (S.free = (S.free || []).map(x => typeof x === 'string' ? {id:x} : x));
 function levelPack(l){ const all = PACKS.filter(p => inGame(p) && p.lvl <= l), P = all[Math.floor(Math.random() * all.length)]; if (P) freeList().push({id:P.id, lk:1, lv:l}); return P; }
 function addXP(x){
-  const before = lvlOf(S.xp); S.xp += x * XPR; const after = lvlOf(S.xp);
+  const before = lvlOf(S.xp); S.xp += x * XPR * (S.game === evGame() ? 2 : 1); const after = lvlOf(S.xp);
   if (after > before){
     const be = after * 2, bd = 10 + after * 2;
     addEur(be); addDia(bd);
@@ -1598,7 +1623,51 @@ function GS(gm = S.game){
     S.gs[gm] = {o:0, b:mine.reduce((m, c) => Math.max(m, c.v), 0), sl:mine.filter(c => c.g).length, bx:0, nd:new Set(mine.map(c => c.i)).size, h1:0, h2:0, al:0}; }
   return S.gs[gm];
 }
-function addOpen(n){ S.opened += n; GS().o += n; }
+function addOpen(n){ S.opened += n; GS().o += n; if (S.game === evGame()) evState().o += n; }
+// ---------- weekevent: elke week een ander spel in de spotlight ----------
+const EV_OFF = .1, EV_TIERS = [{n:10, e:10, d:50}, {n:25, e:25, d:100}, {n:50, e:50, d:250, pack:true}];
+const weekNum = () => Math.floor((new Date(today() + 'T12:00:00') - new Date('2026-01-05T12:00:00')) / (7 * 864e5));   // 5 jan 2026 is een maandag
+const evGame = () => { const K = Object.keys(GAMES); return K[((weekNum() * 2 + 1) % K.length + K.length) % K.length]; };
+function evState(){ const wk = weekNum(); if (S.ev?.wk !== wk) S.ev = {wk, gm:evGame(), o:0, cl:[]}; return S.ev; }
+const evWait = () => { const ms = evEnd() - Date.now(), d = Math.floor(ms / 864e5); return d >= 1 ? `${d}d ${Math.floor(ms % 864e5 / 36e5)}u` : fmtWait(ms); };
+const evEnd = () => { const t = new Date(); t.setHours(24, 0, 0, 0); while (t.getDay() !== 1) t.setDate(t.getDate() + 1); return t; };
+const bprice = B => S.game === evGame() && gmOf(B) === evGame() ? r2(B.price * (1 - EV_OFF)) : B.price;   // boosterprijs met eventkorting
+// exclusieve beloning: een gratis mystery pack van rond de €100 uit het eventspel
+const evPack = gm => PACKS.filter(P => gmOf(P) === gm && !P.slab).sort((a, b) => Math.abs(a.price - 100) - Math.abs(b.price - 100))[0];
+function renderEvt(){
+  const E = evState(), G = GAMES[E.gm], next = EV_TIERS.find(t => E.o < t.n), el = $('evt');
+  const ready = EV_TIERS.filter((t, k) => E.o >= t.n && !E.cl.includes(k)).length;
+  el.hidden = false;
+  el.innerHTML = `<svg><use href="#${G.icon}"/></svg><span><small>Weekevent · nog ${evWait()}</small><b>${esc(G.name)}-week</b>
+    <em>2× XP · -${EV_OFF * 100}% op boosters</em>
+    <div class="evbar"><i style="width:${Math.min(100, E.o / EV_TIERS.at(-1).n * 100)}%"></i>${EV_TIERS.map((t, k) => `<u class="${E.cl.includes(k) ? 'ok' : E.o >= t.n ? 'go' : ''}" style="left:${t.n / EV_TIERS.at(-1).n * 100}%"></u>`).join('')}</div>
+    <small>${next ? `${E.o}/${next.n} packs voor de volgende beloning` : 'Alle doelen gehaald!'}</small></span><i>${ready ? ready + ' klaar' : 'Bekijk'}</i>`;
+  el.classList.toggle('rdy', !!ready);
+}
+function evSheet(){
+  const E = evState(), G = GAMES[E.gm], P = evPack(E.gm), here = S.game === E.gm;
+  $('sheetIn').innerHTML = `<div class="hd"><h2>${esc(G.name)}-week</h2><button class="x" data-close aria-label="Sluiten">✕</button></div>
+    <p class="small">Deze week staat <b>${esc(G.name)}</b> in de spotlight, tot maandag 00:00 (nog ${evWait()}). In ${esc(G.name)} krijg je <b>dubbele XP</b> en <b>${EV_OFF * 100}% korting</b> op losse boosters. Elk pack dat je in ${esc(G.name)} opent telt mee voor de doelen hieronder, ook mystery packs.</p>
+    <div class="evtiers">${EV_TIERS.map((t, k) => { const done = E.cl.includes(k), can = E.o >= t.n && !done;
+      return `<div class="evt1 ${done ? 'ok' : can ? 'go' : ''}"><b>${t.n} packs</b><span>${eur0(t.e)} en ${dia(t.d)}${t.pack && P ? `<br>+ gratis ${esc(P.name)}-pack en een eventbadge` : ''}</span>
+        ${done ? '<em>Geclaimd</em>' : can ? `<button class="b-gold" data-evc="${k}">Claim</button>` : `<em>${E.o}/${t.n}</em>`}</div>`; }).join('')}</div>
+    ${here ? '' : `<div class="buy" style="grid-template-columns:1fr"><button class="b-pink" data-evgo>Naar ${esc(G.name)}</button></div>`}
+    <p class="dnote">Elke week een ander spel. Je voortgang begint elke maandag opnieuw.</p>`;
+  $('sheet').classList.add('on');
+}
+$('evt').onclick = evSheet;
+$('sheetIn').addEventListener('click', async e => {
+  if (e.target.closest('[data-evgo]')){ await setGame(evState().gm); return; }
+  const b = e.target.closest('[data-evc]'); if (!b) return;
+  const E = evState(), k = +b.dataset.evc, t = EV_TIERS[k];
+  if (!t || E.o < t.n || E.cl.includes(k)) return;
+  E.cl.push(k); addEur(t.e); addDia(t.d);
+  let extra = '';
+  if (t.pack){ const P = evPack(E.gm); if (P){ freeList().push({id:P.id}); extra = `<br>Gratis ${esc(P.name)}-pack klaar om te openen`; }
+    (S.badges ||= []).push({g:E.gm, wk:E.wk, t:`${GAMES[E.gm].name}-kampioen`}); }
+  fanfare(4); confetti(160); toast(`Weekevent: +${eur(t.e)} en +${t.d} ${GEM}${extra}`);
+  save(); renderAll(); evSheet();
+});
 // [id, titel, omschrijving, diamanten, test, euro]; titels per spel, zeldzaamheden per spel
 const GACH_T = {
   pkm:['Eerste Pokéball','Trainer','Pokémon-meester','Shiny jager','Glurende Snorlax','Illustratie-fan','Special Illustration','Gradeer-trainer','Doos vol Pikachu','Pokédex 100','Gym-badge'],
@@ -1708,7 +1777,7 @@ function packTile(P, sel, gift){
   </button>`;
 }
 function renderPacks(){
-  renderPotd();
+  renderPotd(); renderEvt();
   const m = S.shop === 'myst';
   $('boostBox').hidden = m; $('mystBox').hidden = !m;
   document.querySelectorAll('[data-shop2]').forEach(b => b.setAttribute('aria-pressed', (b.dataset.shop2 === 'myst') === m));
@@ -2469,7 +2538,7 @@ function renderBoosters(){
   if (pk) { const bs = $('jpSeg').querySelectorAll('button'); bs[0].textContent = sp.a; bs[1].textContent = sp.b; $('boostSub').textContent = jpOn ? sp.subB : sp.subA; }
   document.querySelectorAll('#jpSeg button').forEach(b => b.setAttribute('aria-pressed', (b.dataset.jp === '1') === jpOn));
   $('boosters').innerHTML = BOOSTERS.filter(B => inGame(B) && (!pk || sp.is(B) === jpOn) && POOL.some(c => c.set === bset(B))).sort((a, b) => pk && (jpOn || sp.newest) ? b.year - a.year : 0).map(B => { const d = bdata(B), n = S.sealed[B.id]?.n;
-    return `<button class="bt" data-b="${B.id}" style="position:relative">${n ? `<span class="sbadge">${n} ongeopend</span>` : ''}${bstHTML(B)}<h3>${esc(B.name)}</h3><div class="bp"><span class="era">${B.year}</span><b>${eur(B.price)}</b></div><span class="soft small">Top ${eur0(d.top[0]?.p || 0)}</span></button>`; }).join('');
+    return `<button class="bt" data-b="${B.id}" style="position:relative">${n ? `<span class="sbadge">${n} ongeopend</span>` : ''}${bstHTML(B)}<h3>${esc(B.name)}</h3><div class="bp"><span class="era">${B.year}</span><b>${bprice(B) < B.price ? `<s class="soft" style="font-size:.7em">${eur(B.price)}</s> ` : ''}${eur(bprice(B))}</b></div><span class="soft small">Top ${eur0(d.top[0]?.p || 0)}</span></button>`; }).join('');
 }
 $('boosters').addEventListener('click', e => { const b = e.target.closest('[data-b]'); if (b) boosterSheet(b.dataset.b); });
 // twee soorten boosters binnen één spel: Pokémon internationaal/Japans, Star Wars Unlimited/Destiny
@@ -2524,8 +2593,8 @@ function boosterSheet(id){
     <div class="odds">${odds.map(([r, w]) => `<div><i style="background:${SPECIAL.has(r) || /Secret|Rainbow|Gallery|Vault|Hyper|Borderless|Enchanted|Iconic|Manga|Treasure|SP-kaart|Signature|Overnumbered|Alternate Art|Special Art|Mega Ultra|Shiny Super|Master Ball|Chase|Super Special|Soul|Special Rare|Showcase|Hyperspace Foil|Super Alternate|Gold Leader|Secret/.test(r) ? 'var(--t4)' : /Ultra|VMAX|VSTAR|Double|ACE|Radiant|Amazing|Mythic|Foil|Epic|Legendary|Parallel|Showcase|Art Rare|Super Rare|Triple|Shiny|Limited|Legendary|Hyperspace|Alternate Art|Alt-art|Leader/.test(r) ? 'var(--t3)' : 'var(--t2)'}"></i><span>${esc(r)}</span><b>${w >= 1 ? 'elk pack' : ago(0, w)}</b></div>`).join('')}</div>
     ${S.sealed[B.id]?.n ? `<div class="boostline" style="flex-wrap:wrap"><b>${S.sealed[B.id].n} ongeopende packs</b><span class="soft small">uit je boxen</span></div>
       <div class="buy"><button class="b-green" data-bseal="${B.id}">Scheur 1 open</button><button class="b-cyan" data-bquick="${B.id}">Open alle ${S.sealed[B.id].n} snel</button></div>` : ''}
-    <div class="buy" style="grid-template-columns:1fr"><button class="b-pink" data-bbuy="${B.id}" ${S.bal < B.price ? 'disabled' : ''}>Koop 1 pack en open · ${eur(B.price)}</button>
-      <button class="b-dia" data-dbbuy="${B.id}" ${S.dia < diaCost(B.price) ? 'disabled' : ''}>Of met diamanten · ${dia(diaCost(B.price))}</button></div>
+    <div class="buy" style="grid-template-columns:1fr"><button class="b-pink" data-bbuy="${B.id}" ${S.bal < bprice(B) ? 'disabled' : ''}>Koop 1 pack en open · ${eur(bprice(B))}${bprice(B) < B.price ? ' (weekevent)' : ''}</button>
+      <button class="b-dia" data-dbbuy="${B.id}" ${S.dia < diaCost(bprice(B)) ? 'disabled' : ''}>Of met diamanten · ${dia(diaCost(bprice(B)))}</button></div>
     <p class="dnote">Je hebt ${dia(S.dia)} · ${DIA_RATE} ${GEM} per euro</p>
     <div class="sect" style="margin:16px 0 8px"><h3>Boxen en bundels</h3><span class="soft small">goedkoper per pack</span></div>
     ${products(B).map(x => `<div class="prod">${boxHTML(B, x)}<div><b>${esc(x.name)}</b><span class="soft small">${x.n} packs · ${eur(x.price / x.n)} per pack</span></div><div style="display:grid;gap:6px"><button class="b-gold" data-prod="${B.id}|${x.k}" ${S.bal < x.price ? 'disabled' : ''}>${eur0(x.price)}</button><button class="b-dia" data-dprod="${B.id}|${x.k}" ${S.dia < diaCost(x.price) ? 'disabled' : ''}>${dia(diaCost(x.price))}</button></div></div>`).join('')}
@@ -2561,8 +2630,8 @@ function openBooster(id, sealed, byDia, potd){
     const first = P.left === POTD_MAX; S.potd = {day:today(), n:POTD_MAX - P.left + 1};
     if (first){ addDia(POTD_DIA); setTimeout(() => toast(`Pack van de dag: +${POTD_DIA} ${GEM}`), 1200); } }
   else if (sealed){ const sd = S.sealed[id]; if (!sd?.n) return; cost = sd.c; if (!--sd.n) delete S.sealed[id]; }
-  else if (byDia){ if (!payDia(B.price)) return; }
-  else { if (S.bal < B.price) return toast('Niet genoeg krediet'); S.bal = r2(S.bal - B.price); addSpend(B.price); }
+  else if (byDia){ cost = bprice(B); if (!payDia(cost)) return; }
+  else { cost = bprice(B); if (S.bal < cost) return toast('Niet genoeg krediet'); S.bal = r2(S.bal - cost); addSpend(cost); }
   $('sheet').classList.remove('on');
   addOpen(1); prog('open5'); prog('open20');
   const cards = genBooster(B); cards.cost = cost;
@@ -2871,7 +2940,7 @@ const sel = new Set(); let selMode = false;
 const VRANGE = {7:'7 dagen', 30:'30 dagen', 0:'Alles'}, VR_ORDER = [[7, '7D'], [30, '30D'], [0, 'Alles']];
 function renderValue(){
   snapVal();
-  const H = S.hist || [], rg = S.vrange ?? 30, scope = S.vscope === 'game' ? S.game : '';
+  const H = S.vh || [], rg = S.vrange ?? 30, scope = S.vscope === 'game' ? S.game : '';
   const pts = (rg ? H.slice(-rg) : H).map(e => ({d:e.d, v:scope ? (e.g?.[scope] || 0) : e.v}));
   const now = pts.at(-1)?.v || 0, first = pts[0]?.v || 0, diff = r2(now - first), pct = first ? diff / first * 100 : 0;
   const fmtD = d => { const [y, m, dd] = d.split('-'); return `${+dd} ${['jan','feb','mrt','apr','mei','jun','jul','aug','sep','okt','nov','dec'][m - 1]}`; };
@@ -3165,6 +3234,7 @@ function renderMe(){
   $('best').innerHTML = S.best ? `<div class="kpi" style="display:flex;gap:14px;align-items:center"><div class="wc sm" style="--tc:${tc(S.best.t)};width:96px;animation:none">${cardEl(S.best)}</div>
     <div><span class="soft small">Beste pull ooit</span><b style="font-size:20px">${esc(S.best.n)}</b><div style="font-size:26px;font-weight:900">${eur(S.best.v)}</div><span class="soft small">${esc(S.best.pack)}</span></div></div>` : '';
   $('hist').innerHTML = S.hist.length ? S.hist.map(h => { const d = r2(h.val - h.cost); return `<div><span>${esc(h.p)}${h.n>1 && !h.p.startsWith('Battle') ? ' ' + h.n + '×' : ''} <span class="soft">· ${esc(h.top)}</span></span><span class="${d>=0?'pos':'neg'}">${d>=0?'+':''}${eur(d)}</span></div>`; }).join('') : '<div class="soft">Nog niets geopend.</div>';
+  $('badges').innerHTML = S.badges?.length ? `<div class="sect"><h2>Eventbadges</h2></div><div class="bdg">${S.badges.map(b => `<span><svg><use href="#${GAMES[b.g]?.icon || 'ball'}"/></svg>${esc(b.t)}<small>week van ${new Date(new Date('2026-01-05T12:00:00').getTime() + b.wk * 7 * 864e5).toLocaleDateString('nl-NL', {day:'numeric', month:'short', year:'numeric'})}</small></span>`).join('')}</div>` : '';
   $('sSound').textContent = S.sound ? 'Aan' : 'Uit';
   $('sFast').textContent = S.fast ? 'Aan' : 'Uit';
   $('sAuto').textContent = S.auto ? eur(S.auto) : 'Uit';
@@ -3196,7 +3266,7 @@ function applyTheme(){
   $('boostSub').textContent = S.game === 'db' ? '12 kaarten per pack · scheur zelf open' : S.game === 'sw' ? '16 kaarten per pack · scheur zelf open' : S.game === 'pw' ? '10 kaarten per pack · scheur zelf open' : S.game === 'fk' ? '3 Pops per box · pak zelf uit' : S.game === 'rb' ? '14 kaarten per pack · scheur zelf open' : S.game === 'lor' || S.game === 'op' ? '12 kaarten per pack · scheur zelf open' : S.game === 'mtg' ? '14–15 kaarten per pack · scheur zelf open' : '10 kaarten per pack · scheur zelf open';
   document.title = 'Packkist · ' + G.name;
 }
-const gameBtn = (k, pressed) => `<button class="gbtn" data-game="${k}" role="menuitem" aria-pressed="${pressed}"><svg><use href="#${GAMES[k].icon}"/></svg><div><b>${GAMES[k].name}</b><span>${GAMES[k].sub}</span></div></button>`;
+const gameBtn = (k, pressed) => `<button class="gbtn" data-game="${k}" role="menuitem" aria-pressed="${pressed}"><svg><use href="#${GAMES[k].icon}"/></svg><div><b>${GAMES[k].name}${k === evGame() ? ' <em class="evtag">Weekevent</em>' : ''}</b><span>${GAMES[k].sub}</span></div></button>`;
 function gameMenu(on){
   $('gdrop').classList.toggle('on', on); $('gshade').classList.toggle('on', on); $('gameBtn').setAttribute('aria-expanded', on);
   if (on) $('gdrop').innerHTML = Object.keys(GAMES).map(k => gameBtn(k, k === S.game)).join('')

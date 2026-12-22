@@ -86,3 +86,9 @@ toont die als grafiek over 7 dagen, 30 dagen of alles, met de verandering in eur
 **Nieuw: pack van de dag.** Bovenaan de Packs-pagina staat elke dag een echte booster uit een ander spel (in negen dagen
 komen alle spellen langs) met 30% korting, maximaal 3 packs per dag. Het eerste pack van de dag geeft ook 25 diamanten.
 Tik erop en de app wisselt naar dat spel.
+
+**Nieuw: weekevents.** Elke week (maandag tot maandag) staat een ander spel in de spotlight: dubbele XP en 10% korting op
+losse boosters in dat spel, plus drie doelen (10, 25 en 50 geopende packs) met euro's, diamanten en bij 50 packs een
+gratis mystery pack en een eventbadge in je profiel. Het eventspel staat gemarkeerd in het spelmenu.
+Ook opgelost: de dagwaarden van de verzamelwaarde-grafiek kwamen in versie 15 in de packgeschiedenis terecht; ze staan nu
+apart en bestaande opslag wordt automatisch gesplitst.
