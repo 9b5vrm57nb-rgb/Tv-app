@@ -60,3 +60,9 @@ verkopen, omzetten of upgraden. Op het fortuinrad zit een zwart PACK-vak (1 op 5
 Japanse sets (Sword & Shield, Scarlet & Violet en Mega), met de Japanse packopbouw: 5 kaarten per pack, high class packs
 met 10 kaarten, art rares, special art rares en Master Ball-patronen. Er is ook een mystery pack "Japan". Prijzen komen
 dagelijks via TCGCSV (`pokepacks/pokemonjp.py`).
+
+**Nieuw: Funko Pop!** Zesde spel in het menu linksboven. Je koopt mystery boxen per thema (Film, Televisie, Games, Anime,
+Disney, Marvel, DC, Star Wars, Harry Potter, Game of Thrones, Sport, Muziek en Iconen) met 3 Pops, waarvan één
+verrassingsslot met kans op een exclusive, limited edition of chase. Ook losse mystery packs (Vinyl, Bobble-Head, Glow,
+Exclusive, Chase, Grail). De figuren komen uit de TCGplayer-catalogus via TCGCSV (`pokepacks/funko.py`). TCGplayer heeft
+maar voor een deel van de Pops een marktprijs; de rest krijgt een schatting op basis van zeldzaamheid en uitvoering.
