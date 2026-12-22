@@ -261,6 +261,37 @@ h1,h2,h3{margin:0;line-height:1.1}
 .sw{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--panel);border-radius:14px;padding:6px 6px 6px 14px;margin-bottom:8px}
 .m.new{animation:mnew .7s ease-out}
 @keyframes mnew{0%{transform:scale(.9);opacity:0;box-shadow:0 0 0 3px var(--yellow)}60%{transform:scale(1.02);opacity:1}100%{transform:none}}
+.vitr{margin:14px 0 4px;border-radius:20px;padding:10px;background:linear-gradient(180deg,#5a3a22,#3a2414);box-shadow:inset 0 0 0 2px #7a5232,inset 0 -6px 0 #2a180c,0 10px 26px rgba(0,0,0,.45)}
+.vhd{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:2px 4px 10px;color:#ffe9c8}
+.vhd>div:first-child{display:flex;flex-direction:column}.vhd b{font-size:19px;font-weight:900}.vhd span{font-size:12px;opacity:.85}
+.vbt{display:flex;gap:6px}.vbt button{background:rgba(255,233,200,.14);color:#ffe9c8;font-weight:800;font-size:13px;padding:7px 10px;border-radius:10px}
+.vbt button:disabled{opacity:.4}
+.vglass{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:12px 10px;border-radius:12px;position:relative;overflow:hidden;
+  background:radial-gradient(60% 40% at 16% 0%,rgba(255,240,200,.22),transparent 70%),radial-gradient(60% 40% at 50% 0%,rgba(255,240,200,.22),transparent 70%),radial-gradient(60% 40% at 84% 0%,rgba(255,240,200,.22),transparent 70%),linear-gradient(180deg,#141020,#0c0a14);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.12),inset 0 2px 14px rgba(0,0,0,.6)}
+.vglass::before{content:'';position:absolute;left:0;right:0;top:calc(50% - 1px);height:5px;background:linear-gradient(180deg,rgba(255,255,255,.3),rgba(255,255,255,.05));pointer-events:none}
+.vglass::after{content:'';position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.07) 38%,transparent 46%,transparent 62%,rgba(255,255,255,.05) 68%,transparent 74%);pointer-events:none}
+.vsl{display:flex;flex-direction:column;align-items:center;gap:5px;padding:0;background:none;color:#fff}
+.vsl .vcd{width:100%;border-radius:8px;padding:3px;background:var(--tc);box-shadow:0 0 16px 2px color-mix(in srgb,var(--tc) 55%,transparent),0 8px 10px rgba(0,0,0,.5)}
+.vsl span{font-size:12px;font-weight:900;background:rgba(0,0,0,.55);border-radius:6px;padding:1px 6px}
+.vem{aspect-ratio:63/96;border-radius:10px;border:2px dashed rgba(255,233,200,.3);justify-content:center}
+.vem i{font-style:normal;font-size:28px;color:rgba(255,233,200,.55);font-weight:300}
+.vpk{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-height:55vh;overflow:auto;padding:4px}
+.vpk button{position:relative;padding:3px;border-radius:8px;background:var(--panel)}
+.vpk button.on{background:var(--tc);box-shadow:0 0 0 3px var(--yellow)}
+.vpk button b{position:absolute;top:-6px;right:-6px;width:24px;height:24px;border-radius:50%;background:var(--yellow);color:#2a1a00;display:grid;place-items:center;font-size:13px}
+.vshow{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:center;gap:16px;padding:24px 18px;background:radial-gradient(80% 50% at 50% 0%,#3a2a5a,transparent 70%),linear-gradient(180deg,#120c22,#07050e);cursor:pointer}
+.vst{display:flex;align-items:center;gap:12px;justify-content:center}.vst svg{width:44px;height:44px}
+.vst div{display:flex;flex-direction:column}.vst b{font-size:22px;font-weight:900}.vst span{font-size:13px;color:var(--soft)}
+.vsg{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 12px;max-width:560px;margin:0 auto;width:100%}
+.vsg.n1{grid-template-columns:minmax(0,220px);justify-content:center}.vsg.n2{grid-template-columns:repeat(2,minmax(0,200px));justify-content:center}.vsg.n4{grid-template-columns:repeat(2,minmax(0,180px));justify-content:center}
+.vsg figure{margin:0;display:flex;flex-direction:column;gap:6px}
+.vsg .vcd{border-radius:10px;padding:4px;background:var(--tc);box-shadow:0 0 26px 4px color-mix(in srgb,var(--tc) 55%,transparent)}
+.vsg figcaption{display:flex;flex-direction:column;text-align:center;line-height:1.2}
+.vsg figcaption b{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.vsg figcaption span{font-size:14px;font-weight:900;color:var(--yellow)}
+.vsf{display:flex;flex-direction:column;align-items:center}.vsf span{font-size:13px;color:var(--soft)}.vsf b{font-size:32px;font-weight:900}.vsf small{opacity:.5;font-weight:800;letter-spacing:.2em;margin-top:4px}
+.vhint{position:absolute;bottom:18px;left:0;right:0;text-align:center;font-size:12px;color:var(--soft);animation:vfade 3s forwards}
+@keyframes vfade{0%,70%{opacity:1}100%{opacity:0}}
 .evt{width:100%;display:flex;align-items:center;gap:12px;margin:0 0 14px;padding:12px 14px;border-radius:18px;text-align:left;color:#fff;background:linear-gradient(120deg,#1a1240,#3a1a6a);box-shadow:inset 0 0 0 2px rgba(255,216,74,.55),0 8px 22px rgba(0,0,0,.35)}
 .evt.rdy{animation:pulse 1.6s ease-in-out infinite}
 .evt>svg{width:46px;height:46px;flex:none}
@@ -823,7 +854,7 @@ body.g-rb{--bg:#090a14;--bg2:#10142a;--panel:#161c33;--panel2:#1e2747;--line:#2c
       <div class="sect"><h2>Mystery packs</h2><span class="soft small">1 kaart per pack</span></div>
       <div class="packs" id="packs"></div>
     </div>
-    <p class="disc"><span id="discSrc">Prijzen: Cardmarket-trendprijs via de Pokémon TCG API, elke 24 uur ververst.</span> Boosterprijzen zijn vaste richtprijzen. Verkopen levert 85% van de marktwaarde op. Slabs zijn fictieve beoordelingen. Alles is nepgeld; je wint geen echte kaarten. <b>Versie 17</b> (weekevents).</p>
+    <p class="disc"><span id="discSrc">Prijzen: Cardmarket-trendprijs via de Pokémon TCG API, elke 24 uur ververst.</span> Boosterprijzen zijn vaste richtprijzen. Verkopen levert 85% van de marktwaarde op. Slabs zijn fictieve beoordelingen. Alles is nepgeld; je wint geen echte kaarten. <b>Versie 18</b> (vitrine).</p>
   </section>
 
   <section id="v-battle" hidden>
@@ -856,6 +887,7 @@ body.g-rb{--bg:#090a14;--bg2:#10142a;--panel:#161c33;--panel2:#1e2747;--line:#2c
     <div id="vAlbum" hidden></div>
     <div id="vVal" hidden></div>
     <div id="vCards">
+    <div id="vitr"></div>
     <div class="kpis" id="vk"></div>
     <div class="vt"><select id="vsort" aria-label="Sorteren"><option value="v">Hoogste waarde</option><option value="t">Nieuwste</option><option value="s">Slabs eerst</option><option value="a">Naam</option></select>
       <button class="b-ghost" id="vmode">Selecteren</button>
@@ -2996,6 +3028,7 @@ function renderVault(){
   const a = S.vault.filter(inGame).sort(so === 'v' ? (x,y)=>y.v-x.v : so === 'a' ? (x,y)=>x.n.localeCompare(y.n) : so === 's' ? (x,y)=>(!!y.g - !!x.g) || y.v-x.v : (x,y)=>y.at-x.at);
   const tot = a.reduce((s,c)=>s+c.v,0), all = S.vault.reduce((s,c)=>s+c.v,0);
   $('dexTxt').textContent = `${GAMES[S.game].name}-kaarten`;
+  renderVitr();
   $('vk').innerHTML = `<div class="kpi"><b>${a.length}</b><span>kaarten · ${a.filter(c=>c.g).length} slabs</span></div><div class="kpi"><b>${eur0(tot)}</b><span>waarde ${esc(GAMES[S.game].name)}</span></div><div class="kpi hl"><b>${eur0(all + S.bal)}</b><span>totaal vermogen (alle spellen)</span></div>`;
   $('vg').innerHTML = a.length ? a.map(c => `<button class="vc ${sel.has(c.u)?'sel':''}" data-u="${c.u}" style="--tc:${tc(c.t)}" aria-label="${esc(c.n)} ${eur(c.v)}">${cardEl(c)}${c.lk ? '<span class="lkb">Verzamel</span>' : ''}<span class="tagv">${eur0(c.v)}</span></button>`).join('')
     : `<div class="empty" style="grid-column:1/-1">Je kluis is leeg. Rip een pack!</div>`;
@@ -3028,10 +3061,53 @@ function cardSheet(u){
           <button class="b-cyan" data-vact="dust" data-u="${u}">Omzetten · ${GEM} ${dustOf([c])}</button>`}
           ${c.g ? '' : `<button class="b-cyan" data-vact="grade" data-u="${u}" ${S.dia < GRADE_COST ? 'disabled' : ''}>Laat beoordelen · ${GEM} ${GRADE_COST}</button>`}
           ${c.lk ? '' : `<button class="b-pink" data-vact="up" data-u="${u}">Upgraden</button>`}
+          <button class="b-ghost" data-vit="${u}">${vitList().includes(u) ? 'Uit de vitrine halen' : vitList().length >= VIT_MAX ? 'Vitrine is vol (6)' : 'In de vitrine zetten'}</button>
         </div></div></div>
     ${c.g ? '' : `<p class="soft small">Beoordelen maakt er een slab van: cijfer 6 (×0,8), 7 (×0,95), 8 (×1,2), 9 (×1,7) of 10 (×3,5).</p>`}`;
   $('sheet').classList.add('on');
 }
+// ---------- vitrine: je 6 mooiste kaarten per spel bovenaan de kluis ----------
+const VIT_MAX = 6;
+function vitList(){ const V = S.vitr ||= {}; return V[S.game] = (V[S.game] || []).filter(u => S.vault.some(c => c.u === u && inGame(c))); }
+function vitToggle(u){ const L = vitList(), k = L.indexOf(u);
+  if (k >= 0) L.splice(k, 1); else if (L.length < VIT_MAX) L.push(u); else { toast('Je vitrine is vol. Haal eerst een kaart weg.'); return false; }
+  save(); return true; }
+function renderVitr(){
+  const L = vitList(), cs = L.map(u => S.vault.find(c => c.u === u)), tot = cs.reduce((s, c) => s + c.v, 0), has = S.vault.some(inGame);
+  if (!has){ $('vitr').innerHTML = ''; return; }
+  $('vitr').innerHTML = `<div class="vitr"><div class="vhd"><div><b>Vitrine</b><span>${L.length ? `${L.length}/${VIT_MAX} · ${eur(tot)}` : 'Zet hier je mooiste kaarten neer'}</span></div>
+      <div class="vbt"><button data-vpick>Kiezen</button><button data-vauto>Duurste</button><button data-vshow ${L.length ? '' : 'disabled'}>Toon</button></div></div>
+    <div class="vglass">${[...Array(VIT_MAX)].map((_, k) => { const c = cs[k];
+      return c ? `<button class="vsl" data-vu="${c.u}" style="--tc:${tc(c.t)}"><div class="vcd">${cardEl(c)}</div><span>${eur0(c.v)}</span></button>`
+        : `<button class="vsl vem" data-vpick aria-label="Kaart kiezen"><i>+</i></button>`; }).join('')}</div></div>`;
+}
+function vitPicker(){
+  const L = vitList(), a = S.vault.filter(inGame).sort((x, y) => y.v - x.v).slice(0, 120);
+  $('sheetIn').innerHTML = `<div class="hd"><h2>Kies je vitrine</h2><button class="x" data-close aria-label="Sluiten">✕</button></div>
+    <p class="soft small">${L.length}/${VIT_MAX} gekozen · tik om toe te voegen of weg te halen${S.vault.filter(inGame).length > 120 ? ' · je 120 duurste kaarten' : ''}</p>
+    <div class="vpk">${a.map(c => `<button class="${L.includes(c.u) ? 'on' : ''}" data-vtog="${c.u}" style="--tc:${tc(c.t)}">${cardEl(c)}<span class="tagv">${eur0(c.v)}</span>${L.includes(c.u) ? `<b>${L.indexOf(c.u) + 1}</b>` : ''}</button>`).join('')}</div>
+    <div class="buy" style="grid-template-columns:1fr"><button class="b-pink" data-close>Klaar</button></div>`;
+  $('sheet').classList.add('on');
+}
+function vitShow(){
+  const cs = vitList().map(u => S.vault.find(c => c.u === u)), G = GAMES[S.game], tot = cs.reduce((s, c) => s + c.v, 0);
+  const ov = $('ov'); ov.classList.add('on'); document.body.style.overflow = 'hidden';
+  ov.innerHTML = `<div class="vshow" id="vshow"><div class="vst"><svg><use href="#${G.icon}"/></svg><div><b>Mijn ${esc(G.name)}-vitrine</b><span>${new Date().toLocaleDateString('nl-NL', {day:'numeric', month:'long', year:'numeric'})}</span></div></div>
+    <div class="vsg n${cs.length}">${cs.map(c => `<figure style="--tc:${tc(c.t)}"><div class="vcd">${cardEl(c)}</div><figcaption><b>${esc(c.n)}</b><span>${eur(c.v)}</span></figcaption></figure>`).join('')}</div>
+    <div class="vsf"><span>Totale waarde</span><b>${eur(tot)}</b><small>Packkist</small></div>
+    <p class="vhint">Maak een screenshot om te delen · tik om te sluiten</p></div>`;
+  ov.querySelector('#vshow').onclick = closeOv;
+}
+$('vitr').addEventListener('click', e => {
+  const u = e.target.closest('[data-vu]'); if (u) return cardSheet(+u.dataset.vu);
+  if (e.target.closest('[data-vpick]')) return vitPicker();
+  if (e.target.closest('[data-vshow]')) return vitShow();
+  if (e.target.closest('[data-vauto]')){ const V = S.vitr ||= {}; V[S.game] = S.vault.filter(inGame).sort((x, y) => y.v - x.v).slice(0, VIT_MAX).map(c => c.u); save(); renderVault(); toast('Je duurste kaarten staan in de vitrine'); }
+});
+$('sheetIn').addEventListener('click', e => {
+  const t = e.target.closest('[data-vtog]'); if (t){ if (vitToggle(+t.dataset.vtog)){ const y = $('sheetIn').querySelector('.vpk')?.scrollTop; vitPicker(); renderVault(); } return; }
+  const v = e.target.closest('[data-vit]'); if (v){ const u = +v.dataset.vit; if (vitToggle(u)){ renderVault(); cardSheet(u); } }
+});
 function vaultAction(act, u){
   const c = S.vault.find(x => x.u === u); if (!c || (c.lk && act !== 'grade')) return;
   if (act === 'sell'){ $('sheet').classList.remove('on'); sellIds([u]); }
