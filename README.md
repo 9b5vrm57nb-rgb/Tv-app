@@ -76,3 +76,9 @@ Palworld-boosters verschijnen vanzelf zodra er een prijs voor een los pack is.
 16 kaarten per pack met leader, base, hyperspace, showcase en hyperspace foil) en **Destiny** (9 sets uit 2016–2019,
 5 kaarten per pack). Prijzen komen dagelijks via TCGCSV (`pokepacks/starwars.py`). Star Wars Miniatures staat ook op
 TCGCSV, maar heeft geen prijzen en doet daarom niet mee.
+
+**Nieuw: Dragon Ball Super en verzamelwaarde.** Dragon Ball Super Fusion World is het negende spel: 15 boosters
+(Awakened Pulse t/m Reach the God, plus Manga Boosters en Story Booster), 12 kaarten per pack met alt-arts, secret rares,
+gold leaders en super alternate arts. Prijzen komen dagelijks via TCGCSV (`pokepacks/dragonball.py`).
+In de Kluis staat een nieuw tabblad **Waarde**: de app bewaart elke dag de waarde van je kluis (totaal en per spel) en
+toont die als grafiek over 7 dagen, 30 dagen of alles, met de verandering in euro en procent en een verdeling per spel.
