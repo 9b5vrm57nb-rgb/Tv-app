@@ -34,3 +34,7 @@ Daarnaast: mystery packs, slabs, pack battles, upgrades, fortuinrad, dagelijkse 
 **Nieuw: Magic: The Gathering.** Wissel bovenaan tussen Pokémon en Magic. Magic heeft een eigen thema en 17 echte boosters
 (Play, Draft, Collector en Vintage, met kaarten en Cardmarket-prijzen via Scryfall), eigen mystery packs en een album per set.
 Krediet, diamanten, level en missies zijn gedeeld; kluis en album zijn per spel.
+
+**Nieuw: Disney Lorcana.** Alle 14 Lorcana-sets als booster (12 kaarten, met Epic, Enchanted en Iconic), 14 eigen mystery packs
+(o.a. Prinsessen, Schurken, Mickey & vrienden, Promo en Enchanted), Illumineer's Troves, booster boxen en een album per set.
+Kaarten, afbeeldingen en marktprijzen komen via Lorcast.
