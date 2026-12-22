@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#12072e">
 <title>Packkist</title>
-<meta name="description" content="Open Pokémon mystery packs met een draaiende rol, win kaarten en slabs met hun echte Cardmarket-waarde, verdien diamanten, draai aan het fortuinrad, battle en upgrade.">
+<meta name="description" content="Open Pokémon- en Magic-packs, mystery packs met een draaiende rol, win kaarten en slabs met hun echte Cardmarket-waarde, verdien diamanten, draai aan het fortuinrad, battle en upgrade.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Rubik:wght@400;500;700;800;900&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#12072e;--bg2:#1b0b45;--panel:#24115c;--panel2:#331a7a;--line:#432591;--ink:#fff;--soft:#c8b8ff;
   --pink:#ff2e88;--cyan:#19e3ff;--yellow:#ffd000;--green:#3dff8f;--orange:#ff7a1a;--red:#ff3355;
@@ -349,6 +349,73 @@ h1,h2,h3{margin:0;line-height:1.1}
 .sum3 span{font-size:12px;color:var(--soft)}
 
 .disc{font-size:12px;color:var(--soft);margin:26px 0 10px}
+
+/* spelkeuze */
+.games{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:12px 0 0}
+.gbtn{display:flex;align-items:center;gap:10px;border-radius:16px;padding:8px 12px;min-height:58px;text-align:left;background:var(--panel);box-shadow:inset 0 0 0 2px transparent}
+.gbtn svg{width:34px;height:34px;flex:none}
+.gbtn b{display:block;font-size:16px;line-height:1.1}
+.gbtn span{font-size:12px;font-weight:500;color:var(--soft)}
+.gbtn[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--yellow),0 6px 18px rgba(0,0,0,.35);background:var(--panel2)}
+.glist{display:grid;gap:10px}
+.glist .gbtn{min-height:76px;padding:12px 14px}
+.glist .gbtn svg{width:46px;height:46px}
+.glist .gbtn:disabled{opacity:.45}
+.brand .chev{font-size:13px;opacity:.7}
+
+/* ======== Magic-thema ======== */
+body.g-mtg{--bg:#0d0a07;--bg2:#17110b;--panel:#231912;--panel2:#33251a;--line:#4d3a26;--soft:#d8c4a0;
+  --pink:#d2442f;--cyan:#4aa3df;--yellow:#e8b84a;--green:#62bf6d;--orange:#e8742c;--red:#d2442f;
+  --t0:#8c8577;--t1:#b9c3cc;--t2:#4f9de8;--t3:#e8742c;--t4:#ffd34d;
+  background:radial-gradient(120% 60% at 0% 0%,#4a1c08 0%,transparent 60%),radial-gradient(100% 55% at 100% 35%,#0c2f3f 0%,transparent 60%),var(--bg);background-attachment:fixed}
+.g-mtg h1,.g-mtg h2,.g-mtg h3,.g-mtg .brand,.g-mtg .tierlbl,.g-mtg .ovtitle,.g-mtg .bt h3,.g-mtg .pk h3,.g-mtg .gbtn b{font-family:Cinzel,Georgia,serif;letter-spacing:.02em}
+.g-mtg .top{background:rgba(13,10,7,.9)}
+.g-mtg .tabs{background:rgba(13,10,7,.96)}
+.g-mtg .tabs button[aria-current=true] svg{color:var(--yellow);filter:drop-shadow(0 0 6px var(--yellow))}
+.g-mtg .b-pink{background:linear-gradient(180deg,#ec6a4f,#a92616);color:#fff;box-shadow:0 6px 0 #5e1208,0 10px 24px rgba(210,68,47,.4)}
+.g-mtg .b-gold{background:linear-gradient(180deg,#f6dd8f,#c9962c);color:#2e1d00;box-shadow:0 6px 0 #7a5810,0 10px 24px rgba(232,184,74,.3)}
+.g-mtg .b-cyan{background:linear-gradient(180deg,#8ccaf2,#2f7fc1);color:#04223a;box-shadow:0 6px 0 #17476f,0 10px 24px rgba(74,163,223,.3)}
+.g-mtg .b-green{background:linear-gradient(180deg,#9bdc9f,#2f8f3c);color:#062b0c;box-shadow:0 6px 0 #1b5a24}
+.g-mtg .seg button[aria-pressed=true]{background:linear-gradient(135deg,#c9962c,#8a4a12)}
+.g-mtg .hero{background:linear-gradient(120deg,#3a1406,#7a2a0c,#1d3b52,#3a1406);background-size:300% 100%;box-shadow:0 12px 30px rgba(0,0,0,.5),inset 0 0 0 1px rgba(232,184,74,.35)}
+.g-mtg .hero .ball{opacity:.3}
+.g-mtg .qk.a{background:linear-gradient(150deg,#e8742c,#8f1d10)}
+.g-mtg .qk.b{background:linear-gradient(150deg,#4aa3df,#1a3f73)}
+.g-mtg .qk.c{background:linear-gradient(150deg,#62bf6d,#1d5a2a)}
+.g-mtg .deal{background:linear-gradient(135deg,#8f1d10,#c9962c)}
+.g-mtg .deal .tag{color:#8f1d10}
+.g-mtg .pk,.g-mtg .bst,.g-mtg .box{box-shadow:0 10px 24px rgba(0,0,0,.5),inset 0 0 0 2px rgba(232,184,74,.35)}
+.g-mtg .lvl b{background:linear-gradient(135deg,#c9962c,#8f1d10)}
+.g-mtg .sheet .in{border-top-color:#c9962c}
+.g-mtg .pbar i{background:linear-gradient(90deg,#d2442f,#e8b84a)}
+.g-mtg .alb.full{background:linear-gradient(135deg,#8a4a12,#c9962c)}
+.g-mtg .sc .bk{background:radial-gradient(ellipse 42% 30% at 50% 50%,#e0b56a 0 30%,#8a5320 31% 55%,transparent 56%),radial-gradient(ellipse at 50% 50%,#6b4019,#2b1709 75%);border:8px solid #1a0f06}
+.g-mtg .holo::after{background:linear-gradient(115deg,transparent 20%,rgba(255,170,80,.3) 35%,rgba(120,200,255,.3) 48%,rgba(200,140,255,.3) 60%,transparent 75%);background-size:260% 260%;background-position:var(--mx,50%) var(--my,50%)}
+
+/* Magic-booster */
+.bst.m{background:linear-gradient(170deg,var(--c1) 0%,#120c08 58%,var(--c2) 100%)}
+.bst.m::before,.bst.m::after{background:repeating-linear-gradient(90deg,rgba(232,184,74,.5) 0 2px,rgba(0,0,0,.35) 2px 4px)}
+.bst.m .lg{top:6.5%;height:17%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.bst.m .lg img{flex:1 1 0;min-height:0;width:auto;filter:invert(1) drop-shadow(0 0 6px rgba(232,184,74,.8))}
+.bst.m .lg span{flex:none}
+.bst.m .lg span{font-family:Cinzel,Georgia,serif;font-size:clamp(10px,2.4vw,15px);line-height:1.05;color:#f6dd8f}
+.bst.m .ar{top:26%;bottom:15%;left:7%;right:7%;border-radius:6px;box-shadow:0 0 0 2px #c9962c,0 0 0 5px #1a0f06,0 8px 18px rgba(0,0,0,.6)}
+.bst.m .ar img{transform:none;object-position:50% 30%}
+.bst.m .nm{color:#f6dd8f;font-family:Cinzel,Georgia,serif;letter-spacing:.08em}
+.bst.m.coll{background:linear-gradient(170deg,#1a1a1a 0%,#000 50%,#3a2a08 100%)}
+.bst.m.coll .ar{box-shadow:0 0 0 2px #fff4c2,0 0 18px 3px rgba(255,211,77,.7)}
+.box.m .lg img{filter:invert(1);height:70%}
+.box.m b,.box.m .lg span{font-family:Cinzel,Georgia,serif;color:#f6dd8f}
+.alb .lgo img.sic{filter:invert(1);height:34px}
+.g-mtg .ov{background:radial-gradient(90% 60% at 50% 40%,#5a2a0c,#0d0a07 80%)}
+.g-mtg .ov.gold{animation:goldm 1s}
+@keyframes goldm{30%{background:radial-gradient(90% 60% at 50% 40%,#ffd34d,#c9541a 60%,#0d0a07)}}
+.g-mtg .kpi.hl{background:linear-gradient(135deg,#8a4a12,#c9962c)}
+.g-mtg .kpi.hl span{color:#fff3d6}
+.g-mtg .si.hot{background:linear-gradient(150deg,#a92616,#c9962c)}
+.g-mtg .sheet{background:rgba(10,6,2,.7)}
+.g-mtg .pk .lock{background:rgba(13,10,7,.8)}
+
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01s!important}}
 </style>
 </head>
@@ -356,6 +423,7 @@ h1,h2,h3{margin:0;line-height:1.1}
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
   <linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b8fbff"/><stop offset=".5" stop-color="#19e3ff"/><stop offset="1" stop-color="#2a5bff"/></linearGradient>
   <symbol id="gem" viewBox="0 0 24 24"><path d="M6 3h12l4 6-10 12L2 9z" fill="url(#gg)" stroke="#003b5c" stroke-width="1.5" stroke-linejoin="round"/><path d="M2 9h20M9 3 7 9l5 12 5-12-2-6" fill="none" stroke="#003b5c" stroke-width="1" opacity=".55"/></symbol>
+  <symbol id="sigil" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#1a0f06" stroke="#e8b84a" stroke-width="2.5"/><g stroke="#1a0f06" stroke-width="1.2"><circle cx="20" cy="8.5" r="4.6" fill="#f7f0d2"/><circle cx="30.9" cy="16.4" r="4.6" fill="#4aa3df"/><circle cx="26.8" cy="29.3" r="4.6" fill="#5a4a62"/><circle cx="13.2" cy="29.3" r="4.6" fill="#d2442f"/><circle cx="9.1" cy="16.4" r="4.6" fill="#62bf6d"/></g><circle cx="20" cy="20" r="3" fill="#e8b84a"/></symbol>
   <symbol id="ball" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#fff" stroke="#111" stroke-width="3"/><path d="M2 20a18 18 0 0 1 36 0z" fill="#ff2e88" stroke="#111" stroke-width="3"/><circle cx="20" cy="20" r="6" fill="#fff" stroke="#111" stroke-width="3"/></symbol>
 </defs></svg>
 
@@ -367,7 +435,7 @@ h1,h2,h3{margin:0;line-height:1.1}
 </div>
 
 <header class="top"><div class="wrap">
-  <button class="brand" data-go="me" aria-label="Profiel"><svg><use href="#ball"/></svg><span>Packkist</span></button>
+  <button class="brand" id="gameBtn" aria-label="Wissel van spel"><svg><use data-gi href="#ball"/></svg><span id="gameName">Pokémon</span><span class="chev">▾</span></button>
   <button class="lvl" data-go="me" aria-label="Level en profiel"><b id="lvl">1</b><span class="xp"><i id="xpbar"></i></span></button>
   <button class="pill dia" data-go="rew" id="dia" aria-label="Diamanten"><svg class="gem"><use href="#gem"/></svg><span>0</span></button>
   <div class="pill eur" id="bal">€0</div>
@@ -375,8 +443,9 @@ h1,h2,h3{margin:0;line-height:1.1}
 
 <main class="wrap">
   <section id="v-packs">
+    <div class="games" id="games"></div>
     <div class="hero">
-      <svg class="ball"><use href="#ball"/></svg>
+      <svg class="ball"><use data-gi href="#ball"/></svg>
       <h1 id="herot">Rip je eerste pack!</h1>
       <p id="herop">Koop echte boosters, scheur ze zelf open en ontdek wat je kaarten op Cardmarket waard zijn.</p>
       <div class="cta"><button class="b-gold" data-go="rew">Draai het rad</button><button class="b-ghost" data-go="battle">Battle</button></div>
@@ -389,7 +458,7 @@ h1,h2,h3{margin:0;line-height:1.1}
     <div class="seg" id="shopSeg" style="--n:2;margin-top:14px"><button data-shop2="boost">Echte boosters</button><button data-shop2="myst">Mystery packs</button></div>
     <div id="feedwrap" hidden><div class="sect"><h2>Jouw laatste pulls</h2></div><div class="feed" id="feed"></div></div>
     <div id="boostBox">
-      <div class="sect"><h2>Boosters</h2><span class="soft small">10 kaarten per pack · scheur zelf open</span></div>
+      <div class="sect"><h2>Boosters</h2><span class="soft small" id="boostSub">10 kaarten per pack · scheur zelf open</span></div>
       <div id="sealedWrap" hidden><div class="sect" style="margin-top:4px"><h2>Ongeopend</h2><span class="soft small">uit je boxen</span></div><div class="sealed" id="sealed"></div></div>
       <div class="bgrid" id="boosters"></div>
     </div>
@@ -398,7 +467,7 @@ h1,h2,h3{margin:0;line-height:1.1}
       <div class="sect"><h2>Mystery packs</h2><span class="soft small">1 kaart per pack</span></div>
       <div class="packs" id="packs"></div>
     </div>
-    <p class="disc">Prijzen: Cardmarket-trendprijs via de Pokémon TCG API, elke 24 uur ververst. Boosterprijzen zijn vaste richtprijzen. Verkopen levert 85% van de marktwaarde op. Slabs zijn fictieve beoordelingen. Alles is nepgeld; je wint geen echte kaarten. <b>Versie 6.5</b> (diamanten kopen en verdienen).</p>
+    <p class="disc"><span id="discSrc">Prijzen: Cardmarket-trendprijs via de Pokémon TCG API, elke 24 uur ververst.</span> Boosterprijzen zijn vaste richtprijzen. Verkopen levert 85% van de marktwaarde op. Slabs zijn fictieve beoordelingen. Alles is nepgeld; je wint geen echte kaarten. <b>Versie 7</b> (Magic: The Gathering).</p>
   </section>
 
   <section id="v-battle" hidden>
@@ -514,6 +583,18 @@ const PACKS = [
   {id:'diamant', name:'Diamant', price:50, lvl:10, c:['#19e3ff','#2a5bff']},
   {id:'meester', name:'Meester', price:100, lvl:13, c:['#b25cff','#ff2e88']},
   {id:'legende', name:'Mythisch', price:250, lvl:18, c:['#ff2e88','#ffd000']},
+  {gm:'mtg', id:'m-novice', name:'Leerling', price:1, lvl:1, c:['#7a6a55','#3a2f24']},
+  {gm:'mtg', id:'m-rune', name:'Rune', price:2.5, lvl:1, c:['#2f7fc1','#122a4a']},
+  {gm:'mtg', id:'m-vuur', name:'Vuur', price:5, lvl:1, c:['#e8742c','#7a1408']},
+  {gm:'mtg', id:'m-draken', name:'Draken', price:8, lvl:2, c:['#b3261e','#e8b84a'], f:c => c.fl.includes('D'), tag:'Thema'},
+  {gm:'mtg', id:'m-goud', name:'Goud', price:10, lvl:2, c:['#e8b84a','#6b4a10']},
+  {gm:'mtg', id:'m-oud', name:'Oude School', price:20, lvl:4, c:['#8a6a44','#2b1d10'], f:c => MOLD.includes(c.set), tag:'1994–1995'},
+  {gm:'mtg', id:'m-pw', name:'Planeswalker', price:25, lvl:5, c:['#3b3b7a','#b8a2ff'], f:c => c.fl.includes('P'), tag:'Thema'},
+  {gm:'mtg', id:'m-slab', name:'Slab', price:30, lvl:6, c:['#c9d6ea','#6f86a8'], f:c => c.p >= 2, slab:true, tag:'Alleen slabs'},
+  {gm:'mtg', id:'m-legend', name:'Legendarisch', price:35, lvl:7, c:['#5a3410','#ffcc4d'], f:c => c.fl.includes('L'), tag:'Thema'},
+  {gm:'mtg', id:'m-mythic', name:'Mythic', price:50, lvl:10, c:['#e8742c','#ffd34d'], f:c => c.r === 'Mythic Rare', tag:'Alleen mythics'},
+  {gm:'mtg', id:'m-aarts', name:'Aartsmagiër', price:100, lvl:13, c:['#3a1f5c','#d36bff']},
+  {gm:'mtg', id:'m-oer', name:'Oermagie', price:250, lvl:18, c:['#1a1a1a','#ffd34d']},
 ];
 const EDGES = [0, .3, .7, 1.5, 4, 12, Infinity];
 const TIERS = [['Gewoon','var(--t0)'],['Gewoon','var(--t0)'],['Mooi','var(--t1)'],['Zeldzaam','var(--t2)'],['Episch','var(--t3)'],['Legendarisch','var(--t4)']];
@@ -561,6 +642,20 @@ const ACH = [
   ['box1', 'Grote jongen', 'Koop een booster box', 50, s => s.boxes >= 1, 25],
 ];
 const RIVALS = ['Rivaal Blauw','Team Raket','Kampioen Lance','Gym Leider','Trainer Rood','Professor'];
+const GAMES = {
+  pkm:{name:'Pokémon', sub:'Pokémon TCG', icon:'ball', rivals:RIVALS, hero:['Rip je eerste pack!','Koop echte boosters, scheur ze zelf open en ontdek wat je kaarten op Cardmarket waard zijn.'],
+    src:'Prijzen: Cardmarket-trendprijs via de Pokémon TCG API, elke 24 uur ververst.', rev:'Reverse Holo', def:'brons', theme:'#12072e'},
+  mtg:{name:'Magic', sub:'The Gathering', icon:'sigil', rivals:['Vuurmagiër','Necromancer','Drakenbezweerder','Elfenhoeder','Artefactsmid','Zeeheks'],
+    hero:['Open je eerste booster!','Koop echte Magic-boosters, scheur ze open en ontdek wat je kaarten op Cardmarket waard zijn.'],
+    src:'Prijzen: Cardmarket-trendprijs via Scryfall, elke 3 dagen ververst.', rev:'Foil', def:'m-rune', theme:'#0d0a07'},
+};
+const gmOf = x => (x && x.gm) || 'pkm';
+const inGame = x => gmOf(x) === S.game;
+// ---------- Magic: sets en mystery packs ----------
+const MSETS = {mkm:'Murders at Karlov Manor', otj:'Outlaws of Thunder Junction', blb:'Bloomburrow', dsk:'Duskmourn', fdn:'Foundations', dft:'Aetherdrift',
+  tdm:'Tarkir: Dragonstorm', fin:'Final Fantasy', eoe:'Edge of Eternities', mh3:'Modern Horizons 3', ltr:'Lord of the Rings', mh2:'Modern Horizons 2', '4ed':'Fourth Edition', '3ed':'Revised Edition'};
+const MOLD = ['3ed','4ed'];
+const setName = id => SETS[id] || MSETS[id] || '';
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -579,7 +674,7 @@ const store = {
 };
 const fresh = () => ({bal:START, dia:START_DIA, xp:0, vault:[], uid:1, opened:0, spent:0, sold:0, ups:0, upWins:0, bats:0, batWins:0, slabs:0, g10:false,
   best:null, hist:[], feed:[], dex:[], wheelAt:0, daily:{last:'', streak:0}, mis:{day:'', list:[]}, ach:{}, sound:true, fast:false, thrill:{},
-  boost:0, auto:0, deal:{day:'', n:0}, dFrac:0, rounds:1, bpack:'brons', shop:'boost', sealed:{}, albumRew:{}, keepAlbum:true, vtab:'cards', qty:1});
+  boost:0, auto:0, deal:{day:'', n:0}, dFrac:0, rounds:1, bpack:'brons', shop:'boost', sealed:{}, albumRew:{}, keepAlbum:true, vtab:'cards', qty:1, game:'pkm'});
 let S = store.get('pk3', null);
 if (!S){ // overstap vanaf vorige versie: kluis en level blijven, krediet minstens €100
   const o = store.get('pk2', null); S = fresh();
@@ -590,6 +685,7 @@ S = Object.assign(fresh(), S);
 const save = () => store.set('pk3', S);
 
 let POOL = [], MP = [], BYID = new Map(), PK = {};
+const MPG = {pkm:[], mtg:[]}, LOADED = {pkm:false, mtg:false};
 const SELL = .85;
 
 // ---------- geluid & effecten ----------
@@ -683,9 +779,70 @@ async function loadPool(){
   return fails < ids.length;
 }
 
+// ---------- Magic via Scryfall ----------
+const SCRY = 'https://api.scryfall.com';
+const mimg = (id, size = 'small') => `https://cards.scryfall.io/${size}/front/${id[0]}/${id[1]}/${id}.jpg`;
+const RNAME = {common:'Common', uncommon:'Uncommon', rare:'Rare', mythic:'Mythic Rare', special:'Special', bonus:'Special'};
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+async function fetchMtg(id){
+  const cached = store.get('mt-c2-' + id, null);
+  if (cached && Date.now() - cached.t < 3 * DAY) return cached.c;
+  const out = [];
+  let url = `${SCRY}/cards/search?q=${encodeURIComponent('e:' + id + ' game:paper')}&unique=prints&order=set`;
+  while (url){
+    const r = await fetch(url, {headers:{Accept:'application/json'}});
+    if (!r.ok) throw new Error(r.status);
+    const j = await r.json();
+    for (const c of j.data){
+      if (c.promo || c.digital || c.oversized || (c.promo_types || []).includes('serialized')) continue;   // genummerde oplages tellen niet mee
+      const pr = c.prices || {}, usd = v => v ? +v * .92 : 0;
+      let p = +pr.eur || usd(pr.usd), pf = +pr.eur_foil || usd(pr.usd_foil);
+      const fin = c.finishes || [];
+      if (!fin.includes('nonfoil') && pf) p = pf;
+      if (!p && !pf) continue;
+      p = r2(Math.max(.02, p || pf)); pf = r2(Math.max(.02, pf || p * 1.6));
+      const fe = c.frame_effects || [], tl = c.type_line || '';
+      let fl = '';
+      if (c.booster) fl += 'b';
+      if (fe.includes('showcase') || fe.includes('extendedart') || c.border_color === 'borderless' || (c.full_art && !/Basic Land/.test(tl))) fl += 'v';
+      if (/Basic Land/.test(tl)) fl += 'l';
+      if (/Legendary/.test(tl)) fl += 'L';
+      if (/Dragon/.test(tl)) fl += 'D';
+      if (/Planeswalker/.test(tl)) fl += 'P';
+      if (!fin.includes('foil')) fl += 'n';
+      if (!fin.includes('nonfoil')) fl += 'F';
+      out.push([c.id, c.name.split(' // ')[0], p, pf, c.rarity, fl, c.collector_number]);
+    }
+    url = j.has_more ? j.next_page : null;
+    if (url) await sleep(110);
+  }
+  store.set('mt-c2-' + id, {t:Date.now(), c:out});
+  return out;
+}
+async function loadMtg(onProg){
+  const ids = Object.keys(MSETS), q = [...ids]; let done = 0, fails = 0;
+  const work = async () => { while (q.length){ const id = q.shift();
+    try { for (const [i,n,p,pf,r,fl,cn] of await fetchMtg(id)) POOL.push({gm:'mtg', i, n, s:mimg(i), p, rp:pf, r:RNAME[r] || 'Common', fl, cn, set:id}); } catch { fails++; }
+    onProg?.(++done / ids.length); await sleep(60); } };
+  await Promise.all([work(), work()]);
+  return fails < ids.length;
+}
+// pools, album en kluisprijzen opbouwen voor één spel
+function setupGame(gm){
+  const mine = POOL.filter(c => gmOf(c) === gm);
+  MPG[gm] = mine.filter(c => c.p >= .1 && (gm === 'pkm' || ((c.fl.includes('b') || c.fl.includes('v')) && !c.fl.includes('F'))));
+  if (gm === 'pkm') MP = MPG.pkm;
+  for (const c of mine) BYID.set(c.i, c);
+  if (gm === 'pkm') for (const c of mine) (SETCARDS[c.set] ||= []).push(c);
+  else { const seen = new Set();   // album: één kaart per naam, de gewone boosterversie
+    for (const c of mine) if (c.fl.includes('b') && !c.fl.includes('v') && !seen.has(c.set + '|' + c.n)){ seen.add(c.set + '|' + c.n); (SETCARDS[c.set] ||= []).push(c); } }
+  for (const c of S.vault) if (gmOf(c) === gm){ const p = BYID.get(c.i); if (p){ c.raw = c.rev ? p.rp : p.p; c.v = r2(c.raw * (c.g ? gradeOf(c.g).m : 1)); } }
+  LOADED[gm] = true;
+}
+
 // ---------- packs: kansen zo dat de verwachte waarde 90% van de prijs is ----------
 function buildPack(P, thrill){
-  const pool = P.f ? MP.filter(P.f) : MP;
+  const base = MPG[gmOf(P)], pool = P.f ? base.filter(P.f) : base;
   const slabF = P.slab ? EMULT : 1 + SLAB_CH * (EMULT - 1);
   let price = P.price;
   for (let attempt = 0; attempt < 6; attempt++){
@@ -727,7 +884,7 @@ const gradeRoll = key => wpick(GRADES.filter(g => g[key] > 0), key);
 function mkCard(raw, B){
   const G = (B.slab || Math.random() < SLAB_CH) ? gradeRoll('w') : null;
   const v = r2(raw.p * (G ? G.m : 1));
-  return {i:raw.i, n:raw.n, s:raw.s, raw:raw.p, v, g:G?.g ?? null, set:raw.set, t:tierOf(v, B.price)};
+  return {i:raw.i, n:raw.n, s:raw.s, raw:raw.p, v, g:G?.g ?? null, set:raw.set, t:tierOf(v, B.price), ...(raw.gm ? {gm:raw.gm} : {})};
 }
 function tierOf(v, price){ let k = 0; while (k < 5 && v >= EDGES[k+1]*price) k++; return k; }
 const tc = t => TIERS[t][1];
@@ -774,23 +931,25 @@ function addDex(i){ if (!S.dex.includes(i)) S.dex.push(i); }
 // album: verkoop nooit het laatste exemplaar van een kaart als albumbescherming aan staat
 function albumSafe(list){
   if (!S.keepAlbum) return list;
-  const cnt = {}; for (const c of S.vault) cnt[c.i] = (cnt[c.i] || 0) + 1;
-  return [...list].sort((a,b) => a.v - b.v).filter(c => { if (cnt[c.i] > 1){ cnt[c.i]--; return true; } return false; });
+  const cnt = ownMap();
+  return [...list].sort((a,b) => a.v - b.v).filter(c => { const k = ownKey(c); if (cnt[k] > 1){ cnt[k]--; return true; } return false; });
 }
 const MILES = [[.25,10,0],[.5,25,0],[.75,50,5],[1,200,25]];   // [aandeel, diamanten, euro]
 let SETCARDS = {};
-function albums(){
-  const out = [];
-  for (const B of BOOSTERS){ for (const [id, name] of [[B.id, B.name], ...(B.sub ? [[B.sub, B.sub === 'swsh12pt5gg' ? 'Galarian Gallery' : B.sub === 'sma' ? 'Hidden Fates Shiny Vault' : 'Shining Fates Shiny Vault']] : [])])
+function albums(all){
+  const out = [], seen = new Set();
+  for (const B of BOOSTERS){ if (!all && !inGame(B)) continue;
+    if (B.gm === 'mtg'){ const id = bset(B); if (!seen.has(id) && SETCARDS[id]?.length){ seen.add(id); out.push({id, name:MSETS[id], gm:'mtg'}); } continue; } for (const [id, name] of [[B.id, B.name], ...(B.sub ? [[B.sub, B.sub === 'swsh12pt5gg' ? 'Galarian Gallery' : B.sub === 'sma' ? 'Hidden Fates Shiny Vault' : 'Shining Fates Shiny Vault']] : [])])
     if (SETCARDS[id]?.length) out.push({id, name}); }
   return out;
 }
-function ownMap(){ const m = {}; for (const c of S.vault) m[c.i] = (m[c.i] || 0) + 1; return m; }
+const ownKey = c => c.gm === 'mtg' ? 'm|' + c.set + '|' + c.n : c.i;   // Magic: elke versie van een kaart telt voor het album
+function ownMap(){ const m = {}; for (const c of S.vault) m[ownKey(c)] = (m[ownKey(c)] || 0) + 1; return m; }
 function checkAlbum(){
   if (!Object.keys(SETCARDS).length) return;
   const own = ownMap();
-  for (const A of albums()){
-    const tot = SETCARDS[A.id].length, have = SETCARDS[A.id].filter(c => own[c.i]).length, done = S.albumRew[A.id] || 0;
+  for (const A of albums(true)){
+    const tot = SETCARDS[A.id].length, have = SETCARDS[A.id].filter(c => own[ownKey(c)]).length, done = S.albumRew[A.id] || 0;
     let lv = done; while (lv < MILES.length && have / tot >= MILES[lv][0]) lv++;
     for (let k = done; k < lv; k++){ const [f, d, e] = MILES[k]; addDia(d); if (e) addEur(e);
       setTimeout(() => { fanfare(f === 1 ? 4 : 3); if (f === 1) confetti(260); toast(`Album ${esc(A.name)} ${Math.round(f*100)}%! +${d} ${GEM}${e ? ' en +' + eur(e) : ''}`); }, 1800 + k * 300); }
@@ -802,7 +961,7 @@ function recordBest(c, pk){ if (!S.best || c.v > S.best.v) S.best = {n:c.n, s:c.
 // ---------- deal van de dag ----------
 const DEAL_OFF = .15, DEAL_MAX = 5;
 function dealPack(){
-  const d = today(), cand = PACKS.filter(p => p.lvl <= Math.max(3, lvlOf(S.xp)));
+  const d = today() + S.game, cand = PACKS.filter(p => inGame(p) && p.lvl <= Math.max(3, lvlOf(S.xp)));
   let h = 0; for (const ch of d) h = (h * 31 + ch.charCodeAt(0)) % 9973;
   return cand[h % cand.length];
 }
@@ -828,7 +987,7 @@ function renderTop(){
 
 // ---------- packs ----------
 function packTile(P, sel){
-  const B = pack(P.id), top = [...B.pool].sort((a,b)=>b.p-a.p).slice(0,3);
+  const B = pack(P.id), seen = new Set(), top = [...B.pool].sort((a,b)=>b.p-a.p).filter(c => !seen.has(c.n) && seen.add(c.n)).slice(0,3);
   const locked = lvlOf(S.xp) < P.lvl;
   const fan = [top[1],top[0],top[2]].filter(Boolean).map(c => P.slab ? cardEl({...c, g:10}) : imgEl(c)).join('');
   return `<button class="pk" data-p="${P.id}" style="--c1:${P.c[0]};--c2:${P.c[1]}${sel ? ';outline:4px solid #fff;outline-offset:2px' : ''}">
@@ -841,18 +1000,21 @@ function packTile(P, sel){
   </button>`;
 }
 function renderPacks(){
+  renderGames();
   const m = S.shop === 'myst';
   $('boostBox').hidden = m; $('mystBox').hidden = !m;
   document.querySelectorAll('[data-shop2]').forEach(b => b.setAttribute('aria-pressed', (b.dataset.shop2 === 'myst') === m));
   renderBoosters();
-  $('packs').innerHTML = PACKS.map(P => packTile(P)).join('');
+  $('packs').innerHTML = PACKS.filter(inGame).map(P => packTile(P)).join('');
   const D = dealPack(), B = pack(D.id), left = dealLeft();
   const mid = new Date(); mid.setHours(24,0,0,0);
   $('dealbox').innerHTML = left > 0 ? `<button class="deal" data-deal="${D.id}"><span class="tag">-15%</span><div style="flex:1"><div class="small" style="font-weight:700">Deal van de dag · nog ${left}× · eindigt over ${fmtWait(mid - Date.now())}</div><b>${esc(D.name)} pack</b> <s>${eur(B.price)}</s> <b>${eur(priceFor(B, true))}</b></div></button>` : '';
+  $('herot').textContent = GAMES[S.game].hero[0]; $('herop').textContent = GAMES[S.game].hero[1];
   if (S.opened){ $('herot').textContent = S.bal < 2 ? 'Krediet bijna op!' : pick(['Nog één pack?','Voel je het al?','Deze wordt het!','De jackpot loert…']);
     $('herop').textContent = S.bal < 2 ? 'Verkoop kaarten, draai het rad of wissel diamanten in.' : `${S.opened} packs geopend · beste pull ${S.best ? S.best.n + ' (' + eur(S.best.v) + ')' : '–'}`; }
-  $('feedwrap').hidden = !S.feed.length;
-  $('feed').innerHTML = S.feed.map(c => `<div style="--tc:${tc(c.t)}">${cardEl(c)}<span class="tagv">${eur(c.v)}</span></div>`).join('');
+  const feed = S.feed.filter(inGame);
+  $('feedwrap').hidden = !feed.length;
+  $('feed').innerHTML = feed.map(c => `<div style="--tc:${tc(c.t)}">${cardEl(c)}<span class="tagv">${eur(c.v)}</span></div>`).join('');
 }
 $('packs').addEventListener('click', e => { const b = e.target.closest('[data-p]'); if (b) openSheet(b.dataset.p); });
 $('dealbox').addEventListener('click', e => { const b = e.target.closest('[data-deal]'); if (b) openSheet(b.dataset.deal, true); });
@@ -866,7 +1028,7 @@ function openSheet(id, deal = false){
 const fmtPct = w => (w*100 >= 1 ? (w*100).toFixed(1) : w*100 >= .1 ? (w*100).toFixed(2) : (w*100).toFixed(3)).replace('.', ',') + '%';
 function drawSheet(){
   const B = pack(cur.id), P = B.P, price = priceFor(B, cur.deal);
-  const chase = [...B.pool].sort((a,b)=>b.p-a.p).slice(0,5);
+  const seen = new Set(), chase = [...B.pool].sort((a,b)=>b.p-a.p).filter(c => !seen.has(c.n) && seen.add(c.n)).slice(0,5);
   const ws = S.boost ? B.wsb : B.ws;
   const rows = B.bands.map((b,k) => ({k, w:ws[k], lo:b.length ? Math.min(...b.map(c=>c.p)) : 0, hi:b.length ? Math.max(...b.map(c=>c.p)) : 0, n:b.length})).filter(r => r.w > 0 && r.n);
   $('sheetIn').innerHTML = `<div class="hd"><h2>${esc(P.name)} pack</h2><button class="x" data-close aria-label="Sluiten">✕</button></div>
@@ -968,7 +1130,7 @@ function result(B, cards, price, deal){
   for (const c of cards){
     c.u = S.uid++; c.at = Date.now(); c.pack = B.P.name;
     recordBest(c, c.pack);
-    S.feed.unshift({n:c.n, s:c.s, v:c.v, t:c.t, g:c.g}); addDex(c.i);
+    S.feed.unshift({n:c.n, s:c.s, v:c.v, t:c.t, g:c.g, gm:c.gm}); addDex(c.i);
     if (c.t >= 3) prog('hit'); if (c.v >= 10) prog('big10');
     if (c.g){ S.slabs++; prog('slab'); addDia(3); if (c.g === 10) S.g10 = true; }
   }
@@ -987,7 +1149,7 @@ function result(B, cards, price, deal){
     <div class="tierlbl" style="--tc:${tc(topT)}">${TIERS[topT][0].toUpperCase()}</div>
     ${slabs.length ? `<div class="slabnote">SLAB! +${3*slabs.length} diamanten</div>` : ''}
     <div class="cards">${[...cards].sort((a,b) => cards.length > 3 ? b.v - a.v : 0).map(c => `<div class="wc ${cards.length>3?'xs':cards.length>1?'sm':''}" style="--tc:${tc(c.t)}">${cardEl(c)}${cards.length > 3 ? `<span class="tagv">${eur0(c.v)}</span>` : ''}</div>`).join('')}</div>
-    <div><b style="font-size:18px">${cards.length > 3 ? (() => { const b = cards.reduce((a,x) => x.v > a.v ? x : a); return 'Beste: ' + esc(b.n) + (b.g ? ' · slab ' + b.g : '') + ' · ' + cards.length + ' kaarten'; })() : cards.map(c=>esc(c.n) + (c.g ? ' · slab ' + c.g : '')).join(' · ')}</b><div class="soft small">${esc(SETS[cards[0].set] || '')}${cards.length>1?' e.a.':''}</div></div>
+    <div><b style="font-size:18px">${cards.length > 3 ? (() => { const b = cards.reduce((a,x) => x.v > a.v ? x : a); return 'Beste: ' + esc(b.n) + (b.g ? ' · slab ' + b.g : '') + ' · ' + cards.length + ' kaarten'; })() : cards.map(c=>esc(c.n) + (c.g ? ' · slab ' + c.g : '')).join(' · ')}</b><div class="soft small">${esc(setName(cards[0].set))}${cards.length>1?' e.a.':''}</div></div>
     <div class="wv" style="color:${diff>=0?'var(--green)':'#fff'}">${eur(tot)}</div>
     <div class="soft">${diff >= 0 ? `+${eur(diff)} winst!` : `Betaald ${eur(cost)}`}${auto.length ? ` · ${auto.length} auto-verkocht (+${eur(autoV)})` : ''}</div>
     <div class="acts">
@@ -1029,8 +1191,28 @@ const BOOSTERS = [
   {id:'base5', name:'Team Rocket', year:2000, price:150, era:'wotc', c:['#111111','#c62828']},
   {id:'neo1', name:'Neo Genesis', year:2000, price:160, era:'wotc', c:['#1b5e20','#f9a825']},
   {id:'base1', name:'Base Set', year:1999, price:350, era:'wotc', c:['#1565c0','#ffca28']},
+  // Magic: richtprijzen in euro (eigen schatting)
+  {gm:'mtg', id:'mkm', name:'Murders at Karlov Manor', year:2024, price:5.5, era:'play', c:['#5a1a1a','#1d2b3a']},
+  {gm:'mtg', id:'otj', name:'Outlaws of Thunder Junction', year:2024, price:4.5, era:'play', c:['#8a4a1a','#2b1a0c']},
+  {gm:'mtg', id:'dsk', name:'Duskmourn', year:2024, price:5.5, era:'play', c:['#3a0f1f','#101418']},
+  {gm:'mtg', id:'fdn', name:'Foundations', year:2024, price:5.5, era:'play', c:['#1d3b72','#c9962c']},
+  {gm:'mtg', id:'dft', name:'Aetherdrift', year:2025, price:4.5, era:'play', c:['#c9541a','#1a2a4a']},
+  {gm:'mtg', id:'blb', name:'Bloomburrow', year:2024, price:6.5, era:'play', c:['#2f7a3a','#c99a3a']},
+  {gm:'mtg', id:'tdm', name:'Tarkir: Dragonstorm', year:2025, price:7, era:'play', c:['#7a1a12','#1d3b52']},
+  {gm:'mtg', id:'eoe', name:'Edge of Eternities', year:2025, price:7, era:'play', c:['#1a1450','#3a8adf']},
+  {gm:'mtg', id:'ltr', name:'Lord of the Rings', year:2023, price:8.5, era:'draft', c:['#3a2a10','#c9962c']},
+  {gm:'mtg', id:'fin', name:'Final Fantasy', year:2025, price:9, era:'play', c:['#101c4a','#8ab8ff']},
+  {gm:'mtg', id:'mh3', name:'Modern Horizons 3', year:2024, price:10, era:'play', c:['#3a1a5a','#2fa38f']},
+  {gm:'mtg', id:'mh2', name:'Modern Horizons 2', year:2021, price:10, era:'draft', c:['#5a1a3a','#d36b2f']},
+  {gm:'mtg', id:'blb-c', set:'blb', name:'Bloomburrow Collector', year:2024, price:28, era:'coll', c:['#2f7a3a','#ffd34d']},
+  {gm:'mtg', id:'mh3-c', set:'mh3', name:'Modern Horizons 3 Collector', year:2024, price:45, era:'coll', c:['#3a1a5a','#ffd34d']},
+  {gm:'mtg', id:'fin-c', set:'fin', name:'Final Fantasy Collector', year:2025, price:65, era:'coll', c:['#101c4a','#ffd34d']},
+  {gm:'mtg', id:'4ed', name:'Fourth Edition', year:1995, price:50, era:'vint', c:['#4a3420','#b08a52']},
+  {gm:'mtg', id:'3ed', name:'Revised Edition', year:1994, price:180, era:'vint', c:['#5a4a3a','#d8c4a0']},
 ];
-const ERA = {sv:'Scarlet & Violet', swsh:'Sword & Shield', wotc:'Vintage'};
+const bset = B => B.set || B.id;
+const ERA = {sv:'Scarlet & Violet', swsh:'Sword & Shield', wotc:'Vintage', play:'Play Booster', draft:'Draft Booster', vint:'Vintage', coll:'Collector Booster'};
+const MCOUNT = {play:14, draft:15, vint:15, coll:15};
 // kans per pack (benadering van echte pull rates)
 const RS_SV = {'Double Rare':.16, 'Ultra Rare':.065, 'ACE SPEC Rare':.05};
 const SS_SV = {'Special Illustration Rare':.012, 'Hyper Rare':.006, 'Mega Hyper Rare':.002, 'Illustration Rare':.08, 'Shiny Ultra Rare':.03, 'Shiny Rare':.22};
@@ -1040,8 +1222,70 @@ const SPECIAL = new Set(['Illustration Rare','Special Illustration Rare','Hyper 
 const plain = r => r === 'Common' || r === 'Uncommon' || r === 'Rare';
 const ago = (k, n) => k === 1 ? 'elk pack' : '1 op ' + Math.max(2, Math.round(1/n));
 const BD = {};
+// Magic: kaartgroepen per set
+function mdata(B){
+  const all = POOL.filter(c => c.gm === 'mtg' && c.set === bset(B)), bo = all.filter(c => c.fl.includes('b'));
+  const base = bo.filter(c => !c.fl.includes('v') && !c.fl.includes('l'));
+  const grp = a => Object.values(a.reduce((m, c) => ((m[c.n] ||= []).push(c), m), {}));   // versies van dezelfde kaart delen één plek
+  const by = r => grp(base.filter(c => c.r === r));
+  const d = {all, C:by('Common'), U:by('Uncommon'), R:by('Rare'), M:[...by('Mythic Rare'), ...by('Special')],
+    L:grp(all.filter(c => c.fl.includes('l') && !c.fl.includes('F'))), V:all.filter(c => c.fl.includes('v') && !c.fl.includes('l') && /Rare|Special/.test(c.r) && (B.era === 'coll' || !c.fl.includes('F'))),
+    VCU:all.filter(c => c.fl.includes('v') && !c.fl.includes('l') && /Common|Uncommon/.test(c.r))};
+  if (!d.U.length) d.U = d.C; if (!d.R.length) d.R = d.U; if (!d.M.length) d.M = d.R; if (!d.L.length) d.L = d.C;
+  const coll = B.era === 'coll';
+  if (!coll) d.VCU = d.VCU.filter(c => !c.fl.includes('F'));
+  const seen = new Set();
+  d.top = [...(coll ? all : [...bo, ...d.V])].filter(c => !c.fl.includes('l')).sort((a,b) => (coll ? Math.max(b.p, b.rp) - Math.max(a.p, a.rp) : b.p - a.p)).filter(c => !seen.has(c.n) && seen.add(c.n)).slice(0, 5);
+  d.art = [...base].sort((a,b) => b.p - a.p).find(c => /Rare/.test(c.r)) || base[0];
+  d.Vw = mkW(d.V); d.VCUw = mkW(d.VCU); d.k = 1;
+  return d;
+}
+// speciale varianten: duurdere versies zijn zeldzamer (gewicht 1/wortel(prijs))
+function mkW(a){ const cum = []; let t = 0; for (const c of a){ t += 1 / Math.sqrt(Math.max(.25, c.p)); cum.push(t); } return {a, cum, t}; }
+function pw(W){ const x = Math.random() * W.t; let lo = 0, hi = W.cum.length - 1; while (lo < hi){ const m = (lo + hi) >> 1; if (W.cum[m] < x) lo = m + 1; else hi = m; } return W.a[lo]; }
+function genMtg(B){
+  const d = BD[B.id], out = [], R = Math.random, k = d.k, V = () => pw(d.Vw), P = g => pick(pick(g));
+  const add = (c, foil, slot) => c && out.push({gm:'mtg', i:c.i, n:c.n, s:c.s, r:c.r, set:c.set, v:foil && !c.fl.includes('n') ? c.rp : c.p, rev:!!foil && !c.fl.includes('n'), slot});
+  const rm = (myth = .135, vr = .08) => R() < vr * k && d.V.length ? V() : P(R() < myth ? d.M : d.R);
+  const anyR = (w) => { const x = R(); return x < w[0] ? P(d.C) : x < w[0] + w[1] ? P(d.U) : x < w[0] + w[1] + w[2] ? P(d.R) : P(d.M); };
+  if (B.era === 'play'){
+    for (let k=0;k<7;k++) add(P(d.C), 0, 'c');
+    for (let k=0;k<3;k++) add(P(d.U), 0, 'u');
+    add(P(d.L), R() < .2, 'l');
+    const w = anyR([.42, .42, .13]); add(/Rare/.test(w.r) && R() < .2 * k && d.V.length ? V() : w, 0, 'w');
+    add(anyR([.6, .28, .1]), 1, 'f');
+    add(rm(), 0, 'h');
+  } else if (B.era === 'draft'){
+    for (let k=0;k<10;k++) add(P(d.C), 0, 'c');
+    for (let k=0;k<3;k++) add(P(d.U), 0, 'u');
+    R() < .33 ? add(anyR([.7, .2, .08]), 1, 'f') : add(P(d.C), 0, 'c');
+    add(rm(.125, .03), 0, 'h');
+  } else if (B.era === 'vint'){
+    for (let k=0;k<11;k++) add(P(d.C), 0, 'c');
+    for (let k=0;k<3;k++) add(P(d.U), 0, 'u');
+    add(P(d.R), 0, 'h');
+  } else {   // collector booster
+    for (let k=0;k<5;k++) add(P(d.C), 1, 'c');
+    for (let k=0;k<3;k++) add(P(d.U), 1, 'u');
+    add(P(d.L), 1, 'l');
+    for (let j=0;j<2;j++) add(d.VCU.length && R() < Math.min(1, 2 * k) ? pw(d.VCUw) : P(d.U), 1, 'w');
+    for (let j=0;j<2;j++) add(R() < .6 * k && d.V.length ? V() : P(R() < .2 ? d.M : d.R), 0, 'h');
+    add(P(R() < .2 ? d.M : d.R), 1, 'h');
+    add(d.V.length && R() < k ? V() : P(d.M), 1, 'h');
+  }
+  return out;
+}
 function bdata(B){
   if (BD[B.id]) return BD[B.id];
+  if (B.gm === 'mtg'){
+    const d = BD[B.id] = mdata(B), sim = n => { let t = 0; for (let j = 0; j < n; j++) t += genMtg(B).reduce((s,c)=>s+c.v,0); return t / n; };
+    d.ev = sim(1500);
+    if (B.era !== 'vint' && d.ev > .95 * B.price){   // dure varianten zeldzamer maken tot een pack gemiddeld hooguit 95% van de prijs oplevert
+      let lo = .3, hi = 1; for (let j = 0; j < 7; j++){ d.k = (lo + hi) / 2; if (sim(500) > .95 * B.price) hi = d.k; else lo = d.k; }
+      d.k = lo; d.ev = sim(1500);
+      if (d.ev > .95 * B.price) B.price = Math.ceil(d.ev / .95 * 2) / 2;   // nog steeds te veel waarde: prijs iets omhoog
+    }
+    return d; }
   const cards = POOL.filter(c => c.set === B.id), g = {};
   for (const c of cards) (g[c.r] ||= []).push(c);
   const sub = B.sub ? POOL.filter(c => c.set === B.sub) : [];
@@ -1057,6 +1301,7 @@ function bdata(B){
 }
 function rollT(t){ let x = Math.random(); for (const [r, w] of t){ if (x < w) return r; x -= w; } return null; }
 function genBooster(B){
+  if (B.gm === 'mtg') return genMtg(B);
   const d = BD[B.id], g = d.g, out = [];
   const com = g.Common || d.cards, unc = g.Uncommon || com, rare = g.Rare || g['Rare Holo'] || unc;
   const add = (c, rev, slot) => c && out.push({i:c.i, n:c.n, s:c.s, r:c.r, set:c.set, v:rev ? c.rp : c.p, rev:!!rev, slot});
@@ -1077,7 +1322,18 @@ function genBooster(B){
   add(rr ? pick(g[rr]) : pick(rare), 0, 'h');
   return out;
 }
+function setLogo(id, name, gm){
+  return gm === 'mtg' ? `<img class="sic" src="https://svgs.scryfall.io/sets/${id}.svg" alt="${esc(name)}" onerror="this.outerHTML='<span>'+this.alt+'</span>'">`
+    : `<img src="https://images.pokemontcg.io/${id}/logo.png" alt="${esc(name)}" onerror="this.outerHTML='<span>'+this.alt+'</span>'">`;
+}
 function bstHTML(B, big){
+  if (B.gm === 'mtg'){
+    const d = BD[B.id], a = d?.art, flap = big ? '<div class="fl r"></div><div class="fl l"></div><i class="tline"></i>' : '';
+    return `<div class="bst m ${B.era === 'coll' ? 'coll' : ''}" style="--c1:${B.c[0]};--c2:${B.c[1]}">
+      <div class="lg"><img src="https://svgs.scryfall.io/sets/${bset(B)}.svg" alt="" onerror="this.remove()"><span>${esc(MSETS[bset(B)])}</span></div>
+      <div class="ar">${a ? `<img src="${mimg(a.i, 'art_crop')}" alt="" onerror="this.remove()">` : ''}</div>
+      <div class="nm">${big ? MCOUNT[B.era] + ' KAARTEN' : esc(ERA[B.era]).toUpperCase()}</div><div class="sh"></div>${flap}</div>`;
+  }
   const d = BD[B.id], art = d?.top.find(c => c.set === B.id) || d?.top[0];
   return `<div class="bst" style="--c1:${B.c[0]};--c2:${B.c[1]}">
     <div class="lg"><img src="https://images.pokemontcg.io/${B.id}/logo.png" alt="${esc(B.name)}" onerror="this.outerHTML='<span>'+this.alt+'</span>'"></div>
@@ -1087,11 +1343,18 @@ function bstHTML(B, big){
 const MAIN = ['sv1','sv2','sv3','sv8','sv10','me1','swsh7'];
 function products(B){
   const L = [];
+  if (B.gm === 'mtg'){
+    if (B.era === 'play') L.push({k:'bundle', name:'Bundel', n:9, f:.95}, {k:'box', name:'Play Booster Display', n:36, f:.75});
+    else if (B.era === 'coll') L.push({k:'box', name:'Collector Booster Display', n:12, f:.9});
+    else L.push({k:'box', name:B.era === 'draft' ? 'Draft Booster Display' : 'Booster box', n:36, f:B.era === 'vint' ? .9 : .8});
+    return L.map(x => ({...x, price:Math.round(B.price * x.n * x.f)}));
+  }
   if (B.era === 'wotc') L.push({k:'box', name:'Booster box', n:36, f:.85});
   else { L.push({k:'bundle', name:'Booster bundel', n:6, f:.9}); L.push(MAIN.includes(B.id) ? {k:'box', name:'Booster box', n:36, f:.72} : {k:'etb', name:'Elite Trainer Box', n:9, f:.95}); }
   return L.map(x => ({...x, price:Math.round(B.price * x.n * x.f)}));
 }
-function boxHTML(B, x){ return `<div class="box" style="--c1:${B.c[0]};--c2:${B.c[1]}"><div class="lg"><img src="https://images.pokemontcg.io/${B.id}/logo.png" alt="${esc(B.name)}" onerror="this.outerHTML='<span>'+this.alt+'</span>'"></div><b>${x.k === 'etb' ? 'ELITE TRAINER BOX' : x.n + ' BOOSTERS'}</b><div class="sh"></div></div>`; }
+function boxHTML(B, x){ if (B.gm === 'mtg') return `<div class="box m" style="--c1:${B.c[0]};--c2:${B.c[1]}"><div class="lg">${setLogo(bset(B), MSETS[bset(B)], 'mtg')}</div><b>${x.k === 'bundle' ? 'BUNDEL' : x.n + ' BOOSTERS'}</b><div class="sh"></div></div>`;
+  return `<div class="box" style="--c1:${B.c[0]};--c2:${B.c[1]}"><div class="lg"><img src="https://images.pokemontcg.io/${B.id}/logo.png" alt="${esc(B.name)}" onerror="this.outerHTML='<span>'+this.alt+'</span>'"></div><b>${x.k === 'etb' ? 'ELITE TRAINER BOX' : x.n + ' BOOSTERS'}</b><div class="sh"></div></div>`; }
 function buyProduct(id, k, byDia){
   const B = BOOSTERS.find(b => b.id === id), x = products(B).find(p => p.k === k);
   if (byDia){ if (!payDia(x.price)) return; }
@@ -1103,10 +1366,10 @@ function buyProduct(id, k, byDia){
   boosterSheet(id);
 }
 function renderBoosters(){
-  const sl = Object.entries(S.sealed).filter(([, v]) => v.n > 0);
+  const sl = Object.entries(S.sealed).filter(([id, v]) => v.n > 0 && inGame(BOOSTERS.find(b => b.id === id)));
   $('sealedWrap').hidden = !sl.length;
-  $('sealed').innerHTML = sl.map(([id, v]) => { const B = BOOSTERS.find(b => b.id === id); return B ? `<button class="bt" data-b="${id}" style="position:relative"><span class="sbadge">${v.n}×</span>${bstHTML(B)}<h3>${esc(B.name)}</h3></button>` : ''; }).join('');
-  $('boosters').innerHTML = BOOSTERS.filter(B => POOL.some(c => c.set === B.id)).map(B => { const d = bdata(B), n = S.sealed[B.id]?.n;
+  $('sealed').innerHTML = sl.map(([id, v]) => { const B = BOOSTERS.find(b => b.id === id); return B && inGame(B) ? `<button class="bt" data-b="${id}" style="position:relative"><span class="sbadge">${v.n}×</span>${bstHTML(B)}<h3>${esc(B.name)}</h3></button>` : ''; }).join('');
+  $('boosters').innerHTML = BOOSTERS.filter(B => inGame(B) && POOL.some(c => c.set === bset(B))).map(B => { const d = bdata(B), n = S.sealed[B.id]?.n;
     return `<button class="bt" data-b="${B.id}" style="position:relative">${n ? `<span class="sbadge">${n} ongeopend</span>` : ''}${bstHTML(B)}<h3>${esc(B.name)}</h3><div class="bp"><span class="era">${B.year}</span><b>${eur(B.price)}</b></div><span class="soft small">Top ${eur0(d.top[0]?.p || 0)}</span></button>`; }).join('');
 }
 $('boosters').addEventListener('click', e => { const b = e.target.closest('[data-b]'); if (b) boosterSheet(b.dataset.b); });
@@ -1114,9 +1377,17 @@ $('sealed').addEventListener('click', e => { const b = e.target.closest('[data-b
 $('shopSeg').addEventListener('click', e => { const b = e.target.closest('[data-shop2]'); if (!b) return; S.shop = b.dataset.shop2; save(); tick(); renderPacks(); });
 function boosterSheet(id){
   const B = BOOSTERS.find(b => b.id === id), d = bdata(B);
-  const slots = B.era === 'wotc' ? '7 commons, 3 uncommons en 1 rare (1 op 3 is holo)' : B.era === 'swsh' ? '5 commons, 3 uncommons, 1 reverse holo en 1 rare' : '4 commons, 3 uncommons, 2 reverse holo’s en 1 rare';
-  const odds = [...d.ssT, ...d.rsT.filter(([r]) => r !== 'Rare Holo' || B.era !== 'sv')].sort((a,b) => a[1] - b[1]);
+  const MSLOT = {play:'7 commons, 3 uncommons, 1 land, 1 wildcard (elke zeldzaamheid), 1 foil en 1 rare of mythic', draft:'10 commons, 3 uncommons, 1 rare of mythic en soms een foil',
+    vint:'11 commons, 3 uncommons en 1 rare', coll:'9 foils, 2 showcase- of borderless-kaarten en 4 rares of mythics (2 daarvan foil)'};
+  const slots = B.gm === 'mtg' ? MSLOT[B.era] + ` (${MCOUNT[B.era]} kaarten)` : B.era === 'wotc' ? '7 commons, 3 uncommons en 1 rare (1 op 3 is holo)' : B.era === 'swsh' ? '5 commons, 3 uncommons, 1 reverse holo en 1 rare' : '4 commons, 3 uncommons, 2 reverse holo’s en 1 rare';
+  const odds = B.gm === 'mtg' ? [] : [...d.ssT, ...d.rsT.filter(([r]) => r !== 'Rare Holo' || B.era !== 'sv')].sort((a,b) => a[1] - b[1]);
   if (B.sub) odds.push([B.sub === 'swsh12pt5gg' ? 'Galarian Gallery' : 'Shiny Vault', B.subRate]);
+  if (B.gm === 'mtg'){ odds.length = 0;
+    const k = d.k;
+    const MOD = {play:[['Mythic Rare', .135 + .03], ['Borderless of showcase rare', (.08 + .026) * k], ['Foil rare of mythic', .12], ['Extra rare (wildcard)', .16]],
+      draft:[['Mythic Rare', .125], ['Borderless of showcase rare', .03 * k], ['Foil', .33]],
+      vint:[['Rare', 1]], coll:[['Borderless of showcase rare', 1 - (1 - .6 * k) ** 2 * (1 - k)], ['Foil rare of mythic', 1], ['Mythic Rare', .45]]};
+    odds.push(...MOD[B.era].filter(([r]) => !/Borderless/.test(r) || d.V.length)); }
   $('sheetIn').innerHTML = `<div class="hd"><h2>${esc(B.name)}</h2><button class="x" data-close aria-label="Sluiten">✕</button></div>
     <div style="display:flex;gap:14px;align-items:flex-start">
       <div style="width:110px;flex:none">${bstHTML(B)}</div>
@@ -1126,7 +1397,7 @@ function boosterSheet(id){
     <div class="sect" style="margin:14px 0 4px"><h3>Topkaarten</h3></div>
     <div class="chase">${d.top.map(c => `<div>${imgEl(c)}<span class="tagv">${eur0(c.p)}</span></div>`).join('')}</div>
     <h3>Kansen per pack</h3>
-    <div class="odds">${odds.map(([r, w]) => `<div><i style="background:${SPECIAL.has(r) || /Secret|Rainbow|Gallery|Vault|Hyper/.test(r) ? 'var(--t4)' : /Ultra|VMAX|VSTAR|Double|ACE|Radiant|Amazing/.test(r) ? 'var(--t3)' : 'var(--t2)'}"></i><span>${esc(r)}</span><b>${ago(0, w)}</b></div>`).join('')}</div>
+    <div class="odds">${odds.map(([r, w]) => `<div><i style="background:${SPECIAL.has(r) || /Secret|Rainbow|Gallery|Vault|Hyper|Borderless/.test(r) ? 'var(--t4)' : /Ultra|VMAX|VSTAR|Double|ACE|Radiant|Amazing|Mythic|Foil/.test(r) ? 'var(--t3)' : 'var(--t2)'}"></i><span>${esc(r)}</span><b>${w >= 1 ? 'elk pack' : ago(0, w)}</b></div>`).join('')}</div>
     ${S.sealed[B.id]?.n ? `<div class="boostline" style="flex-wrap:wrap"><b>${S.sealed[B.id].n} ongeopende packs</b><span class="soft small">uit je boxen</span></div>
       <div class="buy"><button class="b-green" data-bseal="${B.id}">Scheur 1 open</button><button class="b-cyan" data-bquick="${B.id}">Open alle ${S.sealed[B.id].n} snel</button></div>` : ''}
     <div class="buy" style="grid-template-columns:1fr"><button class="b-pink" data-bbuy="${B.id}" ${S.bal < B.price ? 'disabled' : ''}>Koop 1 pack en open · ${eur(B.price)}</button>
@@ -1156,7 +1427,7 @@ function enableTilt(){
   const on = () => addEventListener('deviceorientation', e => { if (e.gamma == null) return; const el = document.querySelector('.deck'); if (el){ el.style.setProperty('--mx', (50 + e.gamma * 1.6) + '%'); el.style.setProperty('--my', (50 + (e.beta - 40) * 1.2) + '%'); } });
   try { if (window.DeviceOrientationEvent?.requestPermission) DeviceOrientationEvent.requestPermission().then(r => r === 'granted' && on()).catch(() => {}); else on(); } catch {}
 }
-const hires = s => s ? s.replace(/\.png$/, '_hires.png') : '';
+const hires = s => !s ? '' : s.includes('scryfall') ? s.replace('/small/', '/normal/') : s.replace(/\.png$/, '_hires.png');
 
 function openBooster(id, sealed, byDia){
   const B = BOOSTERS.find(b => b.id === id); bdata(B);
@@ -1201,6 +1472,7 @@ function stackScreen(B, cards){
   const N = cards.length, faceDown = new Set([N - 1]);
   if (B.era === 'sv' && cards[N-2]?.slot === 'h') faceDown.add(N - 2);
   if (B.era === 'swsh' && cards[N-2]?.slot === 'h') faceDown.add(N - 2);
+  if (B.gm === 'mtg' && B.era !== 'vint') faceDown.add(N - 2);
   const ov = $('ov');
   ov.innerHTML = `<div class="stk">
     <div class="stkhd"><span id="sCnt"></span><b id="sTot"></b></div>
@@ -1216,8 +1488,8 @@ function stackScreen(B, cards){
     const c = cards[i], down = els[i].querySelector('.fp').classList.contains('down');
     $('sCnt').textContent = `Kaart ${i+1} van ${N}`;
     $('sTot').textContent = eur(cards.slice(0, shown).reduce((s,x)=>s+x.v,0));
-    $('scap').innerHTML = down ? `<b>${i === N-1 ? 'De rare…' : 'Een speciale kaart…'}</b><span class="soft">Tik om om te draaien</span>`
-      : `<b>${esc(c.n)}</b><span class="soft small">${esc(c.r)}${c.rev ? ' · Reverse Holo' : ''}</span><div class="v" style="color:${c.v >= 1 ? 'var(--yellow)' : '#fff'}">${eur(c.v)}</div>`;
+    $('scap').innerHTML = down ? `<b>${i === N-1 ? (B.gm === 'mtg' ? 'De rare-slot…' : 'De rare…') : (B.gm === 'mtg' && B.era !== 'coll' ? 'De foil…' : 'Een speciale kaart…')}</b><span class="soft">Tik om om te draaien</span>`
+      : `<b>${esc(c.n)}</b><span class="soft small">${esc(c.r)}${c.rev ? ' · ' + GAMES[gmOf(c)].rev : ''}</span><div class="v" style="color:${c.v >= 1 ? 'var(--yellow)' : '#fff'}">${eur(c.v)}</div>`;
   };
   const reveal = () => {
     const c = cards[i]; shown = i + 1;
@@ -1254,7 +1526,7 @@ function boosterSummary(B, cards){
   for (const c of cards){ c.u = S.uid++; c.at = now; c.pack = B.name; c.g = null; c.raw = c.v; addDex(c.i); recordBest(c, B.name); }
   const best = cards.reduce((a,b) => b.v > a.v ? b : a); hitDia(cards);
   if (best.t >= 3 || !plain(best.r)) prog('hit'); if (best.v >= 10) prog('big10');
-  if (best.v >= 1) { S.feed.unshift({n:best.n, s:best.s, v:best.v, t:best.t, g:null}); S.feed = S.feed.slice(0, 20); }
+  if (best.v >= 1) { S.feed.unshift({n:best.n, s:best.s, v:best.v, t:best.t, g:null, gm:best.gm}); S.feed = S.feed.slice(0, 20); }
   const tot = r2(cards.reduce((s,c)=>s+c.v,0));
   const cost = cards.cost ?? B.price, left = S.sealed[B.id]?.n || 0;
   S.hist.unshift({p:B.name + ' booster', n:1, cost, val:tot, top:best.n}); S.hist = S.hist.slice(0, 30);
@@ -1310,7 +1582,7 @@ function boxSummary(B, all, cost, n){
   for (const c of all){ c.u = S.uid++; c.at = now; c.pack = B.name; c.g = null; c.raw = c.v; addDex(c.i); recordBest(c, B.name); }
   const sorted = [...all].sort((a,b) => b.v - a.v), best = sorted[0]; hitDia(all);
   if (sorted.some(c => c.t >= 3 || !plain(c.r))) prog('hit'); if (best.v >= 10) prog('big10');
-  for (const c of sorted.slice(0, 3).reverse()) if (c.v >= 1) S.feed.unshift({n:c.n, s:c.s, v:c.v, t:c.t, g:null});
+  for (const c of sorted.slice(0, 3).reverse()) if (c.v >= 1) S.feed.unshift({n:c.n, s:c.s, v:c.v, t:c.t, g:null, gm:c.gm});
   S.feed = S.feed.slice(0, 20);
   const tot = r2(all.reduce((s,c)=>s+c.v,0));
   S.hist.unshift({p:B.name + ' · ' + n + ' packs', n:1, cost, val:tot, top:best.n}); S.hist = S.hist.slice(0, 30);
@@ -1340,35 +1612,36 @@ function boxSummary(B, all, cost, n){
 
 // ---------- album ----------
 let albumFilter = 'all';
-const cnum = c => { const m = c.i.slice(c.i.lastIndexOf('-') + 1); const d = parseInt(m.replace(/^\D+/, ''), 10); return [m.replace(/\d+$/, ''), isNaN(d) ? 0 : d]; };
+const cnum = c => { if (c.cn) return [c.cn.replace(/\d+.*$/, ''), parseInt(c.cn.replace(/^\D+/, ''), 10) || 0]; const m = c.i.slice(c.i.lastIndexOf('-') + 1); const d = parseInt(m.replace(/^\D+/, ''), 10); return [m.replace(/\d+$/, ''), isNaN(d) ? 0 : d]; };
 function renderAlbum(){
   const own = ownMap(), A = albums();
   if (!A.length){ $('vAlbum').innerHTML = '<div class="empty">Albums laden…</div>'; return; }
   const done = A.filter(a => (S.albumRew[a.id] || 0) >= 4).length;
   $('vAlbum').innerHTML = `<p class="soft small" style="margin:10px 0">Verzamel elke kaart van een set. Beloningen bij 25%, 50%, 75% en 100%. ${done} van ${A.length} albums compleet.</p>` + A.map(a => {
-    const tot = SETCARDS[a.id].length, have = SETCARDS[a.id].filter(c => own[c.i]).length, pct = have / tot, lv = S.albumRew[a.id] || 0, nx = MILES[lv];
-    return `<button class="alb ${pct >= 1 ? 'full' : ''}" data-alb="${a.id}"><div class="lgo"><img src="https://images.pokemontcg.io/${a.id}/logo.png" alt="${esc(a.name)}" onerror="this.outerHTML='<span>'+this.alt+'</span>'"></div>
+    const tot = SETCARDS[a.id].length, have = SETCARDS[a.id].filter(c => own[ownKey(c)]).length, pct = have / tot, lv = S.albumRew[a.id] || 0, nx = MILES[lv];
+    return `<button class="alb ${pct >= 1 ? 'full' : ''}" data-alb="${a.id}"><div class="lgo">${setLogo(a.id, a.name, a.gm)}</div>
       <div><b>${esc(a.name)}</b> <span class="soft small">${have} / ${tot}</span><div class="pbar"><i style="width:${pct * 100}%"></i></div>
       <span class="soft small">${nx ? `Bij ${nx[0] * 100}%: ${nx[1]} ◆${nx[2] ? ' + ' + eur(nx[2]) : ''}` : 'Compleet!'}</span></div></button>`; }).join('');
 }
 $('vAlbum').addEventListener('click', e => { const b = e.target.closest('[data-alb]'); if (b){ albumFilter = 'all'; albumSheet(b.dataset.alb); } });
 function albumSheet(id){
-  const A = albums().find(a => a.id === id), own = ownMap();
+  const A = albums(true).find(a => a.id === id), own = ownMap();
   const cards = [...SETCARDS[id]].sort((a,b) => { const x = cnum(a), y = cnum(b); return x[0].localeCompare(y[0]) || x[1] - y[1]; });
-  const miss = cards.filter(c => !own[c.i]), have = cards.length - miss.length;
-  const list = albumFilter === 'have' ? cards.filter(c => own[c.i]) : albumFilter === 'miss' ? miss : cards;
+  const miss = cards.filter(c => !own[ownKey(c)]), have = cards.length - miss.length;
+  const list = albumFilter === 'have' ? cards.filter(c => own[ownKey(c)]) : albumFilter === 'miss' ? miss : cards;
   $('sheetIn').innerHTML = `<div class="hd"><h2>${esc(A.name)}</h2><button class="x" data-close aria-label="Sluiten">✕</button></div>
     <div class="soft small">${have} van ${cards.length} kaarten · nog ${miss.length} nodig (samen ${eur0(miss.reduce((s,c)=>s+c.p,0))})</div>
     <div class="pbar"><i style="width:${have / cards.length * 100}%"></i></div>
     <div class="seg" style="--n:3">${[['all','Alles'],['have','Heb ik'],['miss','Mis ik']].map(([k, t]) => `<button data-af="${k}" data-as="${id}" aria-pressed="${k === albumFilter}">${t}</button>`).join('')}</div>
-    <div class="ag">${list.map(c => `<div class="${own[c.i] ? '' : 'miss'}">${imgEl(c)}<span class="no">${esc(c.i.slice(c.i.lastIndexOf('-') + 1))}</span>${own[c.i] > 1 ? `<span class="cnt">×${own[c.i]}</span>` : ''}<span class="tagv">${eur(c.p)}</span></div>`).join('')}</div>`;
+    <div class="ag">${list.map(c => `<div class="${own[ownKey(c)] ? '' : 'miss'}">${imgEl(c)}<span class="no">${esc(c.cn || c.i.slice(c.i.lastIndexOf('-') + 1))}</span>${own[ownKey(c)] > 1 ? `<span class="cnt">×${own[ownKey(c)]}</span>` : ''}<span class="tagv">${eur(c.p)}</span></div>`).join('')}</div>`;
   $('sheet').classList.add('on');
 }
 
 // ---------- battle ----------
 function renderBattle(){
-  if (lvlOf(S.xp) < PACKS.find(p=>p.id===S.bpack).lvl) S.bpack = 'brons';
-  $('bpacks').innerHTML = PACKS.filter(p => !p.f || p.id === 'slab').map(P => packTile(P, P.id === S.bpack)).join('');
+  const bp = PACKS.find(p => p.id === S.bpack);
+  if (!bp || !inGame(bp) || lvlOf(S.xp) < bp.lvl) S.bpack = GAMES[S.game].def;
+  $('bpacks').innerHTML = PACKS.filter(p => inGame(p) && (!p.f || p.slab)).map(P => packTile(P, P.id === S.bpack)).join('');
   $('brounds').innerHTML = [1,3,5].map(n => `<button data-r="${n}" aria-pressed="${n===S.rounds}">${n} ronde${n>1?'s':''}</button>`).join('');
   const cost = r2(pack(S.bpack).price * S.rounds);
   $('bGo').textContent = `Start battle · ${eur(cost)}`; $('bGo').disabled = S.bal < cost;
@@ -1380,7 +1653,7 @@ $('brounds').addEventListener('click', e => { const b = e.target.closest('[data-
 async function battle(){
   const B = pack(S.bpack), n = S.rounds, cost = r2(B.price * n);
   if (S.bal < cost) return toast('Niet genoeg krediet');
-  const rival = pick(RIVALS);
+  const rival = pick(GAMES[S.game].rivals);
   S.bal = r2(S.bal - cost); S.opened += n; addSpend(cost); prog('open5', n); prog('open20', n); prog('battle'); S.bats++;
   save(); renderTop();
   const me = [], op = [];
@@ -1418,12 +1691,12 @@ function renderVault(){
   const al = S.vtab === 'album';
   $('vAlbum').hidden = !al; $('vCards').hidden = al;
   document.querySelectorAll('[data-vs]').forEach(b => b.setAttribute('aria-pressed', (b.dataset.vs === 'album') === al));
-  if (al){ $('dexTxt').textContent = `${S.dex.length} unieke kaarten ooit`; return renderAlbum(); }
+  if (al){ $('dexTxt').textContent = `${GAMES[S.game].name}-albums`; return renderAlbum(); }
   const so = $('vsort').value;
-  const a = [...S.vault].sort(so === 'v' ? (x,y)=>y.v-x.v : so === 'a' ? (x,y)=>x.n.localeCompare(y.n) : so === 's' ? (x,y)=>(!!y.g - !!x.g) || y.v-x.v : (x,y)=>y.at-x.at);
-  const tot = S.vault.reduce((s,c)=>s+c.v,0);
-  $('dexTxt').textContent = `${S.dex.length} unieke kaarten verzameld`;
-  $('vk').innerHTML = `<div class="kpi"><b>${S.vault.length}</b><span>kaarten · ${S.vault.filter(c=>c.g).length} slabs</span></div><div class="kpi"><b>${eur0(tot)}</b><span>waarde kluis</span></div><div class="kpi hl"><b>${eur0(tot + S.bal)}</b><span>totaal vermogen</span></div>`;
+  const a = S.vault.filter(inGame).sort(so === 'v' ? (x,y)=>y.v-x.v : so === 'a' ? (x,y)=>x.n.localeCompare(y.n) : so === 's' ? (x,y)=>(!!y.g - !!x.g) || y.v-x.v : (x,y)=>y.at-x.at);
+  const tot = a.reduce((s,c)=>s+c.v,0), all = S.vault.reduce((s,c)=>s+c.v,0);
+  $('dexTxt').textContent = `${GAMES[S.game].name}-kaarten`;
+  $('vk').innerHTML = `<div class="kpi"><b>${a.length}</b><span>kaarten · ${a.filter(c=>c.g).length} slabs</span></div><div class="kpi"><b>${eur0(tot)}</b><span>waarde ${esc(GAMES[S.game].name)}</span></div><div class="kpi hl"><b>${eur0(all + S.bal)}</b><span>totaal vermogen (alle spellen)</span></div>`;
   $('vg').innerHTML = a.length ? a.map(c => `<button class="vc ${sel.has(c.u)?'sel':''}" data-u="${c.u}" style="--tc:${tc(c.t)}" aria-label="${esc(c.n)} ${eur(c.v)}">${cardEl(c)}<span class="tagv">${eur0(c.v)}</span></button>`).join('')
     : `<div class="empty" style="grid-column:1/-1">Je kluis is leeg. Rip een pack!</div>`;
   $('vmode').textContent = selMode ? 'Klaar' : 'Selecteren';
@@ -1436,8 +1709,8 @@ $('vg').addEventListener('click', e => { const b = e.target.closest('[data-u]');
   if (selMode){ sel.has(u) ? sel.delete(u) : sel.add(u); tick(); renderVault(); } else cardSheet(u); });
 $('vsort').onchange = renderVault;
 $('vmode').onclick = () => { selMode = !selMode; if (!selMode) sel.clear(); renderVault(); };
-$('vselLow').onclick = () => { albumSafe(S.vault.filter(c => c.v < 1 && !c.g)).forEach(c => sel.add(c.u)); renderVault(); };
-$('vselDup').onclick = () => { const seen = new Set(); [...S.vault].filter(c => !c.g).sort((a,b) => b.v - a.v).forEach(c => { if (seen.has(c.i)) sel.add(c.u); else seen.add(c.i); }); renderVault(); };
+$('vselLow').onclick = () => { albumSafe(S.vault.filter(c => inGame(c) && c.v < 1 && !c.g)).forEach(c => sel.add(c.u)); renderVault(); };
+$('vselDup').onclick = () => { const seen = new Set(); S.vault.filter(c => inGame(c) && !c.g).sort((a,b) => b.v - a.v).forEach(c => { if (seen.has(c.i)) sel.add(c.u); else seen.add(c.i); }); renderVault(); };
 $('vSeg').addEventListener('click', e => { const b = e.target.closest('[data-vs]'); if (!b) return; S.vtab = b.dataset.vs; save(); tick(); renderVault(); });
 $('vclear').onclick = () => { sel.clear(); renderVault(); };
 $('vdust').onclick = () => { dustIds([...sel]); sel.clear(); selMode = false; renderVault(); };
@@ -1449,7 +1722,7 @@ function cardSheet(u){
     <div style="display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap">
       <div class="wc" style="--tc:${tc(c.t)};width:min(200px,50vw);animation:none">${cardEl(c)}</div>
       <div style="flex:1 1 160px"><div class="wv" style="font-size:36px">${eur(c.v)}</div>
-        <div class="soft small">${esc(SETS[c.set] || '')} · uit ${esc(c.pack || '')}${c.g ? ` · slab ${c.g} (losse kaart ${eur(c.raw)})` : ''}</div>
+        <div class="soft small">${esc(setName(c.set))} · uit ${esc(c.pack || '')}${c.g ? ` · slab ${c.g} (losse kaart ${eur(c.raw)})` : ''}</div>
         <div style="display:flex;flex-direction:column;gap:8px;margin-top:14px">
           <button class="b-gold" data-vact="sell" data-u="${u}">Verkoop · ${eur(c.v * SELL)}</button>
           <button class="b-cyan" data-vact="dust" data-u="${u}">Omzetten · ${GEM} ${dustOf([c])}</button>
@@ -1467,7 +1740,7 @@ function vaultAction(act, u){
   if (act === 'grade'){
     if (S.dia < GRADE_COST || c.g) return;
     S.dia -= GRADE_COST; prog('grade'); save(); renderTop();
-    $('sheetIn').innerHTML = `<div style="text-align:center;padding:30px 0"><svg style="width:70px;height:70px;animation:spin 1s linear infinite"><use href="#ball"/></svg><h2 style="margin-top:12px">Kaart wordt beoordeeld…</h2></div>`;
+    $('sheetIn').innerHTML = `<div style="text-align:center;padding:30px 0"><svg style="width:70px;height:70px;animation:spin 1s linear infinite"><use href="#${GAMES[S.game].icon}"/></svg><h2 style="margin-top:12px">Kaart wordt beoordeeld…</h2></div>`;
     const tk = setInterval(tick, 140);
     setTimeout(() => {
       clearInterval(tk);
@@ -1485,7 +1758,7 @@ function vaultAction(act, u){
 let ugCard = null, ugMult = 2, ugBusy = false, needleDeg = 0;
 const ugChance = () => Math.min(.95, RTP / ugMult);
 function renderUp(){
-  if (ugCard && !S.vault.some(c => c.u === ugCard)) ugCard = null;
+  if (ugCard && !S.vault.some(c => c.u === ugCard && inGame(c))) ugCard = null;
   const c = S.vault.find(x => x.u === ugCard);
   $('ugIn').innerHTML = c ? `${cardEl(c)}<span class="tagv">${eur(c.v)}</span>` : 'Tik om een kaart te kiezen';
   $('ugOut').innerHTML = c ? `<div><b style="font-size:26px;color:#fff">${eur(c.v * ugMult)}</b><br>doelwaarde</div>` : 'Doel';
@@ -1498,7 +1771,7 @@ function renderUp(){
 $('mults').addEventListener('click', e => { const b = e.target.closest('[data-m]'); if (b && !ugBusy){ ugMult = +b.dataset.m; tick(); renderUp(); } });
 $('ugIn').onclick = () => {
   if (ugBusy) return;
-  const a = [...S.vault].sort((x,y)=>y.v-x.v);
+  const a = S.vault.filter(inGame).sort((x,y)=>y.v-x.v);
   $('sheetIn').innerHTML = `<div class="hd"><h2>Kies een kaart</h2><button class="x" data-close aria-label="Sluiten">✕</button></div>
     <div class="vg">${a.length ? a.map(c => `<button class="vc" data-pick="${c.u}" style="--tc:${tc(c.t)}">${cardEl(c)}<span class="tagv">${eur0(c.v)}</span></button>`).join('') : '<div class="empty" style="grid-column:1/-1">Je kluis is leeg.</div>'}</div>`;
   $('sheet').classList.add('on');
@@ -1516,8 +1789,8 @@ $('ugGo').onclick = () => {
   setTimeout(() => {
     S.vault = S.vault.filter(x => x.u !== c.u);
     if (won){
-      const nc = pick([...MP].sort((a,b) => Math.abs(a.p - target) - Math.abs(b.p - target)).slice(0, 6));
-      const card = {u:S.uid++, i:nc.i, n:nc.n, s:nc.s, raw:nc.p, v:nc.p, g:null, set:nc.set, at:Date.now(), pack:'Upgrade', t:Math.min(5, Math.max(2, c.t + 1))};
+      const nc = pick([...MPG[gmOf(c)]].sort((a,b) => Math.abs(a.p - target) - Math.abs(b.p - target)).slice(0, 6));
+      const card = {u:S.uid++, i:nc.i, n:nc.n, s:nc.s, raw:nc.p, v:nc.p, g:null, set:nc.set, at:Date.now(), pack:'Upgrade', t:Math.min(5, Math.max(2, c.t + 1)), ...(nc.gm ? {gm:nc.gm, r:nc.r} : {})};
       S.vault.unshift(card); S.upWins++; addDex(nc.i); recordBest(card, 'Upgrade');
       fanfare(4); confetti(180); buzz([60,40,140]); ugCard = card.u;
       toast(`GEWONNEN! ${esc(card.n)} · ${eur(card.v)}`);
@@ -1646,6 +1919,42 @@ $('reset').onclick = () => { const b = $('reset');
   if (b.dataset.s){ S = fresh(); save(); renderAll(); toast('Opnieuw begonnen met €100'); delete b.dataset.s; b.textContent = 'Opnieuw beginnen'; }
   else { b.dataset.s = 1; b.textContent = 'Zeker weten? Tik nogmaals'; setTimeout(() => { delete b.dataset.s; b.textContent = 'Opnieuw beginnen'; }, 4000); } };
 
+// ---------- spel wisselen ----------
+function applyTheme(){
+  const G = GAMES[S.game];
+  document.body.classList.toggle('g-mtg', S.game === 'mtg');
+  $('gameName').textContent = G.name;
+  document.querySelectorAll('use[data-gi]').forEach(u => u.setAttribute('href', '#' + G.icon));
+  document.querySelector('meta[name=theme-color]').content = G.theme;
+  $('discSrc').textContent = G.src;
+  $('boostSub').textContent = S.game === 'mtg' ? '14–15 kaarten per pack · scheur zelf open' : '10 kaarten per pack · scheur zelf open';
+  document.title = 'Packkist · ' + G.name;
+}
+const gameBtn = (k, pressed, soon) => `<button class="gbtn" ${soon ? 'disabled' : `data-game="${k}"`} aria-pressed="${pressed}"><svg><use href="#${soon ? 'gem' : GAMES[k].icon}"/></svg><div><b>${soon || GAMES[k].name}</b><span>${soon ? 'binnenkort' : GAMES[k].sub}</span></div></button>`;
+function renderGames(){ $('games').innerHTML = Object.keys(GAMES).map(k => gameBtn(k, k === S.game)).join(''); }
+async function setGame(gm){
+  $('sheet').classList.remove('on');
+  if (gm === S.game || !GAMES[gm]) return;
+  if (!LOADED[gm]){
+    const ov = $('ov'); ov.classList.add('on'); document.body.style.overflow = 'hidden';
+    ov.innerHTML = `<div class="qo"><svg style="width:80px;height:80px;animation:spin 2s linear infinite"><use href="#${GAMES[gm].icon}"/></svg><b style="font-size:22px">${esc(GAMES[gm].name)}-kaarten ophalen…</b><div class="soft">Echte prijzen van Cardmarket. Eerste keer duurt dit even.</div><div class="pbar" style="width:80%"><i id="glb" style="width:0"></i></div></div>`;
+    const ok = await loadMtg(f => { const b = $('glb'); if (b) b.style.width = f * 100 + '%'; });
+    closeOv();
+    if (!ok) return toast('Kon de kaarten niet ophalen. Probeer het later opnieuw.');
+    setupGame(gm);
+  }
+  S.game = gm; save(); applyTheme(); tick(); fanfare(2);
+  renderAll(); scrollTo(0, 0);
+}
+$('games').addEventListener('click', e => { const b = e.target.closest('[data-game]'); if (b) setGame(b.dataset.game); });
+$('gameBtn').onclick = () => {
+  $('sheetIn').innerHTML = `<div class="hd"><h2>Kies je spel</h2><button class="x" data-close aria-label="Sluiten">✕</button></div>
+    <div class="glist">${Object.keys(GAMES).map(k => gameBtn(k, k === S.game)).join('')}${gameBtn('', false, 'Yu-Gi-Oh!')}${gameBtn('', false, 'Disney Lorcana')}</div>
+    <p class="soft small">Je krediet, diamanten, level en missies gelden voor alle spellen. Kluis en album zijn per spel.</p>`;
+  $('sheet').classList.add('on');
+};
+$('sheetIn').addEventListener('click', e => { const b = e.target.closest('[data-game]'); if (b) setGame(b.dataset.game); });
+
 // ---------- navigatie ----------
 let view = 'packs';
 function go(v){
@@ -1669,10 +1978,12 @@ setInterval(() => { renderTop(); if (view === 'rew' && !wheelBusy) renderRew(); 
     const b = document.createElement('button'); b.className = 'b-pink'; b.textContent = 'Opnieuw proberen'; b.onclick = () => location.reload();
     $('load').append(b); return;
   }
-  MP = POOL.filter(c => c.p >= .1);
-  for (const c of POOL) (SETCARDS[c.set] ||= []).push(c);
-  for (const c of POOL) BYID.set(c.i, c);
-  for (const c of S.vault){ const p = BYID.get(c.i); if (p){ c.raw = c.rev ? p.rp : p.p; c.v = r2(c.raw * (c.g ? gradeOf(c.g).m : 1)); } }   // kluis volgt de markt
+  setupGame('pkm');   // kluis volgt de markt
+  if (S.game === 'mtg'){
+    $('loadtxt').textContent = 'Magic-kaarten ophalen…'; $('loadbar').style.width = '0';
+    if (await loadMtg(f => $('loadbar').style.width = f * 100 + '%')) setupGame('mtg'); else S.game = 'pkm';
+  }
+  applyTheme();
   try { Object.keys(localStorage).filter(k => k.startsWith('pk-s-')).forEach(k => localStorage.removeItem(k)); } catch {}   // kluis volgt de markt
   ensureMissions(); save();
   drawWheel();
