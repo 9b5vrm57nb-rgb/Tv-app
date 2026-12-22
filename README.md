@@ -25,4 +25,5 @@ Zet hier alleen streams in die je legaal mag kijken.
 ## Pokémon packs openen
 
 In de map `pokepacks/` staat **Packkist**, een web-app: open `pokepacks/index.html` in je browser.
-Mystery packs met een draaiende rol, echte Cardmarket-waarden, verkopen of bewaren in je kluis, upgrades, levels, dagelijkse beloningen en missies.
+Je begint met €100 en 50 diamanten. Mystery packs met een draaiende rol, echte Cardmarket-waarden, slabs, pack battles,
+upgrades, fortuinrad, dagelijkse streak, missies, prestaties en een diamantwinkel om extra krediet op te halen.
