@@ -51,3 +51,7 @@ Furie & Chaos, Showcase en Nexus), displays en een album per set. Prijzen komen 
 
 Verder: je kiest het spel nu via het menu linksboven, elk spel heeft 11 eigen prestaties naast de algemene, en een
 geclaimde missie wordt meteen vervangen door een nieuwe.
+
+**Levels en gratis packs.** Je verdient XP half zo snel als eerst. Elk nieuw level geeft een gratis verzamelpack (een
+willekeurig mystery pack dat je op dat level kunt openen); de kaarten daaruit zijn alleen om te verzamelen en kun je niet
+verkopen, omzetten of upgraden. Op het fortuinrad zit een zwart PACK-vak (1 op 500) met een gratis mystery pack.

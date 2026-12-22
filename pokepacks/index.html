@@ -239,6 +239,13 @@ h1,h2,h3{margin:0;line-height:1.1}
 .sw{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--panel);border-radius:14px;padding:6px 6px 6px 14px;margin-bottom:8px}
 .m.new{animation:mnew .7s ease-out}
 @keyframes mnew{0%{transform:scale(.9);opacity:0;box-shadow:0 0 0 3px var(--yellow)}60%{transform:scale(1.02);opacity:1}100%{transform:none}}
+.freeb{width:100%;display:flex;align-items:center;gap:12px;margin:0 0 14px;padding:12px 14px;border-radius:18px;text-align:left;color:#2a1a00;
+  background:linear-gradient(135deg,#ffe58a,#ffb800 55%,#ff7a1a);box-shadow:0 6px 0 #8a5a00,0 10px 26px rgba(255,184,0,.4);animation:fbp 1.6s ease-in-out infinite}
+.freeb svg{width:34px;height:34px;flex:none;color:#7a2cff}
+.freeb span{flex:1;display:flex;flex-direction:column}.freeb b{font-size:17px}.freeb small{font-size:12px;font-weight:600;opacity:.8}
+.freeb i{font-style:normal;font-weight:900;background:#2a1a00;color:#ffe58a;padding:8px 14px;border-radius:12px}
+@keyframes fbp{50%{transform:scale(1.02)}}
+.lkb{position:absolute;left:4px;top:4px;z-index:2;font-size:10px;font-weight:900;padding:2px 6px;border-radius:8px;background:#7a2cff;color:#fff;box-shadow:0 2px 6px rgba(0,0,0,.4)}
 .fpk{display:grid;grid-template-columns:min(60%,220px);justify-content:center;margin:12px 0}
 .ach{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(46%,200px),1fr));gap:8px}
 .ach div{background:var(--panel);border-radius:14px;padding:10px 12px;font-size:14px;opacity:.55}
@@ -606,6 +613,7 @@ body.g-rb{--bg:#090a14;--bg2:#10142a;--panel:#161c33;--panel2:#1e2747;--line:#2c
 <div class="gshade" id="gshade"></div><div class="gdrop" id="gdrop" role="menu"></div>
 <main class="wrap">
   <section id="v-packs">
+    <button class="freeb" id="freeB" hidden></button>
     <div class="hero">
       <svg class="ball"><use data-gi href="#ball"/></svg>
       <h1 id="herot">Rip je eerste pack!</h1>
@@ -953,7 +961,7 @@ function hitDia(cards){
 const DUST = 8;
 const dustOf = cs => cs.reduce((t, c) => t + Math.max(1, Math.floor(c.v * DUST)), 0);
 function dustIds(ids){
-  const set = new Set(ids), cs = S.vault.filter(c => set.has(c.u)); if (!cs.length) return;
+  const set = new Set(ids.filter(u => !S.vault.find(c => c.u === u)?.lk)), cs = S.vault.filter(c => set.has(c.u)); if (!cs.length) return toast('Verzamelkaarten kun je niet omzetten');
   const d = dustOf(cs); S.vault = S.vault.filter(c => !set.has(c.u)); addDia(d);
   save(); renderAll(); coin(); toast(`${cs.length} kaart${cs.length > 1 ? 'en' : ''} omgezet · +${d} ${GEM}`);
 }
@@ -1208,13 +1216,18 @@ function cardEl(c){
 // ---------- level ----------
 const xpFor = l => Math.round(40 * (l-1) ** 1.6);
 const lvlOf = xp => { let l = 1; while (xp >= xpFor(l+1)) l++; return l; };
+const XPR = .5;   // XP per euro: levels gaan half zo snel als vroeger
+// gratis packs: van het rad (verkoopbaar) of per level (lk: alleen om te verzamelen)
+const freeList = () => (S.free = (S.free || []).map(x => typeof x === 'string' ? {id:x} : x));
+function levelPack(l){ const all = PACKS.filter(p => inGame(p) && p.lvl <= l), P = all[Math.floor(Math.random() * all.length)]; if (P) freeList().push({id:P.id, lk:1, lv:l}); return P; }
 function addXP(x){
-  const before = lvlOf(S.xp); S.xp += x; const after = lvlOf(S.xp);
+  const before = lvlOf(S.xp); S.xp += x * XPR; const after = lvlOf(S.xp);
   if (after > before){
     const be = after * 2, bd = 10 + after * 2;
     addEur(be); addDia(bd);
-    const nw = PACKS.filter(p => p.lvl > before && p.lvl <= after).map(p => p.name);
-    setTimeout(() => { fanfare(4); confetti(160); toast(`LEVEL ${after}! +${eur(be)} en +${bd} ${GEM}` + (nw.length ? `<br>Nieuw: ${esc(nw.join(', '))} pack` : '')); }, 400);
+    const nw = PACKS.filter(p => inGame(p) && p.lvl > before && p.lvl <= after).map(p => p.name);
+    const lp = []; for (let l = before + 1; l <= after; l++){ const P = levelPack(l); if (P) lp.push(P.name); }
+    setTimeout(() => { fanfare(4); confetti(160); toast(`LEVEL ${after}! +${eur(be)} en +${bd} ${GEM}` + (lp.length ? `<br>Gratis verzamelpack: ${esc(lp.join(', '))}` : '') + (nw.length ? `<br>Nieuw: ${esc(nw.join(', '))} pack` : '')); }, 400);
   }
 }
 function addSpend(v){
@@ -1273,6 +1286,7 @@ function gameAch(gm){
 const allAch = () => [...ACH.map(a => [a[0], a[1], a[2], a[3], () => a[4](S), a[5]]), ...Object.keys(GAMES).flatMap(gameAch)];
 // album: verkoop nooit het laatste exemplaar van een kaart als albumbescherming aan staat
 function albumSafe(list){
+  list = list.filter(c => !c.lk);
   if (!S.keepAlbum) return list;
   const cnt = ownMap();
   return [...list].sort((a,b) => a.v - b.v).filter(c => { const k = ownKey(c); if (cnt[k] > 1){ cnt[k]--; return true; } return false; });
@@ -1327,7 +1341,10 @@ function renderTop(){
   $('rewDot').hidden = !n; $('rewDot').textContent = n;
   $('qDaily').textContent = dailyReady ? 'klaar om te claimen' : `${S.daily.streak} dagen streak`; $('qDailyDot').hidden = !dailyReady;
   $('qWheel').textContent = wheelReady ? 'gratis draai klaar' : 'over ' + fmtWait(S.wheelAt + WHEEL_WAIT - Date.now()); $('qWheelDot').hidden = !wheelReady;
-  $('qMis').textContent = `${S.mis.list.filter(m=>m.c).length}/4 geclaimd`; $('qMisDot').hidden = !misReady;
+  $('qMis').textContent = `${Math.min(4, S.mis.n ?? S.mis.list.filter(m=>m.c).length)}/4 geclaimd`;
+  const fl = freeList(), nl = fl.filter(f => f.lk).length;
+  $('freeB').hidden = !fl.length;
+  $('freeB').innerHTML = `<svg><use href="#gem"/></svg><span><b>${fl.length} gratis pack${fl.length > 1 ? 's' : ''} klaar</b><small>${nl ? (nl === fl.length ? 'Verzamelpack van je level · alleen om te verzamelen' : nl + ' verzamelpack van je level, ' + (fl.length - nl) + ' van het rad') : 'Gewonnen op het fortuinrad'}</small></span><i>Open</i>`; $('qMisDot').hidden = !misReady;
 }
 
 // ---------- packs ----------
@@ -1466,8 +1483,9 @@ async function rip(id, n, deal, byDia, free){
   addOpen(n); if (boost) S.boost = Math.max(0, S.boost - n);
   prog('open5', n); prog('open20', n);
   const cards = Array.from({length:n}, () => mkCard(drawRaw(B, boost), B));
+  if (free?.lk) cards.forEach(c => c.lk = 1);
   save(); renderTop();
-  await runReels(B, cards, `${esc(B.P.name)} pack${boost ? ' · BOOST' : ''}`);
+  await runReels(B, cards, `${esc(B.P.name)} ${free?.lk ? 'verzamelpack' : 'pack'}${boost ? ' · BOOST' : ''}`);
   result(B, cards, price, deal);
 }
 function result(B, cards, price, deal){
@@ -1482,7 +1500,7 @@ function result(B, cards, price, deal){
   S.feed = S.feed.slice(0, 20); hitDia(cards);
   const tot = r2(cards.reduce((s,c)=>s+c.v,0)), topT = Math.max(...cards.map(c=>c.t));
   S.hist.unshift({p:B.P.name, n:cards.length, cost, val:tot, top:cards.reduce((a,b)=>b.v>a.v?b:a).n}); S.hist = S.hist.slice(0, 30);
-  const auto = cards.filter(c => S.auto && !c.g && c.v < S.auto), keep = cards.filter(c => !auto.includes(c));
+  const auto = cards.filter(c => S.auto && !c.g && !c.lk && c.v < S.auto), keep = cards.filter(c => !auto.includes(c));
   const autoV = r2(auto.reduce((s,c)=>s+c.v,0) * SELL);
   if (auto.length){ addEur(autoV); S.sold = r2(S.sold + autoV); prog('sell10', auto.length); }
   S.vault.unshift(...keep);
@@ -1496,19 +1514,21 @@ function result(B, cards, price, deal){
     <div class="cards">${[...cards].sort((a,b) => cards.length > 3 ? b.v - a.v : 0).map(c => `<div class="wc ${cards.length>3?'xs':cards.length>1?'sm':''}" style="--tc:${tc(c.t)}">${cardEl(c)}${cards.length > 3 ? `<span class="tagv">${eur0(c.v)}</span>` : ''}</div>`).join('')}</div>
     <div><b style="font-size:18px">${cards.length > 3 ? (() => { const b = cards.reduce((a,x) => x.v > a.v ? x : a); return 'Beste: ' + esc(b.n) + (b.g ? ' · slab ' + b.g : '') + ' · ' + cards.length + ' kaarten'; })() : cards.map(c=>esc(c.n) + (c.g ? ' · slab ' + c.g : '')).join(' · ')}</b><div class="soft small">${esc(setName(cards[0].set))}${cards.length>1?' e.a.':''}</div></div>
     <div class="wv" style="color:${diff>=0?'var(--green)':'#fff'}">${eur(tot)}</div>
-    <div class="soft">${diff >= 0 ? `+${eur(diff)} winst!` : `Betaald ${eur(cost)}`}${auto.length ? ` · ${auto.length} auto-verkocht (+${eur(autoV)})` : ''}</div>
+    <div class="soft">${!cost ? (keep.some(c => c.lk) ? 'Verzamelwaarde · gratis levelpack' : 'Gratis pack van het rad!') : diff >= 0 ? `+${eur(diff)} winst!` : `Betaald ${eur(cost)}`}${auto.length ? ` · ${auto.length} auto-verkocht (+${eur(autoV)})` : ''}</div>
     <div class="acts">
-      ${keep.length ? `<button class="b-gold" id="rSell">Verkoop · ${eur(keep.reduce((s,c)=>s+c.v,0) * SELL)}</button><button class="b-ghost" id="rKeep">Houden</button>` : `<button class="b-ghost full" id="rKeep">Sluiten</button>`}
-      <button class="b-pink full" id="rAgain" ${S.bal < cost ? 'disabled' : ''}>Nog een keer · ${eur(cost)}</button>
+      ${keep.some(c => c.lk) ? `<div class="soft small" style="grid-column:1/-1;text-align:center">Verzamelpack van je level: deze kaarten blijven in je kluis en album en zijn niet te verkopen.</div><button class="b-ghost full" id="rKeep">In mijn verzameling</button>`
+        : keep.length ? `<button class="b-gold" id="rSell">Verkoop · ${eur(keep.reduce((s,c)=>s+c.v,0) * SELL)}</button><button class="b-ghost" id="rKeep">Houden</button>` : `<button class="b-ghost full" id="rKeep">Sluiten</button>`}
+      ${cost ? `<button class="b-pink full" id="rAgain" ${S.bal < cost ? 'disabled' : ''}>Nog een keer · ${eur(cost)}</button>` : ''}
     </div></div>`;
   const ids = keep.map(c => c.u);
   if ($('rSell')) $('rSell').onclick = () => { sellIds(ids); closeOv(); };
   $('rKeep').onclick = () => { closeOv(); if (keep.length) toast('In je kluis'); };
-  $('rAgain').onclick = () => rip(B.P.id, cards.length, deal && dealLeft() >= cards.length);
+  if ($('rAgain')) $('rAgain').onclick = () => rip(B.P.id, cards.length, deal && dealLeft() >= cards.length);
 }
 function closeOv(){ $('ov').classList.remove('on','gold'); $('ov').innerHTML = ''; document.body.style.overflow = ''; renderAll(); }
 function sellIds(ids){
-  const set = new Set(ids); let got = 0, n = 0;
+  const set = new Set(ids.filter(u => !S.vault.find(c => c.u === u)?.lk)); let got = 0, n = 0;
+  if (!set.size) return toast('Verzamelkaarten kun je niet verkopen');
   S.vault = S.vault.filter(c => { if (set.has(c.u)){ got += c.v * SELL; n++; return false; } return true; });
   got = r2(got); addEur(got); S.sold = r2(S.sold + got); prog('sell10', n);
   save(); renderAll(); coin();
@@ -2220,7 +2240,7 @@ function renderVault(){
   const tot = a.reduce((s,c)=>s+c.v,0), all = S.vault.reduce((s,c)=>s+c.v,0);
   $('dexTxt').textContent = `${GAMES[S.game].name}-kaarten`;
   $('vk').innerHTML = `<div class="kpi"><b>${a.length}</b><span>kaarten · ${a.filter(c=>c.g).length} slabs</span></div><div class="kpi"><b>${eur0(tot)}</b><span>waarde ${esc(GAMES[S.game].name)}</span></div><div class="kpi hl"><b>${eur0(all + S.bal)}</b><span>totaal vermogen (alle spellen)</span></div>`;
-  $('vg').innerHTML = a.length ? a.map(c => `<button class="vc ${sel.has(c.u)?'sel':''}" data-u="${c.u}" style="--tc:${tc(c.t)}" aria-label="${esc(c.n)} ${eur(c.v)}">${cardEl(c)}<span class="tagv">${eur0(c.v)}</span></button>`).join('')
+  $('vg').innerHTML = a.length ? a.map(c => `<button class="vc ${sel.has(c.u)?'sel':''}" data-u="${c.u}" style="--tc:${tc(c.t)}" aria-label="${esc(c.n)} ${eur(c.v)}">${cardEl(c)}${c.lk ? '<span class="lkb">Verzamel</span>' : ''}<span class="tagv">${eur0(c.v)}</span></button>`).join('')
     : `<div class="empty" style="grid-column:1/-1">Je kluis is leeg. Rip een pack!</div>`;
   $('vmode').textContent = selMode ? 'Klaar' : 'Selecteren';
   $('vselLow').hidden = !selMode; $('vselDup').hidden = !selMode;
@@ -2229,11 +2249,11 @@ function renderVault(){
   $('vdust').innerHTML = `Naar ${GEM} ${dustOf(a.filter(c => sel.has(c.u)))}`;
 }
 $('vg').addEventListener('click', e => { const b = e.target.closest('[data-u]'); if (!b) return; const u = +b.dataset.u;
-  if (selMode){ sel.has(u) ? sel.delete(u) : sel.add(u); tick(); renderVault(); } else cardSheet(u); });
+  if (selMode){ if (S.vault.find(c => c.u === u)?.lk) return toast('Verzamelkaarten kun je niet verkopen'); sel.has(u) ? sel.delete(u) : sel.add(u); tick(); renderVault(); } else cardSheet(u); });
 $('vsort').onchange = renderVault;
 $('vmode').onclick = () => { selMode = !selMode; if (!selMode) sel.clear(); renderVault(); };
 $('vselLow').onclick = () => { albumSafe(S.vault.filter(c => inGame(c) && c.v < 1 && !c.g)).forEach(c => sel.add(c.u)); renderVault(); };
-$('vselDup').onclick = () => { const seen = new Set(); S.vault.filter(c => inGame(c) && !c.g).sort((a,b) => b.v - a.v).forEach(c => { if (seen.has(c.i)) sel.add(c.u); else seen.add(c.i); }); renderVault(); };
+$('vselDup').onclick = () => { const seen = new Set(); S.vault.filter(c => inGame(c) && !c.g && !c.lk).sort((a,b) => b.v - a.v).forEach(c => { if (seen.has(c.i)) sel.add(c.u); else seen.add(c.i); }); renderVault(); };
 $('vSeg').addEventListener('click', e => { const b = e.target.closest('[data-vs]'); if (!b) return; S.vtab = b.dataset.vs; save(); tick(); renderVault(); });
 $('vclear').onclick = () => { sel.clear(); renderVault(); };
 $('vdust').onclick = () => { dustIds([...sel]); sel.clear(); selMode = false; renderVault(); };
@@ -2247,16 +2267,16 @@ function cardSheet(u){
       <div style="flex:1 1 160px"><div class="wv" style="font-size:36px">${eur(c.v)}</div>
         <div class="soft small">${esc(setName(c.set))} · uit ${esc(c.pack || '')}${c.g ? ` · slab ${c.g} (losse kaart ${eur(c.raw)})` : ''}</div>
         <div style="display:flex;flex-direction:column;gap:8px;margin-top:14px">
-          <button class="b-gold" data-vact="sell" data-u="${u}">Verkoop · ${eur(c.v * SELL)}</button>
-          <button class="b-cyan" data-vact="dust" data-u="${u}">Omzetten · ${GEM} ${dustOf([c])}</button>
+          ${c.lk ? `<div class="kpi" style="padding:10px 12px"><b style="font-size:15px">Verzamelkaart</b><span>Uit je level-pack. Niet te verkopen, om te zetten of te upgraden; alleen om te verzamelen.</span></div>` : `<button class="b-gold" data-vact="sell" data-u="${u}">Verkoop · ${eur(c.v * SELL)}</button>
+          <button class="b-cyan" data-vact="dust" data-u="${u}">Omzetten · ${GEM} ${dustOf([c])}</button>`}
           ${c.g ? '' : `<button class="b-cyan" data-vact="grade" data-u="${u}" ${S.dia < GRADE_COST ? 'disabled' : ''}>Laat beoordelen · ${GEM} ${GRADE_COST}</button>`}
-          <button class="b-pink" data-vact="up" data-u="${u}">Upgraden</button>
+          ${c.lk ? '' : `<button class="b-pink" data-vact="up" data-u="${u}">Upgraden</button>`}
         </div></div></div>
     ${c.g ? '' : `<p class="soft small">Beoordelen maakt er een slab van: cijfer 6 (×0,8), 7 (×0,95), 8 (×1,2), 9 (×1,7) of 10 (×3,5).</p>`}`;
   $('sheet').classList.add('on');
 }
 function vaultAction(act, u){
-  const c = S.vault.find(x => x.u === u); if (!c) return;
+  const c = S.vault.find(x => x.u === u); if (!c || (c.lk && act !== 'grade')) return;
   if (act === 'sell'){ $('sheet').classList.remove('on'); sellIds([u]); }
   if (act === 'dust'){ $('sheet').classList.remove('on'); dustIds([u]); }
   if (act === 'up'){ $('sheet').classList.remove('on'); ugCard = u; go('up'); }
@@ -2294,7 +2314,7 @@ function renderUp(){
 $('mults').addEventListener('click', e => { const b = e.target.closest('[data-m]'); if (b && !ugBusy){ ugMult = +b.dataset.m; tick(); renderUp(); } });
 $('ugIn').onclick = () => {
   if (ugBusy) return;
-  const a = S.vault.filter(inGame).sort((x,y)=>y.v-x.v);
+  const a = S.vault.filter(c => inGame(c) && !c.lk).sort((x,y)=>y.v-x.v);
   $('sheetIn').innerHTML = `<div class="hd"><h2>Kies een kaart</h2><button class="x" data-close aria-label="Sluiten">✕</button></div>
     <div class="vg">${a.length ? a.map(c => `<button class="vc" data-pick="${c.u}" style="--tc:${tc(c.t)}">${cardEl(c)}<span class="tagv">${eur0(c.v)}</span></button>`).join('') : '<div class="empty" style="grid-column:1/-1">Je kluis is leeg.</div>'}</div>`;
   $('sheet').classList.add('on');
@@ -2339,12 +2359,12 @@ function drawWheel(){
 const WSPIN = [[1, 20], [2, 50], [5, 100], [10, 150]];
 const wval = s => (s.e || 0) + (s.d || 0) / 12 + (s.b ? 4 : 0) + (s.pk ? 1000 : 0);
 // gratis pack van het rad: willekeurig uit alle mystery packs van het spel, ook de dure en die nog op slot zitten
-function winFreePack(){ const all = PACKS.filter(inGame), P = all[Math.floor(Math.random() * all.length)]; (S.free ||= []).push(P.id); return P; }
+function winFreePack(){ const all = PACKS.filter(inGame), P = all[Math.floor(Math.random() * all.length)]; freeList().push({id:P.id}); return P; }
 async function openFree(){
-  const id = (S.free ||= []).shift(); if (!id) return; const P = PACKS.find(p => p.id === id);
-  if (!P) return renderRew();
-  if (gmOf(P) !== S.game){ await setGame(gmOf(P)); if (gmOf(P) !== S.game){ S.free.unshift(id); return; } }
-  save(); await rip(id, 1, false, false, true);
+  const f = freeList().shift(); if (!f) return; const P = PACKS.find(p => p.id === f.id);
+  if (!P) return renderAll();
+  if (gmOf(P) !== S.game){ await setGame(gmOf(P)); if (gmOf(P) !== S.game){ S.free.unshift(f); return; } }
+  save(); await rip(f.id, 1, false, false, f);
 }
 const freeSheet = Ps => `<div class="fpk">${Ps.map(P => packTile(P, false, true)).join('')}</div>
   <div class="buy" style="grid-template-columns:1fr"><button class="b-gold" data-free>Open ${Ps.length > 1 ? 'je eerste' : 'je'} gratis pack</button><button class="b-ghost" data-close>Later openen</button></div>`;
@@ -2383,6 +2403,7 @@ function spinWheel(paid, n = 1){
 }
 $('wFree').onclick = () => spinWheel(false);
 $('wPack').onclick = () => openFree();
+$('freeB').onclick = () => openFree();
 $('sheetIn').addEventListener('click', e => { if (e.target.closest('[data-free]')){ $('sheet').classList.remove('on'); openFree(); } });
 $('wPay').addEventListener('click', ev => { const b = ev.target.closest('[data-ws]'); if (b) spinWheel(true, +b.dataset.ws); });
 
@@ -2397,7 +2418,7 @@ function renderRew(){
   ensureMissions();
   const free = Date.now() >= S.wheelAt + WHEEL_WAIT;
   $('wFree').disabled = !free || wheelBusy; $('wPay').innerHTML = WSPIN.map(([n, c]) => `<button class="b-cyan" data-ws="${n}" ${S.dia < c || wheelBusy ? 'disabled' : ''}><b>×${n}</b><span>${GEM} ${c}</span></button>`).join('');
-  const fp = (S.free || []).length; $('wPack').hidden = !fp; $('wPack').textContent = `Open je gratis pack${fp > 1 ? 's (' + fp + ')' : ''} van het rad`;
+  const fp = freeList().length; $('wPack').hidden = !fp; $('wPack').textContent = `Open je gratis pack${fp > 1 ? 's (' + fp + ')' : ''}`;
   $('wFree').textContent = free ? 'Gratis draai' : 'Gratis over ' + fmtWait(S.wheelAt + WHEEL_WAIT - Date.now());
   $('wheelTxt').textContent = 'elke 3 uur gratis';
   const claimed = S.daily.last === today();
