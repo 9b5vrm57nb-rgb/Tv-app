@@ -24,5 +24,5 @@ Zet hier alleen streams in die je legaal mag kijken.
 
 ## Pokémon packs openen
 
-In de map `pokepacks/` staat een losse web-app: open `pokepacks/index.html` in je browser.
-Je opent packs, elke kaart krijgt zijn echte Cardmarket-waarde, en je verkoopt kaarten voor krediet om duurdere packs te kopen.
+In de map `pokepacks/` staat **Packkist**, een web-app: open `pokepacks/index.html` in je browser.
+Mystery packs met een draaiende rol, echte Cardmarket-waarden, verkopen of bewaren in je kluis, upgrades, levels, dagelijkse beloningen en missies.

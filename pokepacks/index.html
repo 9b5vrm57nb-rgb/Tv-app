@@ -2,499 +2,780 @@
 <html lang="nl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pokémon packs openen</title>
-<meta name="description" content="Open Pokémon-boosterpacks, bekijk de echte Cardmarket-waarde van elke kaart, verkoop ze voor krediet en spaar voor duurdere packs.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#16070d">
+<title>Packkist</title>
+<meta name="description" content="Open Pokémon mystery packs met een draaiende rol, win kaarten met hun echte Cardmarket-waarde, verkoop ze voor krediet, upgrade ze en stijg in level.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800;900&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;
-  --bg:light-dark(#1d3fbf,#0b1640);
-  --bg2:light-dark(#16329c,#071030);
-  --panel:light-dark(#ffffff,#13204f);
-  --ink:light-dark(#101a3d,#eef2ff);
-  --soft:light-dark(#5a6487,#a9b4dc);
-  --line:light-dark(#dfe4f3,#24346e);
-  --gold:#ffcb05;--red:#e3262f;--ok:#1fa463}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
+:root{color-scheme:dark;--bg:#16070d;--bg2:#220c15;--panel:#2c111c;--panel2:#3a1726;--line:#4a2233;--ink:#fff3f5;--soft:#d1a9b5;
+  --red:#ff3b47;--gold:#ffc531;--ok:#2fd47a;
+  --t0:#9aa2b5;--t1:#3d8bff;--t2:#a35bff;--t3:#ff4fa3;--t4:#ffc531}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{margin:0}
-body{background:var(--bg);color:#fff;font:16px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
-button{font:inherit;cursor:pointer;border:0;border-radius:12px;min-height:44px;padding:0 18px;font-weight:700}
-button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-button:disabled{opacity:.45;cursor:not-allowed}
-.wrap{max-width:1240px;margin:0 auto;padding:0 max(16px,4vw)}
-header{background:var(--bg2);position:sticky;top:0;z-index:5;box-shadow:0 2px 0 rgba(0,0,0,.15)}
-.bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding-block:10px}
-.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:22px;margin-right:auto;letter-spacing:-.01em}
-.logo svg{width:34px;height:34px;flex:none}
-.bal{background:var(--gold);color:#1a1300;border-radius:999px;padding:8px 16px;font-weight:800;font-size:18px;white-space:nowrap}
-.bal small{font-weight:500;font-size:13px;opacity:.75;margin-right:6px}
-.free{background:#fff;color:var(--bg2)}
-nav{display:flex;gap:6px;padding-bottom:10px;overflow-x:auto}
-nav button{background:transparent;color:#c9d4ff;padding:0 14px}
-nav button[aria-current=true]{background:rgba(255,255,255,.14);color:#fff}
-h1{font-size:clamp(30px,5vw,48px);line-height:1.05;margin:28px 0 6px;font-weight:800;letter-spacing:-.02em}
-.lead{color:#d4dcff;max-width:62ch;margin:0 0 22px}
-.note{color:#b9c5f5;font-size:13px}
-.status{background:rgba(255,255,255,.1);border-radius:14px;padding:14px 16px;margin-bottom:18px}
-.prog{height:8px;background:rgba(255,255,255,.15);border-radius:9px;overflow:hidden;margin-top:8px}
-.prog i{display:block;height:100%;background:var(--gold);width:0;transition:width .3s}
+html{scroll-padding-bottom:90px}
+body{background:var(--bg);color:var(--ink);font:16px/1.45 Rubik,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(78px + env(safe-area-inset-bottom))}
+button{font:inherit;color:inherit;cursor:pointer;border:0;border-radius:14px;min-height:44px;padding:0 16px;font-weight:700;background:var(--panel2)}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button:disabled{opacity:.4;cursor:not-allowed}
+img{max-width:100%}
+.wrap{max-width:1100px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left))}
+h1,h2,h3{margin:0;line-height:1.1}
+.soft{color:var(--soft)}
+.small{font-size:13px}
 
-/* winkel */
-.shop{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:18px;padding-bottom:40px}
-.pack{position:relative;border-radius:18px;padding:14px 14px 16px;color:#fff;display:flex;flex-direction:column;gap:10px;
-  background:linear-gradient(160deg,var(--c1),var(--c2));box-shadow:0 10px 24px rgba(0,0,0,.25), inset 0 0 0 2px rgba(255,255,255,.18);overflow:hidden}
-.pack::before{content:"";position:absolute;inset:0 0 auto;height:14px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.35) 0 6px,transparent 6px 12px)}
-.pack::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.22) 45%,transparent 60%);pointer-events:none}
-.pack .art{height:110px;display:grid;place-items:center;margin-top:10px}
-.pack .art img{max-height:100px;max-width:100%;filter:drop-shadow(0 4px 6px rgba(0,0,0,.35))}
-.pack .art span{font-weight:800;font-size:22px;text-align:center}
-.pack h3{margin:0;font-size:17px;line-height:1.2}
-.pack .meta{font-size:13px;opacity:.85}
-.pack .row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;position:relative;z-index:1}
-.price{font-weight:800;font-size:20px}
-.pack button{background:#fff;color:#111}
-.pack .top{font-size:13px;opacity:.9}
-.tier{position:absolute;top:22px;right:12px;background:rgba(0,0,0,.35);border-radius:99px;padding:2px 10px;font-size:13px;font-weight:700;z-index:1}
+/* topbalk */
+.top{position:sticky;top:0;z-index:10;background:rgba(22,7,13,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
+.top .wrap{display:flex;align-items:center;gap:10px;padding-block:10px}
+.brand{font-weight:900;font-size:20px;display:flex;align-items:center;gap:8px;margin-right:auto}
+.brand svg{width:28px;height:28px}
+.lvl{display:flex;align-items:center;gap:8px;background:var(--panel);border-radius:99px;padding:4px 12px 4px 4px;cursor:pointer;min-height:40px}
+.lvl b{background:var(--red);border-radius:99px;min-width:32px;height:32px;display:grid;place-items:center;font-size:14px}
+.lvl .xp{width:56px;height:6px;background:var(--line);border-radius:9px;overflow:hidden}
+.lvl .xp i{display:block;height:100%;background:var(--gold)}
+.bal{background:linear-gradient(180deg,#ffd75a,#f5a800);color:#2a1700;border-radius:99px;padding:0 14px;font-weight:900;font-size:17px;display:flex;align-items:center;gap:6px;min-height:40px}
+.bal.bump{animation:bump .5s}
+@keyframes bump{40%{transform:scale(1.15)}}
 
-/* kaarten */
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(46%,150px),1fr));gap:14px}
-.card{position:relative;aspect-ratio:63/88;border-radius:10px;background:#e9edf8;overflow:hidden;color:#111}
-.card img{width:100%;height:100%;object-fit:cover;display:block}
-.card .ph{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:10px;font-weight:700;font-size:14px;background:linear-gradient(160deg,#f3f5fb,#cfd7ee)}
-.val{position:absolute;left:6px;bottom:6px;background:rgba(0,0,0,.78);color:#fff;border-radius:8px;padding:2px 8px;font-weight:800;font-size:14px}
-.val.hit{background:var(--gold);color:#1a1300}
-.val.big{background:var(--red);color:#fff}
-.tile{background:var(--panel);color:var(--ink);border-radius:14px;padding:8px;display:flex;flex-direction:column;gap:6px}
-.tile .nm{font-weight:700;font-size:14px;line-height:1.25}
-.tile .rr{font-size:13px;color:var(--soft)}
-.tile button{min-height:40px;font-size:14px;background:var(--bg);color:#fff}
-.tile.keep{outline:3px solid var(--ok)}
-.tile .tg{background:var(--line);color:var(--ink)}
-.tile.keep .tg{background:var(--ok);color:#fff}
+/* onderbalk */
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:10;background:rgba(22,7,13,.96);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding-bottom:env(safe-area-inset-bottom)}
+.tabs button{background:none;border-radius:0;min-height:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:12px;font-weight:600;color:var(--soft);position:relative}
+.tabs button svg{width:24px;height:24px}
+.tabs button[aria-current=true]{color:var(--ink)}
+.tabs button[aria-current=true] svg{color:var(--red)}
+.dot{position:absolute;top:8px;left:calc(50% + 8px);width:10px;height:10px;border-radius:50%;background:var(--red);box-shadow:0 0 0 2px var(--bg)}
 
-.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
-.tools input,.tools select{font:inherit;font-size:16px;min-height:44px;border-radius:12px;border:0;padding:0 12px;background:#fff;color:#111}
-.tools input{flex:1 1 200px}
-.btn{background:var(--gold);color:#1a1300}
-.ghost{background:rgba(255,255,255,.14);color:#fff}
-.danger{background:var(--red);color:#fff}
-.sum{display:flex;gap:24px;flex-wrap:wrap;margin-bottom:16px}
-.sum b{display:block;font-size:28px;font-weight:800;line-height:1.1}
-.sum span{font-size:14px;color:#c9d4ff}
-.empty{background:rgba(255,255,255,.08);border-radius:16px;padding:32px;text-align:center;color:#d4dcff}
+/* banner */
+.hero{margin:16px 0;border-radius:22px;padding:18px;background:radial-gradient(120% 140% at 100% 0%,#ff3b47 0%,#7a1426 45%,#2c111c 80%);display:flex;gap:14px;align-items:center;flex-wrap:wrap;position:relative;overflow:hidden}
+.hero h1{font-size:clamp(26px,5vw,40px);font-weight:900;letter-spacing:-.02em}
+.hero p{margin:6px 0 0;color:#ffd8de;max-width:46ch}
+.hero .cta{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.gold{background:linear-gradient(180deg,#ffd75a,#f5a800);color:#2a1700}
+.redb{background:var(--red);color:#fff}
+.ghost{background:rgba(255,255,255,.1)}
 
-/* stats */
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:14px;margin-bottom:24px}
-.stat{background:var(--panel);color:var(--ink);border-radius:16px;padding:16px}
-.stat b{display:block;font-size:30px;font-weight:800;line-height:1.1}
-.stat span{color:var(--soft);font-size:14px}
-.best{display:flex;gap:18px;align-items:center;flex-wrap:wrap;background:var(--panel);color:var(--ink);border-radius:16px;padding:16px;margin-bottom:24px}
-.best .card{width:150px;flex:none}
-.hist{background:var(--panel);color:var(--ink);border-radius:16px;padding:8px 16px;margin-bottom:40px}
-.hist div{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
-.hist div:last-child{border:0}
-.pos{color:var(--ok);font-weight:700}.neg{color:var(--red);font-weight:700}
+.sect{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:22px 0 12px}
+.sect h2{font-size:22px;font-weight:800}
 
-/* opening */
-.ov{position:fixed;inset:0;z-index:20;background:radial-gradient(circle at 50% 40%,#2b4fd6,#060c26 75%);display:none;flex-direction:column;align-items:center;overflow-y:auto;padding:20px 16px 40px}
+/* packs */
+.packs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(46%,190px),1fr));gap:12px}
+.pk{position:relative;border-radius:20px;padding:12px;background:linear-gradient(170deg,var(--c) 0%,color-mix(in srgb,var(--c) 30%,#1a0810) 75%);display:flex;flex-direction:column;gap:8px;overflow:hidden;text-align:left;min-height:0;font-weight:500;box-shadow:inset 0 0 0 1px rgba(255,255,255,.15)}
+.pk::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.18) 48%,transparent 60%);transform:translateX(-100%);animation:sheen 4s infinite}
+@keyframes sheen{60%,100%{transform:translateX(100%)}}
+.pk .fan{height:118px;position:relative}
+.pk .fan img,.pk .fan .cb{position:absolute;bottom:0;width:58px;aspect-ratio:63/88;border-radius:5px;left:50%;box-shadow:0 6px 14px rgba(0,0,0,.45);object-fit:cover;background:#ddd}
+.pk .fan :nth-child(1){transform:translateX(-110%) rotate(-14deg);transform-origin:bottom center}
+.pk .fan :nth-child(2){transform:translateX(-50%) translateY(-8px);z-index:2;width:66px}
+.pk .fan :nth-child(3){transform:translateX(10%) rotate(14deg);transform-origin:bottom center}
+.pk h3{font-size:18px;font-weight:800}
+.pk .row{display:flex;justify-content:space-between;align-items:center;gap:6px}
+.pk .pr{font-weight:900;font-size:20px}
+.pk .up{font-size:13px;color:#ffe3e8}
+.pk .lock{position:absolute;inset:0;background:rgba(15,4,8,.72);display:grid;place-items:center;text-align:center;font-weight:800;z-index:3;padding:10px}
+.pk .lock svg{width:28px;height:28px;display:block;margin:0 auto 4px}
+.badge{position:absolute;top:10px;left:10px;background:rgba(0,0,0,.45);border-radius:99px;padding:2px 9px;font-size:12px;font-weight:700;z-index:2}
+.badge.hot{background:var(--red)}
+
+/* sheet */
+.sheet{position:fixed;inset:0;z-index:30;background:rgba(0,0,0,.6);display:none;align-items:flex-end;justify-content:center}
+.sheet.on{display:flex}
+.sheet .in{background:var(--bg2);width:100%;max-width:640px;max-height:94vh;overflow-y:auto;border-radius:24px 24px 0 0;padding:18px 16px calc(20px + env(safe-area-inset-bottom));animation:up .25s ease-out}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+.sheet .hd{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.sheet .hd h2{margin-right:auto;font-size:24px;font-weight:900}
+.x{width:44px;padding:0;border-radius:50%}
+.thrill{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:var(--panel);border-radius:16px;padding:5px;margin:10px 0}
+.thrill button{background:none;font-size:14px;min-height:42px}
+.thrill button[aria-pressed=true]{background:var(--red)}
+.odds{display:flex;flex-direction:column;gap:6px;margin:10px 0}
+.odds div{display:grid;grid-template-columns:12px 1fr auto;gap:10px;align-items:center;background:var(--panel);border-radius:12px;padding:8px 12px;font-size:15px}
+.odds i{width:12px;height:12px;border-radius:50%}
+.odds b{font-weight:800}
+.chase{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:8px 0 14px}
+.chase div{position:relative}
+.chase img,.chase .cb{width:100%;aspect-ratio:63/88;border-radius:6px;object-fit:cover;display:block;background:#ddd}
+.chase span{position:absolute;left:3px;right:3px;bottom:3px;background:rgba(0,0,0,.8);border-radius:6px;font-size:11px;font-weight:800;text-align:center}
+.buy{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.buy button{min-height:56px;font-size:17px}
+
+/* rol */
+.ov{position:fixed;inset:0;z-index:40;background:radial-gradient(90% 60% at 50% 40%,#4a0f1e,#0d0307 80%);display:none;flex-direction:column;align-items:center;justify-content:center;padding:20px 0;overflow-y:auto}
 .ov.on{display:flex}
-.ov .x{position:absolute;top:12px;right:12px}
-.stage{flex:1;display:grid;place-items:center;width:100%;min-height:420px}
-.bigpack{width:min(240px,62vw);aspect-ratio:5/8;border-radius:20px;background:linear-gradient(160deg,var(--c1),var(--c2));box-shadow:0 20px 50px rgba(0,0,0,.5),inset 0 0 0 3px rgba(255,255,255,.25);display:grid;place-items:center;position:relative;cursor:pointer;overflow:hidden;border:0;padding:0}
-.bigpack img{max-width:80%;max-height:40%}
-.bigpack .tear{position:absolute;top:0;left:0;right:0;height:16%;background:linear-gradient(160deg,var(--c1),var(--c2));border-bottom:3px dashed rgba(255,255,255,.6);transition:transform .5s ease-in,opacity .5s}
-.bigpack.shake{animation:shake .5s infinite}
-.bigpack.open .tear{transform:translate(60%,-120%) rotate(25deg);opacity:0}
-@keyframes shake{0%,100%{transform:rotate(0)}25%{transform:rotate(-2deg)}75%{transform:rotate(2deg)}}
-.hint{color:#d4dcff;margin:14px 0 0;text-align:center}
-.reveal{width:min(300px,72vw);aspect-ratio:63/88;position:relative;perspective:1200px;cursor:pointer;border:0;padding:0;background:none;border-radius:14px}
-.flip{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .55s}
-.flip.on{transform:rotateY(180deg)}
-.face,.back{position:absolute;inset:0;backface-visibility:hidden;border-radius:14px;overflow:hidden}
-.back{background:radial-gradient(circle at 50% 50%,#fff 0 9%,#222 9% 12%,transparent 12%),linear-gradient(#e3262f 0 48%,#222 48% 52%,#fff 52%);box-shadow:inset 0 0 0 8px #1d3fbf}
-.face{transform:rotateY(180deg);background:#ddd}
-.face img{width:100%;height:100%;object-fit:cover}
-.glow{box-shadow:0 0 40px 10px var(--gold)}
-.glow2{box-shadow:0 0 60px 18px #ff4d6d}
-.cap{text-align:center;margin-top:16px;min-height:72px}
-.cap b{display:block;font-size:20px}
-.cap .v{font-size:30px;font-weight:800;color:var(--gold)}
-.counter{color:#c9d4ff;font-size:14px;margin-bottom:6px}
-.res{width:100%;max-width:1000px}
-.res .sum b{color:#fff}
-.res .acts{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
-.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#111;color:#fff;padding:12px 18px;border-radius:12px;z-index:30;opacity:0;transition:opacity .3s;pointer-events:none;max-width:90vw}
-.toast.on{opacity:1}
-.zoom{position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:25;display:none;place-items:center;padding:20px}
-.zoom.on{display:grid}
-.zoom .card{width:min(360px,80vw)}
-.zoom p{text-align:center;margin:10px 0 0}
-@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.reels{width:100%;display:flex;flex-direction:column;gap:14px}
+.reel{position:relative;height:var(--h);overflow:hidden;background:linear-gradient(90deg,rgba(0,0,0,.6),transparent 20%,transparent 80%,rgba(0,0,0,.6))}
+.reel .strip{position:absolute;top:0;left:0;height:100%;display:flex;gap:var(--g);will-change:transform}
+.reel .it{width:var(--w);height:100%;flex:none;border-radius:10px;position:relative;padding:4px;background:var(--tc)}
+.reel .it img,.reel .it .cb{width:100%;height:100%;object-fit:cover;border-radius:7px;display:block;background:#ddd}
+.reel .it span{position:absolute;left:6px;right:6px;bottom:6px;background:rgba(0,0,0,.8);border-radius:6px;font-size:12px;font-weight:800;text-align:center}
+.reel::before{content:"";position:absolute;left:50%;top:-4px;bottom:-4px;width:4px;margin-left:-2px;background:var(--gold);z-index:2;box-shadow:0 0 14px var(--gold);border-radius:4px}
+.reel::after{content:"";position:absolute;left:50%;top:0;margin-left:-10px;border:10px solid transparent;border-top-color:var(--gold);z-index:3}
+.ovtitle{font-weight:900;font-size:22px;margin-bottom:14px;text-align:center}
+
+/* resultaat */
+.win{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;padding:0 16px;max-width:560px;width:100%}
+.win .cards{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;width:100%}
+.wc{width:min(230px,62vw);border-radius:14px;padding:5px;background:var(--tc);box-shadow:0 0 50px 6px color-mix(in srgb,var(--tc) 60%,transparent);animation:pop .45s cubic-bezier(.2,1.6,.4,1)}
+.wc.sm{width:min(150px,29vw)}
+.wc img,.wc .cb{width:100%;aspect-ratio:63/88;object-fit:cover;border-radius:10px;display:block;background:#ddd}
+@keyframes pop{from{transform:scale(.4) rotate(-6deg);opacity:0}}
+.tierlbl{font-weight:900;letter-spacing:.02em;color:var(--tc);font-size:15px}
+.wv{font-size:44px;font-weight:900;line-height:1}
+.win .acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;margin-top:6px}
+.win .acts button{min-height:54px}
+.win .acts .full{grid-column:1/-1}
+.cb{display:grid;place-items:center;text-align:center;padding:6px;font-size:12px;font-weight:700;color:#222;background:linear-gradient(160deg,#f3f5fb,#cfd7ee)}
+
+/* kluis */
+.vt{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.vt select{font:inherit;font-size:16px;min-height:44px;border-radius:14px;border:0;background:var(--panel2);color:var(--ink);padding:0 10px}
+.vg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(30%,120px),1fr));gap:10px}
+.vc{position:relative;border-radius:12px;padding:3px;background:var(--tc);cursor:pointer;min-height:0}
+.vc img,.vc .cb{width:100%;aspect-ratio:63/88;object-fit:cover;border-radius:9px;display:block;background:#ddd}
+.vc span{position:absolute;left:6px;right:6px;bottom:6px;background:rgba(0,0,0,.82);border-radius:6px;font-size:12px;font-weight:800;text-align:center;padding:1px 0}
+.vc.sel{outline:3px solid #fff;outline-offset:2px}
+.vc.sel::after{content:"✓";position:absolute;top:6px;right:6px;width:24px;height:24px;border-radius:50%;background:#fff;color:#000;display:grid;place-items:center;font-weight:900}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:10px;margin:14px 0}
+.kpi{background:var(--panel);border-radius:16px;padding:12px 14px}
+.kpi b{display:block;font-size:24px;font-weight:900}
+.kpi span{color:var(--soft);font-size:13px}
+.empty{background:var(--panel);border-radius:18px;padding:28px 18px;text-align:center;color:var(--soft)}
+.sticky{position:sticky;bottom:calc(74px + env(safe-area-inset-bottom));display:flex;gap:8px;margin-top:12px;z-index:5}
+.sticky button{flex:1;min-height:52px;box-shadow:0 8px 20px rgba(0,0,0,.5)}
+
+/* upgrade */
+.ug{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:center;margin-top:14px}
+.slot{border-radius:16px;border:2px dashed var(--line);aspect-ratio:63/88;display:grid;place-items:center;text-align:center;color:var(--soft);padding:10px;position:relative;overflow:hidden;max-width:200px;justify-self:center;width:100%}
+.slot img,.slot .cb{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.slot span{position:absolute;left:8px;right:8px;bottom:8px;background:rgba(0,0,0,.82);border-radius:8px;font-weight:800;color:#fff;padding:2px 0}
+.gauge{position:relative;width:min(260px,70vw);aspect-ratio:1;margin:18px auto 6px}
+.gauge svg{width:100%;height:100%;transform:rotate(-90deg)}
+.gauge .needle{position:absolute;inset:0;transition:transform 3.2s cubic-bezier(.15,.7,.1,1)}
+.gauge .needle::before{content:"";position:absolute;left:50%;top:4%;width:6px;height:18%;margin-left:-3px;background:#fff;border-radius:4px;box-shadow:0 0 10px #fff}
+.gauge .mid{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.gauge .mid b{font-size:40px;font-weight:900;display:block;line-height:1}
+.mults{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:10px 0}
+.mults button{min-height:46px;padding:0}
+.mults button[aria-pressed=true]{background:var(--red)}
+
+/* missies */
+.ms{display:flex;flex-direction:column;gap:10px}
+.m{background:var(--panel);border-radius:16px;padding:14px;display:grid;grid-template-columns:1fr auto;gap:8px 12px;align-items:center}
+.m .bar{grid-column:1/-1;height:8px;background:var(--line);border-radius:9px;overflow:hidden}
+.m .bar i{display:block;height:100%;background:var(--ok)}
+.m b{font-weight:700}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:12px 0}
+.days div{background:var(--panel);border-radius:12px;padding:8px 2px;text-align:center;font-size:12px}
+.days div b{display:block;font-size:15px}
+.days .done{background:var(--ok);color:#022}
+.days .now{outline:2px solid var(--gold)}
+
+.feed{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}
+.feed div{flex:none;width:64px;position:relative;border-radius:8px;padding:2px;background:var(--tc)}
+.feed img,.feed .cb{width:100%;aspect-ratio:63/88;object-fit:cover;border-radius:6px;display:block;background:#ddd}
+.feed span{position:absolute;left:3px;right:3px;bottom:3px;background:rgba(0,0,0,.8);border-radius:5px;font-size:10px;font-weight:800;text-align:center}
+
+.list{background:var(--panel);border-radius:16px;padding:4px 14px}
+.list div{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.list div:last-child{border:0}
+.pos{color:var(--ok);font-weight:800}.neg{color:var(--red);font-weight:800}
+.sw{display:flex;justify-content:space-between;align-items:center;background:var(--panel);border-radius:14px;padding:6px 6px 6px 14px;margin-bottom:8px}
+
+.load{position:fixed;inset:0;z-index:60;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px;text-align:center}
+.load svg{width:72px;height:72px;animation:spin 1.2s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.load .pb{width:min(280px,80vw);height:10px;background:var(--panel);border-radius:9px;overflow:hidden}
+.load .pb i{display:block;height:100%;width:0;background:var(--red);transition:width .3s}
+.toast{position:fixed;left:50%;top:calc(70px + env(safe-area-inset-top));transform:translate(-50%,-20px);background:#fff;color:#1a0810;font-weight:700;padding:12px 18px;border-radius:14px;z-index:70;opacity:0;transition:.3s;pointer-events:none;max-width:90vw;text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:50}
+.disc{font-size:12px;color:var(--soft);margin:26px 0 10px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01s!important}}
 </style>
 </head>
 <body>
-<header>
-  <div class="wrap bar">
-    <div class="logo"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#fff" stroke="#111" stroke-width="3"/><path d="M2 20a18 18 0 0 1 36 0z" fill="#e3262f" stroke="#111" stroke-width="3"/><circle cx="20" cy="20" r="6" fill="#fff" stroke="#111" stroke-width="3"/></svg>Packkist</div>
-    <button class="free" id="free">Gratis €2</button>
-    <div class="bal" id="bal"><small>Krediet</small>€0,00</div>
-  </div>
-  <div class="wrap"><nav>
-    <button data-tab="shop" aria-current="true">Winkel</button>
-    <button data-tab="col">Collectie</button>
-    <button data-tab="stats">Statistieken</button>
-  </nav></div>
-</header>
+<div class="load" id="load">
+  <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#fff" stroke="#111" stroke-width="3"/><path d="M2 20a18 18 0 0 1 36 0z" fill="#ff3b47" stroke="#111" stroke-width="3"/><circle cx="20" cy="20" r="6" fill="#fff" stroke="#111" stroke-width="3"/></svg>
+  <b style="font-size:22px">Packkist</b>
+  <div class="soft" id="loadtxt">Echte kaartprijzen ophalen…</div>
+  <div class="pb"><i id="loadbar"></i></div>
+</div>
+
+<header class="top"><div class="wrap">
+  <div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#fff" stroke="#111" stroke-width="3"/><path d="M2 20a18 18 0 0 1 36 0z" fill="#ff3b47" stroke="#111" stroke-width="3"/><circle cx="20" cy="20" r="6" fill="#fff" stroke="#111" stroke-width="3"/></svg>Packkist</div>
+  <button class="lvl" id="lvlbtn" aria-label="Level"><b id="lvl">1</b><span class="xp"><i id="xpbar"></i></span></button>
+  <div class="bal" id="bal">€0,00</div>
+</div></header>
 
 <main class="wrap">
-  <section id="tab-shop">
-    <h1>Open packs, verkoop je pulls</h1>
-    <p class="lead">Elke kaart is zoveel waard als hij nu op Cardmarket kost. Verkoop wat je niet wilt houden, bouw krediet op en spaar voor de dure vintage packs.</p>
-    <div class="status" id="status">Prijzen ophalen…<div class="prog"><i id="progbar"></i></div></div>
-    <div class="shop" id="shop"></div>
-  </section>
-
-  <section id="tab-col" hidden>
-    <h1>Je collectie</h1>
-    <div class="sum" id="colsum"></div>
-    <div class="tools">
-      <input id="q" type="search" placeholder="Zoek op naam" aria-label="Zoek op naam">
-      <select id="sort" aria-label="Sorteren"><option value="v">Hoogste waarde</option><option value="n">Nieuwste</option><option value="a">Naam</option></select>
-      <button class="ghost" id="sellLow">Verkoop alles onder €1</button>
+  <section id="v-packs">
+    <div class="hero">
+      <div style="flex:1 1 260px">
+        <h1 id="herot">Open je eerste pack</h1>
+        <p id="herop">Elke kaart heeft zijn echte Cardmarket-waarde. Verkoop direct of bewaar hem in je kluis.</p>
+        <div class="cta"><button class="gold" id="freeBtn">Gratis krediet</button><button class="ghost" id="dailyBtn">Dagbeloning</button></div>
+      </div>
     </div>
-    <div class="grid" id="colgrid"></div>
+    <div id="feedwrap" hidden><div class="sect"><h2>Jouw laatste pulls</h2></div><div class="feed" id="feed"></div></div>
+    <div class="sect"><h2>Packs</h2><span class="soft small">1 kaart per pack</span></div>
+    <div class="packs" id="packs"></div>
+    <p class="disc">Prijzen: Cardmarket-trendprijs via de Pokémon TCG API, ververst elke 24 uur. Alles is nepgeld; je wint geen echte kaarten.</p>
   </section>
 
-  <section id="tab-stats" hidden>
-    <h1>Statistieken</h1>
-    <div class="stats" id="stats"></div>
-    <div id="best"></div>
-    <h3>Laatst geopend</h3>
-    <div class="hist" id="hist"></div>
-    <p><button class="danger" id="reset">Alles resetten</button></p>
+  <section id="v-up" hidden>
+    <div class="sect"><h2>Upgrade</h2></div>
+    <p class="soft" style="margin:0">Zet een kaart uit je kluis in en kies hoeveel keer zo veel waarde je wilt. Hoe hoger, hoe kleiner de kans. Win je, dan krijg je een duurdere kaart. Verlies je, dan is je kaart weg.</p>
+    <div class="ug">
+      <button class="slot" id="ugIn" style="background:none">Tik om een kaart te kiezen</button>
+      <div class="slot" id="ugOut">Doel</div>
+    </div>
+    <div class="mults" id="mults"></div>
+    <div class="gauge"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="none" stroke="#4a2233" stroke-width="9"/><circle id="arc" cx="50" cy="50" r="44" fill="none" stroke="#2fd47a" stroke-width="9" stroke-dasharray="0 999" stroke-linecap="round"/></svg>
+      <div class="needle" id="needle"></div><div class="mid"><div><b id="chance">0%</b><span class="soft small">kans</span></div></div></div>
+    <button class="redb" id="ugGo" style="width:100%;min-height:56px;font-size:18px" disabled>Upgrade</button>
   </section>
-  <p class="note">Prijzen: Cardmarket-trendprijs (euro) via de Pokémon TCG API, max. 24 uur oud. Packprijs = verwachte waarde + 10%. Pull-kansen zijn benaderingen. Alleen voor de lol: geen echt geld, geen echte kaarten.</p>
+
+  <section id="v-vault" hidden>
+    <div class="sect"><h2>Kluis</h2></div>
+    <div class="kpis" id="vk"></div>
+    <div class="vt"><select id="vsort" aria-label="Sorteren"><option value="v">Hoogste waarde</option><option value="t">Nieuwste</option><option value="a">Naam</option></select>
+      <button class="ghost" id="vselAll">Selecteer onder €1</button></div>
+    <div class="vg" id="vg"></div>
+    <div class="sticky" id="vbar" hidden><button class="ghost" id="vclear">Wissen</button><button class="gold" id="vsell">Verkoop</button></div>
+  </section>
+
+  <section id="v-mis" hidden>
+    <div class="sect"><h2>Dagelijkse streak</h2><span class="soft small" id="streakTxt"></span></div>
+    <div class="days" id="days"></div>
+    <button class="gold" id="dailyClaim" style="width:100%">Claim dagbeloning</button>
+    <div class="sect"><h2>Missies van vandaag</h2><span class="soft small">nieuwe om middernacht</span></div>
+    <div class="ms" id="ms"></div>
+  </section>
+
+  <section id="v-me" hidden>
+    <div class="sect"><h2>Profiel</h2></div>
+    <div class="kpis" id="pk"></div>
+    <div id="best"></div>
+    <div class="sect"><h2>Geschiedenis</h2></div>
+    <div class="list" id="hist"></div>
+    <div class="sect"><h2>Instellingen</h2></div>
+    <div class="sw"><span>Geluid</span><button id="sSound"></button></div>
+    <div class="sw"><span>Snel draaien</span><button id="sFast"></button></div>
+    <button class="ghost" id="reset" style="width:100%;margin-top:8px">Opnieuw beginnen</button>
+  </section>
 </main>
 
-<div class="ov" id="ov" role="dialog" aria-modal="true" aria-label="Pack openen">
-  <button class="ghost x" id="skip">Alles tonen</button>
-  <div class="stage" id="stage"></div>
-</div>
-<div class="zoom" id="zoom"></div>
+<nav class="tabs" id="tabs">
+  <button data-v="packs" aria-current="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M5 7h14M9 12h6"/></svg>Packs</button>
+  <button data-v="up"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5M5 12l7-7 7 7"/></svg>Upgrade</button>
+  <button data-v="vault"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="15" rx="2"/><circle cx="12" cy="12.5" r="3"/><path d="M3 9h3M18 9h3"/></svg>Kluis</button>
+  <button data-v="mis"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg>Missies<i class="dot" id="misDot" hidden></i></button>
+  <button data-v="me"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Profiel</button>
+</nav>
+
+<div class="sheet" id="sheet"><div class="in" id="sheetIn"></div></div>
+<div class="ov" id="ov"></div>
+<canvas id="fx"></canvas>
 <div class="toast" id="toast"></div>
 
 <script>
 {
 const API = 'https://api.pokemontcg.io/v2';
-const IMG = id => `https://images.pokemontcg.io/${id}/logo.png`;
-const DAY = 864e5, HOUSE = 1.10, START = 25, FREE = 2, FREE_WAIT = 30 * 60e3;
+const DAY = 864e5, RTP = 0.90, START = 10;
 
-// Packs van goedkoop naar duur (prijs volgt uit echte kaartwaarden)
+// Sets waaruit de kaartenpool bestaat
+const SETS = {base1:'Base Set',base2:'Jungle',base3:'Fossil',base4:'Base Set 2',base5:'Team Rocket',gym1:'Gym Heroes',gym2:'Gym Challenge',
+  neo1:'Neo Genesis',neo2:'Neo Discovery',neo4:'Neo Destiny',sm115:'Hidden Fates',sma:'Shiny Vault',swsh45:'Shining Fates',swsh45sv:'Shiny Vault',
+  swsh7:'Evolving Skies',cel25:'Celebrations',cel25c:'Classic Collection',swsh12pt5:'Crown Zenith',swsh12pt5gg:'Galarian Gallery',
+  sv1:'Scarlet & Violet',sv2:'Paldea Evolved',sv3:'Obsidian Flames',sv3pt5:'151',sv4pt5:'Paldean Fates',sv6pt5:'Shrouded Fable',
+  sv8:'Surging Sparks',sv8pt5:'Prismatic Evolutions',sv10:'Destined Rivals',me1:'Mega Evolution'};
+const VINTAGE = ['base1','base2','base3','base4','base5','gym1','gym2','neo1','neo2','neo4'];
+const EEVEE = /eevee|vaporeon|jolteon|flareon|espeon|umbreon|leafeon|glaceon|sylveon/i;
+const ZARD = /charizard|charmander|charmeleon/i;
+
 const PACKS = [
-  {id:'sv1', name:'Scarlet & Violet', year:2023, c:['#c8102e','#5b2a86']},
-  {id:'sv3', name:'Obsidian Flames', year:2023, c:['#2b2b2b','#d35400']},
-  {id:'sv2', name:'Paldea Evolved', year:2023, c:['#1e8449','#2e86c1']},
-  {id:'sv10', name:'Destined Rivals', year:2025, c:['#7b1fa2','#c62828']},
-  {id:'me1', name:'Mega Evolution', year:2025, c:['#0d47a1','#00acc1']},
-  {id:'sv8', name:'Surging Sparks', year:2024, c:['#f9a825','#e65100']},
-  {id:'sv3pt5', name:'151', year:2023, c:['#e3262f','#1d3fbf']},
-  {id:'swsh12pt5', name:'Crown Zenith', year:2023, c:['#b8860b','#1a237e']},
-  {id:'sv8pt5', name:'Prismatic Evolutions', year:2025, c:['#ec407a','#5c6bc0']},
-  {id:'swsh7', name:'Evolving Skies', year:2021, c:['#0277bd','#4a148c']},
-  {id:'neo1', name:'Neo Genesis', year:2000, c:['#33691e','#827717']},
-  {id:'base5', name:'Team Rocket', year:2000, c:['#212121','#b71c1c']},
-  {id:'base1', name:'Base Set', year:1999, c:['#0d47a1','#e3262f']},
+  {id:'starter', name:'Starter', price:1, lvl:1, c:'#6b7389'},
+  {id:'brons', name:'Brons', price:2.5, lvl:1, c:'#b5651d'},
+  {id:'zilver', name:'Zilver', price:5, lvl:2, c:'#8fa3b8'},
+  {id:'eevee', name:'Eevee', price:8, lvl:3, c:'#c9883a', f:c => EEVEE.test(c.n), tag:'Thema'},
+  {id:'goud', name:'Goud', price:10, lvl:4, c:'#d9a400'},
+  {id:'vintage', name:'Vintage', price:20, lvl:6, c:'#2f6b3a', f:c => VINTAGE.includes(c.set), tag:'1999–2002'},
+  {id:'platina', name:'Platina', price:25, lvl:7, c:'#5a7fa8'},
+  {id:'charizard', name:'Charizard', price:40, lvl:9, c:'#e2521d', f:c => ZARD.test(c.n), tag:'Thema'},
+  {id:'diamant', name:'Diamant', price:50, lvl:11, c:'#29b6d1'},
+  {id:'meester', name:'Meester', price:100, lvl:15, c:'#a33bff'},
+  {id:'legende', name:'Legende', price:250, lvl:20, c:'#ff3b47'},
 ];
-const VINTAGE = new Set(['base1','base5','neo1']);
-
-// Gewicht van elke zeldzaamheid in het "hit"-slot
-const HIT = {'Rare':60,'Rare Holo':25,'Double Rare':16,'Rare Holo V':14,'Rare Holo VMAX':5,'Rare Holo VSTAR':5,'Radiant Rare':3,
-  'ACE SPEC Rare':6,'Illustration Rare':7,'Ultra Rare':3.5,'Rare Ultra':4,'Special Illustration Rare':1.3,'Rare Rainbow':1.2,
-  'Rare Secret':0.9,'Hyper Rare':0.6,'Mega Hyper Rare':0.3};
-const LOW = new Set(['Common','Uncommon']);
+// Waardebanden relatief aan de packprijs
+const EDGES = [0, .3, .7, 1.5, 4, 12, Infinity];
+const TIERS = [['Gewoon','var(--t0)'],['Gewoon','var(--t0)'],['Mooi','var(--t1)'],['Zeldzaam','var(--t2)'],['Episch','var(--t3)'],['Legendarisch','var(--t4)']];
+const THRILL = {normaal:[.14,.045,.009,.0015], hoog:[.10,.05,.016,.004], max:[.06,.04,.022,.009]};
+const MULTS = [1.5, 2, 3, 5, 10];
+const STREAK = [1, 1.5, 2, 3, 4, 5, 10];
+const MISSIONS = [
+  {id:'open5', t:'Open 5 packs', n:5, r:1.5},
+  {id:'open15', t:'Open 15 packs', n:15, r:4},
+  {id:'hit', t:'Pull een Zeldzame kaart of beter', n:1, r:2},
+  {id:'big10', t:'Pull een kaart van €10 of meer', n:1, r:3},
+  {id:'up1', t:'Doe een upgrade', n:1, r:1.5},
+  {id:'upwin', t:'Win een upgrade', n:1, r:3},
+  {id:'spend20', t:'Geef €20 uit aan packs', n:20, r:3},
+  {id:'sell10', t:'Verkoop 10 kaarten', n:10, r:1},
+  {id:'gold', t:'Open een pack van €10 of duurder', n:1, r:2},
+];
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const eur = v => '€' + (v || 0).toLocaleString('nl-NL', {minimumFractionDigits:2, maximumFractionDigits:2});
+const r2 = v => Math.round(v * 100) / 100;
+const today = () => { const d = new Date(); return d.getFullYear() + '-' + (d.getMonth()+1) + '-' + d.getDate(); };
 const store = {
   get(k, d){ try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch { return d; } },
   set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
 };
+const fresh = () => ({bal:START, xp:0, vault:[], uid:1, opened:0, spent:0, sold:0, ups:0, upWins:0, best:null, hist:[], feed:[],
+  freeAt:0, daily:{last:'', streak:0}, mis:{day:'', list:[]}, sound:true, fast:false, thrill:{}});
+let S = Object.assign(fresh(), store.get('pk2', {}));
+const save = () => store.set('pk2', S);
 
-let S = store.get('pk-state', null);
-if (!S) S = {bal:START, col:[], opened:0, spent:0, sold:0, best:null, hist:[], free:0, uid:1};
-const save = () => store.set('pk-state', S);
-const DATA = {}; // setId -> {cards, groups, price, top}
+let POOL = [], BYID = new Map(), PK = {};
 
-function toast(t){ const el=$('toast'); el.textContent=t; el.classList.add('on'); clearTimeout(toast.t); toast.t=setTimeout(()=>el.classList.remove('on'),2600); }
+// ---------- geluid ----------
+let AC;
+function tone(f, d = .08, type = 'square', vol = .05, when = 0){
+  if (!S.sound) return;
+  try {
+    AC ||= new (window.AudioContext || window.webkitAudioContext)();
+    const o = AC.createOscillator(), g = AC.createGain(), t = AC.currentTime + when;
+    o.type = type; o.frequency.value = f; g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.0001, t + d);
+    o.connect(g).connect(AC.destination); o.start(t); o.stop(t + d);
+  } catch {}
+}
+const tick = () => tone(900 + Math.random()*200, .03, 'square', .03);
+function fanfare(tier){
+  const notes = [[523],[523,659],[523,659,784],[523,659,784,1047],[523,659,784,1047,1319,1568]][Math.min(tier,4)];
+  notes.forEach((f,i) => tone(f, .25, 'triangle', .07, i * .09));
+}
+const buzz = ms => { try { navigator.vibrate?.(ms); } catch {} };
 
-// ---------- Prijzen ----------
+// ---------- effecten ----------
+const fx = $('fx'), cx = fx.getContext('2d'); let parts = [];
+function confetti(n, colors){
+  fx.width = innerWidth; fx.height = innerHeight;
+  for (let i=0;i<n;i++) parts.push({x:innerWidth/2, y:innerHeight*.4, vx:(Math.random()-.5)*14, vy:-Math.random()*14-4, s:Math.random()*6+4, c:colors[i%colors.length], r:Math.random()*6, life:120});
+  if (parts.length === n) requestAnimationFrame(stepFx);
+}
+function stepFx(){
+  cx.clearRect(0,0,fx.width,fx.height);
+  parts = parts.filter(p => p.life-- > 0);
+  for (const p of parts){ p.vy += .35; p.x += p.vx; p.y += p.vy; p.r += .2;
+    cx.save(); cx.translate(p.x,p.y); cx.rotate(p.r); cx.fillStyle = p.c; cx.fillRect(-p.s/2,-p.s/4,p.s,p.s/2); cx.restore(); }
+  if (parts.length) requestAnimationFrame(stepFx); else cx.clearRect(0,0,fx.width,fx.height);
+}
+function toast(t){ const el = $('toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('on'), 2400); }
+
+// ---------- data ----------
 function priceOf(c){
   const cm = c.cardmarket?.prices || {};
   let tp = 0;
-  for (const x of Object.values(c.tcgplayer?.prices || {})) if (x?.market) { tp = x.market * 0.92; break; }
-  const p = cm.trendPrice || cm.averageSellPrice || cm.avg30 || tp || 0.02;
-  const rp = cm.reverseHoloTrend || p;
-  return [Math.max(0.02, +p.toFixed(2)), Math.max(0.02, +rp.toFixed(2))];
+  for (const x of Object.values(c.tcgplayer?.prices || {})) if (x?.market) { tp = x.market * .92; break; }
+  return r2(cm.trendPrice || cm.averageSellPrice || cm.avg30 || tp || 0);
 }
 async function fetchSet(id){
-  const cached = store.get('pk-set-' + id, null);
-  if (cached && Date.now() - cached.t < DAY) return cached.cards;
-  const cards = [];
+  const cached = store.get('pk-s-' + id, null);
+  if (cached && Date.now() - cached.t < DAY) return cached.c;
+  const out = [];
   for (let page = 1; page < 6; page++){
-    const u = `${API}/cards?q=set.id:${id}&pageSize=250&page=${page}&select=id,name,number,rarity,images,cardmarket,tcgplayer`;
-    const r = await fetch(u);
-    if (!r.ok) throw new Error('HTTP ' + r.status);
+    const r = await fetch(`${API}/cards?q=set.id:${id}&pageSize=250&page=${page}&select=id,name,rarity,images,cardmarket,tcgplayer`);
+    if (!r.ok) throw new Error(r.status);
     const j = await r.json();
-    for (const c of j.data){
-      const [p, rp] = priceOf(c);
-      cards.push({i:c.id, n:c.name, r:c.rarity || 'Common', s:c.images?.small, l:c.images?.large, p, rp});
-    }
+    for (const c of j.data){ const p = priceOf(c); if (p >= .1) out.push([c.id, c.name, c.images?.small || '', p]); }
     if (page * 250 >= j.totalCount) break;
   }
-  store.set('pk-set-' + id, {t:Date.now(), cards});
-  return cards;
-}
-const avg = a => a.reduce((s,c)=>s+c.p,0) / (a.length || 1);
-const avgR = a => a.reduce((s,c)=>s+c.rp,0) / (a.length || 1);
-
-function prepare(id, cards){
-  const g = {};
-  for (const c of cards) (g[c.r] ||= []).push(c);
-  const common = g.Common || cards, unc = g.Uncommon || common;
-  const hits = Object.keys(g).filter(r => !LOW.has(r)).map(r => ({r, w:HIT[r] ?? 1, cards:g[r]}));
-  const hw = hits.reduce((s,h)=>s+h.w,0);
-  const vint = VINTAGE.has(id);
-  const hitEV = hits.reduce((s,h)=>s + h.w/hw*avg(h.cards), 0);
-  const revPool = cards.filter(c => LOW.has(c.r) || c.r === 'Rare');
-  const ev = vint ? 7*avg(common) + 3*avg(unc) + hitEV
-                  : 4*avg(common) + 3*avg(unc) + 2*avgR(revPool) + hitEV;
-  const price = Math.max(1, Math.ceil(ev * HOUSE * 2) / 2);
-  const top = [...cards].sort((a,b)=>b.p-a.p).slice(0,3);
-  DATA[id] = {cards, g, common, unc, hits, hw, revPool, vint, price, top, ev};
-}
-const pick = a => a[Math.floor(Math.random() * a.length)];
-
-function roll(id){
-  const D = DATA[id], out = [];
-  const add = (c, rev) => out.push({...c, v: rev ? c.rp : c.p, rev:!!rev});
-  const nc = D.vint ? 7 : 4;
-  for (let k=0;k<nc;k++) add(pick(D.common));
-  for (let k=0;k<3;k++) add(pick(D.unc));
-  if (!D.vint) for (let k=0;k<2;k++) add(pick(D.revPool), true);
-  let x = Math.random() * D.hw, h = D.hits[0];
-  for (const t of D.hits){ x -= t.w; if (x <= 0){ h = t; break; } }
-  add(h ? pick(h.cards) : pick(D.common));
+  store.set('pk-s-' + id, {t:Date.now(), c:out});
   return out;
 }
-
-// ---------- Winkel ----------
-function renderShop(){
-  $('shop').innerHTML = PACKS.map((p, i) => {
-    const D = DATA[p.id];
-    const top = D ? D.top.map(c => esc(c.n) + ' ' + eur(c.p)).join(' · ') : '';
-    return `<article class="pack" style="--c1:${p.c[0]};--c2:${p.c[1]}">
-      <div class="tier">Niveau ${i+1}</div>
-      <div class="art"><img src="${IMG(p.id)}" alt="${esc(p.name)}" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:this.alt}))"></div>
-      <div><h3>${esc(p.name)}</h3><div class="meta">${p.year} · ${D ? (D.vint?11:10) + ' kaarten' : 'laden…'}</div></div>
-      ${D ? `<div class="top">Topkaarten: ${top}</div>` : ''}
-      <div class="row"><span class="price">${D ? eur(D.price) : '–'}</span>
-      <button data-open="${p.id}" ${!D || S.bal < D.price ? 'disabled' : ''}>Openen</button></div>
-    </article>`;
-  }).join('');
+async function loadPool(){
+  const ids = Object.keys(SETS), q = [...ids]; let done = 0, fails = 0;
+  const work = async () => { while (q.length){ const id = q.shift();
+    try { for (const [i,n,s,p] of await fetchSet(id)) POOL.push({i, n, s, p, set:id}); } catch { fails++; }
+    $('loadbar').style.width = (++done / ids.length * 100) + '%'; } };
+  await Promise.all([work(), work(), work(), work()]);
+  return fails < ids.length;
 }
-$('shop').addEventListener('click', e => { const b = e.target.closest('[data-open]'); if (b) openPack(b.dataset.open); });
 
-async function loadAll(){
-  let done = 0, fail = [];
-  const q = [...PACKS];
-  const work = async () => {
-    while (q.length){
-      const p = q.shift();
-      try { prepare(p.id, await fetchSet(p.id)); }
-      catch (err) { fail.push(p.name); }
-      done++;
-      $('progbar').style.width = (done / PACKS.length * 100) + '%';
-      renderShop();
+// ---------- packs bouwen: kansen zo dat verwachte waarde = 90% van de prijs ----------
+function buildPack(P, thrill){
+  const pool = P.f ? POOL.filter(P.f) : POOL;
+  let price = P.price;
+  for (let attempt = 0; attempt < 6; attempt++){
+    const bands = EDGES.slice(0,-1).map((lo,k) => pool.filter(c => c.p >= lo*price && c.p < EDGES[k+1]*price));
+    const av = b => b.reduce((s,c)=>s+c.p,0) / b.length;
+    let hw = THRILL[thrill].map((w,k) => bands[k+2].length ? w : 0);
+    const T = RTP * price;
+    let w = null;
+    for (let it = 0; it < 40; it++){
+      const H = hw.reduce((a,b)=>a+b,0), E = hw.reduce((s,x,k)=>s + (x ? x*av(bands[k+2]) : 0), 0), R = 1 - H;
+      const low = [0,1].filter(k => bands[k].length);
+      let w0 = 0, w1 = 0;
+      if (low.length === 2){ const v0 = av(bands[0]), v1 = av(bands[1]); w1 = Math.min(R, Math.max(0, (T - E - R*v0) / (v1 - v0))); w0 = R - w1; }
+      else if (low.length === 1){ low[0] ? w1 = R : w0 = R; }
+      const ws = [w0, w1, ...hw];
+      const tot = ws.reduce((a,b)=>a+b,0);
+      const ev = ws.reduce((s,x,k)=>s + (x ? x/tot*av(bands[k]) : 0), 0);
+      w = {ws:ws.map(x=>x/tot), ev};
+      if (Math.abs(ev - T) <= T * .02 || H < 1e-4) break;
+      if (ev > T) hw = hw.map(x => x * .8);
+      else if (H < .6) hw = hw.map(x => x * 1.15); else break;
     }
-  };
-  await Promise.all([work(), work(), work()]);
-  const st = $('status');
-  if (fail.length === PACKS.length){
-    st.innerHTML = 'Kon de prijzen niet ophalen. Controleer je internetverbinding. <button class="btn" id="retry">Opnieuw</button>';
-    $('retry').onclick = () => { st.innerHTML = 'Prijzen ophalen…<div class="prog"><i id="progbar"></i></div>'; loadAll(); };
-  } else if (fail.length){
-    st.textContent = 'Niet gelukt voor: ' + fail.join(', ') + '. De rest is klaar.';
-  } else st.hidden = true;
+    if (w.ev <= T * 1.05 || attempt === 5) return {price, bands, ws:w.ws, ev:w.ev, pool};
+    price = Math.ceil(w.ev / RTP);           // pool te duur voor deze prijs: prijs omhoog
+  }
+}
+function pack(id){
+  const P = PACKS.find(p => p.id === id), th = S.thrill[id] || 'normaal', key = id + th;
+  return PK[key] ||= Object.assign(buildPack(P, th), {P, th});
+}
+function draw(B){
+  let x = Math.random();
+  for (let k=0;k<B.ws.length;k++){ x -= B.ws[k]; if (x <= 0 && B.bands[k].length) return pick(B.bands[k]); }
+  const ne = B.bands.filter(b=>b.length); return pick(ne[0]);
+}
+const pick = a => a[Math.floor(Math.random() * a.length)];
+function tierOf(v, price){ let k = 0; while (k < 5 && v >= EDGES[k+1]*price) k++; return Math.max(0, k); }
+const tc = t => TIERS[t][1];
+
+function imgHTML(c){ return c.s ? `<img src="${esc(c.s)}" alt="${esc(c.n)}" loading="lazy" onerror="this.outerHTML='<div class=cb>'+this.alt+'</div>'">` : `<div class="cb">${esc(c.n)}</div>`; }
+
+// ---------- level ----------
+const xpFor = l => Math.round(40 * (l-1) ** 1.6 * 10) / 10;   // totale XP nodig voor level l
+const lvlOf = xp => { let l = 1; while (xp >= xpFor(l+1)) l++; return l; };
+function addXP(x){
+  const before = lvlOf(S.xp); S.xp += x; const after = lvlOf(S.xp);
+  if (after > before){
+    const bonus = after * 1;
+    S.bal = r2(S.bal + bonus);
+    setTimeout(() => { fanfare(4); confetti(120, ['#ffc531','#ff3b47','#fff']); toast(`Level ${after}! +${eur(bonus)} bonus` + (PACKS.some(p=>p.lvl===after) ? ' · nieuw pack vrijgespeeld' : '')); }, 300);
+  }
 }
 
-// ---------- Saldo ----------
-function renderBal(){
-  $('bal').innerHTML = '<small>Krediet</small>' + eur(S.bal);
-  const wait = S.free + FREE_WAIT - Date.now();
-  const b = $('free');
-  b.disabled = wait > 0;
-  b.textContent = wait > 0 ? 'Gratis over ' + Math.ceil(wait / 60e3) + ' min' : 'Gratis ' + eur(FREE);
+// ---------- missies ----------
+function ensureMissions(){
+  if (S.mis.day === today()) return;
+  const pool = [...MISSIONS].sort(() => Math.random() - .5).slice(0, 4);
+  S.mis = {day:today(), list:pool.map(m => ({id:m.id, p:0, c:false}))};
 }
-$('free').onclick = () => { if (S.free + FREE_WAIT > Date.now()) return; S.free = Date.now(); S.bal += FREE; save(); renderAll(); toast(eur(FREE) + ' krediet ontvangen'); };
-setInterval(renderBal, 20e3);
+function prog(id, n = 1){
+  ensureMissions();
+  for (const m of S.mis.list) if (m.id === id && !m.c){ const def = MISSIONS.find(x=>x.id===id); const was = m.p < def.n; m.p = Math.min(def.n, m.p + n); if (was && m.p >= def.n) toast('Missie voltooid: ' + def.t); }
+}
 
-// ---------- Pack openen ----------
-let cur = null;
-function openPack(id){
-  const D = DATA[id], P = PACKS.find(p => p.id === id);
-  if (!D || S.bal < D.price) return toast('Niet genoeg krediet');
-  S.bal = +(S.bal - D.price).toFixed(2); S.spent += D.price; S.opened++;
-  const cards = roll(id);
-  cur = {id, P, price:D.price, cards, i:-1, keep:new Set()};
-  cards.forEach((c, k) => { if (c.v >= 1) cur.keep.add(k); });
+// ---------- render ----------
+function renderTop(){
+  const b = $('bal'); b.textContent = eur(S.bal);
+  const l = lvlOf(S.xp), a = xpFor(l), z = xpFor(l+1);
+  $('lvl').textContent = l; $('xpbar').style.width = ((S.xp - a) / (z - a) * 100) + '%';
+  ensureMissions();
+  const misReady = S.mis.list.some(m => !m.c && m.p >= MISSIONS.find(x=>x.id===m.id).n) || S.daily.last !== today();
+  $('misDot').hidden = !misReady;
+}
+function bump(){ const b = $('bal'); b.classList.remove('bump'); void b.offsetWidth; b.classList.add('bump'); }
+
+function renderPacks(){
+  const l = lvlOf(S.xp);
+  $('packs').innerHTML = PACKS.map(P => {
+    const B = pack(P.id), top = [...B.pool].sort((a,b)=>b.p-a.p).slice(0,3);
+    const locked = l < P.lvl, maxv = top[0]?.p || 0;
+    return `<button class="pk" data-p="${P.id}" style="--c:${P.c}">
+      ${P.tag ? `<span class="badge">${esc(P.tag)}</span>` : ''}
+      <div class="fan">${[top[1],top[0],top[2]].filter(Boolean).map(c => imgHTML(c)).join('')}</div>
+      <h3>${esc(P.name)}</h3>
+      <div class="up">Tot ${eur(maxv)}</div>
+      <div class="row"><span class="pr">${eur(B.price)}</span></div>
+      ${locked ? `<div class="lock"><div><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Level ${P.lvl}</div></div>` : ''}
+    </button>`;
+  }).join('');
+  const free = S.freeAt + freeWait() - Date.now();
+  $('freeBtn').disabled = free > 0;
+  $('freeBtn').textContent = free > 0 ? 'Gratis over ' + fmtWait(free) : 'Gratis krediet';
+  $('dailyBtn').hidden = S.daily.last === today();
+  if (S.opened){ $('herot').textContent = S.bal < 1 ? 'Krediet op? Verkoop of claim gratis' : 'Nog één pack?'; $('herop').textContent = `Je hebt ${S.opened} packs geopend. Beste pull: ${S.best ? S.best.n + ' (' + eur(S.best.v) + ')' : '–'}.`; }
+  $('feedwrap').hidden = !S.feed.length;
+  $('feed').innerHTML = S.feed.map(c => `<div style="--tc:${tc(c.t)}">${imgHTML(c)}<span>${eur(c.v)}</span></div>`).join('');
+}
+const freeWait = () => 20 * 60e3;
+const fmtWait = ms => { const m = Math.ceil(ms/60e3); return m >= 60 ? Math.floor(m/60) + 'u ' + (m%60) + 'm' : m + ' min'; };
+
+// ---------- pack-sheet ----------
+let curPack = null;
+function openSheet(id){
+  const P = PACKS.find(p => p.id === id);
+  if (lvlOf(S.xp) < P.lvl) return toast(`Bereik level ${P.lvl} om ${P.name} te openen`);
+  curPack = id; drawSheet(); $('sheet').classList.add('on');
+}
+function drawSheet(){
+  const B = pack(curPack), P = B.P;
+  const chase = [...B.pool].sort((a,b)=>b.p-a.p).slice(0,5);
+  const rows = B.bands.map((b,k) => ({k, w:B.ws[k], lo:b.length ? Math.min(...b.map(c=>c.p)) : 0, hi:b.length ? Math.max(...b.map(c=>c.p)) : 0, n:b.length})).filter(r => r.w > 0 && r.n);
+  $('sheetIn').innerHTML = `<div class="hd"><h2>${esc(P.name)} pack</h2><button class="x" id="sx" aria-label="Sluiten">✕</button></div>
+    <div class="soft small">${B.pool.length} mogelijke kaarten · verwachte waarde ${eur(B.ev)}</div>
+    <div class="sect" style="margin:14px 0 4px"><h3>Topkaarten</h3></div>
+    <div class="chase">${chase.map(c => `<div>${imgHTML(c)}<span>${eur(c.p)}</span></div>`).join('')}</div>
+    <h3>Thrill level</h3>
+    <div class="thrill">${Object.keys(THRILL).map(t => `<button data-th="${t}" aria-pressed="${t===B.th}">${t[0].toUpperCase()+t.slice(1)}</button>`).join('')}</div>
+    <div class="soft small">Hoger = vaker niks, maar grotere kans op een topkaart. Zelfde prijs.</div>
+    <div class="odds">${rows.reverse().map(r => `<div><i style="background:${tc(Math.max(0,r.k))}"></i><span>${TIERS[r.k][0]} · ${eur(r.lo)} – ${eur(r.hi)}</span><b>${fmtPct(r.w)}</b></div>`).join('')}</div>
+    <div class="buy"><button class="redb" data-buy="1" ${S.bal < B.price ? 'disabled' : ''}>Open · ${eur(B.price)}</button>
+      <button class="gold" data-buy="3" ${S.bal < B.price*3 ? 'disabled' : ''}>3× · ${eur(B.price*3)}</button></div>
+    ${S.bal < B.price ? `<p class="soft small" style="text-align:center">Niet genoeg krediet. Verkoop kaarten uit je kluis of claim gratis krediet.</p>` : ''}`;
+}
+const fmtPct = w => (w*100 >= 1 ? (w*100).toFixed(1) : (w*100).toFixed(2)).replace('.', ',') + '%';
+$('sheet').addEventListener('click', e => {
+  if (e.target === $('sheet') || e.target.closest('#sx')) return $('sheet').classList.remove('on');
+  const th = e.target.closest('[data-th]'); if (th){ S.thrill[curPack] = th.dataset.th; save(); drawSheet(); tick(); return; }
+  const b = e.target.closest('[data-buy]'); if (b) spin(curPack, +b.dataset.buy);
+});
+
+// ---------- draaien ----------
+function spin(id, n){
+  const B = pack(id);
+  if (S.bal < B.price * n) return toast('Niet genoeg krediet');
+  $('sheet').classList.remove('on');
+  S.bal = r2(S.bal - B.price * n); S.spent = r2(S.spent + B.price*n); S.opened += n;
+  prog('open5', n); prog('open15', n); prog('spend20', B.price*n); if (B.price >= 10) prog('gold', n);
+  const wins = Array.from({length:n}, () => draw(B));
+  save(); renderTop(); bump();
+  const ov = $('ov'); ov.classList.add('on'); document.body.style.overflow = 'hidden';
+  const W = Math.min(innerWidth * (n > 1 ? .26 : .34), n > 1 ? 120 : 160), G = 8, H = W * 88/63 + 8, N = 54, WIN = 46;
+  ov.innerHTML = `<div class="ovtitle">${esc(B.P.name)} pack</div><div class="reels">${wins.map(() => `<div class="reel" style="--w:${W}px;--g:${G}px;--h:${H}px"><div class="strip"></div></div>`).join('')}</div>`;
+  const reels = [...ov.querySelectorAll('.reel')];
+  const dur = S.fast ? 1600 : 5200;
+  let finished = 0;
+  reels.forEach((reel, r) => {
+    const items = Array.from({length:N}, () => draw(B));
+    items[WIN] = wins[r];
+    // bijna-raak: een topkaart naast de winnaar
+    if (Math.random() < .55){ const hiBand = [...B.bands].reverse().find(b => b.length && b[0].p > B.price*1.5) || []; if (hiBand.length) items[WIN + (Math.random()<.5?1:-1)] = pick(hiBand); }
+    const strip = reel.querySelector('.strip');
+    strip.innerHTML = items.map(c => `<div class="it" style="--tc:${tc(tierOf(c.p, B.price))}">${imgHTML(c)}<span>${eur(c.p)}</span></div>`).join('');
+    const center = reel.clientWidth / 2, step = W + G;
+    const jitter = (Math.random() - .5) * W * .8;
+    const target = WIN * step + W/2 - center + jitter;
+    strip.style.transform = 'translateX(0)';
+    let last = 0, t0 = 0;
+    const ease = t => 1 - (1 - t) ** 4;
+    const frame = ts => {
+      t0 ||= ts; const t = Math.min(1, (ts - t0) / (dur + r*350));
+      const x = target * ease(t);
+      strip.style.transform = `translateX(${-x}px)`;
+      const idx = Math.floor((x + center) / step);
+      if (idx !== last && r === 0){ last = idx; tick(); }
+      if (t < 1) requestAnimationFrame(frame);
+      else { strip.children[WIN].style.transform = 'scale(1.06)'; if (++finished === reels.length) setTimeout(() => result(B, wins), 450); }
+    };
+    requestAnimationFrame(frame);
+  });
+}
+function result(B, wins){
+  const cards = wins.map(c => { const v = c.p, t = tierOf(v, B.price); return {u:S.uid++, i:c.i, n:c.n, s:c.s, v, t:t, set:c.set, at:Date.now(), pack:B.P.name}; });
+  const tot = r2(cards.reduce((s,c)=>s+c.v,0)), cost = B.price * cards.length, topT = Math.max(...cards.map(c=>c.t));
+  for (const c of cards){
+    if (!S.best || c.v > S.best.v) S.best = {n:c.n, s:c.s, v:c.v, t:c.t, pack:c.pack};
+    S.feed.unshift({n:c.n, s:c.s, v:c.v, t:c.t}); if (c.t >= 3) prog('hit'); if (c.v >= 10) prog('big10');
+  }
+  S.feed = S.feed.slice(0, 20);
+  S.hist.unshift({p:B.P.name, n:cards.length, cost, val:tot, top:cards.reduce((a,b)=>b.v>a.v?b:a).n}); S.hist = S.hist.slice(0, 30);
+  S.vault.unshift(...cards);              // standaard in de kluis, zodat niets verloren gaat
+  addXP(cost);
   save(); renderAll();
-  $('ov').classList.add('on'); document.body.style.overflow = 'hidden';
-  $('skip').hidden = false;
-  $('stage').innerHTML = `<div><button class="bigpack shake" id="bp" style="--c1:${P.c[0]};--c2:${P.c[1]}" aria-label="Scheur het pack open">
-      <span class="tear"></span><img src="${IMG(id)}" alt=""></button>
-    <p class="hint">Tik op het pack om het open te scheuren</p></div>`;
-  $('bp').onclick = () => { $('bp').classList.add('open'); $('bp').classList.remove('shake'); setTimeout(nextCard, 450); };
-}
-function glowFor(v){ return v >= 20 ? 'glow2' : v >= 3 ? 'glow' : ''; }
-function nextCard(){
-  cur.i++;
-  if (cur.i >= cur.cards.length) return summary();
-  const c = cur.cards[cur.i];
-  $('stage').innerHTML = `<div>
-    <div class="counter" style="text-align:center">Kaart ${cur.i+1} van ${cur.cards.length}</div>
-    <button class="reveal" id="rv" aria-label="Volgende kaart">
-      <div class="flip" id="fl"><div class="back"></div><div class="face ${glowFor(c.v)}"><div class="card ph" style="position:absolute;inset:0">${esc(c.n)}</div><img style="position:relative" src="${esc(c.l || c.s)}" alt="${esc(c.n)}" onerror="this.remove()"></div></div>
-    </button>
-    <div class="cap" id="cap"></div></div>`;
-  let shown = false;
-  requestAnimationFrame(() => setTimeout(() => {
-    $('fl').classList.add('on'); shown = true;
-    $('cap').innerHTML = `<b>${esc(c.n)}${c.rev ? ' (reverse holo)' : ''}</b><span class="note">${esc(c.r)}</span><div class="v">${eur(c.v)}</div>`;
-  }, 120));
-  $('rv').onclick = () => { if (shown) nextCard(); };
-}
-function summary(){
-  $('skip').hidden = true;
-  const tot = cur.cards.reduce((s,c)=>s+c.v,0);
-  const diff = tot - cur.price;
-  const best = cur.cards.reduce((a,b)=>b.v>a.v?b:a);
-  if (!S.best || best.v > S.best.v) S.best = {n:best.n, s:best.s, l:best.l, v:best.v, r:best.r, set:cur.P.name};
-  S.hist.unshift({set:cur.P.name, price:cur.price, val:+tot.toFixed(2), best:best.n, t:Date.now()});
-  S.hist = S.hist.slice(0, 15);
-  save();
-  drawSummary(tot, diff);
-}
-function drawSummary(tot, diff){
-  const sellIdx = cur.cards.map((c,k)=>k).filter(k => !cur.keep.has(k));
-  const sellVal = sellIdx.reduce((s,k)=>s+cur.cards[k].v,0);
-  $('stage').innerHTML = `<div class="res">
-    <h1 style="margin-top:8px">${esc(cur.P.name)}: ${diff >= 0 ? 'winst!' : 'pech'}</h1>
-    <div class="sum">
-      <div><b>${eur(tot)}</b><span>waarde van dit pack</span></div>
-      <div><b>${eur(cur.price)}</b><span>betaald</span></div>
-      <div><b class="${diff>=0?'pos':'neg'}" style="color:${diff>=0?'#5ee39a':'#ff8a8a'}">${diff>=0?'+':''}${eur(diff)}</b><span>verschil</span></div>
-    </div>
-    <p class="note">Tik op een kaart om te kiezen: houden of verkopen. Kaarten van €1 of meer staan op houden.</p>
-    <div class="grid">${cur.cards.map((c,k) => tileHTML(c, k, cur.keep.has(k))).join('')}</div>
+  if (topT >= 2) { fanfare(topT); buzz(topT >= 4 ? [80,60,160] : 60); }
+  else tone(330, .2, 'sine', .06);
+  if (topT >= 3) confetti(topT >= 4 ? 220 : 90, ['#ffc531','#ff4fa3','#a35bff','#fff']);
+  const diff = r2(tot - cost);
+  $('ov').innerHTML = `<div class="win">
+    <div class="tierlbl" style="--tc:${tc(topT)}">${TIERS[topT][0]}</div>
+    <div class="cards">${cards.map(c => `<div class="wc ${cards.length>1?'sm':''}" style="--tc:${tc(c.t)}">${imgHTML(c)}</div>`).join('')}</div>
+    <div><b style="font-size:18px">${cards.map(c=>esc(c.n)).join(' · ')}</b><div class="soft small">${esc(SETS[cards[0].set] || '')}${cards.length>1?' e.a.':''}</div></div>
+    <div class="wv" style="color:${diff>=0?'var(--ok)':'var(--ink)'}">${eur(tot)}</div>
+    <div class="soft">${diff >= 0 ? `+${eur(diff)} winst op dit pack` : `Betaald ${eur(cost)}`}</div>
     <div class="acts">
-      <button class="btn" id="confirm">${sellIdx.length ? `Verkoop ${sellIdx.length} kaart${sellIdx.length>1?'en':''} (+${eur(sellVal)}), houd de rest` : 'Alles houden'}</button>
-      <button class="ghost" id="sellall">Alles verkopen (+${eur(tot)})</button>
+      <button class="gold" id="rSell">Verkoop · ${eur(tot)}</button>
+      <button class="ghost" id="rKeep">Houden</button>
+      <button class="redb full" id="rAgain" ${S.bal < cost ? 'disabled' : ''}>Nog een keer · ${eur(cost)}</button>
     </div></div>`;
-  $('stage').querySelectorAll('[data-k]').forEach(b => b.onclick = () => {
-    const k = +b.dataset.k; cur.keep.has(k) ? cur.keep.delete(k) : cur.keep.add(k); drawSummary(tot, diff);
-  });
-  $('confirm').onclick = () => finish(false);
-  $('sellall').onclick = () => finish(true);
+  const ids = cards.map(c => c.u);
+  $('rSell').onclick = () => { sellIds(ids); closeOv(); };
+  $('rKeep').onclick = () => { closeOv(); toast(cards.length > 1 ? 'Kaarten in je kluis' : 'Kaart in je kluis'); };
+  $('rAgain').onclick = () => spin(B.P.id + '', cards.length);
 }
-function tileHTML(c, k, keep){
-  const cls = c.v >= 20 ? 'big' : c.v >= 3 ? 'hit' : '';
-  return `<div class="tile ${keep?'keep':''}">
-    <div class="card"><div class="ph">${esc(c.n)}</div><img loading="lazy" src="${esc(c.s)}" alt="${esc(c.n)}" onerror="this.remove()"><span class="val ${cls}">${eur(c.v)}</span></div>
-    <div class="nm">${esc(c.n)}</div><div class="rr">${esc(c.r)}${c.rev?' · reverse':''}</div>
-    <button class="tg" data-k="${k}">${keep ? 'Houden ✓' : 'Verkopen'}</button></div>`;
+function closeOv(){ $('ov').classList.remove('on'); $('ov').innerHTML = ''; document.body.style.overflow = ''; renderAll(); }
+function sellIds(ids){
+  const set = new Set(ids); let got = 0, n = 0;
+  S.vault = S.vault.filter(c => { if (set.has(c.u)){ got += c.v; n++; return false; } return true; });
+  got = r2(got); S.bal = r2(S.bal + got); S.sold = r2(S.sold + got); prog('sell10', n);
+  save(); renderAll(); bump(); tone(1200, .08, 'sine', .06); tone(1600, .12, 'sine', .06, .07);
+  toast(`${n} kaart${n===1?'':'en'} verkocht · +${eur(got)}`);
 }
-function finish(all){
-  let got = 0, kept = 0;
-  cur.cards.forEach((c, k) => {
-    if (all || !cur.keep.has(k)) got += c.v;
-    else { S.col.unshift({u:S.uid++, i:c.i, n:c.n, r:c.r, s:c.s, l:c.l, v:c.v, rev:c.rev, set:cur.P.name, t:Date.now()}); kept++; }
-  });
-  S.bal = +(S.bal + got).toFixed(2); S.sold += got;
-  save();
-  closeOv();
-  toast((got ? '+' + eur(got) + ' krediet' : '') + (got && kept ? ' · ' : '') + (kept ? kept + ' kaart' + (kept>1?'en':'') + ' bewaard' : ''));
+
+// ---------- kluis ----------
+const sel = new Set();
+function renderVault(){
+  const so = $('vsort').value;
+  const a = [...S.vault].sort(so === 'v' ? (x,y)=>y.v-x.v : so === 'a' ? (x,y)=>x.n.localeCompare(y.n) : (x,y)=>y.at-x.at);
+  const tot = S.vault.reduce((s,c)=>s+c.v,0);
+  $('vk').innerHTML = `<div class="kpi"><b>${S.vault.length}</b><span>kaarten</span></div><div class="kpi"><b>${eur(tot)}</b><span>waarde kluis</span></div><div class="kpi"><b>${eur(tot + S.bal)}</b><span>totaal vermogen</span></div>`;
+  $('vg').innerHTML = a.length ? a.map(c => `<button class="vc ${sel.has(c.u)?'sel':''}" data-u="${c.u}" style="--tc:${tc(c.t)}" aria-label="${esc(c.n)} ${eur(c.v)}">${imgHTML(c)}<span>${eur(c.v)}</span></button>`).join('')
+    : `<div class="empty" style="grid-column:1/-1">Je kluis is leeg. Open een pack om kaarten te verzamelen.</div>`;
+  const sv = a.filter(c => sel.has(c.u)).reduce((s,c)=>s+c.v,0);
+  $('vbar').hidden = !sel.size;
+  $('vsell').textContent = `Verkoop ${sel.size} · ${eur(sv)}`;
+}
+$('vg').addEventListener('click', e => { const b = e.target.closest('[data-u]'); if (!b) return; const u = +b.dataset.u; sel.has(u) ? sel.delete(u) : sel.add(u); tick(); renderVault(); });
+$('vsort').onchange = renderVault;
+$('vselAll').onclick = () => { S.vault.filter(c => c.v < 1).forEach(c => sel.add(c.u)); renderVault(); };
+$('vclear').onclick = () => { sel.clear(); renderVault(); };
+$('vsell').onclick = () => { sellIds([...sel]); sel.clear(); renderVault(); };
+
+// ---------- upgrade ----------
+let ugCard = null, ugMult = 2, ugBusy = false, needleDeg = 0;
+const ugChance = () => Math.min(.95, RTP / ugMult);
+function renderUp(){
+  if (ugCard && !S.vault.some(c => c.u === ugCard)) ugCard = null;
+  const c = S.vault.find(x => x.u === ugCard);
+  $('ugIn').innerHTML = c ? `${imgHTML(c)}<span>${eur(c.v)}</span>` : 'Tik om een kaart te kiezen';
+  const target = c ? c.v * ugMult : 0;
+  $('ugOut').innerHTML = c ? `<div><b style="font-size:26px;color:var(--ink)">${eur(target)}</b><br>doelwaarde</div>` : 'Doel';
+  $('mults').innerHTML = MULTS.map(m => `<button data-m="${m}" aria-pressed="${m===ugMult}">${String(m).replace('.',',')}×</button>`).join('');
+  const ch = ugChance(), L = 2 * Math.PI * 44;
+  $('arc').setAttribute('stroke-dasharray', `${ch*L} ${L}`);
+  $('chance').textContent = Math.round(ch * 100) + '%';
+  $('ugGo').disabled = !c || ugBusy;
+}
+$('mults').addEventListener('click', e => { const b = e.target.closest('[data-m]'); if (b && !ugBusy){ ugMult = +b.dataset.m; tick(); renderUp(); } });
+$('ugIn').onclick = () => {
+  if (ugBusy) return;
+  const a = [...S.vault].sort((x,y)=>y.v-x.v);
+  $('sheetIn').innerHTML = `<div class="hd"><h2>Kies een kaart</h2><button class="x" id="sx" aria-label="Sluiten">✕</button></div>
+    <div class="vg">${a.length ? a.map(c => `<button class="vc" data-pick="${c.u}" style="--tc:${tc(c.t)}">${imgHTML(c)}<span>${eur(c.v)}</span></button>`).join('') : '<div class="empty" style="grid-column:1/-1">Je kluis is leeg.</div>'}</div>`;
+  $('sheet').classList.add('on');
+};
+$('sheetIn').addEventListener('click', e => { const b = e.target.closest('[data-pick]'); if (b){ ugCard = +b.dataset.pick; $('sheet').classList.remove('on'); renderUp(); } });
+$('ugGo').onclick = () => {
+  const c = S.vault.find(x => x.u === ugCard); if (!c || ugBusy) return;
+  ugBusy = true; renderUp();
+  const ch = ugChance(), won = Math.random() < ch, target = c.v * ugMult;
+  S.ups++; prog('up1');
+  // naald: in groen bij winst, anders erbuiten
+  const land = won ? Math.random() * ch * 360 * .9 + ch*360*.05 : ch*360 + Math.random() * (1-ch) * 360 * .9 + (1-ch)*360*.05;
+  needleDeg += 360 * 4 - (needleDeg % 360) + land;
+  $('needle').style.transform = `rotate(${needleDeg}deg)`;
+  let tk = setInterval(tick, 110);
+  setTimeout(() => clearInterval(tk), 2400);
+  setTimeout(() => {
+    S.vault = S.vault.filter(x => x.u !== c.u);
+    if (won){
+      const near = [...POOL].sort((a,b) => Math.abs(a.p - target) - Math.abs(b.p - target)).slice(0, 6);
+      const nc = pick(near);
+      const card = {u:S.uid++, i:nc.i, n:nc.n, s:nc.s, v:nc.p, t:tierOf(nc.p, c.v), set:nc.set, at:Date.now(), pack:'Upgrade'};
+      card.t = Math.min(5, Math.max(2, tierOf(nc.p, c.v / 1.5)));
+      S.vault.unshift(card); S.upWins++; prog('upwin');
+      if (!S.best || card.v > S.best.v) S.best = {n:card.n, s:card.s, v:card.v, t:card.t, pack:'Upgrade'};
+      fanfare(4); confetti(160, ['#2fd47a','#ffc531','#fff']); buzz([60,40,120]);
+      ugCard = card.u;
+      toast(`Gewonnen! ${card.n} · ${eur(card.v)}`);
+    } else { tone(200, .35, 'sawtooth', .06); buzz(200); toast('Helaas, kaart verloren'); ugCard = null; }
+    ugBusy = false; save(); renderAll();
+  }, 3300);
+};
+
+// ---------- missies & dagbeloning ----------
+function renderMis(){
+  ensureMissions();
+  const claimed = S.daily.last === today();
+  const yesterday = (() => { const d = new Date(); d.setDate(d.getDate()-1); return d.getFullYear() + '-' + (d.getMonth()+1) + '-' + d.getDate(); })();
+  const streak = claimed ? S.daily.streak : (S.daily.last === yesterday ? S.daily.streak : 0);
+  const nowIdx = claimed ? (streak - 1) % 7 : streak % 7;
+  $('days').innerHTML = STREAK.map((r,k) => `<div class="${k < nowIdx || (claimed && k === nowIdx) ? 'done' : ''} ${k===nowIdx && !claimed ? 'now' : ''}">Dag ${k+1}<b>${eur(r).replace(',00','')}</b></div>`).join('');
+  $('streakTxt').textContent = streak ? `${streak} dag${streak>1?'en':''} op rij` : '';
+  $('dailyClaim').disabled = claimed;
+  $('dailyClaim').textContent = claimed ? 'Morgen weer een beloning' : `Claim ${eur(STREAK[nowIdx])}`;
+  $('ms').innerHTML = S.mis.list.map((m,k) => { const d = MISSIONS.find(x=>x.id===m.id), done = m.p >= d.n;
+    return `<div class="m"><div><b>${esc(d.t)}</b><div class="soft small">${d.id==='spend20' ? eur(m.p)+' / '+eur(d.n) : m.p+' / '+d.n} · beloning ${eur(d.r)}</div></div>
+      <button class="${done && !m.c ? 'gold' : 'ghost'}" data-claim="${k}" ${!done || m.c ? 'disabled' : ''}>${m.c ? 'Geclaimd' : 'Claim'}</button>
+      <div class="bar"><i style="width:${m.p/d.n*100}%"></i></div></div>`; }).join('');
+}
+function claimDaily(){
+  if (S.daily.last === today()) return;
+  const d = new Date(); d.setDate(d.getDate()-1);
+  const y = d.getFullYear() + '-' + (d.getMonth()+1) + '-' + d.getDate();
+  S.daily.streak = S.daily.last === y ? S.daily.streak + 1 : 1;
+  S.daily.last = today();
+  const r = STREAK[(S.daily.streak - 1) % 7];
+  S.bal = r2(S.bal + r); save(); renderAll(); bump(); fanfare(2); confetti(60, ['#ffc531','#fff']);
+  toast(`Dag ${S.daily.streak}: +${eur(r)}`);
+}
+$('dailyClaim').onclick = claimDaily;
+$('dailyBtn').onclick = claimDaily;
+$('ms').addEventListener('click', e => { const b = e.target.closest('[data-claim]'); if (!b) return; const m = S.mis.list[+b.dataset.claim], d = MISSIONS.find(x=>x.id===m.id);
+  if (m.c || m.p < d.n) return; m.c = true; S.bal = r2(S.bal + d.r); save(); renderAll(); bump(); fanfare(2); toast(`+${eur(d.r)}`); });
+$('freeBtn').onclick = () => {
+  if (S.freeAt + freeWait() > Date.now()) return;
+  const r = pick([.5,.5,.75,1,1,1.5,2,3]);
+  S.freeAt = Date.now(); S.bal = r2(S.bal + r); save(); renderAll(); bump(); fanfare(1); toast(`+${eur(r)} gratis krediet`);
+};
+setInterval(() => { if (!$('v-packs').hidden) renderPacks(); }, 30e3);
+
+// ---------- profiel ----------
+function renderMe(){
+  const vv = S.vault.reduce((s,c)=>s+c.v,0), net = r2(S.bal + vv - START);
+  $('pk').innerHTML = [[`Level ${lvlOf(S.xp)}`, `${Math.round(S.xp)} XP`],[S.opened,'packs geopend'],[eur(S.spent),'uitgegeven'],[eur(S.sold),'verkocht'],
+    [`${S.upWins}/${S.ups}`,'upgrades gewonnen'],[`<span class="${net>=0?'pos':'neg'}">${net>=0?'+':''}${eur(net)}</span>`,'resultaat incl. bonussen']]
+    .map(([b,s]) => `<div class="kpi"><b>${b}</b><span>${s}</span></div>`).join('');
+  $('best').innerHTML = S.best ? `<div class="kpi" style="display:flex;gap:14px;align-items:center"><div class="wc sm" style="--tc:${tc(S.best.t)};width:90px;animation:none">${imgHTML(S.best)}</div>
+    <div><span class="soft small">Beste pull ooit</span><b style="font-size:20px">${esc(S.best.n)}</b><div style="font-size:24px;font-weight:900">${eur(S.best.v)}</div><span class="soft small">${esc(S.best.pack)}</span></div></div>` : '';
+  $('hist').innerHTML = S.hist.length ? S.hist.map(h => { const d = r2(h.val - h.cost); return `<div><span>${esc(h.p)}${h.n>1?' 3×':''} <span class="soft">· ${esc(h.top)}</span></span><span class="${d>=0?'pos':'neg'}">${d>=0?'+':''}${eur(d)}</span></div>`; }).join('') : '<div class="soft">Nog niets geopend.</div>';
+  $('sSound').textContent = S.sound ? 'Aan' : 'Uit';
+  $('sFast').textContent = S.fast ? 'Aan' : 'Uit';
+}
+$('sSound').onclick = () => { S.sound = !S.sound; save(); renderMe(); tick(); };
+$('sFast').onclick = () => { S.fast = !S.fast; save(); renderMe(); };
+$('reset').onclick = () => { const b = $('reset');
+  if (b.dataset.s){ S = fresh(); save(); renderAll(); toast('Opnieuw begonnen'); delete b.dataset.s; b.textContent = 'Opnieuw beginnen'; }
+  else { b.dataset.s = 1; b.textContent = 'Zeker weten? Tik nogmaals'; setTimeout(() => { delete b.dataset.s; b.textContent = 'Opnieuw beginnen'; }, 4000); } };
+$('lvlbtn').onclick = () => { const l = lvlOf(S.xp); const nxt = PACKS.find(p => p.lvl > l); toast(`Level ${l} · nog ${Math.ceil(xpFor(l+1) - S.xp)} XP` + (nxt ? ` · ${nxt.name} op level ${nxt.lvl}` : '')); };
+
+// ---------- navigatie ----------
+let view = 'packs';
+$('tabs').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (!b) return; view = b.dataset.v;
+  document.querySelectorAll('#tabs button').forEach(x => x.setAttribute('aria-current', x === b));
+  ['packs','up','vault','mis','me'].forEach(v => $('v-' + v).hidden = v !== view); renderAll(); scrollTo(0,0); });
+$('packs').addEventListener('click', e => { const b = e.target.closest('[data-p]'); if (b) openSheet(b.dataset.p); });
+
+function renderAll(){
+  renderTop();
+  if (view === 'packs') renderPacks();
+  if (view === 'up') renderUp();
+  if (view === 'vault') renderVault();
+  if (view === 'mis') renderMis();
+  if (view === 'me') renderMe();
+}
+
+// ---------- start ----------
+(async () => {
+  const ok = await loadPool();
+  if (!ok || !POOL.length){
+    $('loadtxt').innerHTML = 'Kon de kaartprijzen niet ophalen. Controleer je internet.';
+    const b = document.createElement('button'); b.className = 'redb'; b.textContent = 'Opnieuw proberen'; b.onclick = () => location.reload();
+    $('load').append(b); return;
+  }
+  for (const c of POOL) BYID.set(c.i, c);
+  for (const c of S.vault){ const p = BYID.get(c.i); if (p) c.v = p.p; }   // kluiswaarde volgt de markt
+  ensureMissions(); save();
+  $('load').remove();
   renderAll();
-}
-function closeOv(){ $('ov').classList.remove('on'); document.body.style.overflow = ''; cur = null; }
-$('skip').onclick = () => { if (cur) { cur.i = cur.cards.length; summary(); } };
-
-// ---------- Collectie ----------
-function renderCol(){
-  const q = $('q').value.trim().toLowerCase(), so = $('sort').value;
-  let a = S.col.filter(c => !q || c.n.toLowerCase().includes(q));
-  a.sort(so === 'v' ? (x,y)=>y.v-x.v : so === 'a' ? (x,y)=>x.n.localeCompare(y.n) : (x,y)=>y.t-x.t);
-  const tot = S.col.reduce((s,c)=>s+c.v,0);
-  $('colsum').innerHTML = `<div><b>${S.col.length}</b><span>kaarten</span></div><div><b>${eur(tot)}</b><span>totale waarde</span></div><div><b>${eur(S.bal + tot)}</b><span>krediet + collectie</span></div>`;
-  $('colgrid').innerHTML = a.length ? a.map(c => {
-    const cls = c.v >= 20 ? 'big' : c.v >= 3 ? 'hit' : '';
-    return `<div class="tile"><button class="card" data-z="${c.u}" style="padding:0;min-height:0" aria-label="Vergroot ${esc(c.n)}"><div class="ph">${esc(c.n)}</div><img loading="lazy" src="${esc(c.s)}" alt="" onerror="this.remove()"><span class="val ${cls}">${eur(c.v)}</span></button>
-      <div class="nm">${esc(c.n)}</div><div class="rr">${esc(c.set)} · ${esc(c.r)}${c.rev?' · reverse':''}</div>
-      <button data-sell="${c.u}">Verkoop ${eur(c.v)}</button></div>`;
-  }).join('') : `<div class="empty" style="grid-column:1/-1">${S.col.length ? 'Geen kaarten gevonden.' : 'Nog geen kaarten bewaard. Open een pack in de winkel en houd je beste pulls.'}</div>`;
-}
-$('q').oninput = renderCol; $('sort').onchange = renderCol;
-$('colgrid').addEventListener('click', e => {
-  const s = e.target.closest('[data-sell]'), z = e.target.closest('[data-z]');
-  if (s){ const k = S.col.findIndex(c => c.u == s.dataset.sell); if (k < 0) return; const c = S.col.splice(k,1)[0];
-    S.bal = +(S.bal + c.v).toFixed(2); S.sold += c.v; save(); renderAll(); toast(esc(c.n) + ' verkocht voor ' + eur(c.v)); }
-  else if (z){ const c = S.col.find(c => c.u == z.dataset.z); if (!c) return;
-    $('zoom').innerHTML = `<div><div class="card"><img src="${esc(c.l || c.s)}" alt="${esc(c.n)}"></div><p><b>${esc(c.n)}</b> · ${eur(c.v)}</p></div>`;
-    $('zoom').classList.add('on'); }
-});
-$('zoom').onclick = () => $('zoom').classList.remove('on');
-$('sellLow').onclick = () => {
-  const low = S.col.filter(c => c.v < 1); if (!low.length) return toast('Geen kaarten onder €1');
-  const got = low.reduce((s,c)=>s+c.v,0);
-  S.col = S.col.filter(c => c.v >= 1); S.bal = +(S.bal + got).toFixed(2); S.sold += got; save(); renderAll();
-  toast(low.length + ' kaarten verkocht voor ' + eur(got));
-};
-
-// ---------- Statistieken ----------
-function renderStats(){
-  const colV = S.col.reduce((s,c)=>s+c.v,0);
-  const net = S.bal + colV - START - 0;
-  $('stats').innerHTML = [
-    [S.opened, 'packs geopend'], [eur(S.spent), 'uitgegeven aan packs'], [eur(S.sold), 'verdiend met verkopen'],
-    [`<span class="${net>=0?'pos':'neg'}">${net>=0?'+':''}${eur(net)}</span>`, 'resultaat (incl. gratis krediet)']
-  ].map(([b,s]) => `<div class="stat"><b>${b}</b><span>${s}</span></div>`).join('');
-  $('best').innerHTML = S.best ? `<div class="best"><div class="card"><div class="ph">${esc(S.best.n)}</div><img src="${esc(S.best.s)}" alt="" onerror="this.remove()"></div>
-     <div><span class="note" style="color:var(--soft)">Beste pull ooit</span><h2 style="margin:4px 0">${esc(S.best.n)}</h2><div>${esc(S.best.set)} · ${esc(S.best.r)}</div><div class="price">${eur(S.best.v)}</div></div></div>` : '';
-  $('hist').innerHTML = S.hist.length ? S.hist.map(h => {
-    const d = h.val - h.price;
-    return `<div><span>${esc(h.set)} <span style="color:var(--soft)">· ${esc(h.best)}</span></span><span class="${d>=0?'pos':'neg'}">${d>=0?'+':''}${eur(d)}</span></div>`;
-  }).join('') : '<div>Nog niets geopend.</div>';
-}
-$('reset').onclick = () => {
-  const b = $('reset');
-  if (b.dataset.sure){ S = {bal:START, col:[], opened:0, spent:0, sold:0, best:null, hist:[], free:0, uid:1}; save(); renderAll(); toast('Opnieuw begonnen met ' + eur(START)); delete b.dataset.sure; b.textContent = 'Alles resetten'; }
-  else { b.dataset.sure = 1; b.textContent = 'Zeker weten? Klik nogmaals'; setTimeout(() => { delete b.dataset.sure; b.textContent = 'Alles resetten'; }, 4000); }
-};
-
-// ---------- Tabs ----------
-document.querySelector('nav').addEventListener('click', e => {
-  const b = e.target.closest('[data-tab]'); if (!b) return;
-  document.querySelectorAll('nav button').forEach(x => x.setAttribute('aria-current', x === b));
-  ['shop','col','stats'].forEach(t => $('tab-' + t).hidden = t !== b.dataset.tab);
-  renderAll(); scrollTo(0, 0);
-});
-function renderAll(){ renderBal(); renderShop(); renderCol(); renderStats(); }
-
-renderAll();
-loadAll();
+  if (S.daily.last !== today()) setTimeout(() => toast('Je dagbeloning staat klaar bij Missies'), 800);
+})();
 }
 </script>
 </body>
