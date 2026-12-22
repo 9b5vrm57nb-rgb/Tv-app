@@ -398,7 +398,7 @@ h1,h2,h3{margin:0;line-height:1.1}
       <div class="sect"><h2>Mystery packs</h2><span class="soft small">1 kaart per pack</span></div>
       <div class="packs" id="packs"></div>
     </div>
-    <p class="disc">Prijzen: Cardmarket-trendprijs via de Pokémon TCG API, elke 24 uur ververst. Boosterprijzen zijn vaste richtprijzen. Verkopen levert 85% van de marktwaarde op. Slabs zijn fictieve beoordelingen. Alles is nepgeld; je wint geen echte kaarten. <b>Versie 6.4</b> (rad ×2, ×5, ×10).</p>
+    <p class="disc">Prijzen: Cardmarket-trendprijs via de Pokémon TCG API, elke 24 uur ververst. Boosterprijzen zijn vaste richtprijzen. Verkopen levert 85% van de marktwaarde op. Slabs zijn fictieve beoordelingen. Alles is nepgeld; je wint geen echte kaarten. <b>Versie 6.5</b> (diamanten kopen en verdienen).</p>
   </section>
 
   <section id="v-battle" hidden>
@@ -435,7 +435,7 @@ h1,h2,h3{margin:0;line-height:1.1}
       <button class="b-ghost" id="vmode">Selecteren</button>
       <button class="b-ghost" id="vselLow" hidden>Onder €1</button><button class="b-ghost" id="vselDup" hidden>Dubbelen</button></div>
     <div class="vg" id="vg"></div>
-    <div class="sticky" id="vbar" hidden><button class="b-ghost" id="vclear">Wissen</button><button class="b-gold" id="vsell">Verkoop</button></div>
+    <div class="sticky" id="vbar" hidden><button class="b-ghost" id="vclear" style="flex:.6;background:var(--panel)">Wissen</button><button class="b-cyan" id="vdust"></button><button class="b-gold" id="vsell">Verkoop</button></div>
     </div>
   </section>
 
@@ -447,6 +447,8 @@ h1,h2,h3{margin:0;line-height:1.1}
     <div class="sect"><h2>Dagelijkse streak</h2><span class="soft small" id="streakTxt"></span></div>
     <div class="days" id="days"></div>
     <button class="b-green" id="dailyClaim" style="width:100%;min-height:54px">Claim</button>
+    <div class="sect"><h2>Diamanten kopen</h2><span class="soft small">met je krediet</span></div>
+    <div class="shop" id="dbuy"></div>
     <div class="sect"><h2>Diamantwinkel</h2><span class="soft small">extra krediet ophalen</span></div>
     <div class="shop" id="dshop"></div>
     <div class="sect"><h2>Missies van vandaag</h2><span class="soft small">nieuwe om middernacht</span></div>
@@ -625,6 +627,21 @@ function toast(t){ const el = $('toast'); el.innerHTML = t; el.classList.add('on
 function bump(id){ const b = $(id); b.classList.remove('bump'); void b.offsetWidth; b.classList.add('bump'); }
 function addEur(v){ S.bal = r2(S.bal + v); bump('bal'); }
 function addDia(n){ S.dia += n; bump('dia'); }
+// diamanten voor goede pulls: Episch 3, Legendarisch 10
+function hitDia(cards){
+  const d = cards.reduce((t, c) => t + (c.t >= 4 ? 10 : c.t >= 3 ? 3 : 0), 0);
+  if (d){ addDia(d); setTimeout(() => toast(`+${d} ${GEM} voor je hits`), 1200); }
+}
+// kaarten omzetten naar diamanten: 8 per euro waarde
+const DUST = 8;
+const dustOf = cs => cs.reduce((t, c) => t + Math.max(1, Math.floor(c.v * DUST)), 0);
+function dustIds(ids){
+  const set = new Set(ids), cs = S.vault.filter(c => set.has(c.u)); if (!cs.length) return;
+  const d = dustOf(cs); S.vault = S.vault.filter(c => !set.has(c.u)); addDia(d);
+  save(); renderAll(); coin(); toast(`${cs.length} kaart${cs.length > 1 ? 'en' : ''} omgezet · +${d} ${GEM}`);
+}
+// diamanten kopen met krediet (nepgeld)
+const DBUY = [{e:5, d:30, t:'Handvol'}, {e:20, d:130, t:'Zakje', x:'+8%'}, {e:50, d:350, t:'Kist', x:'+17%', hot:1}];
 // betalen met diamanten: 12 diamanten per euro; wisselen in de winkel kost altijd meer (minstens 13,3 per euro)
 const DIA_RATE = 12;
 const diaCost = e => Math.max(5, Math.ceil(e * DIA_RATE / 5) * 5);
@@ -736,7 +753,7 @@ function addXP(x){
   }
 }
 function addSpend(v){
-  S.dFrac += v; const d = Math.floor(S.dFrac / 5); if (d){ S.dFrac -= d * 5; addDia(d); }   // 1 diamant per €5 uitgegeven
+  S.dFrac += v; const d = Math.floor(S.dFrac / 2); if (d){ S.dFrac -= d * 2; addDia(d); }   // 1 diamant per €2 uitgegeven
   addXP(v); S.spent = r2(S.spent + v); prog('spend50', v);
 }
 
@@ -955,7 +972,7 @@ function result(B, cards, price, deal){
     if (c.t >= 3) prog('hit'); if (c.v >= 10) prog('big10');
     if (c.g){ S.slabs++; prog('slab'); addDia(3); if (c.g === 10) S.g10 = true; }
   }
-  S.feed = S.feed.slice(0, 20);
+  S.feed = S.feed.slice(0, 20); hitDia(cards);
   const tot = r2(cards.reduce((s,c)=>s+c.v,0)), topT = Math.max(...cards.map(c=>c.t));
   S.hist.unshift({p:B.P.name, n:cards.length, cost, val:tot, top:cards.reduce((a,b)=>b.v>a.v?b:a).n}); S.hist = S.hist.slice(0, 30);
   const auto = cards.filter(c => S.auto && !c.g && c.v < S.auto), keep = cards.filter(c => !auto.includes(c));
@@ -1235,7 +1252,7 @@ function stackScreen(B, cards){
 function boosterSummary(B, cards){
   const now = Date.now();
   for (const c of cards){ c.u = S.uid++; c.at = now; c.pack = B.name; c.g = null; c.raw = c.v; addDex(c.i); recordBest(c, B.name); }
-  const best = cards.reduce((a,b) => b.v > a.v ? b : a);
+  const best = cards.reduce((a,b) => b.v > a.v ? b : a); hitDia(cards);
   if (best.t >= 3 || !plain(best.r)) prog('hit'); if (best.v >= 10) prog('big10');
   if (best.v >= 1) { S.feed.unshift({n:best.n, s:best.s, v:best.v, t:best.t, g:null}); S.feed = S.feed.slice(0, 20); }
   const tot = r2(cards.reduce((s,c)=>s+c.v,0));
@@ -1291,7 +1308,7 @@ function quickOpen(id){
 function boxSummary(B, all, cost, n){
   const now = Date.now();
   for (const c of all){ c.u = S.uid++; c.at = now; c.pack = B.name; c.g = null; c.raw = c.v; addDex(c.i); recordBest(c, B.name); }
-  const sorted = [...all].sort((a,b) => b.v - a.v), best = sorted[0];
+  const sorted = [...all].sort((a,b) => b.v - a.v), best = sorted[0]; hitDia(all);
   if (sorted.some(c => c.t >= 3 || !plain(c.r))) prog('hit'); if (best.v >= 10) prog('big10');
   for (const c of sorted.slice(0, 3).reverse()) if (c.v >= 1) S.feed.unshift({n:c.n, s:c.s, v:c.v, t:c.t, g:null});
   S.feed = S.feed.slice(0, 20);
@@ -1413,6 +1430,7 @@ function renderVault(){
   $('vselLow').hidden = !selMode; $('vselDup').hidden = !selMode;
   $('vbar').hidden = !sel.size;
   $('vsell').textContent = `Verkoop ${sel.size} · ${eur(a.filter(c => sel.has(c.u)).reduce((s,c)=>s+c.v,0) * SELL)}`;
+  $('vdust').innerHTML = `Naar ${GEM} ${dustOf(a.filter(c => sel.has(c.u)))}`;
 }
 $('vg').addEventListener('click', e => { const b = e.target.closest('[data-u]'); if (!b) return; const u = +b.dataset.u;
   if (selMode){ sel.has(u) ? sel.delete(u) : sel.add(u); tick(); renderVault(); } else cardSheet(u); });
@@ -1422,6 +1440,7 @@ $('vselLow').onclick = () => { albumSafe(S.vault.filter(c => c.v < 1 && !c.g)).f
 $('vselDup').onclick = () => { const seen = new Set(); [...S.vault].filter(c => !c.g).sort((a,b) => b.v - a.v).forEach(c => { if (seen.has(c.i)) sel.add(c.u); else seen.add(c.i); }); renderVault(); };
 $('vSeg').addEventListener('click', e => { const b = e.target.closest('[data-vs]'); if (!b) return; S.vtab = b.dataset.vs; save(); tick(); renderVault(); });
 $('vclear').onclick = () => { sel.clear(); renderVault(); };
+$('vdust').onclick = () => { dustIds([...sel]); sel.clear(); selMode = false; renderVault(); };
 $('vsell').onclick = () => { sellIds([...sel]); sel.clear(); selMode = false; renderVault(); };
 const GRADE_COST = 25;
 function cardSheet(u){
@@ -1433,6 +1452,7 @@ function cardSheet(u){
         <div class="soft small">${esc(SETS[c.set] || '')} · uit ${esc(c.pack || '')}${c.g ? ` · slab ${c.g} (losse kaart ${eur(c.raw)})` : ''}</div>
         <div style="display:flex;flex-direction:column;gap:8px;margin-top:14px">
           <button class="b-gold" data-vact="sell" data-u="${u}">Verkoop · ${eur(c.v * SELL)}</button>
+          <button class="b-cyan" data-vact="dust" data-u="${u}">Omzetten · ${GEM} ${dustOf([c])}</button>
           ${c.g ? '' : `<button class="b-cyan" data-vact="grade" data-u="${u}" ${S.dia < GRADE_COST ? 'disabled' : ''}>Laat beoordelen · ${GEM} ${GRADE_COST}</button>`}
           <button class="b-pink" data-vact="up" data-u="${u}">Upgraden</button>
         </div></div></div>
@@ -1442,6 +1462,7 @@ function cardSheet(u){
 function vaultAction(act, u){
   const c = S.vault.find(x => x.u === u); if (!c) return;
   if (act === 'sell'){ $('sheet').classList.remove('on'); sellIds([u]); }
+  if (act === 'dust'){ $('sheet').classList.remove('on'); dustIds([u]); }
   if (act === 'up'){ $('sheet').classList.remove('on'); ugCard = u; go('up'); }
   if (act === 'grade'){
     if (S.dia < GRADE_COST || c.g) return;
@@ -1519,7 +1540,7 @@ function drawWheel(){
   $('wheelG').style.transform = `rotate(${wheelDeg}deg)`;
 }
 // betaalde draaien: aantal -> diamanten
-const WSPIN = [[1, 10], [2, 25], [5, 75], [10, 100]];
+const WSPIN = [[1, 20], [2, 50], [5, 100], [10, 150]];
 const wval = s => (s.e || 0) + (s.d || 0) / 12 + (s.b ? 4 : 0);
 function spinWheel(paid, n = 1){
   if (wheelBusy) return;
@@ -1571,6 +1592,7 @@ function renderRew(){
   $('streakTxt').textContent = streak ? `${streak} dag${streak>1?'en':''} op rij` : '';
   $('dailyClaim').disabled = claimed;
   $('dailyClaim').innerHTML = claimed ? 'Morgen weer een beloning' : `Claim €${STREAK[nowIdx][0]} + ${STREAK[nowIdx][1]} ${GEM}`;
+  $('dbuy').innerHTML = DBUY.map((x, k) => `<button class="si ${x.hot ? 'hot' : ''}" data-db="${k}" ${S.bal < x.e ? 'disabled' : ''}><b>${GEM} ${x.d}</b><span class="small">${x.t}${x.x ? ' · ' + x.x + ' extra' : ''}</span><span class="cost">${eur0(x.e)}</span></button>`).join('');
   $('dshop').innerHTML = SHOP.map(s => `<button class="si ${s.hot?'hot':''}" data-shop="${s.id}" ${S.dia < s.cost ? 'disabled' : ''}><b>${s.t}</b><span class="small">${s.d}</span><span class="cost">${GEM} ${s.cost}</span></button>`).join('');
   $('ms').innerHTML = S.mis.list.map((m,k) => { const d = MISSIONS.find(x=>x.id===m.id), done = m.p >= d.n;
     return `<div class="m ${done?'done':''}"><div><b>${esc(d.t)}</b><div class="soft small">${d.id==='spend50' ? eur(m.p)+' / '+eur(d.n) : m.p+' / '+d.n} · ${d.e ? '€'+d.e+' + ' : ''}${d.d} ◆</div></div>
@@ -1588,6 +1610,8 @@ $('dailyClaim').onclick = () => {
   addEur(e); addDia(d); checkAch(); save(); renderAll(); fanfare(3); confetti(100);
   toast(`Dag ${S.daily.streak}: +€${e} en +${d} ${GEM}`);
 };
+$('dbuy').addEventListener('click', e => { const b = e.target.closest('[data-db]'); if (!b) return; const x = DBUY[+b.dataset.db];
+  if (S.bal < x.e) return toast('Niet genoeg krediet'); S.bal = r2(S.bal - x.e); addDia(x.d); fanfare(3); confetti(60); toast(`+${x.d} ${GEM}`); save(); renderAll(); });
 $('dshop').addEventListener('click', e => { const b = e.target.closest('[data-shop]'); if (!b) return; const s = SHOP.find(x => x.id === b.dataset.shop);
   if (S.dia < s.cost) return; S.dia -= s.cost;
   if (s.e){ addEur(s.e); coin(); toast(`+${eur(s.e)} krediet`); }
