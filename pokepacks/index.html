@@ -385,7 +385,7 @@ h1,h2,h3{margin:0;line-height:1.1}
       <div class="sect"><h2>Mystery packs</h2><span class="soft small">1 kaart per pack</span></div>
       <div class="packs" id="packs"></div>
     </div>
-    <p class="disc">Prijzen: Cardmarket-trendprijs via de Pokémon TCG API, elke 24 uur ververst. Boosterprijzen zijn vaste richtprijzen. Verkopen levert 85% van de marktwaarde op. Slabs zijn fictieve beoordelingen. Alles is nepgeld; je wint geen echte kaarten. <b>Versie 6</b> (betalen met diamanten).</p>
+    <p class="disc">Prijzen: Cardmarket-trendprijs via de Pokémon TCG API, elke 24 uur ververst. Boosterprijzen zijn vaste richtprijzen. Verkopen levert 85% van de marktwaarde op. Slabs zijn fictieve beoordelingen. Alles is nepgeld; je wint geen echte kaarten. <b>Versie 6.1</b> (betalen met diamanten).</p>
   </section>
 
   <section id="v-battle" hidden>
@@ -611,7 +611,7 @@ function toast(t){ const el = $('toast'); el.innerHTML = t; el.classList.add('on
 function bump(id){ const b = $(id); b.classList.remove('bump'); void b.offsetWidth; b.classList.add('bump'); }
 function addEur(v){ S.bal = r2(S.bal + v); bump('bal'); }
 function addDia(n){ S.dia += n; bump('dia'); }
-// betalen met diamanten: 12 diamanten per euro, duurder dan met krediet (en dan wisselen in de winkel)
+// betalen met diamanten: 12 diamanten per euro; wisselen in de winkel kost altijd meer (minstens 13,3 per euro)
 const DIA_RATE = 12;
 const diaCost = e => Math.max(5, Math.ceil(e * DIA_RATE / 5) * 5);
 const dia = n => `${n.toLocaleString('nl-NL')} ${GEM}`;
@@ -1517,9 +1517,9 @@ $('wPaid').onclick = () => spinWheel(true);
 
 // ---------- beloningen ----------
 const SHOP = [
-  {id:'x5', t:'€5 krediet', d:'Wissel diamanten in voor geld', cost:50, e:5},
-  {id:'x18', t:'€18 krediet', d:'Betere koers', cost:150, e:18},
-  {id:'x55', t:'€55 krediet', d:'Beste koers', cost:400, e:55, hot:1},
+  {id:'x5', t:'€3 krediet', d:'Wissel diamanten in voor geld', cost:50, e:3},
+  {id:'x18', t:'€10 krediet', d:'Betere koers', cost:150, e:10},
+  {id:'x55', t:'€30 krediet', d:'Beste koers', cost:400, e:30, hot:1},
   {id:'boost', t:'Geluksboost', d:'Dubbele kans op hits voor 3 packs', cost:30, b:3, hot:1},
 ];
 function renderRew(){
