@@ -96,3 +96,9 @@ apart en bestaande opslag wordt automatisch gesplitst.
 **Nieuw: vitrine.** Bovenaan de kluis staat per spel een vitrinekast met plek voor je 6 mooiste kaarten (of Pops). Kies
 ze zelf, vul de kast met je duurste kaarten of zet een kaart erin vanuit de kaartdetails. Met "Toon" zie je de vitrine
 schermvullend, met de totale waarde, klaar voor een screenshot.
+
+**Nieuw: god packs en de nachtmarkt.** Heel soms (1 op 2.000) is een echte booster een god pack: elke kaart is een hit.
+Dan gaat er eerst een alarm af met sirenes, trillen en confetti, en liggen alle kaarten verdekt klaar.
+Tussen 00:00 en 03:00 opent de geheime nachtmarkt: een verkoper biedt een schaduwbooster (-40%, 2 per nacht) en een
+verboden booster (de duurste van het spel, -25%, 1 per nacht) aan, en koopt die nacht je kaarten in voor 95% in plaats van
+85%. Om 23:00 brandt er al een lantaarn als voorbode.
