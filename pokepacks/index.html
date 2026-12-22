@@ -391,7 +391,7 @@ h1,h2,h3{margin:0;line-height:1.1}
       <div class="sect"><h2>Mystery packs</h2><span class="soft small">1 kaart per pack</span></div>
       <div class="packs" id="packs"></div>
     </div>
-    <p class="disc">Prijzen: Cardmarket-trendprijs via de Pokémon TCG API, elke 24 uur ververst. Boosterprijzen zijn vaste richtprijzen. Verkopen levert 85% van de marktwaarde op. Slabs zijn fictieve beoordelingen. Alles is nepgeld; je wint geen echte kaarten. <b>Versie 6.2</b> (1 tot 10 packs tegelijk).</p>
+    <p class="disc">Prijzen: Cardmarket-trendprijs via de Pokémon TCG API, elke 24 uur ververst. Boosterprijzen zijn vaste richtprijzen. Verkopen levert 85% van de marktwaarde op. Slabs zijn fictieve beoordelingen. Alles is nepgeld; je wint geen echte kaarten. <b>Versie 6.3</b> (hogere beloningen).</p>
   </section>
 
   <section id="v-battle" hidden>
@@ -526,29 +526,32 @@ const WHEEL = [
   {t:'€2', e:2, w:12, c:'#00a3a3'}, {t:'BOOST', b:3, w:7, c:'#ff3355'}, {t:'€5', e:5, w:7, c:'#0aa35a'}, {t:'25', d:25, w:5, c:'#00b8e6'},
   {t:'€10', e:10, w:3, c:'#ffb800'}, {t:'€50', e:50, w:1, c:'#d4a000'}];
 const WHEEL_WAIT = 3 * 36e5;
+// beloningen: ongeveer 10-20% van wat je uitgeeft om de missie te halen
 const MISSIONS = [
-  {id:'open5', t:'Open 5 packs', n:5, e:2, d:5}, {id:'open20', t:'Open 20 packs', n:20, e:5, d:15},
-  {id:'hit', t:'Pull een Zeldzame kaart of beter', n:1, e:2, d:5}, {id:'big10', t:'Pull een kaart van €10+', n:1, e:3, d:10},
-  {id:'slab', t:'Pull een slab', n:1, e:3, d:10}, {id:'up1', t:'Doe een upgrade', n:1, e:1, d:5},
-  {id:'battle', t:'Speel 2 battles', n:2, e:2, d:8}, {id:'batwin', t:'Win een battle', n:1, e:3, d:10},
-  {id:'spend50', t:'Geef €50 uit aan packs', n:50, e:4, d:10}, {id:'sell10', t:'Verkoop 10 kaarten', n:10, e:1, d:5},
-  {id:'wheel', t:'Draai aan het rad', n:1, e:0, d:5}, {id:'grade', t:'Laat een kaart beoordelen', n:1, e:2, d:5}];
+  {id:'open5', t:'Open 5 packs', n:5, e:4, d:10}, {id:'open20', t:'Open 20 packs', n:20, e:12, d:30},
+  {id:'hit', t:'Pull een Zeldzame kaart of beter', n:1, e:3, d:10}, {id:'big10', t:'Pull een kaart van €10+', n:1, e:8, d:20},
+  {id:'slab', t:'Pull een slab', n:1, e:8, d:20}, {id:'up1', t:'Doe een upgrade', n:1, e:3, d:10},
+  {id:'battle', t:'Speel 2 battles', n:2, e:5, d:15}, {id:'batwin', t:'Win een battle', n:1, e:6, d:15},
+  {id:'spend50', t:'Geef €50 uit aan packs', n:50, e:10, d:25}, {id:'sell10', t:'Verkoop 10 kaarten', n:10, e:3, d:10},
+  {id:'wheel', t:'Draai aan het rad', n:1, e:2, d:10}, {id:'grade', t:'Laat een kaart beoordelen', n:1, e:5, d:30}];
+const MIS_BONUS = [10, 30];   // extra als je alle 4 missies van de dag claimt
+// [id, titel, omschrijving, diamanten, test, euro]
 const ACH = [
-  ['first', 'Eerste rip', 'Open je eerste pack', 10, s => s.opened >= 1],
-  ['p50', 'Verslaafd', 'Open 50 packs', 30, s => s.opened >= 50],
-  ['p250', 'Packmonster', 'Open 250 packs', 100, s => s.opened >= 250],
-  ['slab1', 'Ingelijst', 'Krijg je eerste slab', 15, s => s.slabs >= 1],
-  ['g10', 'Gem Mint', 'Krijg een slab met een 10', 50, s => s.g10],
-  ['v50', 'Grote vis', 'Pull een kaart van €50+', 30, s => (s.best?.v || 0) >= 50],
-  ['v250', 'Jackpot', 'Pull een kaart van €250+', 100, s => (s.best?.v || 0) >= 250],
-  ['up3', 'Gokker', 'Win 3 upgrades', 25, s => s.upWins >= 3],
-  ['bat5', 'Kampioen', 'Win 5 battles', 40, s => s.batWins >= 5],
-  ['dex50', 'Verzamelaar', '50 verschillende kaarten', 30, s => s.dex.length >= 50],
-  ['dex250', 'Pokédex-held', '250 verschillende kaarten', 100, s => s.dex.length >= 250],
-  ['lvl10', 'Level 10', 'Bereik level 10', 50, s => lvlOf(s.xp) >= 10],
-  ['streak7', 'Trouw', '7 dagen op rij ingelogd', 50, s => s.daily.streak >= 7],
-  ['set1', 'Setmeester', 'Maak een album compleet', 150, s => Object.values(s.albumRew || {}).some(v => v >= 4)],
-  ['box1', 'Grote jongen', 'Koop een booster box', 30, s => s.boxes >= 1],
+  ['first', 'Eerste rip', 'Open je eerste pack', 10, s => s.opened >= 1, 5],
+  ['p50', 'Verslaafd', 'Open 50 packs', 50, s => s.opened >= 50, 25],
+  ['p250', 'Packmonster', 'Open 250 packs', 150, s => s.opened >= 250, 100],
+  ['slab1', 'Ingelijst', 'Krijg je eerste slab', 25, s => s.slabs >= 1, 10],
+  ['g10', 'Gem Mint', 'Krijg een slab met een 10', 75, s => s.g10, 40],
+  ['v50', 'Grote vis', 'Pull een kaart van €50+', 50, s => (s.best?.v || 0) >= 50, 20],
+  ['v250', 'Jackpot', 'Pull een kaart van €250+', 150, s => (s.best?.v || 0) >= 250, 75],
+  ['up3', 'Gokker', 'Win 3 upgrades', 40, s => s.upWins >= 3, 15],
+  ['bat5', 'Kampioen', 'Win 5 battles', 60, s => s.batWins >= 5, 25],
+  ['dex50', 'Verzamelaar', '50 verschillende kaarten', 40, s => s.dex.length >= 50, 10],
+  ['dex250', 'Pokédex-held', '250 verschillende kaarten', 120, s => s.dex.length >= 250, 50],
+  ['lvl10', 'Level 10', 'Bereik level 10', 80, s => lvlOf(s.xp) >= 10, 40],
+  ['streak7', 'Trouw', '7 dagen op rij ingelogd', 75, s => s.daily.streak >= 7, 30],
+  ['set1', 'Setmeester', 'Maak een album compleet', 250, s => Object.values(s.albumRew || {}).some(v => v >= 4), 100],
+  ['box1', 'Grote jongen', 'Koop een booster box', 50, s => s.boxes >= 1, 25],
 ];
 const RIVALS = ['Rivaal Blauw','Team Raket','Kampioen Lance','Gym Leider','Trainer Rood','Professor'];
 
@@ -743,7 +746,7 @@ function prog(id, n = 1){
 }
 function checkAch(){
   checkAlbum();
-  for (const [id, t, , d, f] of ACH) if (!S.ach[id] && f(S)){ S.ach[id] = 1; addDia(d); setTimeout(() => { fanfare(3); toast(`Prestatie: ${esc(t)} · +${d} ${GEM}`); }, 1400); }
+  for (const [id, t, , d, f, e] of ACH) if (!S.ach[id] && f(S)){ S.ach[id] = 1; addDia(d); if (e) addEur(e); setTimeout(() => { fanfare(3); confetti(80); toast(`Prestatie: ${esc(t)} · +${eur(e)} en +${d} ${GEM}`); }, 1400); }
 }
 function addDex(i){ if (!S.dex.includes(i)) S.dex.push(i); }
 // album: verkoop nooit het laatste exemplaar van een kaart als albumbescherming aan staat
@@ -1556,9 +1559,11 @@ function renderRew(){
   $('ms').innerHTML = S.mis.list.map((m,k) => { const d = MISSIONS.find(x=>x.id===m.id), done = m.p >= d.n;
     return `<div class="m ${done?'done':''}"><div><b>${esc(d.t)}</b><div class="soft small">${d.id==='spend50' ? eur(m.p)+' / '+eur(d.n) : m.p+' / '+d.n} · ${d.e ? '€'+d.e+' + ' : ''}${d.d} ◆</div></div>
       <button class="${done && !m.c ? 'b-green' : 'b-ghost'}" data-claim="${k}" ${!done || m.c ? 'disabled' : ''}>${m.c ? 'Gedaan' : 'Claim'}</button>
-      <div class="bar"><i style="width:${m.p/d.n*100}%"></i></div></div>`; }).join('');
+      <div class="bar"><i style="width:${m.p/d.n*100}%"></i></div></div>`; }).join('')
+    + `<div class="m ${S.mis.bonus ? 'done' : ''}"><div><b>Bonus: claim alle 4 missies</b><div class="soft small">${S.mis.list.filter(m => m.c).length} / 4 · €${MIS_BONUS[0]} + ${MIS_BONUS[1]} ◆</div></div>
+      <button class="b-ghost" disabled>${S.mis.bonus ? 'Gedaan' : 'Automatisch'}</button><div class="bar"><i style="width:${S.mis.list.filter(m => m.c).length / 4 * 100}%"></i></div></div>`;
   $('achTxt').textContent = `${Object.keys(S.ach).length} / ${ACH.length}`;
-  $('ach').innerHTML = ACH.map(([id,t,d,r]) => `<div class="${S.ach[id]?'ok':''}"><b>${esc(t)}</b>${esc(d)} · ${r} ◆</div>`).join('');
+  $('ach').innerHTML = ACH.map(([id,t,d,r,,e]) => `<div class="${S.ach[id]?'ok':''}"><b>${esc(t)}</b>${esc(d)} · €${e} + ${r} ◆</div>`).join('');
 }
 $('dailyClaim').onclick = () => {
   if (S.daily.last === today()) return;
@@ -1573,7 +1578,10 @@ $('dshop').addEventListener('click', e => { const b = e.target.closest('[data-sh
   if (s.b){ S.boost += s.b; fanfare(3); toast(`Geluksboost actief voor ${S.boost} packs`); }
   save(); renderAll(); });
 $('ms').addEventListener('click', e => { const b = e.target.closest('[data-claim]'); if (!b) return; const m = S.mis.list[+b.dataset.claim], d = MISSIONS.find(x=>x.id===m.id);
-  if (m.c || m.p < d.n) return; m.c = true; if (d.e) addEur(d.e); addDia(d.d); save(); renderAll(); fanfare(2); confetti(50); toast(`${d.e ? '+€'+d.e+' en ' : ''}+${d.d} ${GEM}`); });
+  if (m.c || m.p < d.n) return; m.c = true; if (d.e) addEur(d.e); addDia(d.d); fanfare(2); confetti(50); toast(`${d.e ? '+€'+d.e+' en ' : ''}+${d.d} ${GEM}`);
+  if (!S.mis.bonus && S.mis.list.every(x => x.c)){ S.mis.bonus = true; addEur(MIS_BONUS[0]); addDia(MIS_BONUS[1]);
+    setTimeout(() => { fanfare(4); confetti(200); toast(`Alle missies klaar! +€${MIS_BONUS[0]} en +${MIS_BONUS[1]} ${GEM}`); }, 900); }
+  save(); renderAll(); });
 
 // ---------- profiel ----------
 const AUTO = [0, .25, .5, 1, 2];
