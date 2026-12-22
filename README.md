@@ -44,3 +44,10 @@ SP, treasure rares en manga rares), 13 eigen mystery packs (o.a. Luffy, Keizers,
 halve displays, booster boxen en een album per set. Prijzen zijn TCGplayer-marktprijzen via TCGCSV; omdat die site geen
 rechtstreekse browserverzoeken toelaat, ververst `pokepacks/onepiece.py` elke dag `pokepacks/onepiece.json`
 (workflow `onepiece.yml`, handmatig te starten via Actions).
+
+**Nieuw: Riftbound.** Alle uitgebrachte Riftbound-sets (Origins, Spiritforged, Unleashed, Vendetta en Radiance) als booster
+van 14 kaarten met epics, alternate arts, overnumbered en signature-kaarten, 13 eigen mystery packs (o.a. Champions, Legends,
+Furie & Chaos, Showcase en Nexus), displays en een album per set. Prijzen komen dagelijks via TCGCSV (`pokepacks/riftbound.py`).
+
+Verder: je kiest het spel nu via het menu linksboven, elk spel heeft 11 eigen prestaties naast de algemene, en een
+geclaimde missie wordt meteen vervangen door een nieuwe.

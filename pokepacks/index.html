@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#12072e">
 <title>Packkist</title>
-<meta name="description" content="Open Pokémon-, Magic-, Disney Lorcana- en One Piece-packs, mystery packs met een draaiende rol, win kaarten en slabs met hun echte Cardmarket-waarde, verdien diamanten, draai aan het fortuinrad, battle en upgrade.">
+<meta name="description" content="Open Pokémon-, Magic-, Disney Lorcana-, One Piece- en Riftbound-packs, mystery packs met een draaiende rol, win kaarten en slabs met hun echte Cardmarket-waarde, verdien diamanten, draai aan het fortuinrad, battle en upgrade.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Marcellus&family=Bangers&family=Rubik:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Marcellus&family=Bangers&family=Oxanium:wght@500;700;800&family=Rubik:wght@400;500;700;800;900&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#12072e;--bg2:#1b0b45;--panel:#24115c;--panel2:#331a7a;--line:#432591;--ink:#fff;--soft:#c8b8ff;
   --pink:#ff2e88;--cyan:#19e3ff;--yellow:#ffd000;--green:#3dff8f;--orange:#ff7a1a;--red:#ff3355;
@@ -43,7 +43,7 @@ h1,h2,h3{margin:0;line-height:1.1}
 .top .wrap{display:flex;align-items:center;gap:8px;padding-block:9px}
 .brand{font-weight:900;font-size:20px;display:flex;align-items:center;gap:8px;margin-right:auto;background:none;padding:0}
 .brand svg{width:30px;height:30px;flex:none}
-@media(max-width:420px){.brand span{display:none}}
+@media(max-width:470px){.brand span#gameName{display:none}.brand{padding:6px 8px 6px 6px;gap:4px}}
 .lvl{display:flex;align-items:center;gap:6px;background:var(--panel);border-radius:99px;padding:3px 10px 3px 3px;min-height:40px}
 .lvl b{background:linear-gradient(135deg,var(--pink),var(--orange));border-radius:99px;min-width:32px;height:32px;display:grid;place-items:center;font-size:14px}
 .lvl .xp{width:44px;height:6px;background:var(--line);border-radius:9px;overflow:hidden}
@@ -237,6 +237,8 @@ h1,h2,h3{margin:0;line-height:1.1}
 .list div:last-child{border:0}
 .pos{color:var(--green);font-weight:900}.neg{color:var(--red);font-weight:900}
 .sw{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--panel);border-radius:14px;padding:6px 6px 6px 14px;margin-bottom:8px}
+.m.new{animation:mnew .7s ease-out}
+@keyframes mnew{0%{transform:scale(.9);opacity:0;box-shadow:0 0 0 3px var(--yellow)}60%{transform:scale(1.02);opacity:1}100%{transform:none}}
 .ach{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(46%,200px),1fr));gap:8px}
 .ach div{background:var(--panel);border-radius:14px;padding:10px 12px;font-size:14px;opacity:.55}
 .ach div.ok{opacity:1;background:linear-gradient(135deg,#ffb800,#ff2e88)}
@@ -366,6 +368,16 @@ h1,h2,h3{margin:0;line-height:1.1}
 .glist .gbtn svg{width:46px;height:46px}
 .glist .gbtn:disabled{opacity:.45}
 .brand .chev{font-size:13px;opacity:.7}
+.brand{padding:6px 10px 6px 6px;border-radius:14px;background:var(--panel);box-shadow:inset 0 0 0 1px var(--line)}
+.brand span#gameName{font-size:15px;max-width:96px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gdrop{position:fixed;z-index:60;left:max(10px,calc(50% - 350px));top:68px;width:min(320px,calc(100vw - 20px));display:none;padding:8px;border-radius:18px;background:var(--bg2);box-shadow:0 18px 50px rgba(0,0,0,.6),inset 0 0 0 1px var(--line)}
+.gdrop.on{display:grid;gap:6px;animation:gdin .16s ease-out}
+@keyframes gdin{from{opacity:0;transform:translateY(-8px)}}
+.gdrop .gbtn{min-height:60px}
+.gdrop p{margin:4px 6px 2px;font-size:12px}
+.gshade{position:fixed;inset:0;z-index:59;display:none}.gshade.on{display:block}
+.ach h3{grid-column:1/-1;margin:8px 0 0;font-size:15px;display:flex;align-items:center;gap:8px}
+.ach h3 svg{width:22px;height:22px}
 
 /* ======== Magic-thema ======== */
 body.g-mtg{--bg:#0d0a07;--bg2:#17110b;--panel:#231912;--panel2:#33251a;--line:#4d3a26;--soft:#d8c4a0;
@@ -492,6 +504,52 @@ body.g-op{--bg:#04141b;--bg2:#08222c;--panel:#0c2a35;--panel2:#123a48;--line:#1d
 .box.o b{font-family:Bangers,Impact,sans-serif;font-weight:400;letter-spacing:.06em;color:#ffe58a}
 .alb .lgo .ocode{font-size:13px;padding:2px 6px}
 
+/* ======== Riftbound-thema ======== */
+body.g-rb{--bg:#090a14;--bg2:#10142a;--panel:#161c33;--panel2:#1e2747;--line:#2c3863;--soft:#bcc6e6;
+  --pink:#b84dff;--cyan:#0ac8b9;--yellow:#e8c675;--green:#3fd19a;--orange:#e08a3c;--red:#e0405a;
+  --t0:#7f88a8;--t1:#0ac8b9;--t2:#b84dff;--t3:#e08a3c;--t4:#ffe08a;
+  background:radial-gradient(120% 60% at 0% 0%,#2a1450 0%,transparent 60%),radial-gradient(100% 55% at 100% 35%,#063f4a 0%,transparent 60%),var(--bg);background-attachment:fixed}
+.g-rb h1,.g-rb h2,.g-rb h3,.g-rb .brand,.g-rb .tierlbl,.g-rb .ovtitle,.g-rb .bt h3,.g-rb .pk h3,.g-rb .gbtn b{font-family:Oxanium,sans-serif;font-weight:800;letter-spacing:.03em;text-transform:uppercase}
+.g-rb .top{background:rgba(9,10,20,.9)}
+.g-rb .tabs{background:rgba(9,10,20,.96)}
+.g-rb .tabs button[aria-current=true] svg{color:var(--cyan);filter:drop-shadow(0 0 6px var(--cyan))}
+.g-rb .b-pink{background:linear-gradient(180deg,#d18bff,#7a22c9);color:#fff;box-shadow:0 6px 0 #3e0f6a,0 10px 24px rgba(184,77,255,.45)}
+.g-rb .b-gold{background:linear-gradient(180deg,#f5dea0,#c8a052);color:#241800;box-shadow:0 6px 0 #6e5320,0 10px 24px rgba(232,198,117,.3)}
+.g-rb .b-cyan{background:linear-gradient(180deg,#7ff0e6,#0a9c90);color:#01231f;box-shadow:0 6px 0 #05524b,0 10px 24px rgba(10,200,185,.35)}
+.g-rb .b-green{background:linear-gradient(180deg,#9df0c9,#249a68);color:#032614;box-shadow:0 6px 0 #145a3c}
+.g-rb .seg button[aria-pressed=true]{background:linear-gradient(135deg,#7a22c9,#0a9c90)}
+.g-rb .hero{background:linear-gradient(120deg,#2a1450,#5a1f9a,#063f4a,#2a1450);background-size:300% 100%;box-shadow:0 12px 30px rgba(0,0,0,.5),inset 0 0 0 1px rgba(232,198,117,.45)}
+.g-rb .hero .ball{opacity:.35}
+.g-rb .qk.a{background:linear-gradient(150deg,#e08a3c,#7a1f3a)}
+.g-rb .qk.b{background:linear-gradient(150deg,#0ac8b9,#123a7a)}
+.g-rb .qk.c{background:linear-gradient(150deg,#b84dff,#2a1450)}
+.g-rb .deal{background:linear-gradient(135deg,#5a1f9a,#c8a052)}
+.g-rb .deal .tag{color:#5a1f9a}
+.g-rb .pk,.g-rb .bst,.g-rb .box{box-shadow:0 10px 24px rgba(0,0,0,.5),inset 0 0 0 2px rgba(232,198,117,.4)}
+.g-rb .lvl b{background:linear-gradient(135deg,#0ac8b9,#7a22c9)}
+.g-rb .sheet .in{border-top-color:#e8c675}
+.g-rb .pbar i{background:linear-gradient(90deg,#0ac8b9,#b84dff)}
+.g-rb .alb.full{background:linear-gradient(135deg,#5a1f9a,#c8a052)}
+.g-rb .sc .bk{background:repeating-conic-gradient(from 30deg at 50% 50%,rgba(10,200,185,.16) 0 8deg,transparent 8deg 60deg),radial-gradient(circle at 50% 50%,#e8c675 0 9%,#10142a 9.5% 13%,#0ac8b9 13.5% 15%,transparent 15.5%),radial-gradient(circle at 50% 50%,#2a1450,#07070f 75%);border:8px solid #0b0c18}
+.g-rb .holo::after{background:linear-gradient(115deg,transparent 20%,rgba(10,200,185,.32) 35%,rgba(184,77,255,.3) 48%,rgba(232,198,117,.32) 60%,transparent 75%);background-size:260% 260%;background-position:var(--mx,50%) var(--my,50%)}
+.g-rb .ov{background:radial-gradient(90% 60% at 50% 40%,#2a1450,#090a14 80%)}
+.g-rb .kpi.hl{background:linear-gradient(135deg,#5a1f9a,#0a9c90)}
+.g-rb .si.hot{background:linear-gradient(150deg,#7a22c9,#c8a052)}
+.g-rb .sheet{background:rgba(4,4,10,.7)}
+.g-rb .pk .lock{background:rgba(9,10,20,.8)}
+.g-rb .ach div.ok{background:linear-gradient(135deg,#7a22c9,#0a9c90)}
+.rcode{display:inline-block;padding:2px 9px;border-radius:3px;background:linear-gradient(180deg,#1e2747,#0b0f22);color:#e8c675;font:800 14px Oxanium,sans-serif;letter-spacing:.12em;box-shadow:inset 0 0 0 1px #e8c675,0 0 10px rgba(10,200,185,.45);white-space:nowrap}
+.bst.r{background:radial-gradient(90% 45% at 50% 100%,color-mix(in srgb,var(--c2) 75%,transparent),transparent 70%),linear-gradient(175deg,var(--c1) 0%,#10142a 55%,#090a14 100%)}
+.bst.r::before,.bst.r::after{background:repeating-linear-gradient(90deg,rgba(232,198,117,.55) 0 2px,rgba(0,0,0,.35) 2px 5px)}
+.bst.r .lg{top:7%;height:18%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.bst.r .lg .rcode{font-size:clamp(9px,2.3vw,14px);padding:1px 6px}
+.bst.r .lg span.ln{font-family:Oxanium,sans-serif;font-weight:800;text-transform:uppercase;font-size:clamp(9px,2.4vw,15px);line-height:1.05;letter-spacing:.06em;color:#f5dea0;text-shadow:0 0 8px rgba(0,0,0,.9);text-align:center;padding:0 4%}
+.bst.r .ar{top:27%;bottom:15%;left:9%;right:9%;clip-path:polygon(12% 0,88% 0,100% 8%,100% 92%,88% 100%,12% 100%,0 92%,0 8%);box-shadow:none;background:#e8c675;padding:2px}
+.bst.r .ar img{clip-path:inherit;transform:scale(1.95);transform-origin:50% 6%;object-position:50% 0}
+.bst.r .nm{color:#7ff0e6;font-family:Oxanium,sans-serif;font-weight:800;letter-spacing:.16em;font-size:clamp(9px,2.1vw,13px)}
+.box.r b{font-family:Oxanium,sans-serif;font-weight:800;letter-spacing:.12em;color:#e8c675}
+.alb .lgo .rcode{font-size:12px;padding:2px 6px}
+
 /* Magic-booster */
 .bst.m{background:linear-gradient(170deg,var(--c1) 0%,#120c08 58%,var(--c2) 100%)}
 .bst.m::before,.bst.m::after{background:repeating-linear-gradient(90deg,rgba(232,184,74,.5) 0 2px,rgba(0,0,0,.35) 2px 4px)}
@@ -526,6 +584,7 @@ body.g-op{--bg:#04141b;--bg2:#08222c;--panel:#0c2a35;--panel2:#123a48;--line:#1d
   <symbol id="sigil" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#1a0f06" stroke="#e8b84a" stroke-width="2.5"/><g stroke="#1a0f06" stroke-width="1.2"><circle cx="20" cy="8.5" r="4.6" fill="#f7f0d2"/><circle cx="30.9" cy="16.4" r="4.6" fill="#4aa3df"/><circle cx="26.8" cy="29.3" r="4.6" fill="#5a4a62"/><circle cx="13.2" cy="29.3" r="4.6" fill="#d2442f"/><circle cx="9.1" cy="16.4" r="4.6" fill="#62bf6d"/></g><circle cx="20" cy="20" r="3" fill="#e8b84a"/></symbol>
   <symbol id="lore" viewBox="0 0 40 40"><path d="M20 2 35.6 11v18L20 38 4.4 29V11z" fill="#0b1130" stroke="#e9c46a" stroke-width="2.4" stroke-linejoin="round"/><g stroke="#0b1130" stroke-width="1"><path d="M20 7 29 12.2 20 20z" fill="#f2b632"/><path d="M29 12.2V22.6L20 20z" fill="#8a4fc4"/><path d="M29 22.6 20 27.8 20 20z" fill="#2f9e5a"/><path d="M20 27.8 11 22.6 20 20z" fill="#c8304a"/><path d="M11 22.6V12.2L20 20z" fill="#2f7fd1"/><path d="M11 12.2 20 7 20 20z" fill="#9aa8bf"/></g><path d="M20 15.5l1.3 3.2 3.2 1.3-3.2 1.3L20 24.5l-1.3-3.2-3.2-1.3 3.2-1.3z" fill="#fff8d6"/><path d="M20 30.5v4" stroke="#e9c46a" stroke-width="2" stroke-linecap="round"/></symbol>
   <symbol id="helm" viewBox="0 0 40 40"><g stroke="#f6c945" stroke-width="3" stroke-linecap="round"><path d="M20 2v36M2 20h36M7.3 7.3l25.4 25.4M32.7 7.3 7.3 32.7"/></g><circle cx="20" cy="20" r="12.5" fill="none" stroke="#7a1018" stroke-width="5"/><circle cx="20" cy="20" r="12.5" fill="none" stroke="#e0333f" stroke-width="3"/><circle cx="20" cy="20" r="5" fill="#f6c945" stroke="#7a1018" stroke-width="2"/><g fill="#f6c945"><circle cx="20" cy="2.8" r="2.6"/><circle cx="20" cy="37.2" r="2.6"/><circle cx="2.8" cy="20" r="2.6"/><circle cx="37.2" cy="20" r="2.6"/><circle cx="7.8" cy="7.8" r="2.4"/><circle cx="32.2" cy="32.2" r="2.4"/><circle cx="32.2" cy="7.8" r="2.4"/><circle cx="7.8" cy="32.2" r="2.4"/></g></symbol>
+  <symbol id="rift" viewBox="0 0 40 40"><path d="M20 1.5 36 10.75v18.5L20 38.5 4 29.25v-18.5z" fill="#10142a" stroke="#e8c675" stroke-width="2.4"/><path d="M20 7.5 30.8 13.75v12.5L20 32.5 9.2 26.25v-12.5z" fill="none" stroke="#0ac8b9" stroke-width="1.6" opacity=".8"/><path d="M20 10l5.5 10L20 30l-5.5-10z" fill="#0ac8b9"/><path d="M20 10l5.5 10L20 20z" fill="#7ff0e6"/><path d="M20 14.5l2.6 5.5L20 25.5l-2.6-5.5z" fill="#f5dea0"/><g fill="#b84dff"><circle cx="20" cy="4.6" r="1.4"/><circle cx="20" cy="35.4" r="1.4"/></g></symbol>
   <symbol id="ball" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#fff" stroke="#111" stroke-width="3"/><path d="M2 20a18 18 0 0 1 36 0z" fill="#ff2e88" stroke="#111" stroke-width="3"/><circle cx="20" cy="20" r="6" fill="#fff" stroke="#111" stroke-width="3"/></symbol>
 </defs></svg>
 
@@ -537,15 +596,15 @@ body.g-op{--bg:#04141b;--bg2:#08222c;--panel:#0c2a35;--panel2:#123a48;--line:#1d
 </div>
 
 <header class="top"><div class="wrap">
-  <button class="brand" id="gameBtn" aria-label="Wissel van spel"><svg><use data-gi href="#ball"/></svg><span id="gameName">Pokémon</span><span class="chev">▾</span></button>
+  <button class="brand" id="gameBtn" aria-label="Wissel van spel" aria-haspopup="menu" aria-expanded="false"><svg><use data-gi href="#ball"/></svg><span id="gameName">Pokémon</span><span class="chev">▾</span></button>
   <button class="lvl" data-go="me" aria-label="Level en profiel"><b id="lvl">1</b><span class="xp"><i id="xpbar"></i></span></button>
   <button class="pill dia" data-go="rew" id="dia" aria-label="Diamanten"><svg class="gem"><use href="#gem"/></svg><span>0</span></button>
   <div class="pill eur" id="bal">€0</div>
 </div></header>
 
+<div class="gshade" id="gshade"></div><div class="gdrop" id="gdrop" role="menu"></div>
 <main class="wrap">
   <section id="v-packs">
-    <div class="games" id="games"></div>
     <div class="hero">
       <svg class="ball"><use data-gi href="#ball"/></svg>
       <h1 id="herot">Rip je eerste pack!</h1>
@@ -569,7 +628,7 @@ body.g-op{--bg:#04141b;--bg2:#08222c;--panel:#0c2a35;--panel2:#123a48;--line:#1d
       <div class="sect"><h2>Mystery packs</h2><span class="soft small">1 kaart per pack</span></div>
       <div class="packs" id="packs"></div>
     </div>
-    <p class="disc"><span id="discSrc">Prijzen: Cardmarket-trendprijs via de Pokémon TCG API, elke 24 uur ververst.</span> Boosterprijzen zijn vaste richtprijzen. Verkopen levert 85% van de marktwaarde op. Slabs zijn fictieve beoordelingen. Alles is nepgeld; je wint geen echte kaarten. <b>Versie 9</b> (One Piece).</p>
+    <p class="disc"><span id="discSrc">Prijzen: Cardmarket-trendprijs via de Pokémon TCG API, elke 24 uur ververst.</span> Boosterprijzen zijn vaste richtprijzen. Verkopen levert 85% van de marktwaarde op. Slabs zijn fictieve beoordelingen. Alles is nepgeld; je wint geen echte kaarten. <b>Versie 10</b> (Riftbound).</p>
   </section>
 
   <section id="v-battle" hidden>
@@ -622,7 +681,7 @@ body.g-op{--bg:#04141b;--bg2:#08222c;--panel:#0c2a35;--panel2:#123a48;--line:#1d
     <div class="shop" id="dbuy"></div>
     <div class="sect"><h2>Diamantwinkel</h2><span class="soft small">extra krediet ophalen</span></div>
     <div class="shop" id="dshop"></div>
-    <div class="sect"><h2>Missies van vandaag</h2><span class="soft small">nieuwe om middernacht</span></div>
+    <div class="sect"><h2>Missies van vandaag</h2><span class="soft small">geclaimd = meteen een nieuwe</span></div>
     <div class="ms" id="ms"></div>
     <div class="sect"><h2>Prestaties</h2><span class="soft small" id="achTxt"></span></div>
     <div class="ach" id="ach"></div>
@@ -724,6 +783,19 @@ const PACKS = [
   {gm:'op', id:'o-sp', name:'SP', price:50, lvl:10, c:['#a0561a','#ffe066'], f:c => /[smt]/.test(c.fl), tag:'SP, manga en TR'},
   {gm:'op', id:'o-schat', name:'Schatkist', price:100, lvl:13, c:['#3a2006','#f6c945']},
   {gm:'op', id:'o-onepiece', name:'De One Piece', price:250, lvl:18, c:['#04141b','#ffe066']},
+  {gm:'rb', id:'r-scherf', name:'Runescherf', price:1, lvl:1, c:['#3a4468','#0ac8b9']},
+  {gm:'rb', id:'r-kristal', name:'Kristal', price:2.5, lvl:1, c:['#0ac8b9','#123a7a']},
+  {gm:'rb', id:'r-arena', name:'Arena', price:5, lvl:1, c:['#7a1f3a','#e08a3c']},
+  {gm:'rb', id:'r-champ', name:'Champions', price:8, lvl:2, c:['#5a1f9a','#e8c675'], f:c => c.fl.includes('c'), tag:'Alleen champions'},
+  {gm:'rb', id:'r-furie', name:'Furie & Chaos', price:8, lvl:2, c:['#c2283a','#7a22c9'], f:c => /[FX]/.test(c.dm), tag:'Domein'},
+  {gm:'rb', id:'r-orde', name:'Orde & Kalmte', price:8, lvl:2, c:['#1f6a4a','#e8c675'], f:c => /[OK]/.test(c.dm), tag:'Domein'},
+  {gm:'rb', id:'r-goud', name:'Goud', price:10, lvl:2, c:['#e8c675','#6e5320']},
+  {gm:'rb', id:'r-legend', name:'Legends', price:20, lvl:4, c:['#123a7a','#e8c675'], f:c => c.fl.includes('L'), tag:'Alleen legends'},
+  {gm:'rb', id:'r-promo', name:'Promo', price:25, lvl:5, c:['#1f5a3a','#7ff0e6'], f:c => c.fl.includes('p'), tag:'Promo-kaarten'},
+  {gm:'rb', id:'r-slab', name:'Slab', price:30, lvl:6, c:['#c9d6ea','#6f86a8'], f:c => c.p >= 2, slab:true, tag:'Alleen slabs'},
+  {gm:'rb', id:'r-show', name:'Showcase', price:35, lvl:7, c:['#2a1450','#b84dff'], f:c => RVAR.test(c.fl), tag:'Alt-art en hoger'},
+  {gm:'rb', id:'r-sig', name:'Signature', price:100, lvl:13, c:['#6e5320','#ffe08a'], f:c => /[og]/.test(c.fl), tag:'Overnumbered en signed'},
+  {gm:'rb', id:'r-nexus', name:'Nexus', price:250, lvl:18, c:['#090a14','#0ac8b9']},
 ];
 const EDGES = [0, .3, .7, 1.5, 4, 12, Infinity];
 const TIERS = [['Gewoon','var(--t0)'],['Gewoon','var(--t0)'],['Mooi','var(--t1)'],['Zeldzaam','var(--t2)'],['Episch','var(--t3)'],['Legendarisch','var(--t4)']];
@@ -764,7 +836,7 @@ const ACH = [
   ['up3', 'Gokker', 'Win 3 upgrades', 40, s => s.upWins >= 3, 15],
   ['bat5', 'Kampioen', 'Win 5 battles', 60, s => s.batWins >= 5, 25],
   ['dex50', 'Verzamelaar', '50 verschillende kaarten', 40, s => s.dex.length >= 50, 10],
-  ['dex250', 'Pokédex-held', '250 verschillende kaarten', 120, s => s.dex.length >= 250, 50],
+  ['dex250', 'Encyclopedie', '250 verschillende kaarten', 120, s => s.dex.length >= 250, 50],
   ['lvl10', 'Level 10', 'Bereik level 10', 80, s => lvlOf(s.xp) >= 10, 40],
   ['streak7', 'Trouw', '7 dagen op rij ingelogd', 75, s => s.daily.streak >= 7, 30],
   ['set1', 'Setmeester', 'Maak een album compleet', 250, s => Object.values(s.albumRew || {}).some(v => v >= 4), 100],
@@ -783,6 +855,9 @@ const GAMES = {
   op:{name:'One Piece', sub:'Card Game', icon:'helm', rivals:['Kapitein Roodbaard','Vice-admiraal Storm','Premiejager Jax','Zeeheks Mira','Navigator Lin','Stuurman Kobe'],
     hero:['Hijs de zeilen!','Koop echte One Piece-boosters, scheur ze open en ontdek wat je kaarten echt waard zijn.'],
     src:'Prijzen: TCGplayer-marktprijs (omgerekend naar euro) via TCGCSV, dagelijks ververst.', rev:'Foil', def:'o-zee', theme:'#04141b', load:'Echte marktprijzen via TCGplayer.'},
+  rb:{name:'Riftbound', sub:'League of Legends', icon:'rift', rivals:['Riftwachter Kael','Kristalheks Nira','Arenakampioen Voss','Runenzoeker Ilya','Poortwachter Dren','Domeinheer Saro'],
+    hero:['Betreed de Rift!','Koop echte Riftbound-boosters, scheur ze open en ontdek wat je kaarten echt waard zijn.'],
+    src:'Prijzen: TCGplayer-marktprijs (omgerekend naar euro) via TCGCSV, dagelijks ververst.', rev:'Foil', def:'r-kristal', theme:'#090a14', load:'Echte marktprijzen via TCGplayer.'},
 };
 const gmOf = x => (x && x.gm) || 'pkm';
 const inGame = x => gmOf(x) === S.game;
@@ -796,7 +871,8 @@ const LSETS = {'1':'The First Chapter', '2':'Rise of the Floodborn', '3':'Into t
 const LPROMO = {P1:'Promo Set 1', P2:'Promo Set 2', P3:'Promo Set 3', D23:'D23 Collection', cp:'Challenge Promo', C2:'Lorcana Challenge Year 3', DIS:'EPCOT Festival of the Arts'};
 const FAB = /^(Mickey Mouse|Minnie Mouse|Donald Duck|Daisy Duck|Goofy|Pluto)\b/;
 const OSETS = {'OP-PR':'One Piece-promo\'s'};   // wordt gevuld bij het laden
-const setName = id => SETS[id] || MSETS[id] || LSETS[id] || LPROMO[id] || OSETS[id] || '';
+const RSETS = {'RB-PR':'Riftbound-promo\'s'};   // wordt gevuld bij het laden
+const setName = id => SETS[id] || MSETS[id] || LSETS[id] || LPROMO[id] || OSETS[id] || RSETS[id] || '';
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -826,7 +902,7 @@ S = Object.assign(fresh(), S);
 const save = () => store.set('pk3', S);
 
 let POOL = [], MP = [], BYID = new Map(), PK = {};
-const MPG = {pkm:[], mtg:[], lor:[], op:[]}, LOADED = {pkm:false, mtg:false, lor:false, op:false};
+const MPG = {pkm:[], mtg:[], lor:[], op:[], rb:[]}, LOADED = {pkm:false, mtg:false, lor:false, op:false, rb:false};
 const SELL = .85;
 
 // ---------- geluid & effecten ----------
@@ -1024,7 +1100,29 @@ async function loadOp(onProg){
     return true;
   } catch { return false; }
 }
-const LOADERS = {mtg:loadMtg, lor:loadLor, op:loadOp};
+// ---------- Riftbound via TCGCSV (dagelijks bestand naast de app) ----------
+const RRN = {C:'Common', U:'Uncommon', R:'Rare', E:'Epic', P:'Promo'};
+const RCOL = [['#5a1f9a','#0ac8b9'],['#7a1f3a','#e8c675'],['#123a7a','#7ff0e6'],['#1f5a3a','#e8c675'],['#6a3a10','#ffb347']];
+async function loadRb(onProg){
+  try {
+    onProg?.(.2);
+    const r = await fetch('riftbound.json', {cache:'no-cache'});
+    if (!r.ok) throw new Error(r.status);
+    const j = await r.json(); onProg?.(.7);
+    j.sets.forEach((x, k) => { RSETS[x.id] = x.name;
+      if (!BOOSTERS.some(b => b.id === 'r' + x.id)) BOOSTERS.push({gm:'rb', id:'r' + x.id, set:x.id, name:x.name, year:+x.date.slice(0, 4),
+        price:x.pack ? Math.max(2, Math.round(x.pack * .92 * 2) / 2) : 0, era:'rb', c:RCOL[k % RCOL.length]}); });
+    for (const [pid, n, usd, usdf, r0, fl, cn, set, dm] of j.cards){
+      const p = r2(Math.max(.02, (usd || usdf) * .92)), rp = r2(Math.max(.02, (usdf || usd * 3) * .92));
+      const r = fl.includes('g') ? 'Signature' : fl.includes('o') ? 'Overnumbered' : r0 === 'S' ? (fl.includes('r') ? 'Showcase Rune' : 'Alternate Art') : fl.includes('r') ? 'Rune' : RRN[r0] || r0;
+      POOL.push({gm:'rb', i:'r' + pid, n, s:oimg(pid), p, rp, r, fl, cn, set, dm, fo:!usd});
+    }
+    onProg?.(1);
+    return true;
+  } catch { return false; }
+}
+const LOADERS = {mtg:loadMtg, lor:loadLor, op:loadOp, rb:loadRb};
+const RVAR = /[aog]/;
 const OVAR = /[amst]/;
 const LBIG = /Enchanted|Epic|Iconic/;
 // pools, album en kluisprijzen opbouwen voor één spel
@@ -1034,6 +1132,8 @@ function setupGame(gm){
   if (gm === 'pkm') MP = MPG.pkm;
   for (const c of mine) BYID.set(c.i, c);
   if (gm === 'pkm') for (const c of mine) (SETCARDS[c.set] ||= []).push(c);
+  else if (gm === 'rb'){ const seen = new Set();   // album: de basisversie van elke kaart (geen runes, alt-arts of signatures)
+    for (const c of mine) if (RSETS[c.set] && c.set !== 'RB-PR' && !RVAR.test(c.fl) && !c.fl.includes('r') && !seen.has(c.set + '|' + c.cn)){ seen.add(c.set + '|' + c.cn); (SETCARDS[c.set] ||= []).push(c); } }
   else if (gm === 'op'){ const seen = new Set();   // album: elke kaart van de set; parallels, SP en manga tellen mee
     for (const c of mine) if (OSETS[c.set] && c.set !== 'OP-PR' && !OVAR.test(c.fl) && !seen.has(c.set + '|' + c.cn)){ seen.add(c.set + '|' + c.cn); (SETCARDS[c.set] ||= []).push(c); } }
   else if (gm === 'lor'){ const seen = new Set();   // album: elke kaart van de set; enchanted- en epic-versies tellen mee
@@ -1121,7 +1221,7 @@ function addSpend(v){
 // ---------- missies & prestaties ----------
 function ensureMissions(){
   if (S.mis.day === today()) return;
-  S.mis = {day:today(), list:[...MISSIONS].sort(() => Math.random() - .5).slice(0, 4).map(m => ({id:m.id, p:0, c:false}))};
+  S.mis = {day:today(), n:0, list:[...MISSIONS].sort(() => Math.random() - .5).slice(0, 4).map(m => ({id:m.id, p:0, c:false}))};
 }
 function prog(id, n = 1){
   ensureMissions();
@@ -1129,9 +1229,44 @@ function prog(id, n = 1){
 }
 function checkAch(){
   checkAlbum();
-  for (const [id, t, , d, f, e] of ACH) if (!S.ach[id] && f(S)){ S.ach[id] = 1; addDia(d); if (e) addEur(e); setTimeout(() => { fanfare(3); confetti(80); toast(`Prestatie: ${esc(t)} · +${eur(e)} en +${d} ${GEM}`); }, 1400); }
+  for (const [id, t, , d, f, e] of allAch()) if (!S.ach[id] && f(S)){ S.ach[id] = 1; addDia(d); if (e) addEur(e); setTimeout(() => { fanfare(3); confetti(80); toast(`Prestatie: ${esc(t)} · +${eur(e)} en +${d} ${GEM}`); }, 1400); }
 }
-function addDex(i){ if (!S.dex.includes(i)) S.dex.push(i); }
+function addDex(i){ if (!S.dex.includes(i)){ S.dex.push(i); GS().nd++; } }
+// statistieken per spel, voor de prestaties per spel
+function GS(gm = S.game){
+  S.gs ||= {};
+  if (!S.gs[gm]){ const mine = S.vault.filter(c => gmOf(c) === gm);
+    S.gs[gm] = {o:0, b:mine.reduce((m, c) => Math.max(m, c.v), 0), sl:mine.filter(c => c.g).length, bx:0, nd:new Set(mine.map(c => c.i)).size, h1:0, h2:0, al:0}; }
+  return S.gs[gm];
+}
+function addOpen(n){ S.opened += n; GS().o += n; }
+// [id, titel, omschrijving, diamanten, test, euro]; titels per spel, zeldzaamheden per spel
+const GACH_T = {
+  pkm:['Eerste Pokéball','Trainer','Pokémon-meester','Shiny jager','Glurende Snorlax','Illustratie-fan','Special Illustration','Gradeer-trainer','Doos vol Pikachu','Pokédex 100','Gym-badge'],
+  mtg:['Eerste spreuk','Planeswalker','Aartsmagiër','Mythisch','Drakenschat','Mythic gepulld','Borderless pracht','Gradeer-magiër','Displaykoning','Grimoire 100','Volledige set'],
+  lor:['Eerste inkt','Illumineer','Meester-illumineer','Gouden glimmer','Drakenschat','Legendarisch','Enchanted!','Ingelijste magie','Trove-verzamelaar','Inktboek 100','Lorebook vol'],
+  op:['Eerste buit','Piraat','Keizer der zeeën','Premiejager','Schatkaart','Secret aan boord','Manga-legende','Gouden kist','Vloot-eigenaar','Logboek 100','Vlag gehesen'],
+  rb:['Eerste rift','Uitdager','Rift-legende','Runen-geluk','Hextech-schat','Epische pull','Gesigneerd','Kristalslab','Display-meester','Codex 100','Domein veroverd']};
+const GACH_R = {pkm:[/Illustration Rare|Ultra Rare|Double Rare/, /Special Illustration|Hyper Rare|Secret/], mtg:[/Mythic/, /Special|Borderless|Showcase/],
+  lor:[/Legendary|Epic/, /Enchanted|Iconic/], op:[/Secret Rare|Parallel/, /Manga|Treasure|Special Card/], rb:[/Epic|Alternate Art|Showcase/, /Signature|Overnumbered/]};
+const GACH_D = {pkm:['een Illustration Rare of Ultra Rare','een Special Illustration of Hyper Rare'], mtg:['een Mythic Rare','een borderless of speciale kaart'],
+  lor:['een Legendary of Epic','een Enchanted of Iconic'], op:['een Secret Rare of Parallel','een Manga Rare, SP of Treasure Rare'], rb:['een Epic of Alternate Art','een Overnumbered of Signature']};
+function gameAch(gm){
+  const T = GACH_T[gm], D = GACH_D[gm], g = () => GS(gm);
+  return [
+    [gm+'-o1', T[0], 'Open je eerste pack', 5, () => g().o >= 1, 2],
+    [gm+'-o25', T[1], 'Open 25 packs', 25, () => g().o >= 25, 10],
+    [gm+'-o100', T[2], 'Open 100 packs', 80, () => g().o >= 100, 40],
+    [gm+'-v20', T[3], 'Pull een kaart van €20+', 20, () => g().b >= 20, 8],
+    [gm+'-v100', T[4], 'Pull een kaart van €100+', 60, () => g().b >= 100, 30],
+    [gm+'-h1', T[5], 'Pull ' + D[0], 25, () => g().h1, 10],
+    [gm+'-h2', T[6], 'Pull ' + D[1], 75, () => g().h2, 35],
+    [gm+'-sl', T[7], 'Krijg een slab', 15, () => g().sl >= 1, 5],
+    [gm+'-bx', T[8], 'Koop een display of box', 30, () => g().bx >= 1, 15],
+    [gm+'-d100', T[9], '100 verschillende kaarten', 40, () => g().nd >= 100, 15],
+    [gm+'-al', T[10], 'Maak een album van dit spel compleet', 150, () => g().al, 60]];
+}
+const allAch = () => [...ACH.map(a => [a[0], a[1], a[2], a[3], () => a[4](S), a[5]]), ...Object.keys(GAMES).flatMap(gameAch)];
 // album: verkoop nooit het laatste exemplaar van een kaart als albumbescherming aan staat
 function albumSafe(list){
   if (!S.keepAlbum) return list;
@@ -1143,11 +1278,11 @@ let SETCARDS = {};
 function albums(all){
   const out = [], seen = new Set();
   for (const B of BOOSTERS){ if (!all && !inGame(B)) continue;
-    if (B.gm === 'mtg' || B.gm === 'lor' || B.gm === 'op'){ const id = bset(B); if (!seen.has(id) && SETCARDS[id]?.length){ seen.add(id); out.push({id, name:setName(id), gm:B.gm}); } continue; } for (const [id, name] of [[B.id, B.name], ...(B.sub ? [[B.sub, B.sub === 'swsh12pt5gg' ? 'Galarian Gallery' : B.sub === 'sma' ? 'Hidden Fates Shiny Vault' : 'Shining Fates Shiny Vault']] : [])])
+    if (B.gm === 'mtg' || B.gm === 'lor' || B.gm === 'op' || B.gm === 'rb'){ const id = bset(B); if (!seen.has(id) && SETCARDS[id]?.length){ seen.add(id); out.push({id, name:setName(id), gm:B.gm}); } continue; } for (const [id, name] of [[B.id, B.name], ...(B.sub ? [[B.sub, B.sub === 'swsh12pt5gg' ? 'Galarian Gallery' : B.sub === 'sma' ? 'Hidden Fates Shiny Vault' : 'Shining Fates Shiny Vault']] : [])])
     if (SETCARDS[id]?.length) out.push({id, name}); }
   return out;
 }
-const ownKey = c => c.gm === 'mtg' ? 'm|' + c.set + '|' + c.n : c.gm === 'lor' ? 'l|' + c.set + '|' + c.n : c.gm === 'op' ? 'o|' + c.set + '|' + (c.cn || c.n) : c.i;   // Magic: elke versie van een kaart telt voor het album
+const ownKey = c => c.gm === 'mtg' ? 'm|' + c.set + '|' + c.n : c.gm === 'lor' ? 'l|' + c.set + '|' + c.n : c.gm === 'op' ? 'o|' + c.set + '|' + (c.cn || c.n) : c.gm === 'rb' ? 'r|' + c.set + '|' + (c.cn || c.n) : c.i;   // Magic: elke versie van een kaart telt voor het album
 function ownMap(){ const m = {}; for (const c of S.vault) m[ownKey(c)] = (m[ownKey(c)] || 0) + 1; return m; }
 function checkAlbum(){
   if (!Object.keys(SETCARDS).length) return;
@@ -1157,10 +1292,12 @@ function checkAlbum(){
     let lv = done; while (lv < MILES.length && have / tot >= MILES[lv][0]) lv++;
     for (let k = done; k < lv; k++){ const [f, d, e] = MILES[k]; addDia(d); if (e) addEur(e);
       setTimeout(() => { fanfare(f === 1 ? 4 : 3); if (f === 1) confetti(260); toast(`Album ${esc(A.name)} ${Math.round(f*100)}%! +${d} ${GEM}${e ? ' en +' + eur(e) : ''}`); }, 1800 + k * 300); }
-    S.albumRew[A.id] = lv;
+    S.albumRew[A.id] = lv; if (lv >= MILES.length) GS(A.gm || 'pkm').al = 1;
   }
 }
-function recordBest(c, pk){ if (!S.best || c.v > S.best.v) S.best = {n:c.n, s:c.s, v:c.v, t:c.t, g:c.g, pack:pk}; }
+function recordBest(c, pk){ if (!S.best || c.v > S.best.v) S.best = {n:c.n, s:c.s, v:c.v, t:c.t, g:c.g, pack:pk};
+  const gm = gmOf(c), G = GS(gm), [r1, r2x] = GACH_R[gm] || [];
+  G.b = Math.max(G.b, c.v); if (c.g) G.sl++; if (r1?.test(c.r)) G.h1 = 1; if (r2x?.test(c.r)) G.h2 = 1; }
 
 // ---------- deal van de dag ----------
 const DEAL_OFF = .15, DEAL_MAX = 5;
@@ -1204,7 +1341,6 @@ function packTile(P, sel){
   </button>`;
 }
 function renderPacks(){
-  renderGames();
   const m = S.shop === 'myst';
   $('boostBox').hidden = m; $('mystBox').hidden = !m;
   document.querySelectorAll('[data-shop2]').forEach(b => b.setAttribute('aria-pressed', (b.dataset.shop2 === 'myst') === m));
@@ -1322,7 +1458,7 @@ async function rip(id, n, deal, byDia){
   if (deal){ if (S.deal.day !== today()) S.deal = {day:today(), n:0}; S.deal.n += n; }
   $('sheet').classList.remove('on');
   const boost = S.boost > 0;
-  S.opened += n; if (boost) S.boost = Math.max(0, S.boost - n);
+  addOpen(n); if (boost) S.boost = Math.max(0, S.boost - n);
   prog('open5', n); prog('open20', n);
   const cards = Array.from({length:n}, () => mkCard(drawRaw(B, boost), B));
   save(); renderTop();
@@ -1430,8 +1566,8 @@ const BOOSTERS = [
   {gm:'lor', id:'l14', set:'14', name:'Hyperia City', year:2026, price:4.5, era:'lor', c:['#d17a2f','#1a1a5a']},
 ];
 const bset = B => B.set || B.id;
-const ERA = {sv:'Scarlet & Violet', swsh:'Sword & Shield', wotc:'Vintage', play:'Play Booster', draft:'Draft Booster', vint:'Vintage', coll:'Collector Booster', lor:'Booster', op:'Booster'};
-const MCOUNT = {play:14, draft:15, vint:15, coll:15, lor:12, op:12};
+const ERA = {sv:'Scarlet & Violet', swsh:'Sword & Shield', wotc:'Vintage', play:'Play Booster', draft:'Draft Booster', vint:'Vintage', coll:'Collector Booster', lor:'Booster', op:'Booster', rb:'Booster'};
+const MCOUNT = {play:14, draft:15, vint:15, coll:15, lor:12, op:12, rb:14};
 // kans per pack (benadering van echte pull rates)
 const RS_SV = {'Double Rare':.16, 'Ultra Rare':.065, 'ACE SPEC Rare':.05};
 const SS_SV = {'Special Illustration Rare':.012, 'Hyper Rare':.006, 'Mega Hyper Rare':.002, 'Illustration Rare':.08, 'Shiny Ultra Rare':.03, 'Shiny Rare':.22};
@@ -1530,6 +1666,39 @@ function genOp(B){
   add(pick(k >= 0 ? g[k] : d.R), 'h');
   return out;
 }
+// Riftbound: 7 commons, 3 uncommons, 1 rune, 2 rares (soms epic) en 1 foil van elke zeldzaamheid (soms showcase)
+function rdata(B){
+  const all = POOL.filter(c => c.gm === 'rb' && c.set === bset(B)), base = all.filter(c => !RVAR.test(c.fl) && !c.fl.includes('r')), by = r => base.filter(c => c.r === r);
+  const d = {all, C:by('Common'), U:by('Uncommon'), R:by('Rare'), E:by('Epic'), RU:all.filter(c => c.r === 'Rune'), SR:all.filter(c => c.r === 'Showcase Rune'),
+    A:all.filter(c => c.r === 'Alternate Art'), O:all.filter(c => c.r === 'Overnumbered'), G:all.filter(c => c.r === 'Signature'), k:1};
+  if (!d.U.length) d.U = d.C; if (!d.R.length) d.R = d.U; if (!d.E.length) d.E = d.R; if (!d.RU.length) d.RU = d.C;
+  const seen = new Set();
+  d.top = [...all].sort((a,b) => b.rp - a.rp).filter(c => !seen.has(c.n) && seen.add(c.n)).slice(0, 5);
+  d.art = [...d.E, ...d.R].filter(c => c.fl.includes('c') || c.fl.includes('L')).sort((a,b) => b.rp - a.rp)[0] || d.E[0] || all[0];
+  return d;
+}
+const RODDS = {g:1/720, o:1/72, a:1/12, ep:.13, sr:1/10};
+function rth(d){ const k = d.k, t1 = d.G.length ? RODDS.g * k : 0, t2 = t1 + (d.O.length ? RODDS.o * k : 0); return [t1, t2, t2 + (d.A.length ? RODDS.a * k : 0)]; }
+const RFOIL = [['C', .55], ['U', .3], ['R', .12], ['E', .03]];
+function genRb(B){
+  const d = BD[B.id], out = [], R = Math.random;
+  const add = (c, foil, slot) => c && out.push({gm:'rb', i:c.i, n:c.n, s:c.s, r:c.r, set:c.set, v:foil || c.fo ? c.rp : c.p, rev:!!foil && !c.fo, slot});
+  for (let j=0;j<7;j++) add(pick(d.C), 0, 'c');
+  for (let j=0;j<3;j++) add(pick(d.U), 0, 'u');
+  if (d.SR.length && R() < RODDS.sr) add(pick(d.SR), 1, 'u'); else add(pick(d.RU), 0, 'u');
+  for (let j=0;j<2;j++) add(pick(R() < RODDS.ep ? d.E : d.R), 0, 'r');
+  const x = R(), [t1, t2, t3] = rth(d);
+  if (x < t1) add(pick(d.G), 1, 'h'); else if (x < t2) add(pick(d.O), 1, 'h'); else if (x < t3) add(pick(d.A), 1, 'h');
+  else { let y = R(), g = 'C'; for (const [r, w] of RFOIL){ if (y < w){ g = r; break; } y -= w; } add(pick(d[g]), 1, 'h'); }
+  return out;
+}
+function rbev(d){
+  const a = (g, f) => g.length ? g.reduce((s,c)=>s+(f || c.fo ? c.rp : c.p),0) / g.length : 0, [t1, t2, t3] = rth(d);
+  const foil = RFOIL.reduce((s, [r, w]) => s + w * a(d[r], 1), 0);
+  const rune = d.SR.length ? RODDS.sr * a(d.SR, 1) + (1 - RODDS.sr) * a(d.RU) : a(d.RU);
+  return 7 * a(d.C) + 3 * a(d.U) + rune + 2 * (RODDS.ep * a(d.E) + (1 - RODDS.ep) * a(d.R))
+    + t1 * a(d.G, 1) + (t2 - t1) * a(d.O, 1) + (t3 - t2) * a(d.A, 1) + (1 - t3) * foil;
+}
 function oev(d){
   const a = g => g.length ? g.reduce((s,c)=>s+c.p,0) / g.length : 0, t = oth(d), g = [d.M, d.T, d.SP, d.A, d.SEC, d.SR];
   let hit = 0, prev = 0; t.forEach((v, k) => { hit += (v - prev) * a(g[k]); prev = v; }); hit += (1 - prev) * a(d.R);
@@ -1558,8 +1727,8 @@ function lev(d){
 }
 function bdata(B){
   if (BD[B.id]) return BD[B.id];
-  if (B.gm === 'op'){
-    const d = BD[B.id] = odata(B), sim = () => oev(d);
+  if (B.gm === 'op' || B.gm === 'rb'){
+    const d = BD[B.id] = B.gm === 'rb' ? rdata(B) : odata(B), sim = () => B.gm === 'rb' ? rbev(d) : oev(d);
     d.ev = sim();
     if (!B.price) B.price = Math.max(2, Math.ceil(d.ev / .85 * 2) / 2);   // nog geen marktprijs voor een los pack
     if (d.ev > .95 * B.price){
@@ -1604,6 +1773,7 @@ function genBooster(B){
   if (B.gm === 'mtg') return genMtg(B);
   if (B.gm === 'lor') return genLor(B);
   if (B.gm === 'op') return genOp(B);
+  if (B.gm === 'rb') return genRb(B);
   const d = BD[B.id], g = d.g, out = [];
   const com = g.Common || d.cards, unc = g.Uncommon || com, rare = g.Rare || g['Rare Holo'] || unc;
   const add = (c, rev, slot) => c && out.push({i:c.i, n:c.n, s:c.s, r:c.r, set:c.set, v:rev ? c.rp : c.p, rev:!!rev, slot});
@@ -1626,11 +1796,19 @@ function genBooster(B){
 }
 function setLogo(id, name, gm){
   if (gm === 'op') return `<span class="ocode">${esc(id)}</span>`;
+  if (gm === 'rb') return `<span class="rcode">${esc(id)}</span>`;
   if (gm === 'lor') return `<span class="lhex">${esc(id)}</span>`;
   return gm === 'mtg' ? `<img class="sic" src="https://svgs.scryfall.io/sets/${id}.svg" alt="${esc(name)}" onerror="this.outerHTML='<span>'+this.alt+'</span>'">`
     : `<img src="https://images.pokemontcg.io/${id}/logo.png" alt="${esc(name)}" onerror="this.outerHTML='<span>'+this.alt+'</span>'">`;
 }
 function bstHTML(B, big){
+  if (B.gm === 'rb'){
+    const a = BD[B.id]?.art, flap = big ? '<div class="fl r"></div><div class="fl l"></div><i class="tline"></i>' : '';
+    return `<div class="bst r" style="--c1:${B.c[0]};--c2:${B.c[1]}">
+      <div class="lg"><span class="rcode">${esc(bset(B))}</span><span class="ln">${esc(B.name)}</span></div>
+      <div class="ar">${a ? `<img src="${esc(hires(a.s))}" alt="" onerror="this.remove()">` : ''}</div>
+      <div class="nm">${big ? '14 KAARTEN' : 'BOOSTER PACK'}</div><div class="sh"></div>${flap}</div>`;
+  }
   if (B.gm === 'op'){
     const a = BD[B.id]?.art, flap = big ? '<div class="fl r"></div><div class="fl l"></div><i class="tline"></i>' : '';
     return `<div class="bst o" style="--c1:${B.c[0]};--c2:${B.c[1]}">
@@ -1661,8 +1839,8 @@ function bstHTML(B, big){
 const MAIN = ['sv1','sv2','sv3','sv8','sv10','me1','swsh7'];
 function products(B){
   const L = [];
-  if (B.gm === 'op'){
-    L.push({k:'bundle', name:'Halve display', n:12, f:.92}, {k:'box', name:'Booster box', n:24, f:.82});
+  if (B.gm === 'op' || B.gm === 'rb'){
+    L.push({k:'bundle', name:'Halve display', n:12, f:.92}, {k:'box', name:B.gm === 'rb' ? 'Booster display' : 'Booster box', n:24, f:.82});
     return L.map(x => ({...x, price:Math.round(B.price * x.n * x.f)}));
   }
   if (B.gm === 'lor'){
@@ -1679,14 +1857,15 @@ function products(B){
   else { L.push({k:'bundle', name:'Booster bundel', n:6, f:.9}); L.push(MAIN.includes(B.id) ? {k:'box', name:'Booster box', n:36, f:.72} : {k:'etb', name:'Elite Trainer Box', n:9, f:.95}); }
   return L.map(x => ({...x, price:Math.round(B.price * x.n * x.f)}));
 }
-function boxHTML(B, x){ if (B.gm === 'op') return `<div class="box o" style="--c1:${B.c[0]};--c2:${B.c[1]}"><div class="lg">${setLogo(bset(B), B.name, 'op')}</div><b>${x.n} BOOSTERS</b><div class="sh"></div></div>`;
+function boxHTML(B, x){ if (B.gm === 'rb') return `<div class="box r" style="--c1:${B.c[0]};--c2:${B.c[1]}"><div class="lg">${setLogo(bset(B), B.name, 'rb')}</div><b>${x.n} BOOSTERS</b><div class="sh"></div></div>`;
+  if (B.gm === 'op') return `<div class="box o" style="--c1:${B.c[0]};--c2:${B.c[1]}"><div class="lg">${setLogo(bset(B), B.name, 'op')}</div><b>${x.n} BOOSTERS</b><div class="sh"></div></div>`;
   if (B.gm === 'lor') return `<div class="box l" style="--c1:${B.c[0]};--c2:${B.c[1]}"><div class="lg">${setLogo(bset(B), B.name, 'lor')}</div><b>${x.k === 'bundle' ? 'TROVE' : x.n + ' BOOSTERS'}</b><div class="sh"></div></div>`;
   if (B.gm === 'mtg') return `<div class="box m" style="--c1:${B.c[0]};--c2:${B.c[1]}"><div class="lg">${setLogo(bset(B), MSETS[bset(B)], 'mtg')}</div><b>${x.k === 'bundle' ? 'BUNDEL' : x.n + ' BOOSTERS'}</b><div class="sh"></div></div>`;
   return `<div class="box" style="--c1:${B.c[0]};--c2:${B.c[1]}"><div class="lg"><img src="https://images.pokemontcg.io/${B.id}/logo.png" alt="${esc(B.name)}" onerror="this.outerHTML='<span>'+this.alt+'</span>'"></div><b>${x.k === 'etb' ? 'ELITE TRAINER BOX' : x.n + ' BOOSTERS'}</b><div class="sh"></div></div>`; }
 function buyProduct(id, k, byDia){
   const B = BOOSTERS.find(b => b.id === id), x = products(B).find(p => p.k === k);
   if (byDia){ if (!payDia(x.price)) return; }
-  else { if (S.bal < x.price) return toast('Niet genoeg krediet'); S.bal = r2(S.bal - x.price); addSpend(x.price); } if (k === 'box') S.boxes = (S.boxes || 0) + 1;
+  else { if (S.bal < x.price) return toast('Niet genoeg krediet'); S.bal = r2(S.bal - x.price); addSpend(x.price); } if (k === 'box'){ S.boxes = (S.boxes || 0) + 1; GS().bx++; }
   const sd = S.sealed[id] || {n:0, c:0}, per = x.price / x.n;
   S.sealed[id] = {n:sd.n + x.n, c:r2((sd.n * sd.c + x.n * per) / (sd.n + x.n))};
   checkAch(); save(); renderAll(); fanfare(3); confetti(80);
@@ -1707,9 +1886,12 @@ function boosterSheet(id){
   const B = BOOSTERS.find(b => b.id === id), d = bdata(B);
   const MSLOT = {play:'7 commons, 3 uncommons, 1 land, 1 wildcard (elke zeldzaamheid), 1 foil en 1 rare of mythic', draft:'10 commons, 3 uncommons, 1 rare of mythic en soms een foil',
     vint:'11 commons, 3 uncommons en 1 rare', coll:'9 foils, 2 showcase- of borderless-kaarten en 4 rares of mythics (2 daarvan foil)'};
-  const slots = B.gm === 'op' ? '7 commons, 3 uncommons (soms een leader), 1 rare en 1 hit-slot: super rare, secret rare, parallel, SP, treasure rare of manga (12 kaarten)' : B.gm === 'lor' ? '6 commons, 3 uncommons, 2 rares of hoger en 1 foil van elke zeldzaamheid (12 kaarten)' : B.gm === 'mtg' ? MSLOT[B.era] + ` (${MCOUNT[B.era]} kaarten)` : B.era === 'wotc' ? '7 commons, 3 uncommons en 1 rare (1 op 3 is holo)' : B.era === 'swsh' ? '5 commons, 3 uncommons, 1 reverse holo en 1 rare' : '4 commons, 3 uncommons, 2 reverse holo’s en 1 rare';
+  const slots = B.gm === 'rb' ? '7 commons, 3 uncommons, 1 rune, 2 rares (soms een epic) en 1 foil van elke zeldzaamheid: soms een alternate art, overnumbered of signature (14 kaarten)' : B.gm === 'op' ? '7 commons, 3 uncommons (soms een leader), 1 rare en 1 hit-slot: super rare, secret rare, parallel, SP, treasure rare of manga (12 kaarten)' : B.gm === 'lor' ? '6 commons, 3 uncommons, 2 rares of hoger en 1 foil van elke zeldzaamheid (12 kaarten)' : B.gm === 'mtg' ? MSLOT[B.era] + ` (${MCOUNT[B.era]} kaarten)` : B.era === 'wotc' ? '7 commons, 3 uncommons en 1 rare (1 op 3 is holo)' : B.era === 'swsh' ? '5 commons, 3 uncommons, 1 reverse holo en 1 rare' : '4 commons, 3 uncommons, 2 reverse holo’s en 1 rare';
   const odds = B.gm !== 'pkm' && B.gm ? [] : [...d.ssT, ...d.rsT.filter(([r]) => r !== 'Rare Holo' || B.era !== 'sv')].sort((a,b) => a[1] - b[1]);
   if (B.sub) odds.push([B.sub === 'swsh12pt5gg' ? 'Galarian Gallery' : 'Shiny Vault', B.subRate]);
+  if (B.gm === 'rb'){ const [t1, t2, t3] = rth(d);
+    odds.push(['Epic', 1 - (1 - RODDS.ep) ** 2]); if (d.SR.length) odds.push(['Showcase Rune', RODDS.sr]);
+    if (t3 > t2) odds.push(['Alternate Art', t3 - t2]); if (t2 > t1) odds.push(['Overnumbered', t2 - t1]); if (t1) odds.push(['Signature', t1]); }
   if (B.gm === 'op'){ const t = oth(d), nm = ['Manga Rare', 'Treasure Rare', 'SP-kaart', 'Parallel (alt-art)', 'Secret Rare', 'Super Rare'];
     let prev = 0; t.forEach((v, k) => { if (v > prev) odds.push([nm[k], v - prev]); prev = v; });
     if (d.L.length) odds.push(['Leader', .3]); odds.reverse(); }
@@ -1733,7 +1915,7 @@ function boosterSheet(id){
     <div class="sect" style="margin:14px 0 4px"><h3>Topkaarten</h3></div>
     <div class="chase">${d.top.map(c => `<div>${imgEl(c)}<span class="tagv">${eur0(c.p)}</span></div>`).join('')}</div>
     <h3>Kansen per pack</h3>
-    <div class="odds">${odds.map(([r, w]) => `<div><i style="background:${SPECIAL.has(r) || /Secret|Rainbow|Gallery|Vault|Hyper|Borderless|Enchanted|Iconic|Manga|Treasure|SP-kaart/.test(r) ? 'var(--t4)' : /Ultra|VMAX|VSTAR|Double|ACE|Radiant|Amazing|Mythic|Foil|Epic|Legendary|Parallel/.test(r) ? 'var(--t3)' : 'var(--t2)'}"></i><span>${esc(r)}</span><b>${w >= 1 ? 'elk pack' : ago(0, w)}</b></div>`).join('')}</div>
+    <div class="odds">${odds.map(([r, w]) => `<div><i style="background:${SPECIAL.has(r) || /Secret|Rainbow|Gallery|Vault|Hyper|Borderless|Enchanted|Iconic|Manga|Treasure|SP-kaart|Signature|Overnumbered|Alternate Art/.test(r) ? 'var(--t4)' : /Ultra|VMAX|VSTAR|Double|ACE|Radiant|Amazing|Mythic|Foil|Epic|Legendary|Parallel|Showcase/.test(r) ? 'var(--t3)' : 'var(--t2)'}"></i><span>${esc(r)}</span><b>${w >= 1 ? 'elk pack' : ago(0, w)}</b></div>`).join('')}</div>
     ${S.sealed[B.id]?.n ? `<div class="boostline" style="flex-wrap:wrap"><b>${S.sealed[B.id].n} ongeopende packs</b><span class="soft small">uit je boxen</span></div>
       <div class="buy"><button class="b-green" data-bseal="${B.id}">Scheur 1 open</button><button class="b-cyan" data-bquick="${B.id}">Open alle ${S.sealed[B.id].n} snel</button></div>` : ''}
     <div class="buy" style="grid-template-columns:1fr"><button class="b-pink" data-bbuy="${B.id}" ${S.bal < B.price ? 'disabled' : ''}>Koop 1 pack en open · ${eur(B.price)}</button>
@@ -1772,7 +1954,7 @@ function openBooster(id, sealed, byDia){
   else if (byDia){ if (!payDia(B.price)) return; }
   else { if (S.bal < B.price) return toast('Niet genoeg krediet'); S.bal = r2(S.bal - B.price); addSpend(B.price); }
   $('sheet').classList.remove('on');
-  S.opened++; prog('open5'); prog('open20');
+  addOpen(1); prog('open5'); prog('open20');
   const cards = genBooster(B); cards.cost = cost;
   for (const c of cards){ c.t = tierOf(c.v, B.price); const im = new Image(); im.src = hires(c.s); }
   save(); renderTop();
@@ -1808,7 +1990,7 @@ function stackScreen(B, cards){
   const N = cards.length, faceDown = new Set([N - 1]);
   if (B.era === 'sv' && cards[N-2]?.slot === 'h') faceDown.add(N - 2);
   if (B.era === 'swsh' && cards[N-2]?.slot === 'h') faceDown.add(N - 2);
-  if ((B.gm === 'mtg' && B.era !== 'vint') || B.gm === 'lor' || B.gm === 'op') faceDown.add(N - 2);
+  if ((B.gm === 'mtg' && B.era !== 'vint') || B.gm === 'lor' || B.gm === 'op' || B.gm === 'rb') faceDown.add(N - 2);
   const ov = $('ov');
   ov.innerHTML = `<div class="stk">
     <div class="stkhd"><span id="sCnt"></span><b id="sTot"></b></div>
@@ -1824,7 +2006,7 @@ function stackScreen(B, cards){
     const c = cards[i], down = els[i].querySelector('.fp').classList.contains('down');
     $('sCnt').textContent = `Kaart ${i+1} van ${N}`;
     $('sTot').textContent = eur(cards.slice(0, shown).reduce((s,x)=>s+x.v,0));
-    $('scap').innerHTML = down ? `<b>${B.gm === 'op' ? (i === N-1 ? 'De hit-slot…' : 'De rare…') : B.gm === 'lor' ? (i === N-1 ? 'De foil…' : 'De rare…') : i === N-1 ? (B.gm === 'mtg' ? 'De rare-slot…' : 'De rare…') : (B.gm === 'mtg' && B.era !== 'coll' ? 'De foil…' : 'Een speciale kaart…')}</b><span class="soft">Tik om om te draaien</span>`
+    $('scap').innerHTML = down ? `<b>${B.gm === 'rb' ? (i === N-1 ? 'De foil…' : 'De rare…') : B.gm === 'op' ? (i === N-1 ? 'De hit-slot…' : 'De rare…') : B.gm === 'lor' ? (i === N-1 ? 'De foil…' : 'De rare…') : i === N-1 ? (B.gm === 'mtg' ? 'De rare-slot…' : 'De rare…') : (B.gm === 'mtg' && B.era !== 'coll' ? 'De foil…' : 'Een speciale kaart…')}</b><span class="soft">Tik om om te draaien</span>`
       : `<b>${esc(c.n)}</b><span class="soft small">${esc(c.r)}${c.rev ? ' · ' + GAMES[gmOf(c)].rev : ''}</span><div class="v" style="color:${c.v >= 1 ? 'var(--yellow)' : '#fff'}">${eur(c.v)}</div>`;
   };
   const reveal = () => {
@@ -1896,7 +2078,7 @@ function quickOpen(id){
   const B = BOOSTERS.find(b => b.id === id), sd = S.sealed[id]; if (!sd?.n) return; bdata(B);
   const n = sd.n, cost = r2(sd.c * n); delete S.sealed[id];
   $('sheet').classList.remove('on');
-  S.opened += n; prog('open5', n); prog('open20', n);
+  addOpen(n); prog('open5', n); prog('open20', n);
   const packs = Array.from({length:n}, () => genBooster(B)), all = packs.flat();
   for (const c of all) c.t = tierOf(c.v, B.price);
   save(); renderTop();
@@ -1990,7 +2172,7 @@ async function battle(){
   const B = pack(S.bpack), n = S.rounds, cost = r2(B.price * n);
   if (S.bal < cost) return toast('Niet genoeg krediet');
   const rival = pick(GAMES[S.game].rivals);
-  S.bal = r2(S.bal - cost); S.opened += n; addSpend(cost); prog('open5', n); prog('open20', n); prog('battle'); S.bats++;
+  S.bal = r2(S.bal - cost); addOpen(n); addSpend(cost); prog('open5', n); prog('open20', n); prog('battle'); S.bats++;
   save(); renderTop();
   const me = [], op = [];
   for (let r = 0; r < n; r++){
@@ -2081,7 +2263,7 @@ function vaultAction(act, u){
     setTimeout(() => {
       clearInterval(tk);
       const G = gradeRoll('wg'); c.raw = c.raw || c.v; c.g = G.g; c.v = r2(c.raw * G.m); if (G.g >= 9) c.t = Math.max(c.t, 3);
-      S.slabs++; if (G.g === 10) S.g10 = true;
+      S.slabs++; GS().sl++; if (G.g === 10) S.g10 = true;
       recordBest(c, 'Beoordeeld');
       checkAch(); save(); renderAll();
       if (G.g >= 9){ fanfare(G.g === 10 ? 4 : 3); confetti(G.g === 10 ? 240 : 90); } else tone(300, .25, 'sine', .06);
@@ -2203,14 +2385,18 @@ function renderRew(){
   $('dailyClaim').innerHTML = claimed ? 'Morgen weer een beloning' : `Claim €${STREAK[nowIdx][0]} + ${STREAK[nowIdx][1]} ${GEM}`;
   $('dbuy').innerHTML = DBUY.map((x, k) => `<button class="si ${x.hot ? 'hot' : ''}" data-db="${k}" ${S.bal < x.e ? 'disabled' : ''}><b>${GEM} ${x.d}</b><span class="small">${x.t}${x.x ? ' · ' + x.x + ' extra' : ''}</span><span class="cost">${eur0(x.e)}</span></button>`).join('');
   $('dshop').innerHTML = SHOP.map(s => `<button class="si ${s.hot?'hot':''}" data-shop="${s.id}" ${S.dia < s.cost ? 'disabled' : ''}><b>${s.t}</b><span class="small">${s.d}</span><span class="cost">${GEM} ${s.cost}</span></button>`).join('');
+  const nc = S.mis.n ?? S.mis.list.filter(m => m.c).length;
   $('ms').innerHTML = S.mis.list.map((m,k) => { const d = MISSIONS.find(x=>x.id===m.id), done = m.p >= d.n;
-    return `<div class="m ${done?'done':''}"><div><b>${esc(d.t)}</b><div class="soft small">${d.id==='spend50' ? eur(m.p)+' / '+eur(d.n) : m.p+' / '+d.n} · ${d.e ? '€'+d.e+' + ' : ''}${d.d} ◆</div></div>
+    const isNew = m.nw; delete m.nw;
+    return `<div class="m ${done?'done':''} ${isNew?'new':''}"><div><b>${esc(d.t)}</b><div class="soft small">${d.id==='spend50' ? eur(m.p)+' / '+eur(d.n) : m.p+' / '+d.n} · ${d.e ? '€'+d.e+' + ' : ''}${d.d} ◆</div></div>
       <button class="${done && !m.c ? 'b-green' : 'b-ghost'}" data-claim="${k}" ${!done || m.c ? 'disabled' : ''}>${m.c ? 'Gedaan' : 'Claim'}</button>
       <div class="bar"><i style="width:${m.p/d.n*100}%"></i></div></div>`; }).join('')
-    + `<div class="m ${S.mis.bonus ? 'done' : ''}"><div><b>Bonus: claim alle 4 missies</b><div class="soft small">${S.mis.list.filter(m => m.c).length} / 4 · €${MIS_BONUS[0]} + ${MIS_BONUS[1]} ◆</div></div>
-      <button class="b-ghost" disabled>${S.mis.bonus ? 'Gedaan' : 'Automatisch'}</button><div class="bar"><i style="width:${S.mis.list.filter(m => m.c).length / 4 * 100}%"></i></div></div>`;
-  $('achTxt').textContent = `${Object.keys(S.ach).length} / ${ACH.length}`;
-  $('ach').innerHTML = ACH.map(([id,t,d,r,,e]) => `<div class="${S.ach[id]?'ok':''}"><b>${esc(t)}</b>${esc(d)} · €${e} + ${r} ◆</div>`).join('');
+    + `<div class="m ${S.mis.bonus ? 'done' : ''}"><div><b>Bonus: claim 4 missies vandaag</b><div class="soft small">${Math.min(4, nc)} / 4 · €${MIS_BONUS[0]} + ${MIS_BONUS[1]} ◆</div></div>
+      <button class="b-ghost" disabled>${S.mis.bonus ? 'Gedaan' : 'Automatisch'}</button><div class="bar"><i style="width:${Math.min(4, nc) / 4 * 100}%"></i></div></div>`;
+  const GA = gameAch(S.game), aDiv = ([id,t,d,r,,e]) => `<div class="${S.ach[id]?'ok':''}"><b>${esc(t)}</b>${esc(d)} · €${e} + ${r} ◆</div>`, got = l => l.filter(a => S.ach[a[0]]).length;
+  $('achTxt').textContent = `${got(GA)} / ${GA.length} ${GAMES[S.game].name} · ${got(ACH)} / ${ACH.length} algemeen`;
+  $('ach').innerHTML = `<h3><svg><use href="#${GAMES[S.game].icon}"/></svg>${esc(GAMES[S.game].name)}</h3>` + GA.map(aDiv).join('')
+    + '<h3>Algemeen</h3>' + ACH.map(aDiv).join('');
 }
 $('dailyClaim').onclick = () => {
   if (S.daily.last === today()) return;
@@ -2228,7 +2414,11 @@ $('dshop').addEventListener('click', e => { const b = e.target.closest('[data-sh
   save(); renderAll(); });
 $('ms').addEventListener('click', e => { const b = e.target.closest('[data-claim]'); if (!b) return; const m = S.mis.list[+b.dataset.claim], d = MISSIONS.find(x=>x.id===m.id);
   if (m.c || m.p < d.n) return; m.c = true; if (d.e) addEur(d.e); addDia(d.d); fanfare(2); confetti(50); toast(`${d.e ? '+€'+d.e+' en ' : ''}+${d.d} ${GEM}`);
-  if (!S.mis.bonus && S.mis.list.every(x => x.c)){ S.mis.bonus = true; addEur(MIS_BONUS[0]); addDia(MIS_BONUS[1]);
+  S.mis.n = (S.mis.n ?? S.mis.list.filter(x => x.c).length - 1) + 1;
+  // meteen een nieuwe missie in de plaats, een andere dan de missies die er al staan
+  const busy = new Set(S.mis.list.map(x => x.id)), cand = MISSIONS.filter(x => !busy.has(x.id));
+  const nw = cand[Math.floor(Math.random() * cand.length)]; if (nw) S.mis.list[+b.dataset.claim] = {id:nw.id, p:0, c:false, nw:1};
+  if (!S.mis.bonus && S.mis.n >= 4){ S.mis.bonus = true; addEur(MIS_BONUS[0]); addDia(MIS_BONUS[1]);
     setTimeout(() => { fanfare(4); confetti(200); toast(`Alle missies klaar! +€${MIS_BONUS[0]} en +${MIS_BONUS[1]} ${GEM}`); }, 900); }
   save(); renderAll(); });
 
@@ -2261,17 +2451,22 @@ function applyTheme(){
   document.body.classList.toggle('g-mtg', S.game === 'mtg');
   document.body.classList.toggle('g-lor', S.game === 'lor');
   document.body.classList.toggle('g-op', S.game === 'op');
+  document.body.classList.toggle('g-rb', S.game === 'rb');
   $('gameName').textContent = G.name;
   document.querySelectorAll('use[data-gi]').forEach(u => u.setAttribute('href', '#' + G.icon));
   document.querySelector('meta[name=theme-color]').content = G.theme;
   $('discSrc').textContent = G.src;
-  $('boostSub').textContent = S.game === 'lor' || S.game === 'op' ? '12 kaarten per pack · scheur zelf open' : S.game === 'mtg' ? '14–15 kaarten per pack · scheur zelf open' : '10 kaarten per pack · scheur zelf open';
+  $('boostSub').textContent = S.game === 'rb' ? '14 kaarten per pack · scheur zelf open' : S.game === 'lor' || S.game === 'op' ? '12 kaarten per pack · scheur zelf open' : S.game === 'mtg' ? '14–15 kaarten per pack · scheur zelf open' : '10 kaarten per pack · scheur zelf open';
   document.title = 'Packkist · ' + G.name;
 }
-const gameBtn = (k, pressed, soon) => `<button class="gbtn" ${soon ? 'disabled' : `data-game="${k}"`} aria-pressed="${pressed}"><svg><use href="#${soon ? 'gem' : GAMES[k].icon}"/></svg><div><b>${soon || GAMES[k].name}</b><span>${soon ? 'binnenkort' : GAMES[k].sub}</span></div></button>`;
-function renderGames(){ $('games').innerHTML = Object.keys(GAMES).map(k => gameBtn(k, k === S.game)).join(''); }
+const gameBtn = (k, pressed) => `<button class="gbtn" data-game="${k}" role="menuitem" aria-pressed="${pressed}"><svg><use href="#${GAMES[k].icon}"/></svg><div><b>${GAMES[k].name}</b><span>${GAMES[k].sub}</span></div></button>`;
+function gameMenu(on){
+  $('gdrop').classList.toggle('on', on); $('gshade').classList.toggle('on', on); $('gameBtn').setAttribute('aria-expanded', on);
+  if (on) $('gdrop').innerHTML = Object.keys(GAMES).map(k => gameBtn(k, k === S.game)).join('')
+    + '<p class="soft">Krediet, diamanten, level en missies gelden voor alle spellen. Kluis, album en prestaties zijn per spel.</p>';
+}
 async function setGame(gm){
-  $('sheet').classList.remove('on');
+  $('sheet').classList.remove('on'); gameMenu(false);
   if (gm === S.game || !GAMES[gm]) return;
   if (!LOADED[gm]){
     const ov = $('ov'); ov.classList.add('on'); document.body.style.overflow = 'hidden';
@@ -2284,14 +2479,10 @@ async function setGame(gm){
   S.game = gm; save(); applyTheme(); tick(); fanfare(2);
   renderAll(); scrollTo(0, 0);
 }
-$('games').addEventListener('click', e => { const b = e.target.closest('[data-game]'); if (b) setGame(b.dataset.game); });
-$('gameBtn').onclick = () => {
-  $('sheetIn').innerHTML = `<div class="hd"><h2>Kies je spel</h2><button class="x" data-close aria-label="Sluiten">✕</button></div>
-    <div class="glist">${Object.keys(GAMES).map(k => gameBtn(k, k === S.game)).join('')}${gameBtn('', false, 'Yu-Gi-Oh!')}</div>
-    <p class="soft small">Je krediet, diamanten, level en missies gelden voor alle spellen. Kluis en album zijn per spel.</p>`;
-  $('sheet').classList.add('on');
-};
-$('sheetIn').addEventListener('click', e => { const b = e.target.closest('[data-game]'); if (b) setGame(b.dataset.game); });
+$('gameBtn').onclick = () => gameMenu(!$('gdrop').classList.contains('on'));
+$('gshade').onclick = () => gameMenu(false);
+$('gdrop').addEventListener('click', e => { const b = e.target.closest('[data-game]'); if (b) setGame(b.dataset.game); });
+addEventListener('keydown', e => { if (e.key === 'Escape') gameMenu(false); });
 
 // ---------- navigatie ----------
 let view = 'packs';
