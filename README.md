@@ -24,6 +24,8 @@ Zet hier alleen streams in die je legaal mag kijken.
 
 ## Pokémon packs openen
 
-In de map `pokepacks/` staat **Packkist**, een web-app: open `pokepacks/index.html` in je browser.
-Je begint met €100 en 50 diamanten. Mystery packs met een draaiende rol, echte Cardmarket-waarden, slabs, pack battles,
-upgrades, fortuinrad, dagelijkse streak, missies, prestaties en een diamantwinkel om extra krediet op te halen.
+Speel online: https://9b5vrm57nb-rgb.github.io/Tv-app/pokepacks/ (of open `pokepacks/index.html` in je browser).
+
+**Packkist**: koop echte boosters (151, Prismatic Evolutions, Evolving Skies, Base Set …) tegen richtprijzen, scheur ze met je vinger open
+en veeg kaart voor kaart door de stapel. Elke kaart heeft zijn echte Cardmarket-waarde; verkopen levert 85% op.
+Daarnaast: mystery packs, slabs, pack battles, upgrades, fortuinrad, dagelijkse streak, missies, prestaties en diamanten.
