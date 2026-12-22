@@ -71,3 +71,8 @@ maar voor een deel van de Pops een marktprijs; de rest krijgt een schatting op b
 Een pack heeft 10 kaarten: 5 commons, 3 uncommons, 1 rare en een hit-slot met double rare, super rare, over super rare,
 special, super special en heel soms de Soul. Prijzen komen dagelijks via TCGCSV (`pokepacks/palworld.py`); nieuwe
 Palworld-boosters verschijnen vanzelf zodra er een prijs voor een los pack is.
+
+**Nieuw: Star Wars.** Achtste spel in het menu linksboven, met een schakelaar tussen **Unlimited** (9 sets sinds 2024,
+16 kaarten per pack met leader, base, hyperspace, showcase en hyperspace foil) en **Destiny** (9 sets uit 2016–2019,
+5 kaarten per pack). Prijzen komen dagelijks via TCGCSV (`pokepacks/starwars.py`). Star Wars Miniatures staat ook op
+TCGCSV, maar heeft geen prijzen en doet daarom niet mee.
