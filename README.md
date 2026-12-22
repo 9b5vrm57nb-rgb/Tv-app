@@ -28,4 +28,5 @@ Speel online: https://9b5vrm57nb-rgb.github.io/Tv-app/pokepacks/ (of open `pokep
 
 **Packkist**: koop echte boosters (151, Prismatic Evolutions, Evolving Skies, Base Set …) tegen richtprijzen, scheur ze met je vinger open
 en veeg kaart voor kaart door de stapel. Elke kaart heeft zijn echte Cardmarket-waarde; verkopen levert 85% op.
+Koop ook booster bundels, Elite Trainer Boxen en booster boxen (goedkoper per pack) en vul per set je verzamelalbum.
 Daarnaast: mystery packs, slabs, pack battles, upgrades, fortuinrad, dagelijkse streak, missies, prestaties en diamanten.

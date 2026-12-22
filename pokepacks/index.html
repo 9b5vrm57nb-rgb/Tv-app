@@ -270,6 +270,39 @@ h1,h2,h3{margin:0;line-height:1.1}
 .arrow i{position:absolute;top:8px;left:0;width:40px;height:10px;border-radius:9px;background:linear-gradient(90deg,transparent,#fff);animation:slide 1.4s infinite}
 @keyframes slide{from{left:0;opacity:0}30%{opacity:1}to{left:calc(100% - 40px);opacity:0}}
 
+/* boxen */
+.box{position:relative;width:100%;aspect-ratio:1.45;border-radius:8px;overflow:hidden;background:linear-gradient(160deg,var(--c1),var(--c2));box-shadow:0 12px 24px rgba(0,0,0,.45),inset 0 0 0 2px rgba(255,255,255,.25),inset 0 -18px 0 rgba(0,0,0,.25)}
+.box .lg{position:absolute;top:8%;left:12%;right:12%;height:30%;font-size:11px;display:grid;place-items:center}
+.box .lg img{max-height:100%;max-width:100%;filter:drop-shadow(0 2px 3px rgba(0,0,0,.6))}
+.box .lg span,.box b{font-weight:900;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.4)}
+.box b{position:absolute;left:4px;right:4px;bottom:12%;text-align:center;font-size:clamp(9px,2.2vw,14px);line-height:1.05}
+.box .sh{position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.3) 45%,transparent 58%);background-size:250% 100%;animation:shn 4s infinite}
+.prod{display:grid;grid-template-columns:96px 1fr auto;gap:12px;align-items:center;background:var(--panel);border-radius:16px;padding:10px;margin-bottom:8px}
+.prod b{display:block;font-size:16px}
+.prod button{min-height:46px;padding:0 12px;font-size:15px}
+.sbadge{position:absolute;top:8px;right:8px;z-index:6;background:var(--green);color:#00331a;font-weight:900;font-size:12px;border-radius:99px;padding:2px 8px;box-shadow:0 2px 6px rgba(0,0,0,.4)}
+.sealed{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px;margin-bottom:6px}
+.sealed .bt{width:110px;flex:none}
+.qo{display:flex;flex-direction:column;align-items:center;gap:14px;padding:0 16px;text-align:center;width:100%;max-width:560px}
+.qo .big{font-size:56px;font-weight:900;line-height:1}
+.qo .hits{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;min-height:70px}
+.qo .hits div{width:48px;border-radius:4px;padding:2px;background:var(--tc);animation:pop .4s}
+
+/* album */
+.alb{display:grid;grid-template-columns:64px 1fr;gap:12px;align-items:center;background:var(--panel);border-radius:16px;padding:10px 12px;width:100%;text-align:left;font-weight:500;margin-bottom:8px;min-height:0}
+.alb .lgo{height:40px;display:grid;place-items:center}
+.alb .lgo img{max-height:40px;max-width:64px}
+.alb .lgo span{font-weight:900;font-size:12px;text-align:center}
+.alb b{font-size:16px}
+.pbar{height:10px;background:var(--line);border-radius:9px;overflow:hidden;margin:6px 0 4px}
+.pbar i{display:block;height:100%;background:linear-gradient(90deg,var(--pink),var(--yellow))}
+.alb.full{background:linear-gradient(135deg,#7a2cff,#ff2e88)}
+.ag{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(23%,84px),1fr));gap:6px}
+.ag div{position:relative}
+.ag .miss img,.ag .miss .cb{filter:grayscale(1);opacity:.28}
+.ag .cnt{position:absolute;top:3px;right:3px;background:var(--pink);color:#fff;font-size:11px;font-weight:900;border-radius:99px;padding:0 6px}
+.ag .no{position:absolute;left:3px;top:3px;background:rgba(0,0,0,.7);color:#fff;font-size:10px;font-weight:700;border-radius:4px;padding:0 4px}
+
 /* kaartstapel */
 .stk{display:flex;flex-direction:column;align-items:center;gap:10px;width:100%;padding:0 16px;max-width:560px}
 .stkhd{display:flex;justify-content:space-between;width:100%;font-weight:800;color:var(--soft)}
@@ -341,6 +374,7 @@ h1,h2,h3{margin:0;line-height:1.1}
     <div id="feedwrap" hidden><div class="sect"><h2>Jouw laatste pulls</h2></div><div class="feed" id="feed"></div></div>
     <div id="boostBox">
       <div class="sect"><h2>Boosters</h2><span class="soft small">10 kaarten per pack · scheur zelf open</span></div>
+      <div id="sealedWrap" hidden><div class="sect" style="margin-top:4px"><h2>Ongeopend</h2><span class="soft small">uit je boxen</span></div><div class="sealed" id="sealed"></div></div>
       <div class="bgrid" id="boosters"></div>
     </div>
     <div id="mystBox" hidden>
@@ -348,7 +382,7 @@ h1,h2,h3{margin:0;line-height:1.1}
       <div class="sect"><h2>Mystery packs</h2><span class="soft small">1 kaart per pack</span></div>
       <div class="packs" id="packs"></div>
     </div>
-    <p class="disc">Prijzen: Cardmarket-trendprijs via de Pokémon TCG API, elke 24 uur ververst. Boosterprijzen zijn vaste richtprijzen. Verkopen levert 85% van de marktwaarde op. Slabs zijn fictieve beoordelingen. Alles is nepgeld; je wint geen echte kaarten. <b>Versie 4</b> (echte boosters).</p>
+    <p class="disc">Prijzen: Cardmarket-trendprijs via de Pokémon TCG API, elke 24 uur ververst. Boosterprijzen zijn vaste richtprijzen. Verkopen levert 85% van de marktwaarde op. Slabs zijn fictieve beoordelingen. Alles is nepgeld; je wint geen echte kaarten. <b>Versie 5</b> (album en boxen).</p>
   </section>
 
   <section id="v-battle" hidden>
@@ -377,12 +411,16 @@ h1,h2,h3{margin:0;line-height:1.1}
 
   <section id="v-vault" hidden>
     <div class="sect"><h2>Kluis</h2><span class="soft small" id="dexTxt"></span></div>
+    <div class="seg" id="vSeg" style="--n:2"><button data-vs="cards">Kaarten</button><button data-vs="album">Album</button></div>
+    <div id="vAlbum" hidden></div>
+    <div id="vCards">
     <div class="kpis" id="vk"></div>
     <div class="vt"><select id="vsort" aria-label="Sorteren"><option value="v">Hoogste waarde</option><option value="t">Nieuwste</option><option value="s">Slabs eerst</option><option value="a">Naam</option></select>
       <button class="b-ghost" id="vmode">Selecteren</button>
-      <button class="b-ghost" id="vselLow" hidden>Alles onder €1</button></div>
+      <button class="b-ghost" id="vselLow" hidden>Onder €1</button><button class="b-ghost" id="vselDup" hidden>Dubbelen</button></div>
     <div class="vg" id="vg"></div>
     <div class="sticky" id="vbar" hidden><button class="b-ghost" id="vclear">Wissen</button><button class="b-gold" id="vsell">Verkoop</button></div>
+    </div>
   </section>
 
   <section id="v-rew" hidden>
@@ -413,6 +451,7 @@ h1,h2,h3{margin:0;line-height:1.1}
     <div class="sw"><span>Geluid</span><button id="sSound"></button></div>
     <div class="sw"><span>Snel draaien</span><button id="sFast"></button></div>
     <div class="sw"><span>Auto-verkoop kaarten onder</span><button id="sAuto"></button></div>
+    <div class="sw"><span>Album beschermen: bulk en auto-verkoop verkopen alleen dubbelen</span><button id="sAlbum"></button></div>
     <button class="b-ghost" id="reset" style="width:100%;margin-top:8px">Opnieuw beginnen</button>
   </section>
 </main>
@@ -499,6 +538,8 @@ const ACH = [
   ['dex250', 'Pokédex-held', '250 verschillende kaarten', 100, s => s.dex.length >= 250],
   ['lvl10', 'Level 10', 'Bereik level 10', 50, s => lvlOf(s.xp) >= 10],
   ['streak7', 'Trouw', '7 dagen op rij ingelogd', 50, s => s.daily.streak >= 7],
+  ['set1', 'Setmeester', 'Maak een album compleet', 150, s => Object.values(s.albumRew || {}).some(v => v >= 4)],
+  ['box1', 'Grote jongen', 'Koop een booster box', 30, s => s.boxes >= 1],
 ];
 const RIVALS = ['Rivaal Blauw','Team Raket','Kampioen Lance','Gym Leider','Trainer Rood','Professor'];
 
@@ -519,7 +560,7 @@ const store = {
 };
 const fresh = () => ({bal:START, dia:START_DIA, xp:0, vault:[], uid:1, opened:0, spent:0, sold:0, ups:0, upWins:0, bats:0, batWins:0, slabs:0, g10:false,
   best:null, hist:[], feed:[], dex:[], wheelAt:0, daily:{last:'', streak:0}, mis:{day:'', list:[]}, ach:{}, sound:true, fast:false, thrill:{},
-  boost:0, auto:0, deal:{day:'', n:0}, dFrac:0, rounds:1, bpack:'brons', shop:'boost'});
+  boost:0, auto:0, deal:{day:'', n:0}, dFrac:0, rounds:1, bpack:'brons', shop:'boost', sealed:{}, albumRew:{}, keepAlbum:true, vtab:'cards'});
 let S = store.get('pk3', null);
 if (!S){ // overstap vanaf vorige versie: kluis en level blijven, krediet minstens €100
   const o = store.get('pk2', null); S = fresh();
@@ -683,9 +724,36 @@ function prog(id, n = 1){
   for (const m of S.mis.list) if (m.id === id && !m.c){ const d = MISSIONS.find(x=>x.id===id), was = m.p < d.n; m.p = Math.min(d.n, r2(m.p + n)); if (was && m.p >= d.n) setTimeout(() => toast('Missie klaar: ' + esc(d.t)), 900); }
 }
 function checkAch(){
+  checkAlbum();
   for (const [id, t, , d, f] of ACH) if (!S.ach[id] && f(S)){ S.ach[id] = 1; addDia(d); setTimeout(() => { fanfare(3); toast(`Prestatie: ${esc(t)} · +${d} ${GEM}`); }, 1400); }
 }
 function addDex(i){ if (!S.dex.includes(i)) S.dex.push(i); }
+// album: verkoop nooit het laatste exemplaar van een kaart als albumbescherming aan staat
+function albumSafe(list){
+  if (!S.keepAlbum) return list;
+  const cnt = {}; for (const c of S.vault) cnt[c.i] = (cnt[c.i] || 0) + 1;
+  return [...list].sort((a,b) => a.v - b.v).filter(c => { if (cnt[c.i] > 1){ cnt[c.i]--; return true; } return false; });
+}
+const MILES = [[.25,10,0],[.5,25,0],[.75,50,5],[1,200,25]];   // [aandeel, diamanten, euro]
+let SETCARDS = {};
+function albums(){
+  const out = [];
+  for (const B of BOOSTERS){ for (const [id, name] of [[B.id, B.name], ...(B.sub ? [[B.sub, B.sub === 'swsh12pt5gg' ? 'Galarian Gallery' : B.sub === 'sma' ? 'Hidden Fates Shiny Vault' : 'Shining Fates Shiny Vault']] : [])])
+    if (SETCARDS[id]?.length) out.push({id, name}); }
+  return out;
+}
+function ownMap(){ const m = {}; for (const c of S.vault) m[c.i] = (m[c.i] || 0) + 1; return m; }
+function checkAlbum(){
+  if (!Object.keys(SETCARDS).length) return;
+  const own = ownMap();
+  for (const A of albums()){
+    const tot = SETCARDS[A.id].length, have = SETCARDS[A.id].filter(c => own[c.i]).length, done = S.albumRew[A.id] || 0;
+    let lv = done; while (lv < MILES.length && have / tot >= MILES[lv][0]) lv++;
+    for (let k = done; k < lv; k++){ const [f, d, e] = MILES[k]; addDia(d); if (e) addEur(e);
+      setTimeout(() => { fanfare(f === 1 ? 4 : 3); if (f === 1) confetti(260); toast(`Album ${esc(A.name)} ${Math.round(f*100)}%! +${d} ${GEM}${e ? ' en +' + eur(e) : ''}`); }, 1800 + k * 300); }
+    S.albumRew[A.id] = lv;
+  }
+}
 function recordBest(c, pk){ if (!S.best || c.v > S.best.v) S.best = {n:c.n, s:c.s, v:c.v, t:c.t, g:c.g, pack:pk}; }
 
 // ---------- deal van de dag ----------
@@ -778,6 +846,10 @@ $('sheet').addEventListener('click', e => {
   const b = e.target.closest('[data-buy]'); if (b) return rip(cur.id, +b.dataset.buy, cur.deal);
   const pk = e.target.closest('[data-pick]'); if (pk) return sheetPick(+pk.dataset.pick);
   const bb = e.target.closest('[data-bbuy]'); if (bb) return openBooster(bb.dataset.bbuy);
+  const bs = e.target.closest('[data-bseal]'); if (bs) return openBooster(bs.dataset.bseal, true);
+  const bq = e.target.closest('[data-bquick]'); if (bq) return quickOpen(bq.dataset.bquick);
+  const pr = e.target.closest('[data-prod]'); if (pr){ const [id, k] = pr.dataset.prod.split('|'); return buyProduct(id, k); }
+  const al = e.target.closest('[data-af]'); if (al){ albumFilter = al.dataset.af; return albumSheet(al.dataset.as); }
   const vd = e.target.closest('[data-vact]'); if (vd) return vaultAction(vd.dataset.vact, +vd.dataset.u);
 });
 
@@ -951,11 +1023,33 @@ function bstHTML(B, big){
     <div class="ar">${art?.s ? `<img src="${esc(art.s)}" alt="" onerror="this.remove()">` : ''}</div>
     <div class="nm">${big ? '10 KAARTEN' : esc(ERA[B.era])}</div><div class="sh"></div>${big ? '<div class="fl r"></div><div class="fl l"></div><i class="tline"></i>' : ''}</div>`;
 }
+const MAIN = ['sv1','sv2','sv3','sv8','sv10','me1','swsh7'];
+function products(B){
+  const L = [];
+  if (B.era === 'wotc') L.push({k:'box', name:'Booster box', n:36, f:.85});
+  else { L.push({k:'bundle', name:'Booster bundel', n:6, f:.9}); L.push(MAIN.includes(B.id) ? {k:'box', name:'Booster box', n:36, f:.72} : {k:'etb', name:'Elite Trainer Box', n:9, f:.95}); }
+  return L.map(x => ({...x, price:Math.round(B.price * x.n * x.f)}));
+}
+function boxHTML(B, x){ return `<div class="box" style="--c1:${B.c[0]};--c2:${B.c[1]}"><div class="lg"><img src="https://images.pokemontcg.io/${B.id}/logo.png" alt="${esc(B.name)}" onerror="this.outerHTML='<span>'+this.alt+'</span>'"></div><b>${x.k === 'etb' ? 'ELITE TRAINER BOX' : x.n + ' BOOSTERS'}</b><div class="sh"></div></div>`; }
+function buyProduct(id, k){
+  const B = BOOSTERS.find(b => b.id === id), x = products(B).find(p => p.k === k);
+  if (S.bal < x.price) return toast('Niet genoeg krediet');
+  S.bal = r2(S.bal - x.price); addSpend(x.price); if (k === 'box') S.boxes = (S.boxes || 0) + 1;
+  const sd = S.sealed[id] || {n:0, c:0}, per = x.price / x.n;
+  S.sealed[id] = {n:sd.n + x.n, c:r2((sd.n * sd.c + x.n * per) / (sd.n + x.n))};
+  checkAch(); save(); renderAll(); fanfare(3); confetti(80);
+  toast(`${esc(x.name)} gekocht: ${x.n} packs ongeopend`);
+  boosterSheet(id);
+}
 function renderBoosters(){
-  $('boosters').innerHTML = BOOSTERS.filter(B => POOL.some(c => c.set === B.id)).map(B => { const d = bdata(B);
-    return `<button class="bt" data-b="${B.id}">${bstHTML(B)}<h3>${esc(B.name)}</h3><div class="bp"><span class="era">${B.year}</span><b>${eur(B.price)}</b></div><span class="soft small">Top ${eur0(d.top[0]?.p || 0)}</span></button>`; }).join('');
+  const sl = Object.entries(S.sealed).filter(([, v]) => v.n > 0);
+  $('sealedWrap').hidden = !sl.length;
+  $('sealed').innerHTML = sl.map(([id, v]) => { const B = BOOSTERS.find(b => b.id === id); return B ? `<button class="bt" data-b="${id}" style="position:relative"><span class="sbadge">${v.n}×</span>${bstHTML(B)}<h3>${esc(B.name)}</h3></button>` : ''; }).join('');
+  $('boosters').innerHTML = BOOSTERS.filter(B => POOL.some(c => c.set === B.id)).map(B => { const d = bdata(B), n = S.sealed[B.id]?.n;
+    return `<button class="bt" data-b="${B.id}" style="position:relative">${n ? `<span class="sbadge">${n} ongeopend</span>` : ''}${bstHTML(B)}<h3>${esc(B.name)}</h3><div class="bp"><span class="era">${B.year}</span><b>${eur(B.price)}</b></div><span class="soft small">Top ${eur0(d.top[0]?.p || 0)}</span></button>`; }).join('');
 }
 $('boosters').addEventListener('click', e => { const b = e.target.closest('[data-b]'); if (b) boosterSheet(b.dataset.b); });
+$('sealed').addEventListener('click', e => { const b = e.target.closest('[data-b]'); if (b) boosterSheet(b.dataset.b); });
 $('shopSeg').addEventListener('click', e => { const b = e.target.closest('[data-shop2]'); if (!b) return; S.shop = b.dataset.shop2; save(); tick(); renderPacks(); });
 function boosterSheet(id){
   const B = BOOSTERS.find(b => b.id === id), d = bdata(B);
@@ -972,7 +1066,11 @@ function boosterSheet(id){
     <div class="chase">${d.top.map(c => `<div>${imgEl(c)}<span class="tagv">${eur0(c.p)}</span></div>`).join('')}</div>
     <h3>Kansen per pack</h3>
     <div class="odds">${odds.map(([r, w]) => `<div><i style="background:${SPECIAL.has(r) || /Secret|Rainbow|Gallery|Vault|Hyper/.test(r) ? 'var(--t4)' : /Ultra|VMAX|VSTAR|Double|ACE|Radiant|Amazing/.test(r) ? 'var(--t3)' : 'var(--t2)'}"></i><span>${esc(r)}</span><b>${ago(0, w)}</b></div>`).join('')}</div>
-    <div class="buy" style="grid-template-columns:1fr"><button class="b-pink" data-bbuy="${B.id}" ${S.bal < B.price ? 'disabled' : ''}>Koop en open · ${eur(B.price)}</button></div>
+    ${S.sealed[B.id]?.n ? `<div class="boostline" style="flex-wrap:wrap"><b>${S.sealed[B.id].n} ongeopende packs</b><span class="soft small">uit je boxen</span></div>
+      <div class="buy"><button class="b-green" data-bseal="${B.id}">Scheur 1 open</button><button class="b-cyan" data-bquick="${B.id}">Open alle ${S.sealed[B.id].n} snel</button></div>` : ''}
+    <div class="buy" style="grid-template-columns:1fr"><button class="b-pink" data-bbuy="${B.id}" ${S.bal < B.price ? 'disabled' : ''}>Koop 1 pack en open · ${eur(B.price)}</button></div>
+    <div class="sect" style="margin:16px 0 8px"><h3>Boxen en bundels</h3><span class="soft small">goedkoper per pack</span></div>
+    ${products(B).map(x => `<div class="prod">${boxHTML(B, x)}<div><b>${esc(x.name)}</b><span class="soft small">${x.n} packs · ${eur(x.price / x.n)} per pack</span></div><button class="b-gold" data-prod="${B.id}|${x.k}" ${S.bal < x.price ? 'disabled' : ''}>${eur0(x.price)}</button></div>`).join('')}
     ${S.bal < B.price ? '<p class="soft small" style="text-align:center">Niet genoeg krediet. Verkoop kaarten, draai het rad of wissel diamanten in.</p>' : ''}`;
   $('sheet').classList.add('on');
 }
@@ -997,13 +1095,14 @@ function enableTilt(){
 }
 const hires = s => s ? s.replace(/\.png$/, '_hires.png') : '';
 
-function openBooster(id){
+function openBooster(id, sealed){
   const B = BOOSTERS.find(b => b.id === id); bdata(B);
-  if (S.bal < B.price) return toast('Niet genoeg krediet');
+  let cost = B.price;
+  if (sealed){ const sd = S.sealed[id]; if (!sd?.n) return; cost = sd.c; if (!--sd.n) delete S.sealed[id]; }
+  else { if (S.bal < B.price) return toast('Niet genoeg krediet'); S.bal = r2(S.bal - B.price); addSpend(B.price); }
   $('sheet').classList.remove('on');
-  S.bal = r2(S.bal - B.price); S.opened++;
-  addSpend(B.price); prog('open5'); prog('open20');
-  const cards = genBooster(B);
+  S.opened++; prog('open5'); prog('open20');
+  const cards = genBooster(B); cards.cost = cost;
   for (const c of cards){ c.t = tierOf(c.v, B.price); const im = new Image(); im.src = hires(c.s); }
   save(); renderTop();
   tearScreen(B, cards);
@@ -1093,30 +1192,113 @@ function boosterSummary(B, cards){
   if (best.t >= 3 || !plain(best.r)) prog('hit'); if (best.v >= 10) prog('big10');
   if (best.v >= 1) { S.feed.unshift({n:best.n, s:best.s, v:best.v, t:best.t, g:null}); S.feed = S.feed.slice(0, 20); }
   const tot = r2(cards.reduce((s,c)=>s+c.v,0));
-  S.hist.unshift({p:B.name + ' booster', n:1, cost:B.price, val:tot, top:best.n}); S.hist = S.hist.slice(0, 30);
-  const auto = cards.filter(c => S.auto && c.v < S.auto), keep = cards.filter(c => !auto.includes(c));
+  const cost = cards.cost ?? B.price, left = S.sealed[B.id]?.n || 0;
+  S.hist.unshift({p:B.name + ' booster', n:1, cost, val:tot, top:best.n}); S.hist = S.hist.slice(0, 30);
+  S.vault.unshift(...cards);
+  const auto = S.auto ? albumSafe(cards.filter(c => c.v < S.auto)) : [], keep = cards.filter(c => !auto.includes(c));
   const autoV = r2(auto.reduce((s,c)=>s+c.v,0) * SELL);
-  if (auto.length){ addEur(autoV); S.sold = r2(S.sold + autoV); prog('sell10', auto.length); }
-  S.vault.unshift(...keep);
+  if (auto.length){ const au = new Set(auto.map(c => c.u)); S.vault = S.vault.filter(c => !au.has(c.u)); addEur(autoV); S.sold = r2(S.sold + autoV); prog('sell10', auto.length); }
   checkAch(); save(); renderAll();
-  const diff = r2(tot - B.price), bulk = keep.filter(c => c.v < 1);
+  const diff = r2(tot - cost), bulk = albumSafe(keep.filter(c => c.v < 1));
   const sv = a => eur(a.reduce((s,c)=>s+c.v,0) * SELL);
   $('ov').classList.remove('gold');
   $('ov').innerHTML = `<div class="win" style="max-width:720px">
     <div class="tierlbl" style="--tc:${diff >= 0 ? 'var(--green)' : tc(best.t)}">${diff >= 0 ? 'WINST!' : 'PACK GEOPEND'}</div>
-    <div class="sum3"><div><b>${eur(tot)}</b><span>waarde</span></div><div><b>${eur(B.price)}</b><span>betaald</span></div><div><b class="${diff>=0?'pos':'neg'}">${diff>=0?'+':''}${eur(diff)}</b><span>verschil</span></div></div>
+    <div class="sum3"><div><b>${eur(tot)}</b><span>waarde</span></div><div><b>${eur(cost)}</b><span>betaald</span></div><div><b class="${diff>=0?'pos':'neg'}">${diff>=0?'+':''}${eur(diff)}</b><span>verschil</span></div></div>
     ${auto.length ? `<div class="soft small">${auto.length} kaarten auto-verkocht (+${eur(autoV)})</div>` : ''}
     <div class="rg">${[...cards].sort((a,b) => b.v - a.v).map(c => `<div style="--tc:${tc(c.t)}${auto.includes(c) ? ';opacity:.35' : ''}">${imgEl(c)}<span class="tagv">${eur(c.v)}</span></div>`).join('')}</div>
     <div class="acts">
-      ${bulk.length ? `<button class="b-gold" id="bsBulk">Verkoop bulk onder €1 · +${sv(bulk)}</button>` : ''}
+      ${bulk.length ? `<button class="b-gold" id="bsBulk">Verkoop bulk${S.keepAlbum ? '-dubbelen' : ''} onder €1 · +${sv(bulk)}</button>` : ''}
       <button class="b-ghost ${bulk.length ? '' : 'full'}" id="bsKeep">Alles houden</button>
       ${keep.length ? `<button class="b-cyan full" id="bsAll">Verkoop alles · +${sv(keep)}</button>` : ''}
-      <button class="b-pink full" id="bsAgain" ${S.bal < B.price ? 'disabled' : ''}>Nog een pack · ${eur(B.price)}</button>
+      ${left ? `<button class="b-green full" id="bsNext">Volgend pack uit je box · nog ${left}</button>` : `<button class="b-pink full" id="bsAgain" ${S.bal < B.price ? 'disabled' : ''}>Nog een pack · ${eur(B.price)}</button>`}
     </div></div>`;
   if ($('bsBulk')) $('bsBulk').onclick = () => { sellIds(bulk.map(c => c.u)); closeOv(); };
   if ($('bsAll')) $('bsAll').onclick = () => { sellIds(keep.map(c => c.u)); closeOv(); };
   $('bsKeep').onclick = () => { closeOv(); toast('Kaarten in je kluis'); };
-  $('bsAgain').onclick = () => openBooster(B.id);
+  if ($('bsAgain')) $('bsAgain').onclick = () => openBooster(B.id);
+  if ($('bsNext')) $('bsNext').onclick = () => openBooster(B.id, true);
+}
+// hele voorraad in één keer openen
+function quickOpen(id){
+  const B = BOOSTERS.find(b => b.id === id), sd = S.sealed[id]; if (!sd?.n) return; bdata(B);
+  const n = sd.n, cost = r2(sd.c * n); delete S.sealed[id];
+  $('sheet').classList.remove('on');
+  S.opened += n; prog('open5', n); prog('open20', n);
+  const packs = Array.from({length:n}, () => genBooster(B)), all = packs.flat();
+  for (const c of all) c.t = tierOf(c.v, B.price);
+  save(); renderTop();
+  const ov = $('ov'); ov.classList.add('on'); document.body.style.overflow = 'hidden';
+  ov.innerHTML = `<div class="qo"><div class="ovtitle" style="margin:0">${esc(B.name)}</div><div class="big" id="qN">0</div><div class="soft">van ${n} packs geopend</div><b id="qV" style="font-size:26px;color:var(--yellow)">€0,00</b><div class="hits" id="qH"></div></div>`;
+  let k = 0, v = 0;
+  const step = () => {
+    if (k >= n) return setTimeout(() => boxSummary(B, all, cost, n), 500);
+    const pk = packs[k++]; v += pk.reduce((s,c)=>s+c.v,0); rip1();
+    $('qN').textContent = k; $('qV').textContent = eur(v);
+    const hit = pk.reduce((a,b) => b.v > a.v ? b : a);
+    if (hit.v >= Math.max(3, B.price)){ $('qH').insertAdjacentHTML('beforeend', `<div style="--tc:${tc(hit.t)}">${imgEl(hit)}</div>`); fanfare(Math.min(4, hit.t)); if (hit.t >= 4) confetti(120); }
+    setTimeout(step, S.fast ? 40 : 110);
+  };
+  step();
+}
+function boxSummary(B, all, cost, n){
+  const now = Date.now();
+  for (const c of all){ c.u = S.uid++; c.at = now; c.pack = B.name; c.g = null; c.raw = c.v; addDex(c.i); recordBest(c, B.name); }
+  const sorted = [...all].sort((a,b) => b.v - a.v), best = sorted[0];
+  if (sorted.some(c => c.t >= 3 || !plain(c.r))) prog('hit'); if (best.v >= 10) prog('big10');
+  for (const c of sorted.slice(0, 3).reverse()) if (c.v >= 1) S.feed.unshift({n:c.n, s:c.s, v:c.v, t:c.t, g:null});
+  S.feed = S.feed.slice(0, 20);
+  const tot = r2(all.reduce((s,c)=>s+c.v,0));
+  S.hist.unshift({p:B.name + ' · ' + n + ' packs', n:1, cost, val:tot, top:best.n}); S.hist = S.hist.slice(0, 30);
+  S.vault.unshift(...all);
+  const auto = S.auto ? albumSafe(all.filter(c => c.v < S.auto)) : [], keep = all.filter(c => !auto.includes(c));
+  const autoV = r2(auto.reduce((s,c)=>s+c.v,0) * SELL);
+  if (auto.length){ const au = new Set(auto.map(c => c.u)); S.vault = S.vault.filter(c => !au.has(c.u)); addEur(autoV); S.sold = r2(S.sold + autoV); prog('sell10', auto.length); }
+  checkAch(); save(); renderAll();
+  const diff = r2(tot - cost), bulk = albumSafe(keep.filter(c => c.v < 1)), sv = a => eur(a.reduce((s,c)=>s+c.v,0) * SELL);
+  const hits = {}; for (const c of all) if (!plain(c.r) && c.r !== 'Rare Holo' || c.v >= 5) hits[c.r] = (hits[c.r] || 0) + 1;
+  if (diff >= 0){ fanfare(4); confetti(200); }
+  $('ov').innerHTML = `<div class="win" style="max-width:720px">
+    <div class="tierlbl" style="--tc:${diff >= 0 ? 'var(--green)' : 'var(--yellow)'}">${diff >= 0 ? 'WINST OP JE BOX!' : n + ' PACKS GEOPEND'}</div>
+    <div class="sum3"><div><b>${eur0(tot)}</b><span>waarde</span></div><div><b>${eur0(cost)}</b><span>betaald</span></div><div><b class="${diff>=0?'pos':'neg'}">${diff>=0?'+':''}${eur0(diff)}</b><span>verschil</span></div></div>
+    <div class="soft small">${all.length} kaarten${auto.length ? ` · ${auto.length} auto-verkocht (+${eur(autoV)})` : ''}${Object.keys(hits).length ? ' · ' + Object.entries(hits).map(([r, k]) => k + '× ' + esc(r)).join(', ') : ''}</div>
+    <h3 style="align-self:flex-start">Beste pulls</h3>
+    <div class="rg">${sorted.slice(0, 12).map(c => `<div style="--tc:${tc(c.t)}">${imgEl(c)}<span class="tagv">${eur(c.v)}</span></div>`).join('')}</div>
+    <div class="acts">
+      ${bulk.length ? `<button class="b-gold" id="bxBulk">Verkoop bulk${S.keepAlbum ? '-dubbelen' : ''} onder €1 · +${sv(bulk)}</button>` : ''}
+      <button class="b-ghost ${bulk.length ? '' : 'full'}" id="bxKeep">Alles houden</button>
+      ${keep.length ? `<button class="b-cyan full" id="bxAll">Verkoop alles · +${sv(keep)}</button>` : ''}
+    </div></div>`;
+  if ($('bxBulk')) $('bxBulk').onclick = () => { sellIds(bulk.map(c => c.u)); closeOv(); };
+  if ($('bxAll')) $('bxAll').onclick = () => { sellIds(keep.map(c => c.u)); closeOv(); };
+  $('bxKeep').onclick = () => { closeOv(); toast('Kaarten in je kluis'); };
+}
+
+// ---------- album ----------
+let albumFilter = 'all';
+const cnum = c => { const m = c.i.slice(c.i.lastIndexOf('-') + 1); const d = parseInt(m.replace(/^\D+/, ''), 10); return [m.replace(/\d+$/, ''), isNaN(d) ? 0 : d]; };
+function renderAlbum(){
+  const own = ownMap(), A = albums();
+  if (!A.length){ $('vAlbum').innerHTML = '<div class="empty">Albums laden…</div>'; return; }
+  const done = A.filter(a => (S.albumRew[a.id] || 0) >= 4).length;
+  $('vAlbum').innerHTML = `<p class="soft small" style="margin:10px 0">Verzamel elke kaart van een set. Beloningen bij 25%, 50%, 75% en 100%. ${done} van ${A.length} albums compleet.</p>` + A.map(a => {
+    const tot = SETCARDS[a.id].length, have = SETCARDS[a.id].filter(c => own[c.i]).length, pct = have / tot, lv = S.albumRew[a.id] || 0, nx = MILES[lv];
+    return `<button class="alb ${pct >= 1 ? 'full' : ''}" data-alb="${a.id}"><div class="lgo"><img src="https://images.pokemontcg.io/${a.id}/logo.png" alt="${esc(a.name)}" onerror="this.outerHTML='<span>'+this.alt+'</span>'"></div>
+      <div><b>${esc(a.name)}</b> <span class="soft small">${have} / ${tot}</span><div class="pbar"><i style="width:${pct * 100}%"></i></div>
+      <span class="soft small">${nx ? `Bij ${nx[0] * 100}%: ${nx[1]} ◆${nx[2] ? ' + ' + eur(nx[2]) : ''}` : 'Compleet!'}</span></div></button>`; }).join('');
+}
+$('vAlbum').addEventListener('click', e => { const b = e.target.closest('[data-alb]'); if (b){ albumFilter = 'all'; albumSheet(b.dataset.alb); } });
+function albumSheet(id){
+  const A = albums().find(a => a.id === id), own = ownMap();
+  const cards = [...SETCARDS[id]].sort((a,b) => { const x = cnum(a), y = cnum(b); return x[0].localeCompare(y[0]) || x[1] - y[1]; });
+  const miss = cards.filter(c => !own[c.i]), have = cards.length - miss.length;
+  const list = albumFilter === 'have' ? cards.filter(c => own[c.i]) : albumFilter === 'miss' ? miss : cards;
+  $('sheetIn').innerHTML = `<div class="hd"><h2>${esc(A.name)}</h2><button class="x" data-close aria-label="Sluiten">✕</button></div>
+    <div class="soft small">${have} van ${cards.length} kaarten · nog ${miss.length} nodig (samen ${eur0(miss.reduce((s,c)=>s+c.p,0))})</div>
+    <div class="pbar"><i style="width:${have / cards.length * 100}%"></i></div>
+    <div class="seg" style="--n:3">${[['all','Alles'],['have','Heb ik'],['miss','Mis ik']].map(([k, t]) => `<button data-af="${k}" data-as="${id}" aria-pressed="${k === albumFilter}">${t}</button>`).join('')}</div>
+    <div class="ag">${list.map(c => `<div class="${own[c.i] ? '' : 'miss'}">${imgEl(c)}<span class="no">${esc(c.i.slice(c.i.lastIndexOf('-') + 1))}</span>${own[c.i] > 1 ? `<span class="cnt">×${own[c.i]}</span>` : ''}<span class="tagv">${eur(c.p)}</span></div>`).join('')}</div>`;
+  $('sheet').classList.add('on');
 }
 
 // ---------- battle ----------
@@ -1169,6 +1351,10 @@ $('bGo').onclick = battle;
 // ---------- kluis ----------
 const sel = new Set(); let selMode = false;
 function renderVault(){
+  const al = S.vtab === 'album';
+  $('vAlbum').hidden = !al; $('vCards').hidden = al;
+  document.querySelectorAll('[data-vs]').forEach(b => b.setAttribute('aria-pressed', (b.dataset.vs === 'album') === al));
+  if (al){ $('dexTxt').textContent = `${S.dex.length} unieke kaarten ooit`; return renderAlbum(); }
   const so = $('vsort').value;
   const a = [...S.vault].sort(so === 'v' ? (x,y)=>y.v-x.v : so === 'a' ? (x,y)=>x.n.localeCompare(y.n) : so === 's' ? (x,y)=>(!!y.g - !!x.g) || y.v-x.v : (x,y)=>y.at-x.at);
   const tot = S.vault.reduce((s,c)=>s+c.v,0);
@@ -1177,7 +1363,7 @@ function renderVault(){
   $('vg').innerHTML = a.length ? a.map(c => `<button class="vc ${sel.has(c.u)?'sel':''}" data-u="${c.u}" style="--tc:${tc(c.t)}" aria-label="${esc(c.n)} ${eur(c.v)}">${cardEl(c)}<span class="tagv">${eur0(c.v)}</span></button>`).join('')
     : `<div class="empty" style="grid-column:1/-1">Je kluis is leeg. Rip een pack!</div>`;
   $('vmode').textContent = selMode ? 'Klaar' : 'Selecteren';
-  $('vselLow').hidden = !selMode;
+  $('vselLow').hidden = !selMode; $('vselDup').hidden = !selMode;
   $('vbar').hidden = !sel.size;
   $('vsell').textContent = `Verkoop ${sel.size} · ${eur(a.filter(c => sel.has(c.u)).reduce((s,c)=>s+c.v,0) * SELL)}`;
 }
@@ -1185,7 +1371,9 @@ $('vg').addEventListener('click', e => { const b = e.target.closest('[data-u]');
   if (selMode){ sel.has(u) ? sel.delete(u) : sel.add(u); tick(); renderVault(); } else cardSheet(u); });
 $('vsort').onchange = renderVault;
 $('vmode').onclick = () => { selMode = !selMode; if (!selMode) sel.clear(); renderVault(); };
-$('vselLow').onclick = () => { S.vault.filter(c => c.v < 1).forEach(c => sel.add(c.u)); renderVault(); };
+$('vselLow').onclick = () => { albumSafe(S.vault.filter(c => c.v < 1 && !c.g)).forEach(c => sel.add(c.u)); renderVault(); };
+$('vselDup').onclick = () => { const seen = new Set(); [...S.vault].filter(c => !c.g).sort((a,b) => b.v - a.v).forEach(c => { if (seen.has(c.i)) sel.add(c.u); else seen.add(c.i); }); renderVault(); };
+$('vSeg').addEventListener('click', e => { const b = e.target.closest('[data-vs]'); if (!b) return; S.vtab = b.dataset.vs; save(); tick(); renderVault(); });
 $('vclear').onclick = () => { sel.clear(); renderVault(); };
 $('vsell').onclick = () => { sellIds([...sel]); sel.clear(); selMode = false; renderVault(); };
 const GRADE_COST = 25;
@@ -1361,9 +1549,11 @@ function renderMe(){
   $('sSound').textContent = S.sound ? 'Aan' : 'Uit';
   $('sFast').textContent = S.fast ? 'Aan' : 'Uit';
   $('sAuto').textContent = S.auto ? eur(S.auto) : 'Uit';
+  $('sAlbum').textContent = S.keepAlbum ? 'Aan' : 'Uit';
 }
 $('sSound').onclick = () => { S.sound = !S.sound; save(); renderMe(); tick(); };
 $('sFast').onclick = () => { S.fast = !S.fast; save(); renderMe(); };
+$('sAlbum').onclick = () => { S.keepAlbum = !S.keepAlbum; save(); renderMe(); };
 $('sAuto').onclick = () => { S.auto = AUTO[(AUTO.indexOf(S.auto) + 1) % AUTO.length]; save(); renderMe(); };
 $('reset').onclick = () => { const b = $('reset');
   if (b.dataset.s){ S = fresh(); save(); renderAll(); toast('Opnieuw begonnen met €100'); delete b.dataset.s; b.textContent = 'Opnieuw beginnen'; }
@@ -1393,6 +1583,7 @@ setInterval(() => { renderTop(); if (view === 'rew' && !wheelBusy) renderRew(); 
     $('load').append(b); return;
   }
   MP = POOL.filter(c => c.p >= .1);
+  for (const c of POOL) (SETCARDS[c.set] ||= []).push(c);
   for (const c of POOL) BYID.set(c.i, c);
   for (const c of S.vault){ const p = BYID.get(c.i); if (p){ c.raw = c.rev ? p.rp : p.p; c.v = r2(c.raw * (c.g ? gradeOf(c.g).m : 1)); } }   // kluis volgt de markt
   try { Object.keys(localStorage).filter(k => k.startsWith('pk-s-')).forEach(k => localStorage.removeItem(k)); } catch {}   // kluis volgt de markt
