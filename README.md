@@ -38,3 +38,9 @@ Krediet, diamanten, level en missies zijn gedeeld; kluis en album zijn per spel.
 **Nieuw: Disney Lorcana.** Alle 14 Lorcana-sets als booster (12 kaarten, met Epic, Enchanted en Iconic), 14 eigen mystery packs
 (o.a. Prinsessen, Schurken, Mickey & vrienden, Promo en Enchanted), Illumineer's Troves, booster boxen en een album per set.
 Kaarten, afbeeldingen en marktprijzen komen via Lorcast.
+
+**Nieuw: One Piece Card Game.** Alle OP-, Extra- en Premium-boosters (24 sets, 12 kaarten per pack met leaders, parallels,
+SP, treasure rares en manga rares), 13 eigen mystery packs (o.a. Luffy, Keizers, Leaders, Parallel en De One Piece),
+halve displays, booster boxen en een album per set. Prijzen zijn TCGplayer-marktprijzen via TCGCSV; omdat die site geen
+rechtstreekse browserverzoeken toelaat, ververst `pokepacks/onepiece.py` elke dag `pokepacks/onepiece.json`
+(workflow `onepiece.yml`, handmatig te starten via Actions).
