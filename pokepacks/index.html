@@ -132,6 +132,13 @@ h1,h2,h3{margin:0;line-height:1.1}
 .chase{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:8px 0 14px}
 .chase div{position:relative}
 .tagv{position:absolute;left:3px;right:3px;bottom:3px;background:rgba(0,0,0,.82);border-radius:6px;font-size:11px;font-weight:900;text-align:center;color:#fff}
+.wpay{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+.wpay button{min-height:58px;padding:4px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}
+.wpay button b{font-size:20px;font-weight:900}
+.wpay button span{font-size:13px;font-weight:800}
+.wpay .gem{width:1em;height:1em;vertical-align:-2px}
+.wres{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:10px 0}
+.wres span{border-radius:99px;padding:4px 10px;font-weight:800;font-size:14px;color:#fff;background:var(--c);animation:pop .4s backwards}
 .buy{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
 .b-dia{background:linear-gradient(180deg,#5ef3ff,#1ea7ff);color:#04233a;box-shadow:0 5px 0 #0b6aa8}
 .b-dia .gem,.prod .gem{width:1em;height:1em;vertical-align:-2px}
@@ -391,7 +398,7 @@ h1,h2,h3{margin:0;line-height:1.1}
       <div class="sect"><h2>Mystery packs</h2><span class="soft small">1 kaart per pack</span></div>
       <div class="packs" id="packs"></div>
     </div>
-    <p class="disc">Prijzen: Cardmarket-trendprijs via de Pokémon TCG API, elke 24 uur ververst. Boosterprijzen zijn vaste richtprijzen. Verkopen levert 85% van de marktwaarde op. Slabs zijn fictieve beoordelingen. Alles is nepgeld; je wint geen echte kaarten. <b>Versie 6.3</b> (hogere beloningen).</p>
+    <p class="disc">Prijzen: Cardmarket-trendprijs via de Pokémon TCG API, elke 24 uur ververst. Boosterprijzen zijn vaste richtprijzen. Verkopen levert 85% van de marktwaarde op. Slabs zijn fictieve beoordelingen. Alles is nepgeld; je wint geen echte kaarten. <b>Versie 6.4</b> (rad ×2, ×5, ×10).</p>
   </section>
 
   <section id="v-battle" hidden>
@@ -435,10 +442,8 @@ h1,h2,h3{margin:0;line-height:1.1}
   <section id="v-rew" hidden>
     <div class="sect"><h2>Fortuinrad</h2><span class="soft small" id="wheelTxt"></span></div>
     <div class="wheelbox"><div class="pin"></div><svg viewBox="0 0 200 200"><g id="wheelG"></g></svg><div class="hub"></div></div>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
-      <button class="b-gold" id="wFree">Gratis draai</button>
-      <button class="b-cyan" id="wPaid">Draai · <svg class="gem"><use href="#gem"/></svg> 20</button>
-    </div>
+    <button class="b-gold full" id="wFree" style="width:100%">Gratis draai</button>
+    <div class="wpay" id="wPay"></div>
     <div class="sect"><h2>Dagelijkse streak</h2><span class="soft small" id="streakTxt"></span></div>
     <div class="days" id="days"></div>
     <button class="b-green" id="dailyClaim" style="width:100%;min-height:54px">Claim</button>
@@ -1513,27 +1518,38 @@ function drawWheel(){
   }).join('') + `<circle cx="100" cy="100" r="98" fill="none" stroke="#fff" stroke-width="3"/>`;
   $('wheelG').style.transform = `rotate(${wheelDeg}deg)`;
 }
-function spinWheel(paid){
+// betaalde draaien: aantal -> diamanten
+const WSPIN = [[1, 10], [2, 25], [5, 75], [10, 100]];
+const wval = s => (s.e || 0) + (s.d || 0) / 12 + (s.b ? 4 : 0);
+function spinWheel(paid, n = 1){
   if (wheelBusy) return;
-  if (paid){ if (S.dia < 20) return toast('Niet genoeg diamanten'); S.dia -= 20; }
-  else { if (Date.now() < S.wheelAt + WHEEL_WAIT) return; S.wheelAt = Date.now(); }
-  wheelBusy = true; prog('wheel'); save(); renderTop(); renderRew();
-  const k = WHEEL.indexOf(wpick(WHEEL)), a = 360 / WHEEL.length;
+  if (paid){ const c = WSPIN.find(x => x[0] === n)[1]; if (S.dia < c) return toast('Niet genoeg diamanten'); S.dia -= c; }
+  else { n = 1; if (Date.now() < S.wheelAt + WHEEL_WAIT) return; S.wheelAt = Date.now(); }
+  wheelBusy = true; prog('wheel', n); save(); renderTop(); renderRew();
+  const res = Array.from({length:n}, () => wpick(WHEEL));
+  const top = res.reduce((a, b) => wval(b) > wval(a) ? b : a);   // het rad landt op de beste prijs
+  const k = WHEEL.indexOf(top), a = 360 / WHEEL.length;
   const land = 360 - (k*a + a/2) + (Math.random() - .5) * a * .7;
   wheelDeg += 360 * 6 - (wheelDeg % 360) + land;
   const g = $('wheelG'); g.style.transition = 'transform 4.6s cubic-bezier(.12,.75,.1,1)'; g.style.transform = `rotate(${wheelDeg}deg)`;
   const tk = setInterval(tick, 120); setTimeout(() => clearInterval(tk), 3600);
   setTimeout(() => {
-    const s = WHEEL[k];
-    if (s.e){ addEur(s.e); toast(`+${eur(s.e)}`); }
-    if (s.d){ addDia(s.d); toast(`+${s.d} ${GEM}`); }
-    if (s.b){ S.boost += s.b; toast(`Geluksboost voor ${s.b} packs!`); }
-    if (s.e >= 10 || s.d >= 25 || s.b){ fanfare(4); confetti(180); } else { fanfare(2); coin(); }
+    const e = r2(res.reduce((t, s) => t + (s.e || 0), 0)), d = res.reduce((t, s) => t + (s.d || 0), 0), b = res.reduce((t, s) => t + (s.b || 0), 0);
+    if (e) addEur(e); if (d) addDia(d); if (b) S.boost += b;
+    toast([e && '+' + eur(e), d && `+${d} ${GEM}`, b && `boost voor ${b} packs`].filter(Boolean).join(' · '));
+    if (top.e >= 10 || top.d >= 25 || top.b){ fanfare(4); confetti(180); } else { fanfare(2); coin(); }
     wheelBusy = false; save(); renderAll();
+    if (n > 1){
+      $('sheetIn').innerHTML = `<div class="hd"><h2>${n}× gedraaid</h2><button class="x" data-close aria-label="Sluiten">✕</button></div>
+        <div class="wres">${res.map((s, i) => `<span style="--c:${s.c};animation-delay:${i * 60}ms">${s.d ? s.t + ' ◆' : s.b ? 'Boost ×3' : s.t}</span>`).join('')}</div>
+        <div class="sum3"><div><b>${eur(e)}</b><span>krediet</span></div><div><b>${d}</b><span>diamanten</span></div><div><b>${b}</b><span>boost-packs</span></div></div>
+        <div class="buy" style="grid-template-columns:1fr"><button class="b-ghost" data-close>Top!</button></div>`;
+      $('sheet').classList.add('on');
+    }
   }, 4700);
 }
 $('wFree').onclick = () => spinWheel(false);
-$('wPaid').onclick = () => spinWheel(true);
+$('wPay').addEventListener('click', ev => { const b = ev.target.closest('[data-ws]'); if (b) spinWheel(true, +b.dataset.ws); });
 
 // ---------- beloningen ----------
 const SHOP = [
@@ -1545,7 +1561,7 @@ const SHOP = [
 function renderRew(){
   ensureMissions();
   const free = Date.now() >= S.wheelAt + WHEEL_WAIT;
-  $('wFree').disabled = !free || wheelBusy; $('wPaid').disabled = S.dia < 20 || wheelBusy;
+  $('wFree').disabled = !free || wheelBusy; $('wPay').innerHTML = WSPIN.map(([n, c]) => `<button class="b-cyan" data-ws="${n}" ${S.dia < c || wheelBusy ? 'disabled' : ''}><b>×${n}</b><span>${GEM} ${c}</span></button>`).join('');
   $('wFree').textContent = free ? 'Gratis draai' : 'Gratis over ' + fmtWait(S.wheelAt + WHEEL_WAIT - Date.now());
   $('wheelTxt').textContent = 'elke 3 uur gratis';
   const claimed = S.daily.last === today();
