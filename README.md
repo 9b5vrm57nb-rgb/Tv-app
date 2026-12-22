@@ -92,3 +92,7 @@ losse boosters in dat spel, plus drie doelen (10, 25 en 50 geopende packs) met e
 gratis mystery pack en een eventbadge in je profiel. Het eventspel staat gemarkeerd in het spelmenu.
 Ook opgelost: de dagwaarden van de verzamelwaarde-grafiek kwamen in versie 15 in de packgeschiedenis terecht; ze staan nu
 apart en bestaande opslag wordt automatisch gesplitst.
+
+**Nieuw: vitrine.** Bovenaan de kluis staat per spel een vitrinekast met plek voor je 6 mooiste kaarten (of Pops). Kies
+ze zelf, vul de kast met je duurste kaarten of zet een kaart erin vanuit de kaartdetails. Met "Toon" zie je de vitrine
+schermvullend, met de totale waarde, klaar voor een screenshot.
