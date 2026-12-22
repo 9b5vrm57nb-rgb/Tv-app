@@ -239,6 +239,7 @@ h1,h2,h3{margin:0;line-height:1.1}
 .sw{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--panel);border-radius:14px;padding:6px 6px 6px 14px;margin-bottom:8px}
 .m.new{animation:mnew .7s ease-out}
 @keyframes mnew{0%{transform:scale(.9);opacity:0;box-shadow:0 0 0 3px var(--yellow)}60%{transform:scale(1.02);opacity:1}100%{transform:none}}
+.fpk{display:grid;grid-template-columns:min(60%,220px);justify-content:center;margin:12px 0}
 .ach{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(46%,200px),1fr));gap:8px}
 .ach div{background:var(--panel);border-radius:14px;padding:10px 12px;font-size:14px;opacity:.55}
 .ach div.ok{opacity:1;background:linear-gradient(135deg,#ffb800,#ff2e88)}
@@ -674,6 +675,7 @@ body.g-rb{--bg:#090a14;--bg2:#10142a;--panel:#161c33;--panel2:#1e2747;--line:#2c
     <div class="wheelbox"><div class="pin"></div><svg viewBox="0 0 200 200"><g id="wheelG"></g></svg><div class="hub"></div></div>
     <button class="b-gold full" id="wFree" style="width:100%">Gratis draai</button>
     <div class="wpay" id="wPay"></div>
+    <button class="b-gold full" id="wPack" style="width:100%;margin-top:10px" hidden></button>
     <div class="sect"><h2>Dagelijkse streak</h2><span class="soft small" id="streakTxt"></span></div>
     <div class="days" id="days"></div>
     <button class="b-green" id="dailyClaim" style="width:100%;min-height:54px">Claim</button>
@@ -813,7 +815,8 @@ const STREAK = [[2,5],[3,5],[4,10],[5,10],[6,15],[8,20],[15,50]];   // [euro, di
 const WHEEL = [
   {t:'€0,50', e:.5, w:20, c:'#ff2e88'}, {t:'5', d:5, w:18, c:'#2a5bff'}, {t:'€1', e:1, w:16, c:'#ff7a1a'}, {t:'10', d:10, w:11, c:'#7a2cff'},
   {t:'€2', e:2, w:12, c:'#00a3a3'}, {t:'BOOST', b:3, w:7, c:'#ff3355'}, {t:'€5', e:5, w:7, c:'#0aa35a'}, {t:'25', d:25, w:5, c:'#00b8e6'},
-  {t:'€10', e:10, w:3, c:'#ffb800'}, {t:'€50', e:50, w:1, c:'#d4a000'}];
+  {t:'€10', e:10, w:3, c:'#ffb800'}, {t:'€50', e:50, w:1, c:'#d4a000'},
+  {t:'PACK', pk:1, w:100 / 499, c:'#16161f'}];   // 1 op 500: een gratis mystery pack, elk pack van het spel kan vallen
 const WHEEL_WAIT = 3 * 36e5;
 // beloningen: ongeveer 10-20% van wat je uitgeeft om de missie te halen
 const MISSIONS = [
@@ -1328,16 +1331,16 @@ function renderTop(){
 }
 
 // ---------- packs ----------
-function packTile(P, sel){
+function packTile(P, sel, gift){
   const B = pack(P.id), seen = new Set(), top = [...B.pool].sort((a,b)=>b.p-a.p).filter(c => !seen.has(c.n) && seen.add(c.n)).slice(0,3);
-  const locked = lvlOf(S.xp) < P.lvl;
+  const locked = !gift && lvlOf(S.xp) < P.lvl;
   const fan = [top[1],top[0],top[2]].filter(Boolean).map(c => P.slab ? cardEl({...c, g:10}) : imgEl(c)).join('');
   return `<button class="pk" data-p="${P.id}" style="--c1:${P.c[0]};--c2:${P.c[1]}${sel ? ';outline:4px solid #fff;outline-offset:2px' : ''}">
     ${P.tag ? `<span class="badge">${esc(P.tag)}</span>` : ''}
     <div class="fan">${fan}</div>
     <h3>${esc(P.name)}</h3>
     <div class="up">Tot ${eur0((top[0]?.p || 0) * (P.slab ? GRADES[0].m : 1))}</div>
-    <span class="pr">${eur(B.price)}</span>
+    <span class="pr">${gift ? '<s>' + eur(B.price) + '</s> GRATIS' : eur(B.price)}</span>
     ${locked ? `<div class="lock"><div><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Level ${P.lvl}</div></div>` : ''}
   </button>`;
 }
@@ -1450,11 +1453,12 @@ function runReels(B, rows, titleHTML, labels){
   });
 }
 
-async function rip(id, n, deal, byDia){
-  const B = pack(id);
-  if (byDia || (deal && dealLeft() < n)) deal = false;
-  const price = priceFor(B, deal);
-  if (byDia){ if (!payDia(price * n)) return; }
+async function rip(id, n, deal, byDia, free){
+  const B = free ? pack(id, 'normaal') : pack(id);
+  if (free || byDia || (deal && dealLeft() < n)) deal = false;
+  const price = free ? 0 : priceFor(B, deal);
+  if (free){ n = 1; }
+  else if (byDia){ if (!payDia(price * n)) return; }
   else { if (S.bal < price * n) return toast('Niet genoeg krediet'); S.bal = r2(S.bal - price * n); addSpend(price * n); }
   if (deal){ if (S.deal.day !== today()) S.deal = {day:today(), n:0}; S.deal.n += n; }
   $('sheet').classList.remove('on');
@@ -2327,13 +2331,23 @@ function drawWheel(){
     const [x1,y1] = pt(k*a, R), [x2,y2] = pt((k+1)*a, R), [tx,ty] = pt(k*a + a/2, R*.68);
     const label = s.d ? `${s.t}◆` : s.t;
     return `<path d="M${c} ${c}L${x1} ${y1}A${R} ${R} 0 0 1 ${x2} ${y2}Z" fill="${s.c}" stroke="#fff" stroke-width="1.5"/>
-      <text x="${tx}" y="${ty}" fill="#fff" font-size="${label.length > 4 ? 10 : 13}" font-weight="900" text-anchor="middle" dominant-baseline="middle" transform="rotate(${k*a + a/2} ${tx} ${ty})" font-family="Rubik,sans-serif">${label}</text>`;
+      <text x="${tx}" y="${ty}" fill="${s.pk ? '#ffd34d' : '#fff'}" font-size="${label.length > 4 ? 10 : 13}" font-weight="900" text-anchor="middle" dominant-baseline="middle" transform="rotate(${k*a + a/2} ${tx} ${ty})" font-family="Rubik,sans-serif">${label}</text>`;
   }).join('') + `<circle cx="100" cy="100" r="98" fill="none" stroke="#fff" stroke-width="3"/>`;
   $('wheelG').style.transform = `rotate(${wheelDeg}deg)`;
 }
 // betaalde draaien: aantal -> diamanten
 const WSPIN = [[1, 20], [2, 50], [5, 100], [10, 150]];
-const wval = s => (s.e || 0) + (s.d || 0) / 12 + (s.b ? 4 : 0);
+const wval = s => (s.e || 0) + (s.d || 0) / 12 + (s.b ? 4 : 0) + (s.pk ? 1000 : 0);
+// gratis pack van het rad: willekeurig uit alle mystery packs van het spel, ook de dure en die nog op slot zitten
+function winFreePack(){ const all = PACKS.filter(inGame), P = all[Math.floor(Math.random() * all.length)]; (S.free ||= []).push(P.id); return P; }
+async function openFree(){
+  const id = (S.free ||= []).shift(); if (!id) return; const P = PACKS.find(p => p.id === id);
+  if (!P) return renderRew();
+  if (gmOf(P) !== S.game){ await setGame(gmOf(P)); if (gmOf(P) !== S.game){ S.free.unshift(id); return; } }
+  save(); await rip(id, 1, false, false, true);
+}
+const freeSheet = Ps => `<div class="fpk">${Ps.map(P => packTile(P, false, true)).join('')}</div>
+  <div class="buy" style="grid-template-columns:1fr"><button class="b-gold" data-free>Open ${Ps.length > 1 ? 'je eerste' : 'je'} gratis pack</button><button class="b-ghost" data-close>Later openen</button></div>`;
 function spinWheel(paid, n = 1){
   if (wheelBusy) return;
   if (paid){ const c = WSPIN.find(x => x[0] === n)[1]; if (S.dia < c) return toast('Niet genoeg diamanten'); S.dia -= c; }
@@ -2347,21 +2361,29 @@ function spinWheel(paid, n = 1){
   const g = $('wheelG'); g.style.transition = 'transform 4.6s cubic-bezier(.12,.75,.1,1)'; g.style.transform = `rotate(${wheelDeg}deg)`;
   const tk = setInterval(tick, 120); setTimeout(() => clearInterval(tk), 3600);
   setTimeout(() => {
+    const won = res.filter(s => s.pk).map(winFreePack);
     const e = r2(res.reduce((t, s) => t + (s.e || 0), 0)), d = res.reduce((t, s) => t + (s.d || 0), 0), b = res.reduce((t, s) => t + (s.b || 0), 0);
     if (e) addEur(e); if (d) addDia(d); if (b) S.boost += b;
-    toast([e && '+' + eur(e), d && `+${d} ${GEM}`, b && `boost voor ${b} packs`].filter(Boolean).join(' · '));
-    if (top.e >= 10 || top.d >= 25 || top.b){ fanfare(4); confetti(180); } else { fanfare(2); coin(); }
+    toast([won.length && `${won.length}× GRATIS PACK!`, e && '+' + eur(e), d && `+${d} ${GEM}`, b && `boost voor ${b} packs`].filter(Boolean).join(' · '));
+    if (won.length){ fanfare(4); confetti(320); }
+    else if (top.e >= 10 || top.d >= 25 || top.b){ fanfare(4); confetti(180); } else { fanfare(2); coin(); }
     wheelBusy = false; save(); renderAll();
-    if (n > 1){
+    if (won.length && n === 1){
+      $('sheetIn').innerHTML = `<div class="hd"><h2>Gratis pack!</h2><button class="x" data-close aria-label="Sluiten">✕</button></div>
+        <p class="soft">Het rad viel op het zeldzame zwarte vak (1 op 500). Je krijgt dit pack cadeau.</p>${freeSheet(won)}`;
+      $('sheet').classList.add('on');
+    } else if (n > 1){
       $('sheetIn').innerHTML = `<div class="hd"><h2>${n}× gedraaid</h2><button class="x" data-close aria-label="Sluiten">✕</button></div>
-        <div class="wres">${res.map((s, i) => `<span style="--c:${s.c};animation-delay:${i * 60}ms">${s.d ? s.t + ' ◆' : s.b ? 'Boost ×3' : s.t}</span>`).join('')}</div>
+        <div class="wres">${res.map((s, i) => `<span style="--c:${s.c};animation-delay:${i * 60}ms">${s.d ? s.t + ' ◆' : s.b ? 'Boost ×3' : s.pk ? 'GRATIS PACK' : s.t}</span>`).join('')}</div>
         <div class="sum3"><div><b>${eur(e)}</b><span>krediet</span></div><div><b>${d}</b><span>diamanten</span></div><div><b>${b}</b><span>boost-packs</span></div></div>
-        <div class="buy" style="grid-template-columns:1fr"><button class="b-ghost" data-close>Top!</button></div>`;
+        ${won.length ? freeSheet(won) : '<div class="buy" style="grid-template-columns:1fr"><button class="b-ghost" data-close>Top!</button></div>'}`;
       $('sheet').classList.add('on');
     }
   }, 4700);
 }
 $('wFree').onclick = () => spinWheel(false);
+$('wPack').onclick = () => openFree();
+$('sheetIn').addEventListener('click', e => { if (e.target.closest('[data-free]')){ $('sheet').classList.remove('on'); openFree(); } });
 $('wPay').addEventListener('click', ev => { const b = ev.target.closest('[data-ws]'); if (b) spinWheel(true, +b.dataset.ws); });
 
 // ---------- beloningen ----------
@@ -2375,6 +2397,7 @@ function renderRew(){
   ensureMissions();
   const free = Date.now() >= S.wheelAt + WHEEL_WAIT;
   $('wFree').disabled = !free || wheelBusy; $('wPay').innerHTML = WSPIN.map(([n, c]) => `<button class="b-cyan" data-ws="${n}" ${S.dia < c || wheelBusy ? 'disabled' : ''}><b>×${n}</b><span>${GEM} ${c}</span></button>`).join('');
+  const fp = (S.free || []).length; $('wPack').hidden = !fp; $('wPack').textContent = `Open je gratis pack${fp > 1 ? 's (' + fp + ')' : ''} van het rad`;
   $('wFree').textContent = free ? 'Gratis draai' : 'Gratis over ' + fmtWait(S.wheelAt + WHEEL_WAIT - Date.now());
   $('wheelTxt').textContent = 'elke 3 uur gratis';
   const claimed = S.daily.last === today();
