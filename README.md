@@ -82,3 +82,7 @@ TCGCSV, maar heeft geen prijzen en doet daarom niet mee.
 gold leaders en super alternate arts. Prijzen komen dagelijks via TCGCSV (`pokepacks/dragonball.py`).
 In de Kluis staat een nieuw tabblad **Waarde**: de app bewaart elke dag de waarde van je kluis (totaal en per spel) en
 toont die als grafiek over 7 dagen, 30 dagen of alles, met de verandering in euro en procent en een verdeling per spel.
+
+**Nieuw: pack van de dag.** Bovenaan de Packs-pagina staat elke dag een echte booster uit een ander spel (in negen dagen
+komen alle spellen langs) met 30% korting, maximaal 3 packs per dag. Het eerste pack van de dag geeft ook 25 diamanten.
+Tik erop en de app wisselt naar dat spel.

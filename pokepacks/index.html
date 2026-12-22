@@ -261,6 +261,15 @@ h1,h2,h3{margin:0;line-height:1.1}
 .sw{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--panel);border-radius:14px;padding:6px 6px 6px 14px;margin-bottom:8px}
 .m.new{animation:mnew .7s ease-out}
 @keyframes mnew{0%{transform:scale(.9);opacity:0;box-shadow:0 0 0 3px var(--yellow)}60%{transform:scale(1.02);opacity:1}100%{transform:none}}
+.potd{width:100%;display:flex;align-items:center;gap:12px;margin:0 0 14px;padding:10px 14px 10px 10px;border-radius:18px;text-align:left;color:#fff;position:relative;overflow:hidden;
+  background:linear-gradient(120deg,#ff2e88,#7a2cff 55%,#19b8ff);box-shadow:0 8px 22px rgba(122,44,255,.4)}
+.potd::after{content:'';position:absolute;inset:0;background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.35) 45%,transparent 60%);background-size:250% 100%;animation:shine 3.2s linear infinite;pointer-events:none}
+@keyframes shine{from{background-position:150% 0}to{background-position:-100% 0}}
+.potd .pm{width:54px;flex:none;font-size:6px}
+.potd span{flex:1;display:flex;flex-direction:column;min-width:0}.potd small{font-size:12px;font-weight:700;opacity:.9}
+.potd b{font-size:17px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.potd em{font-style:normal;font-weight:800;white-space:nowrap}.potd small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.potd small .gem{width:13px;height:13px;vertical-align:-2px}.potd em s{opacity:.7;font-weight:600}.potd em u{text-decoration:none;background:#fff;color:#ff2e88;border-radius:6px;padding:0 5px;font-size:12px;margin-left:2px}
+.potd i{font-style:normal;font-weight:900;background:#fff;color:#7a2cff;padding:8px 12px;border-radius:12px}
 .freeb{width:100%;display:flex;align-items:center;gap:12px;margin:0 0 14px;padding:12px 14px;border-radius:18px;text-align:left;color:#2a1a00;
   background:linear-gradient(135deg,#ffe58a,#ffb800 55%,#ff7a1a);box-shadow:0 6px 0 #8a5a00,0 10px 26px rgba(255,184,0,.4);animation:fbp 1.6s ease-in-out infinite}
 .freeb svg{width:34px;height:34px;flex:none;color:#7a2cff}
@@ -769,6 +778,7 @@ body.g-rb{--bg:#090a14;--bg2:#10142a;--panel:#161c33;--panel2:#1e2747;--line:#2c
 <main class="wrap">
   <section id="v-packs">
     <button class="freeb" id="freeB" hidden></button>
+    <button class="potd" id="potd" hidden></button>
     <div class="hero">
       <svg class="ball"><use data-gi href="#ball"/></svg>
       <h1 id="herot">Rip je eerste pack!</h1>
@@ -793,7 +803,7 @@ body.g-rb{--bg:#090a14;--bg2:#10142a;--panel:#161c33;--panel2:#1e2747;--line:#2c
       <div class="sect"><h2>Mystery packs</h2><span class="soft small">1 kaart per pack</span></div>
       <div class="packs" id="packs"></div>
     </div>
-    <p class="disc"><span id="discSrc">Prijzen: Cardmarket-trendprijs via de Pokémon TCG API, elke 24 uur ververst.</span> Boosterprijzen zijn vaste richtprijzen. Verkopen levert 85% van de marktwaarde op. Slabs zijn fictieve beoordelingen. Alles is nepgeld; je wint geen echte kaarten. <b>Versie 15</b> (Dragon Ball Super en verzamelwaarde).</p>
+    <p class="disc"><span id="discSrc">Prijzen: Cardmarket-trendprijs via de Pokémon TCG API, elke 24 uur ververst.</span> Boosterprijzen zijn vaste richtprijzen. Verkopen levert 85% van de marktwaarde op. Slabs zijn fictieve beoordelingen. Alles is nepgeld; je wint geen echte kaarten. <b>Versie 16</b> (pack van de dag).</p>
   </section>
 
   <section id="v-battle" hidden>
@@ -1698,6 +1708,7 @@ function packTile(P, sel, gift){
   </button>`;
 }
 function renderPacks(){
+  renderPotd();
   const m = S.shop === 'myst';
   $('boostBox').hidden = m; $('mystBox').hidden = !m;
   document.querySelectorAll('[data-shop2]').forEach(b => b.setAttribute('aria-pressed', (b.dataset.shop2 === 'myst') === m));
@@ -2542,10 +2553,14 @@ function enableTilt(){
 }
 const hires = s => !s ? '' : s.includes('scryfall') || s.includes('lorcast') ? s.replace('/small/', '/normal/') : s.includes('tcgplayer') ? s.replace('_200w', '_400w') : s.replace(/\.png$/, '_hires.png');
 
-function openBooster(id, sealed, byDia){
+function openBooster(id, sealed, byDia, potd){
   const B = BOOSTERS.find(b => b.id === id); bdata(B);
   let cost = B.price;
-  if (sealed){ const sd = S.sealed[id]; if (!sd?.n) return; cost = sd.c; if (!--sd.n) delete S.sealed[id]; }
+  if (potd){ const P = potdInfo(); if (!P || P.B.id !== id || P.left < 1) return toast('Het pack van de dag is op voor vandaag');
+    cost = P.price; if (S.bal < cost) return toast('Niet genoeg krediet'); S.bal = r2(S.bal - cost); addSpend(cost);
+    const first = P.left === POTD_MAX; S.potd = {day:today(), n:POTD_MAX - P.left + 1};
+    if (first){ addDia(POTD_DIA); setTimeout(() => toast(`Pack van de dag: +${POTD_DIA} ${GEM}`), 1200); } }
+  else if (sealed){ const sd = S.sealed[id]; if (!sd?.n) return; cost = sd.c; if (!--sd.n) delete S.sealed[id]; }
   else if (byDia){ if (!payDia(B.price)) return; }
   else { if (S.bal < B.price) return toast('Niet genoeg krediet'); S.bal = r2(S.bal - B.price); addSpend(B.price); }
   $('sheet').classList.remove('on');
@@ -2555,6 +2570,57 @@ function openBooster(id, sealed, byDia){
   save(); renderTop();
   tearScreen(B, cards);
 }
+// ---------- pack van de dag: elke dag een echte booster uit een ander spel ----------
+const POTD_OFF = .3, POTD_MAX = 3, POTD_DIA = 25;
+const dayNum = () => Math.floor((new Date(today() + 'T12:00:00') - new Date('2026-01-01T12:00:00')) / 864e5);
+const hashStr = t => { let h = 2166136261; for (const ch of t) h = Math.imul(h ^ ch.charCodeAt(0), 16777619); return h >>> 0; };
+// alle spellen komen om de beurt aan bod (stap 5 is onderling ondeelbaar met het aantal spellen zolang dat geen veelvoud van 5 is)
+const potdGame = () => { const K = Object.keys(GAMES); return K[(dayNum() * 5) % K.length]; };
+function potdInfo(){
+  const gm = potdGame(); if (!LOADED[gm]) return null;
+  const L = BOOSTERS.filter(b => gmOf(b) === gm && POOL.some(c => c.set === bset(b))).sort((a, b) => a.id.localeCompare(b.id));
+  if (!L.length) return null;
+  const B = L[hashStr(today() + gm) % L.length]; bdata(B);
+  if (!B.price) return null;
+  const used = S.potd?.day === today() ? S.potd.n : 0;
+  return {gm, B, price:r2(B.price * (1 - POTD_OFF)), left:POTD_MAX - used};
+}
+let potdLoading = false;
+async function potdPrep(){   // laadt het spel van vandaag op de achtergrond, zonder van spel te wisselen
+  const gm = potdGame(); if (LOADED[gm] || potdLoading) return;
+  potdLoading = true;
+  try { if (await LOADERS[gm]?.()) { setupGame(gm); renderPacks(); } } catch {} finally { potdLoading = false; }
+}
+function renderPotd(){
+  const P = potdInfo(), el = $('potd');
+  if (!P || P.left < 1){ el.hidden = true; potdPrep(); return; }
+  const mid = new Date(); mid.setHours(24,0,0,0);
+  el.hidden = false;
+  el.innerHTML = `<div class="pm">${bstHTML(P.B)}</div><span><small>Pack van de dag · ${esc(GAMES[P.gm].name)}</small>
+    <b>${esc(P.B.name)}</b><em><s>${eur(P.B.price)}</s> ${eur(P.price)} <u>-${POTD_OFF * 100}%</u></em>
+    <small>nog ${P.left}× · ${P.left === POTD_MAX ? `+${POTD_DIA} ${GEM} · ` : ''}${fmtWait(mid - Date.now())}</small></span><i>Bekijk</i>`;
+}
+async function potdSheet(){
+  const P0 = potdInfo(); if (!P0) return;
+  if (P0.gm !== S.game) await setGame(P0.gm);
+  const P = potdInfo(); if (!P) return;
+  const d = bdata(P.B);
+  $('sheetIn').innerHTML = `<div class="hd"><h2>Pack van de dag</h2><button class="x" data-close aria-label="Sluiten">✕</button></div>
+    <div style="display:flex;gap:14px;align-items:flex-start">
+      <div style="width:110px;flex:none">${bstHTML(P.B)}</div>
+      <div><div class="soft small">${esc(GAMES[P.gm].name)} · ${esc(ERA[P.B.era] || '')}</div><h3 style="margin:2px 0">${esc(P.B.name)}</h3>
+        <div class="wv" style="font-size:34px;margin:4px 0"><s class="soft" style="font-size:18px">${eur(P.B.price)}</s> ${eur(P.price)}</div>
+        <div class="small">Vandaag ${POTD_OFF * 100}% korting, maximaal ${POTD_MAX} packs.${P.left === POTD_MAX ? ` Je eerste pack van de dag geeft ook +${POTD_DIA} ${GEM}.` : ''} Morgen is er een ander spel aan de beurt.</div>
+        <div class="small soft" style="margin-top:6px">Gemiddelde waarde per pack ≈ ${eur(d.ev)}</div></div></div>
+    <div class="sect" style="margin:14px 0 4px"><h3>Topkaarten</h3></div>
+    <div class="chase">${d.top.map(c => `<div>${imgEl(c)}<span class="tagv">${eur0(c.p)}</span></div>`).join('')}</div>
+    <div class="buy" style="grid-template-columns:1fr"><button class="b-pink" data-potdbuy="${P.B.id}" ${S.bal < P.price || P.left < 1 ? 'disabled' : ''}>Koop en open · ${eur(P.price)} · nog ${P.left}×</button>
+      <button class="b-ghost" data-bopen="${P.B.id}">Alle info over deze booster</button></div>`;
+  $('sheet').classList.add('on');
+}
+$('potd').onclick = potdSheet;
+$('sheetIn').addEventListener('click', e => { const b = e.target.closest('[data-potdbuy]'); if (b) openBooster(b.dataset.potdbuy, false, false, true);
+  const o = e.target.closest('[data-bopen]'); if (o) boosterSheet(o.dataset.bopen); });
 function tearScreen(B, cards){
   const ov = $('ov'); ov.classList.add('on'); ov.classList.remove('gold'); document.body.style.overflow = 'hidden';
   ov.innerHTML = `<div class="tz"><div class="ovtitle" style="margin:0">${esc(B.name)}</div>${bstHTML(B, true)}
