@@ -21,3 +21,26 @@ Lokaal kan het ook met `python bouw.py`.
 Meer gratis lijsten: https://github.com/iptv-org/iptv/blob/master/PLAYLISTS.md
 
 Zet hier alleen streams in die je legaal mag kijken.
+
+## Pokémon packs openen
+
+Speel online: https://9b5vrm57nb-rgb.github.io/Tv-app/pokepacks/ (of open `pokepacks/index.html` in je browser).
+
+**Packkist**: koop echte boosters (151, Prismatic Evolutions, Evolving Skies, Base Set …) tegen richtprijzen, scheur ze met je vinger open
+en veeg kaart voor kaart door de stapel. Elke kaart heeft zijn echte Cardmarket-waarde; verkopen levert 85% op.
+Koop ook booster bundels, Elite Trainer Boxen en booster boxen (goedkoper per pack) en vul per set je verzamelalbum. Alles is ook met diamanten te kopen (12 diamanten per euro).
+Daarnaast: mystery packs, slabs, pack battles, upgrades, fortuinrad, dagelijkse streak, missies, prestaties en diamanten.
+
+**Nieuw: Magic: The Gathering.** Wissel bovenaan tussen Pokémon en Magic. Magic heeft een eigen thema en 17 echte boosters
+(Play, Draft, Collector en Vintage, met kaarten en Cardmarket-prijzen via Scryfall), eigen mystery packs en een album per set.
+Krediet, diamanten, level en missies zijn gedeeld; kluis en album zijn per spel.
+
+**Nieuw: Disney Lorcana.** Alle 14 Lorcana-sets als booster (12 kaarten, met Epic, Enchanted en Iconic), 14 eigen mystery packs
+(o.a. Prinsessen, Schurken, Mickey & vrienden, Promo en Enchanted), Illumineer's Troves, booster boxen en een album per set.
+Kaarten, afbeeldingen en marktprijzen komen via Lorcast.
+
+**Nieuw: One Piece Card Game.** Alle OP-, Extra- en Premium-boosters (24 sets, 12 kaarten per pack met leaders, parallels,
+SP, treasure rares en manga rares), 13 eigen mystery packs (o.a. Luffy, Keizers, Leaders, Parallel en De One Piece),
+halve displays, booster boxen en een album per set. Prijzen zijn TCGplayer-marktprijzen via TCGCSV; omdat die site geen
+rechtstreekse browserverzoeken toelaat, ververst `pokepacks/onepiece.py` elke dag `pokepacks/onepiece.json`
+(workflow `onepiece.yml`, handmatig te starten via Actions).

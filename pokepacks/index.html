@@ -1,0 +1,2336 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#12072e">
+<title>Packkist</title>
+<meta name="description" content="Open Pokémon-, Magic-, Disney Lorcana- en One Piece-packs, mystery packs met een draaiende rol, win kaarten en slabs met hun echte Cardmarket-waarde, verdien diamanten, draai aan het fortuinrad, battle en upgrade.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Marcellus&family=Bangers&family=Rubik:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#12072e;--bg2:#1b0b45;--panel:#24115c;--panel2:#331a7a;--line:#432591;--ink:#fff;--soft:#c8b8ff;
+  --pink:#ff2e88;--cyan:#19e3ff;--yellow:#ffd000;--green:#3dff8f;--orange:#ff7a1a;--red:#ff3355;
+  --t0:#8f8db3;--t1:#2f9bff;--t2:#b25cff;--t3:#ff2e88;--t4:#ffd000}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+[hidden]{display:none!important}
+html{scroll-padding-bottom:90px}
+body{background:radial-gradient(120% 60% at 0% 0%,#3b0f7a 0%,transparent 60%),radial-gradient(100% 50% at 100% 30%,#0a3a8a 0%,transparent 60%),var(--bg);background-attachment:fixed;color:var(--ink);font:16px/1.45 Rubik,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(84px + env(safe-area-inset-bottom));min-height:100vh}
+button{font:inherit;color:inherit;cursor:pointer;border:0;border-radius:14px;min-height:44px;padding:0 16px;font-weight:800;background:var(--panel2)}
+button:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+button:disabled{opacity:.4;cursor:not-allowed}
+button:active:not(:disabled){transform:scale(.97)}
+img{max-width:100%}
+.wrap{max-width:1100px;margin:0 auto;padding:0 max(14px,env(safe-area-inset-left))}
+h1,h2,h3{margin:0;line-height:1.1}
+.soft{color:var(--soft)}
+.small{font-size:13px}
+.gem{display:inline-block;width:.95em;height:.95em;vertical-align:-.12em}
+
+/* knoppen */
+.b-pink{background:linear-gradient(180deg,#ff5aa5,#ff1f75);color:#fff;box-shadow:0 6px 0 #a4004a,0 10px 24px rgba(255,46,136,.45)}
+.b-gold{background:linear-gradient(180deg,#ffe45c,#ffb800);color:#3a2200;box-shadow:0 6px 0 #b87700,0 10px 24px rgba(255,200,0,.35)}
+.b-cyan{background:linear-gradient(180deg,#6ff2ff,#00b8e6);color:#00263a;box-shadow:0 6px 0 #00739a,0 10px 24px rgba(25,227,255,.35)}
+.b-green{background:linear-gradient(180deg,#7dffb4,#16d468);color:#00331a;box-shadow:0 6px 0 #088a40}
+.b-ghost{background:rgba(255,255,255,.1)}
+.b-pink,.b-gold,.b-cyan,.b-green{margin-bottom:6px}
+.b-pink:active:not(:disabled),.b-gold:active:not(:disabled),.b-cyan:active:not(:disabled),.b-green:active:not(:disabled){transform:translateY(4px);box-shadow:none}
+
+/* topbalk */
+.top{position:sticky;top:0;z-index:10;background:rgba(18,7,46,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
+.top .wrap{display:flex;align-items:center;gap:8px;padding-block:9px}
+.brand{font-weight:900;font-size:20px;display:flex;align-items:center;gap:8px;margin-right:auto;background:none;padding:0}
+.brand svg{width:30px;height:30px;flex:none}
+@media(max-width:420px){.brand span{display:none}}
+.lvl{display:flex;align-items:center;gap:6px;background:var(--panel);border-radius:99px;padding:3px 10px 3px 3px;min-height:40px}
+.lvl b{background:linear-gradient(135deg,var(--pink),var(--orange));border-radius:99px;min-width:32px;height:32px;display:grid;place-items:center;font-size:14px}
+.lvl .xp{width:44px;height:6px;background:var(--line);border-radius:9px;overflow:hidden}
+.lvl .xp i{display:block;height:100%;background:linear-gradient(90deg,var(--cyan),var(--green))}
+.pill{border-radius:99px;padding:0 12px;font-weight:900;font-size:16px;display:flex;align-items:center;gap:5px;min-height:38px;white-space:nowrap}
+.pill.eur{background:linear-gradient(180deg,#ffe45c,#ffb800);color:#3a2200}
+.pill.dia{background:linear-gradient(180deg,#6ff2ff,#00b8e6);color:#00263a}
+.bump{animation:bump .5s}
+@keyframes bump{40%{transform:scale(1.18)}}
+
+/* onderbalk */
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:10;background:rgba(18,7,46,.96);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding-bottom:env(safe-area-inset-bottom)}
+.tabs button{background:none;border-radius:0;min-height:66px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:12px;font-weight:700;color:var(--soft);position:relative;padding:0}
+.tabs button svg{width:25px;height:25px}
+.tabs button[aria-current=true]{color:#fff}
+.tabs button[aria-current=true] svg{color:var(--pink);filter:drop-shadow(0 0 6px var(--pink))}
+.dot{position:absolute;top:8px;left:calc(50% + 8px);min-width:18px;height:18px;border-radius:9px;background:var(--pink);font-size:11px;font-style:normal;display:grid;place-items:center;padding:0 4px;color:#fff;box-shadow:0 0 0 2px var(--bg)}
+
+/* hero */
+.hero{margin:14px 0;border-radius:24px;padding:18px;background:linear-gradient(120deg,#ff2e88,#7a2cff,#00b8e6,#ff2e88);background-size:300% 100%;animation:flow 10s linear infinite;position:relative;overflow:hidden;box-shadow:0 12px 30px rgba(122,44,255,.4)}
+@keyframes flow{to{background-position:300% 0}}
+.hero h1{font-size:clamp(26px,5.5vw,40px);font-weight:900;letter-spacing:-.02em;text-shadow:0 2px 0 rgba(0,0,0,.2)}
+.hero p{margin:6px 0 0;max-width:46ch;font-weight:500}
+.hero .cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.hero .ball{position:absolute;right:-30px;top:-30px;width:150px;height:150px;opacity:.22;animation:spin 14s linear infinite}
+
+.quick{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 6px}
+.qk{border-radius:18px;padding:12px 10px;text-align:left;display:flex;flex-direction:column;gap:2px;min-height:84px;font-weight:700;position:relative}
+.qk b{font-size:16px}
+.qk span{font-size:12px;font-weight:500;opacity:.9}
+.qk.a{background:linear-gradient(150deg,#ffb800,#ff6a00)}
+.qk.b{background:linear-gradient(150deg,#00d4ff,#2a5bff)}
+.qk.c{background:linear-gradient(150deg,#3dff8f,#00a3a3)}
+.qk .dot{top:-6px;left:auto;right:-4px}
+
+.sect{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:22px 0 12px}
+.sect h2{font-size:22px;font-weight:900}
+
+/* deal */
+.deal{border-radius:22px;padding:14px;display:flex;gap:14px;align-items:center;background:linear-gradient(135deg,#ff3355,#ff7a1a);margin-bottom:6px;position:relative;overflow:hidden;width:100%;text-align:left;font-weight:500}
+.deal .tag{background:#fff;color:#ff3355;font-weight:900;border-radius:10px;padding:4px 8px;font-size:14px}
+.deal b{font-size:20px;font-weight:900}
+.deal s{opacity:.75}
+
+/* packs */
+.packs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(46%,190px),1fr));gap:12px}
+.pk{position:relative;border-radius:22px;padding:12px;background:linear-gradient(160deg,var(--c1),var(--c2));display:flex;flex-direction:column;gap:6px;overflow:hidden;text-align:left;min-height:0;font-weight:500;box-shadow:0 10px 24px rgba(0,0,0,.35),inset 0 0 0 2px rgba(255,255,255,.22)}
+.pk::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.3) 48%,transparent 60%);transform:translateX(-100%);animation:sheen 3.5s infinite;pointer-events:none}
+@keyframes sheen{60%,100%{transform:translateX(100%)}}
+.pk .fan{height:120px;position:relative}
+.pk .fan>*{position:absolute;bottom:0;width:58px;left:50%;box-shadow:0 6px 14px rgba(0,0,0,.45);border-radius:5px}
+.pk .fan>:nth-child(1){transform:translateX(-110%) rotate(-14deg);transform-origin:bottom center}
+.pk .fan>:nth-child(2){transform:translateX(-50%) translateY(-8px);z-index:2;width:66px}
+.pk .fan>:nth-child(3){transform:translateX(10%) rotate(14deg);transform-origin:bottom center}
+.pk h3{font-size:19px;font-weight:900;text-shadow:0 2px 0 rgba(0,0,0,.25)}
+.pk .up{font-size:13px;font-weight:700}
+.pk .pr{font-weight:900;font-size:20px;background:rgba(0,0,0,.3);border-radius:12px;padding:4px 10px;align-self:flex-start}
+.pk .lock{position:absolute;inset:0;background:rgba(18,7,46,.78);display:grid;place-items:center;text-align:center;font-weight:900;z-index:3;padding:10px}
+.pk .lock svg{width:30px;height:30px;display:block;margin:0 auto 4px}
+.badge{position:absolute;top:10px;left:10px;background:rgba(0,0,0,.45);border-radius:99px;padding:2px 9px;font-size:12px;font-weight:800;z-index:2}
+
+/* kaarten + slabs */
+.cimg{width:100%;aspect-ratio:63/88;object-fit:cover;border-radius:6px;display:block;background:#ddd}
+.cb{display:grid;place-items:center;text-align:center;padding:6px;font-size:12px;font-weight:700;color:#222;background:linear-gradient(160deg,#f3f5fb,#cfd7ee);width:100%;aspect-ratio:63/88;border-radius:6px}
+.slab{width:100%;aspect-ratio:63/88;border-radius:7px;padding:5% 6% 6%;background:linear-gradient(160deg,#f4f7fb,#b9c4d3 60%,#eef2f7);display:flex;flex-direction:column;gap:4%;box-shadow:inset 0 0 0 2px rgba(255,255,255,.9),inset 0 0 0 4px rgba(0,0,0,.08)}
+.slab .lab{flex:none;height:17%;border-radius:4px;background:var(--gc);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 6%;font-weight:900;font-size:clamp(7px,1.6vw,11px);line-height:1.05;overflow:hidden}
+.slab .lab b{font-size:2.1em;line-height:1}
+.slab .lab span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;margin-right:4px}
+.slab .si2{flex:1;min-height:0;display:grid;place-items:center;background:rgba(0,0,0,.06);border-radius:3px;overflow:hidden}
+.slab .si2 img,.slab .si2 .cb{height:100%;width:auto;max-width:100%;aspect-ratio:63/88;object-fit:contain;border-radius:3px}
+
+/* sheet */
+.sheet{position:fixed;inset:0;z-index:30;background:rgba(5,0,20,.65);display:none;align-items:flex-end;justify-content:center}
+.sheet.on{display:flex}
+.sheet .in{background:var(--bg2);width:100%;max-width:640px;max-height:94vh;overflow-y:auto;border-radius:26px 26px 0 0;padding:18px 16px calc(20px + env(safe-area-inset-bottom));animation:up .25s ease-out;border-top:2px solid var(--line)}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+.hd{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.hd h2{margin-right:auto;font-size:24px;font-weight:900}
+.x{width:44px;padding:0;border-radius:50%}
+.seg{display:grid;grid-template-columns:repeat(var(--n,3),1fr);gap:6px;background:var(--panel);border-radius:16px;padding:5px;margin:10px 0}
+.seg button{background:none;font-size:14px;min-height:42px;padding:0 4px}
+.seg button[aria-pressed=true]{background:linear-gradient(135deg,var(--pink),#a02cff)}
+.odds{display:flex;flex-direction:column;gap:6px;margin:10px 0}
+.odds div{display:grid;grid-template-columns:12px 1fr auto;gap:10px;align-items:center;background:var(--panel);border-radius:12px;padding:8px 12px;font-size:15px}
+.odds i{width:12px;height:12px;border-radius:50%;box-shadow:0 0 8px currentColor}
+.chase{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:8px 0 14px}
+.chase div{position:relative}
+.tagv{position:absolute;left:3px;right:3px;bottom:3px;background:rgba(0,0,0,.82);border-radius:6px;font-size:11px;font-weight:900;text-align:center;color:#fff}
+.wpay{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+.wpay button{min-height:58px;padding:4px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}
+.wpay button b{font-size:20px;font-weight:900}
+.wpay button span{font-size:13px;font-weight:800}
+.wpay .gem{width:1em;height:1em;vertical-align:-2px}
+.wres{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:10px 0}
+.wres span{border-radius:99px;padding:4px 10px;font-weight:800;font-size:14px;color:#fff;background:var(--c);animation:pop .4s backwards}
+.buy{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+.b-dia{background:linear-gradient(180deg,#5ef3ff,#1ea7ff);color:#04233a;box-shadow:0 5px 0 #0b6aa8}
+.b-dia .gem,.prod .gem{width:1em;height:1em;vertical-align:-2px}
+.dnote{font-size:12px;color:var(--soft);text-align:center;margin:6px 0 0}
+.buy button{min-height:58px;font-size:17px}
+.boostline{display:flex;align-items:center;gap:10px;background:linear-gradient(90deg,rgba(25,227,255,.18),rgba(255,46,136,.18));border-radius:14px;padding:8px 12px;margin:8px 0;font-size:14px}
+
+/* rol */
+.ov{position:fixed;inset:0;z-index:40;background:radial-gradient(90% 60% at 50% 40%,#4b1aa8,#0a0320 80%);display:none;flex-direction:column;align-items:center;justify-content:center;padding:20px 0;overflow-y:auto}
+.ov.on{display:flex}
+.ov.gold{animation:goldf 1s}
+@keyframes goldf{30%{background:radial-gradient(90% 60% at 50% 40%,#ffd000,#ff2e88 60%,#0a0320)}}
+.reels{width:100%;display:flex;flex-direction:column;gap:12px}
+.rl{font-weight:900;padding:0 16px;font-size:15px;display:flex;justify-content:space-between}
+.reel{position:relative;height:var(--h);overflow:hidden;background:linear-gradient(90deg,rgba(0,0,0,.6),transparent 20%,transparent 80%,rgba(0,0,0,.6))}
+.reel .strip{position:absolute;top:4px;left:0;height:calc(100% - 8px);display:flex;gap:var(--g);will-change:transform}
+.reel .it{width:var(--w);height:100%;flex:none;border-radius:10px;position:relative;padding:4px;background:var(--tc);box-shadow:0 0 16px color-mix(in srgb,var(--tc) 60%,transparent)}
+.reel .it>.cimg,.reel .it>.cb,.reel .it>.slab{height:100%}
+.reel::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:4px;margin-left:-2px;background:var(--yellow);z-index:2;box-shadow:0 0 16px var(--yellow);border-radius:4px}
+.ovtitle{font-weight:900;font-size:24px;margin-bottom:14px;text-align:center}
+
+/* resultaat */
+.win{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;padding:0 16px;max-width:560px;width:100%}
+.win .cards{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;width:100%}
+.wc{width:min(230px,60vw);border-radius:14px;padding:5px;background:var(--tc);box-shadow:0 0 60px 10px color-mix(in srgb,var(--tc) 65%,transparent);animation:pop .5s cubic-bezier(.2,1.6,.4,1)}
+.wc.sm{width:min(150px,29vw)}
+.wc.xs{position:relative;width:min(104px,21vw);padding:3px;border-radius:9px;box-shadow:0 0 22px 2px color-mix(in srgb,var(--tc) 55%,transparent)}
+.qty{background:var(--panel);border-radius:16px;padding:12px 14px;margin-top:10px}
+.qty .qh{display:flex;justify-content:space-between;align-items:baseline;font-weight:800}
+.qty .qh b{font-size:26px;color:var(--yellow)}
+.qty input{width:100%;margin:10px 0 2px;accent-color:var(--pink);height:28px}
+.qty .ticks{display:flex;justify-content:space-between;font-size:11px;color:var(--soft);padding:0 6px}
+@keyframes pop{from{transform:scale(.3) rotate(-8deg);opacity:0}}
+.tierlbl{font-weight:900;font-size:20px;color:var(--tc);text-shadow:0 0 18px var(--tc)}
+.wv{font-size:46px;font-weight:900;line-height:1}
+.win .acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;margin-top:6px}
+.win .acts button{min-height:56px}
+.win .acts .full{grid-column:1/-1}
+.slabnote{background:linear-gradient(90deg,#ffd000,#ff2e88);color:#fff;font-weight:900;border-radius:99px;padding:4px 14px}
+
+/* kluis */
+.vt{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.vt select{font:inherit;font-size:16px;min-height:44px;border-radius:14px;border:0;background:var(--panel2);color:var(--ink);padding:0 10px;font-weight:700}
+.vg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(30%,118px),1fr));gap:10px}
+.vc{position:relative;border-radius:12px;padding:3px;background:var(--tc);min-height:0;box-shadow:0 0 12px color-mix(in srgb,var(--tc) 45%,transparent)}
+.vc.sel{outline:3px solid #fff;outline-offset:2px}
+.vc.sel::after{content:"✓";position:absolute;top:6px;right:6px;width:26px;height:26px;border-radius:50%;background:#fff;color:#000;display:grid;place-items:center;font-weight:900}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:10px;margin:14px 0}
+.kpi{background:var(--panel);border-radius:18px;padding:12px 14px}
+.kpi b{display:block;font-size:24px;font-weight:900}
+.kpi span{color:var(--soft);font-size:13px}
+.kpi.hl{background:linear-gradient(135deg,#7a2cff,#ff2e88)}
+.kpi.hl span{color:#ffe0f0}
+.empty{background:var(--panel);border-radius:18px;padding:28px 18px;text-align:center;color:var(--soft)}
+.sticky{position:sticky;bottom:calc(76px + env(safe-area-inset-bottom));display:flex;gap:8px;margin-top:12px;z-index:5}
+.sticky button{flex:1;min-height:54px}
+
+/* upgrade */
+.ug{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:center;margin-top:14px}
+.slot{border-radius:16px;border:2px dashed var(--line);aspect-ratio:63/88;display:grid;place-items:center;text-align:center;color:var(--soft);padding:10px;position:relative;overflow:hidden;max-width:190px;justify-self:center;width:100%;background:none;font-weight:700}
+.slot>.cimg,.slot>.cb,.slot>.slab{position:absolute;inset:0;height:100%}
+.gauge{position:relative;width:min(250px,68vw);aspect-ratio:1;margin:18px auto 6px}
+.gauge svg{width:100%;height:100%;transform:rotate(-90deg)}
+.gauge .needle{position:absolute;inset:0;transition:transform 3.2s cubic-bezier(.15,.7,.1,1)}
+.gauge .needle::before{content:"";position:absolute;left:50%;top:3%;width:6px;height:18%;margin-left:-3px;background:#fff;border-radius:4px;box-shadow:0 0 12px #fff}
+.gauge .mid{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.gauge .mid b{font-size:42px;font-weight:900;display:block;line-height:1}
+
+/* beloningen */
+.wheelbox{position:relative;width:min(330px,86vw);aspect-ratio:1;margin:8px auto}
+.wheelbox svg{width:100%;height:100%;filter:drop-shadow(0 0 22px rgba(255,46,136,.5))}
+#wheelG{transform-origin:100px 100px}
+.wheelbox .pin{position:absolute;left:50%;top:-8px;margin-left:-14px;border:14px solid transparent;border-top:26px solid #fff;filter:drop-shadow(0 2px 3px rgba(0,0,0,.5));z-index:2}
+.wheelbox .hub{position:absolute;left:50%;top:50%;width:22%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(#fff 0 30%,#ff2e88 31% 100%);box-shadow:0 0 0 5px #fff,0 0 20px rgba(0,0,0,.5)}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin:12px 0}
+.days div{background:var(--panel);border-radius:12px;padding:8px 1px;text-align:center;font-size:11px;font-weight:700}
+.days div b{display:block;font-size:14px}
+.days .done{background:linear-gradient(160deg,var(--green),#00a3a3);color:#00261a}
+.days .now{outline:3px solid var(--yellow);animation:bump 1.2s infinite}
+.ms{display:flex;flex-direction:column;gap:10px}
+.m{background:var(--panel);border-radius:18px;padding:14px;display:grid;grid-template-columns:1fr auto;gap:8px 12px;align-items:center}
+.m .bar{grid-column:1/-1;height:9px;background:var(--line);border-radius:9px;overflow:hidden}
+.m .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--cyan),var(--green))}
+.m.done{background:linear-gradient(135deg,#2b1470,#123a6b)}
+.shop{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(46%,200px),1fr));gap:10px}
+.si{border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:8px;background:var(--panel);text-align:left;font-weight:500;min-height:0}
+.si b{font-size:18px;font-weight:900}
+.si .cost{display:flex;align-items:center;gap:6px;font-weight:900;color:var(--cyan);font-size:17px}
+.si.hot{background:linear-gradient(150deg,#ff2e88,#7a2cff)}
+.si.hot .cost{color:#fff}
+
+.feed{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}
+.feed>div{flex:none;width:66px;position:relative;border-radius:8px;padding:2px;background:var(--tc)}
+.list{background:var(--panel);border-radius:18px;padding:4px 14px}
+.list div{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.list div:last-child{border:0}
+.pos{color:var(--green);font-weight:900}.neg{color:var(--red);font-weight:900}
+.sw{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--panel);border-radius:14px;padding:6px 6px 6px 14px;margin-bottom:8px}
+.ach{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(46%,200px),1fr));gap:8px}
+.ach div{background:var(--panel);border-radius:14px;padding:10px 12px;font-size:14px;opacity:.55}
+.ach div.ok{opacity:1;background:linear-gradient(135deg,#ffb800,#ff2e88)}
+.ach b{display:block;font-size:15px}
+
+.load{position:fixed;inset:0;z-index:60;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px;text-align:center}
+.load svg{width:76px;height:76px;animation:spin 1.1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.load .pb{width:min(280px,80vw);height:12px;background:var(--panel);border-radius:9px;overflow:hidden}
+.load .pb i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--pink),var(--yellow),var(--cyan));transition:width .3s}
+.toast{position:fixed;left:50%;top:calc(66px + env(safe-area-inset-top));transform:translate(-50%,-20px);background:#fff;color:#12072e;font-weight:800;padding:12px 18px;border-radius:16px;z-index:70;opacity:0;transition:.3s;pointer-events:none;max-width:90vw;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:80}
+
+/* boosters */
+.bgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(30%,150px),1fr));gap:14px 12px}
+.bt{background:none;padding:0;border-radius:0;min-height:0;display:flex;flex-direction:column;gap:6px;text-align:left;font-weight:500}
+.bt h3{font-size:15px;font-weight:800;line-height:1.15}
+.bt .bp{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:13px}
+.bt .bp b{font-size:17px;font-weight:900;color:var(--yellow)}
+.bst{position:relative;width:100%;aspect-ratio:5/8.4;border-radius:5px;overflow:hidden;background:linear-gradient(165deg,var(--c1) 0%,var(--c2) 70%,var(--c1) 100%);box-shadow:0 12px 24px rgba(0,0,0,.45),inset 0 0 0 1px rgba(255,255,255,.25)}
+.bst::before,.bst::after{content:"";position:absolute;left:0;right:0;height:6%;background:repeating-linear-gradient(90deg,rgba(255,255,255,.4) 0 2px,rgba(0,0,0,.25) 2px 4px);z-index:3}
+.bst::before{top:0}.bst::after{bottom:0}
+.bst .lg{position:absolute;top:9%;left:10%;right:10%;height:17%;display:grid;place-items:center;z-index:2}
+.bst .lg img{max-height:100%;max-width:100%;filter:drop-shadow(0 2px 3px rgba(0,0,0,.6))}
+.bst .lg span{font-weight:900;color:#fff;text-align:center;font-size:clamp(12px,3vw,20px);text-shadow:0 2px 0 rgba(0,0,0,.4)}
+.bst .ar{position:absolute;top:29%;left:9%;right:9%;bottom:15%;border-radius:50% 50% 12px 12px/30% 30% 12px 12px;overflow:hidden;box-shadow:0 0 0 3px rgba(255,255,255,.55),0 6px 18px rgba(0,0,0,.4);background:rgba(0,0,0,.25)}
+.bst .ar img{width:100%;height:100%;object-fit:cover;object-position:50% 18%;transform:scale(1.5);transform-origin:50% 22%}
+.bst .nm{position:absolute;left:0;right:0;bottom:7.5%;text-align:center;font-weight:900;color:#fff;font-size:clamp(9px,2vw,13px);text-shadow:0 1px 0 rgba(0,0,0,.5);z-index:2}
+.bst .sh{position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.35) 45%,transparent 58%);background-size:250% 100%;animation:shn 4s infinite;z-index:4;pointer-events:none}
+@keyframes shn{from{background-position:120% 0}to{background-position:-130% 0}}
+.era{display:inline-block;font-size:11px;font-weight:800;border-radius:99px;padding:1px 8px;background:rgba(255,255,255,.14)}
+
+/* scheuren */
+.tz{display:flex;flex-direction:column;align-items:center;gap:12px;padding:0 16px;width:100%}
+.tz .bst{width:min(260px,62vw);touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;transition:transform .5s ease-in,opacity .5s}
+.tz .bst.gone{transform:translateY(70%) scale(.9);opacity:0}
+.fl{position:absolute;left:0;right:0;top:0;height:8%;z-index:5;background:linear-gradient(165deg,var(--c1),var(--c2));border-bottom:2px dashed rgba(255,255,255,.55)}
+.fl::before{content:"";position:absolute;left:0;right:0;top:0;height:75%;background:repeating-linear-gradient(90deg,rgba(255,255,255,.4) 0 2px,rgba(0,0,0,.25) 2px 4px)}
+.fl.r{clip-path:inset(-20px 0 0 calc(var(--p,0)*100%))}
+.fl.l{clip-path:inset(-20px calc((1 - var(--p,0))*100%) 0 0);transform:translateY(calc(var(--p,0)*-16px)) rotate(calc(var(--p,0)*-7deg));transform-origin:0 100%;box-shadow:0 6px 10px rgba(0,0,0,.3)}
+.fl.l.fly{transition:transform .7s cubic-bezier(.3,.6,.3,1),opacity .7s;transform:translate(-60vw,-50vh) rotate(-50deg);opacity:0}
+.tline{position:absolute;top:0;height:8%;width:10px;margin-left:-5px;left:calc(var(--p,0)*100%);z-index:6;background:linear-gradient(135deg,#fff 25%,transparent 25%) 0 0/10px 10px,linear-gradient(225deg,#fff 25%,transparent 25%) 0 0/10px 10px;opacity:calc(var(--p,0)*8)}
+.tz .hint{color:#fff;font-weight:700;text-align:center;margin:0;animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.5}}
+.arrow{width:min(260px,62vw);height:26px;position:relative}
+.arrow i{position:absolute;top:8px;left:0;width:40px;height:10px;border-radius:9px;background:linear-gradient(90deg,transparent,#fff);animation:slide 1.4s infinite}
+@keyframes slide{from{left:0;opacity:0}30%{opacity:1}to{left:calc(100% - 40px);opacity:0}}
+
+/* boxen */
+.box{position:relative;width:100%;aspect-ratio:1.45;border-radius:8px;overflow:hidden;background:linear-gradient(160deg,var(--c1),var(--c2));box-shadow:0 12px 24px rgba(0,0,0,.45),inset 0 0 0 2px rgba(255,255,255,.25),inset 0 -18px 0 rgba(0,0,0,.25)}
+.box .lg{position:absolute;top:8%;left:12%;right:12%;height:30%;font-size:11px;display:grid;place-items:center}
+.box .lg img{max-height:100%;max-width:100%;filter:drop-shadow(0 2px 3px rgba(0,0,0,.6))}
+.box .lg span,.box b{font-weight:900;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.4)}
+.box b{position:absolute;left:4px;right:4px;bottom:12%;text-align:center;font-size:clamp(9px,2.2vw,14px);line-height:1.05}
+.box .sh{position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.3) 45%,transparent 58%);background-size:250% 100%;animation:shn 4s infinite}
+.prod{display:grid;grid-template-columns:96px 1fr auto;gap:12px;align-items:center;background:var(--panel);border-radius:16px;padding:10px;margin-bottom:8px}
+.prod b{display:block;font-size:16px}
+.prod button{min-height:46px;padding:0 12px;font-size:15px}
+.sbadge{position:absolute;top:8px;right:8px;z-index:6;background:var(--green);color:#00331a;font-weight:900;font-size:12px;border-radius:99px;padding:2px 8px;box-shadow:0 2px 6px rgba(0,0,0,.4)}
+.sealed{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px;margin-bottom:6px}
+.sealed .bt{width:110px;flex:none}
+.qo{display:flex;flex-direction:column;align-items:center;gap:14px;padding:0 16px;text-align:center;width:100%;max-width:560px}
+.qo .big{font-size:56px;font-weight:900;line-height:1}
+.qo .hits{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;min-height:70px}
+.qo .hits div{width:48px;border-radius:4px;padding:2px;background:var(--tc);animation:pop .4s}
+
+/* album */
+.alb{display:grid;grid-template-columns:64px 1fr;gap:12px;align-items:center;background:var(--panel);border-radius:16px;padding:10px 12px;width:100%;text-align:left;font-weight:500;margin-bottom:8px;min-height:0}
+.alb .lgo{height:40px;display:grid;place-items:center}
+.alb .lgo img{max-height:40px;max-width:64px}
+.alb .lgo span{font-weight:900;font-size:12px;text-align:center}
+.alb b{font-size:16px}
+.pbar{height:10px;background:var(--line);border-radius:9px;overflow:hidden;margin:6px 0 4px}
+.pbar i{display:block;height:100%;background:linear-gradient(90deg,var(--pink),var(--yellow))}
+.alb.full{background:linear-gradient(135deg,#7a2cff,#ff2e88)}
+.ag{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(23%,84px),1fr));gap:6px}
+.ag div{position:relative}
+.ag .miss img,.ag .miss .cb{filter:grayscale(1);opacity:.28}
+.ag .cnt{position:absolute;top:3px;right:3px;background:var(--pink);color:#fff;font-size:11px;font-weight:900;border-radius:99px;padding:0 6px}
+.ag .no{position:absolute;left:3px;top:3px;background:rgba(0,0,0,.7);color:#fff;font-size:10px;font-weight:700;border-radius:4px;padding:0 4px}
+
+/* kaartstapel */
+.stk{display:flex;flex-direction:column;align-items:center;gap:10px;width:100%;padding:0 16px;max-width:560px}
+.stkhd{display:flex;justify-content:space-between;width:100%;font-weight:800;color:var(--soft)}
+.stkhd b{color:var(--yellow);font-size:20px}
+.deck{position:relative;width:min(290px,70vw);aspect-ratio:63/88;touch-action:none;user-select:none;-webkit-user-select:none}
+.sc{position:absolute;inset:0;perspective:1200px;transition:transform .35s ease-out,opacity .35s}
+.sc.out{opacity:0;pointer-events:none}
+.sc .fp{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.3,1.4,.5,1)}
+.sc .fp.down{transform:rotateY(180deg)}
+.sc .fr,.sc .bk{position:absolute;inset:0;border-radius:4.5%/3.2%;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.sc .fr{background:#ddd}
+.sc .fr img,.sc .fr .cb{width:100%;height:100%;object-fit:cover;border-radius:0;aspect-ratio:auto}
+.sc .bk{transform:rotateY(180deg);background:radial-gradient(circle at 50% 50%,#fff 0 8%,#222 8% 11%,transparent 11%),linear-gradient(#e3262f 0 47%,#222 47% 53%,#f4f4f4 53%);border:8px solid #2a5bff}
+.sc .bk.gl{box-shadow:0 0 40px 12px var(--tc)}
+.sc .bk.gl::after{content:"";position:absolute;inset:0;background:radial-gradient(circle,color-mix(in srgb,var(--tc) 50%,transparent),transparent 70%);animation:pulse 1s infinite}
+.holo::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 20%,rgba(255,80,200,.28) 35%,rgba(80,255,255,.28) 48%,rgba(255,255,90,.28) 60%,transparent 75%);background-size:260% 260%;background-position:var(--mx,50%) var(--my,50%)}
+.scap{text-align:center;min-height:76px;margin-top:16px}
+.scap b{display:block;font-size:19px}
+.scap .v{font-size:30px;font-weight:900;color:var(--yellow);line-height:1.1}
+.mini{display:flex;gap:4px;flex-wrap:wrap;justify-content:center;min-height:46px}
+.mini>div{width:32px;border-radius:3px;overflow:hidden;box-shadow:0 0 0 2px var(--tc)}
+.mini img,.mini .cb{width:100%;aspect-ratio:63/88;object-fit:cover;display:block;font-size:0;padding:0}
+.rg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(30%,104px),1fr));gap:8px;width:100%}
+.rg>div{position:relative;border-radius:8px;padding:2px;background:var(--tc)}
+.sum3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%}
+.sum3 div{background:rgba(255,255,255,.08);border-radius:14px;padding:8px}
+.sum3 b{display:block;font-size:22px;font-weight:900}
+.sum3 span{font-size:12px;color:var(--soft)}
+
+.disc{font-size:12px;color:var(--soft);margin:26px 0 10px}
+
+/* spelkeuze */
+.games{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:12px 0 0}
+.games .gbtn{padding:8px 10px;gap:8px;min-height:58px}
+.games .gbtn svg{width:30px;height:30px}
+.games .gbtn b{font-size:15px}
+.games .gbtn span{font-size:11px;white-space:nowrap}
+.gbtn{display:flex;align-items:center;gap:10px;border-radius:16px;padding:8px 12px;min-height:58px;text-align:left;background:var(--panel);box-shadow:inset 0 0 0 2px transparent}
+.gbtn svg{width:34px;height:34px;flex:none}
+.gbtn b{display:block;font-size:16px;line-height:1.1}
+.gbtn span{font-size:12px;font-weight:500;color:var(--soft)}
+.gbtn[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--yellow),0 6px 18px rgba(0,0,0,.35);background:var(--panel2)}
+.glist{display:grid;gap:10px}
+.glist .gbtn{min-height:76px;padding:12px 14px}
+.glist .gbtn svg{width:46px;height:46px}
+.glist .gbtn:disabled{opacity:.45}
+.brand .chev{font-size:13px;opacity:.7}
+
+/* ======== Magic-thema ======== */
+body.g-mtg{--bg:#0d0a07;--bg2:#17110b;--panel:#231912;--panel2:#33251a;--line:#4d3a26;--soft:#d8c4a0;
+  --pink:#d2442f;--cyan:#4aa3df;--yellow:#e8b84a;--green:#62bf6d;--orange:#e8742c;--red:#d2442f;
+  --t0:#8c8577;--t1:#b9c3cc;--t2:#4f9de8;--t3:#e8742c;--t4:#ffd34d;
+  background:radial-gradient(120% 60% at 0% 0%,#4a1c08 0%,transparent 60%),radial-gradient(100% 55% at 100% 35%,#0c2f3f 0%,transparent 60%),var(--bg);background-attachment:fixed}
+.g-mtg h1,.g-mtg h2,.g-mtg h3,.g-mtg .brand,.g-mtg .tierlbl,.g-mtg .ovtitle,.g-mtg .bt h3,.g-mtg .pk h3,.g-mtg .gbtn b{font-family:Cinzel,Georgia,serif;letter-spacing:.02em}
+.g-mtg .top{background:rgba(13,10,7,.9)}
+.g-mtg .tabs{background:rgba(13,10,7,.96)}
+.g-mtg .tabs button[aria-current=true] svg{color:var(--yellow);filter:drop-shadow(0 0 6px var(--yellow))}
+.g-mtg .b-pink{background:linear-gradient(180deg,#ec6a4f,#a92616);color:#fff;box-shadow:0 6px 0 #5e1208,0 10px 24px rgba(210,68,47,.4)}
+.g-mtg .b-gold{background:linear-gradient(180deg,#f6dd8f,#c9962c);color:#2e1d00;box-shadow:0 6px 0 #7a5810,0 10px 24px rgba(232,184,74,.3)}
+.g-mtg .b-cyan{background:linear-gradient(180deg,#8ccaf2,#2f7fc1);color:#04223a;box-shadow:0 6px 0 #17476f,0 10px 24px rgba(74,163,223,.3)}
+.g-mtg .b-green{background:linear-gradient(180deg,#9bdc9f,#2f8f3c);color:#062b0c;box-shadow:0 6px 0 #1b5a24}
+.g-mtg .seg button[aria-pressed=true]{background:linear-gradient(135deg,#c9962c,#8a4a12)}
+.g-mtg .hero{background:linear-gradient(120deg,#3a1406,#7a2a0c,#1d3b52,#3a1406);background-size:300% 100%;box-shadow:0 12px 30px rgba(0,0,0,.5),inset 0 0 0 1px rgba(232,184,74,.35)}
+.g-mtg .hero .ball{opacity:.3}
+.g-mtg .qk.a{background:linear-gradient(150deg,#e8742c,#8f1d10)}
+.g-mtg .qk.b{background:linear-gradient(150deg,#4aa3df,#1a3f73)}
+.g-mtg .qk.c{background:linear-gradient(150deg,#62bf6d,#1d5a2a)}
+.g-mtg .deal{background:linear-gradient(135deg,#8f1d10,#c9962c)}
+.g-mtg .deal .tag{color:#8f1d10}
+.g-mtg .pk,.g-mtg .bst,.g-mtg .box{box-shadow:0 10px 24px rgba(0,0,0,.5),inset 0 0 0 2px rgba(232,184,74,.35)}
+.g-mtg .lvl b{background:linear-gradient(135deg,#c9962c,#8f1d10)}
+.g-mtg .sheet .in{border-top-color:#c9962c}
+.g-mtg .pbar i{background:linear-gradient(90deg,#d2442f,#e8b84a)}
+.g-mtg .alb.full{background:linear-gradient(135deg,#8a4a12,#c9962c)}
+.g-mtg .sc .bk{background:radial-gradient(ellipse 42% 30% at 50% 50%,#e0b56a 0 30%,#8a5320 31% 55%,transparent 56%),radial-gradient(ellipse at 50% 50%,#6b4019,#2b1709 75%);border:8px solid #1a0f06}
+.g-mtg .holo::after{background:linear-gradient(115deg,transparent 20%,rgba(255,170,80,.3) 35%,rgba(120,200,255,.3) 48%,rgba(200,140,255,.3) 60%,transparent 75%);background-size:260% 260%;background-position:var(--mx,50%) var(--my,50%)}
+
+/* ======== Lorcana-thema ======== */
+body.g-lor{--bg:#070b1f;--bg2:#0d1433;--panel:#121a3d;--panel2:#1c2654;--line:#2c3a78;--soft:#c3cdf0;
+  --pink:#c8304a;--cyan:#2f9fe0;--yellow:#e9c46a;--green:#2f9e5a;--orange:#f2b632;--red:#c8304a;
+  --t0:#7f88a8;--t1:#7fb8ff;--t2:#b07cff;--t3:#f2b632;--t4:#fff0a8;
+  background:radial-gradient(120% 60% at 0% 0%,#2a1a6a 0%,transparent 60%),radial-gradient(100% 55% at 100% 35%,#0a3a5a 0%,transparent 60%),var(--bg);background-attachment:fixed}
+.g-lor h1,.g-lor h2,.g-lor h3,.g-lor .brand,.g-lor .tierlbl,.g-lor .ovtitle,.g-lor .bt h3,.g-lor .pk h3,.g-lor .gbtn b{font-family:Marcellus,Georgia,serif;letter-spacing:.02em}
+.g-lor .top{background:rgba(7,11,31,.9)}
+.g-lor .tabs{background:rgba(7,11,31,.96)}
+.g-lor .tabs button[aria-current=true] svg{color:var(--yellow);filter:drop-shadow(0 0 6px var(--yellow))}
+.g-lor .b-pink{background:linear-gradient(180deg,#9a6cf0,#5a2fb0);color:#fff;box-shadow:0 6px 0 #321870,0 10px 24px rgba(138,79,196,.45)}
+.g-lor .b-gold{background:linear-gradient(180deg,#fbe4a0,#d9a83a);color:#2a1a00;box-shadow:0 6px 0 #7a5a10,0 10px 24px rgba(233,196,106,.3)}
+.g-lor .b-cyan{background:linear-gradient(180deg,#8fd0ff,#2f7fd1);color:#031c3a;box-shadow:0 6px 0 #15457a,0 10px 24px rgba(47,127,209,.35)}
+.g-lor .b-green{background:linear-gradient(180deg,#8fe0aa,#2f9e5a);color:#03260f;box-shadow:0 6px 0 #17582f}
+.g-lor .seg button[aria-pressed=true]{background:linear-gradient(135deg,#8a4fc4,#2f7fd1)}
+.g-lor .hero{background:linear-gradient(120deg,#1a1450,#4a2a9a,#0f4a7a,#1a1450);background-size:300% 100%;box-shadow:0 12px 30px rgba(0,0,0,.5),inset 0 0 0 1px rgba(233,196,106,.4)}
+.g-lor .hero .ball{opacity:.35}
+.g-lor .qk.a{background:linear-gradient(150deg,#f2b632,#a0441a)}
+.g-lor .qk.b{background:linear-gradient(150deg,#2f7fd1,#1a1a6a)}
+.g-lor .qk.c{background:linear-gradient(150deg,#2f9e5a,#0f4a3a)}
+.g-lor .deal{background:linear-gradient(135deg,#5a2fb0,#d9a83a)}
+.g-lor .deal .tag{color:#5a2fb0}
+.g-lor .pk,.g-lor .bst,.g-lor .box{box-shadow:0 10px 24px rgba(0,0,0,.5),inset 0 0 0 2px rgba(233,196,106,.4)}
+.g-lor .lvl b{background:linear-gradient(135deg,#d9a83a,#5a2fb0)}
+.g-lor .sheet .in{border-top-color:#e9c46a}
+.g-lor .pbar i{background:linear-gradient(90deg,#8a4fc4,#2f9fe0,#e9c46a)}
+.g-lor .alb.full{background:linear-gradient(135deg,#5a2fb0,#d9a83a)}
+.g-lor .sc .bk{background:radial-gradient(circle at 50% 50%,#fbe4a0 0 7%,transparent 7.5%),radial-gradient(circle at 50% 50%,transparent 0 19%,#e9c46a 19.5% 21.5%,transparent 22%),radial-gradient(circle at 50% 50%,transparent 0 31%,rgba(233,196,106,.5) 31.5% 32.5%,transparent 33%),linear-gradient(160deg,#2a3a8a,#0b1130 70%);border:8px solid #0b1130}
+.g-lor .holo::after{background:linear-gradient(115deg,transparent 20%,rgba(160,120,255,.32) 35%,rgba(100,220,255,.3) 48%,rgba(255,230,140,.3) 60%,transparent 75%);background-size:260% 260%;background-position:var(--mx,50%) var(--my,50%)}
+.g-lor .ov{background:radial-gradient(90% 60% at 50% 40%,#2a2a8a,#070b1f 80%)}
+.g-lor .ov.gold{animation:goldl 1s}
+@keyframes goldl{30%{background:radial-gradient(90% 60% at 50% 40%,#fff0a8,#8a4fc4 60%,#070b1f)}}
+.g-lor .kpi.hl{background:linear-gradient(135deg,#5a2fb0,#2f7fd1)}
+.g-lor .si.hot{background:linear-gradient(150deg,#8a4fc4,#d9a83a)}
+.g-lor .sheet{background:rgba(3,5,18,.7)}
+.g-lor .pk .lock{background:rgba(7,11,31,.8)}
+.lhex{display:grid;place-items:center;width:34px;aspect-ratio:1.1;clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%);background:linear-gradient(160deg,#fbe4a0,#b8862a);color:#1a1240;font:700 15px Marcellus,Georgia,serif}
+.bst.l{background:radial-gradient(80% 50% at 50% 18%,color-mix(in srgb,var(--c1) 70%,#fff 10%),transparent 70%),linear-gradient(170deg,var(--c1) 0%,#0b1130 55%,var(--c2) 100%)}
+.bst.l::before,.bst.l::after{background:repeating-linear-gradient(90deg,rgba(233,196,106,.55) 0 2px,rgba(0,0,0,.3) 2px 4px)}
+.bst.l .lg{top:7%;height:18%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
+.bst.l .lg .lhex{width:clamp(20px,22%,34px);font-size:clamp(9px,2.4vw,15px);box-shadow:0 0 12px rgba(233,196,106,.8)}
+.bst.l .lg span.ln{font-family:Marcellus,Georgia,serif;font-size:clamp(9px,2.3vw,15px);line-height:1.05;color:#fbe4a0;text-shadow:0 1px 4px rgba(0,0,0,.8);font-weight:400}
+.bst.l .ar{top:27%;bottom:15%;left:8%;right:8%;border-radius:40% 40% 8px 8px/22% 22% 8px 8px;box-shadow:0 0 0 2px #e9c46a,0 0 18px 2px rgba(160,120,255,.6),0 8px 18px rgba(0,0,0,.6)}
+.bst.l .ar img{transform:scale(1.6);transform-origin:50% 3%;object-position:50% 0}
+.bst.l .nm{color:#fbe4a0;font-family:Marcellus,Georgia,serif;letter-spacing:.1em;font-weight:400}
+.box.l .lg .lhex{width:auto;height:100%;font-size:16px}
+.box.l b{font-family:Marcellus,Georgia,serif;color:#fbe4a0;font-weight:400}
+.alb .lgo .lhex{width:38px}
+
+/* ======== One Piece-thema ======== */
+body.g-op{--bg:#04141b;--bg2:#08222c;--panel:#0c2a35;--panel2:#123a48;--line:#1d4f60;--soft:#b9dbe4;
+  --pink:#e0333f;--cyan:#2fb6d6;--yellow:#f6c945;--green:#3fbf7f;--orange:#f08a2c;--red:#e0333f;
+  --t0:#7d97a0;--t1:#58c4e6;--t2:#c77dff;--t3:#f08a2c;--t4:#ffe066;
+  background:radial-gradient(120% 60% at 0% 0%,#5a1018 0%,transparent 60%),radial-gradient(100% 55% at 100% 35%,#0a4a5e 0%,transparent 60%),var(--bg);background-attachment:fixed}
+.g-op h1,.g-op h2,.g-op h3,.g-op .brand,.g-op .tierlbl,.g-op .ovtitle,.g-op .bt h3,.g-op .pk h3,.g-op .gbtn b{font-family:Bangers,Impact,sans-serif;font-weight:400;letter-spacing:.04em}
+.g-op .top{background:rgba(4,20,27,.9)}
+.g-op .tabs{background:rgba(4,20,27,.96)}
+.g-op .tabs button[aria-current=true] svg{color:var(--yellow);filter:drop-shadow(0 0 6px var(--yellow))}
+.g-op .b-pink{background:linear-gradient(180deg,#ff5a5f,#b5141f);color:#fff;box-shadow:0 6px 0 #6a0a10,0 10px 24px rgba(224,51,63,.45)}
+.g-op .b-gold{background:linear-gradient(180deg,#ffe58a,#e5a91c);color:#2a1a00;box-shadow:0 6px 0 #7a5a08,0 10px 24px rgba(246,201,69,.3)}
+.g-op .b-cyan{background:linear-gradient(180deg,#8ee6fa,#1f93b5);color:#02242e;box-shadow:0 6px 0 #0d4f63,0 10px 24px rgba(47,182,214,.35)}
+.g-op .b-green{background:linear-gradient(180deg,#9df0c4,#2a9a62);color:#032614;box-shadow:0 6px 0 #145a37}
+.g-op .seg button[aria-pressed=true]{background:linear-gradient(135deg,#e0333f,#f08a2c)}
+.g-op .hero{background:linear-gradient(120deg,#5a1018,#b5141f,#0a4a5e,#5a1018);background-size:300% 100%;box-shadow:0 12px 30px rgba(0,0,0,.5),inset 0 0 0 1px rgba(246,201,69,.45)}
+.g-op .hero .ball{opacity:.35}
+.g-op .qk.a{background:linear-gradient(150deg,#f08a2c,#a0161f)}
+.g-op .qk.b{background:linear-gradient(150deg,#2fb6d6,#0b3a6a)}
+.g-op .qk.c{background:linear-gradient(150deg,#3fbf7f,#0b4a3a)}
+.g-op .deal{background:linear-gradient(135deg,#b5141f,#e5a91c)}
+.g-op .deal .tag{color:#b5141f}
+.g-op .pk,.g-op .bst,.g-op .box{box-shadow:0 10px 24px rgba(0,0,0,.5),inset 0 0 0 2px rgba(246,201,69,.4)}
+.g-op .lvl b{background:linear-gradient(135deg,#e5a91c,#b5141f)}
+.g-op .sheet .in{border-top-color:#f6c945}
+.g-op .pbar i{background:linear-gradient(90deg,#e0333f,#f6c945)}
+.g-op .alb.full{background:linear-gradient(135deg,#b5141f,#e5a91c)}
+.g-op .sc .bk{background:repeating-conic-gradient(from 0deg at 50% 50%,rgba(246,201,69,.18) 0 6deg,transparent 6deg 30deg),radial-gradient(circle at 50% 50%,#f6c945 0 10%,#7a1018 10.5% 14%,#f6c945 14.5% 17%,transparent 17.5%),radial-gradient(circle at 50% 50%,#b5141f,#3a060a 75%);border:8px solid #1a0306}
+.g-op .holo::after{background:linear-gradient(115deg,transparent 20%,rgba(255,120,120,.3) 35%,rgba(120,230,255,.3) 48%,rgba(255,230,120,.32) 60%,transparent 75%);background-size:260% 260%;background-position:var(--mx,50%) var(--my,50%)}
+.g-op .ov{background:radial-gradient(90% 60% at 50% 40%,#0a4a5e,#04141b 80%)}
+.g-op .ov.gold{animation:goldo 1s}
+@keyframes goldo{30%{background:radial-gradient(90% 60% at 50% 40%,#ffe066,#e0333f 60%,#04141b)}}
+.g-op .kpi.hl{background:linear-gradient(135deg,#b5141f,#e5a91c)}
+.g-op .si.hot{background:linear-gradient(150deg,#e0333f,#e5a91c)}
+.g-op .sheet{background:rgba(2,10,14,.7)}
+.g-op .pk .lock{background:rgba(4,20,27,.8)}
+.ocode{display:inline-block;padding:2px 9px;border-radius:4px;background:linear-gradient(180deg,#ff5a5f,#b5141f);color:#fff;font:400 15px Bangers,Impact,sans-serif;letter-spacing:.06em;box-shadow:0 2px 0 #5a0a10,inset 0 0 0 1px rgba(255,255,255,.35);white-space:nowrap}
+.bst.o{background:radial-gradient(90% 45% at 50% 100%,color-mix(in srgb,var(--c2) 80%,transparent),transparent 70%),linear-gradient(175deg,var(--c1) 0%,#08222c 55%,#04141b 100%)}
+.bst.o::before,.bst.o::after{background:repeating-linear-gradient(90deg,rgba(246,201,69,.6) 0 2px,rgba(0,0,0,.3) 2px 4px)}
+.bst.o .lg{top:7%;height:18%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
+.bst.o .lg .ocode{font-size:clamp(10px,2.6vw,16px);padding:1px 6px}
+.bst.o .lg span.ln{font-family:Bangers,Impact,sans-serif;font-size:clamp(10px,2.6vw,17px);line-height:1;letter-spacing:.03em;color:#ffe58a;text-shadow:0 2px 0 #5a0a10,0 0 8px rgba(0,0,0,.8);text-align:center;padding:0 4%}
+.bst.o .ar{top:27%;bottom:15%;left:8%;right:8%;border-radius:8px;box-shadow:0 0 0 2px #f6c945,0 0 0 5px #5a0a10,0 8px 18px rgba(0,0,0,.6)}
+.bst.o .ar img{transform:scale(1.5);transform-origin:50% 8%;object-position:50% 0}
+.bst.o .nm{color:#ffe58a;font-family:Bangers,Impact,sans-serif;font-weight:400;letter-spacing:.12em;font-size:clamp(10px,2.3vw,15px)}
+.box.o .lg .ocode{font-size:16px}
+.box.o b{font-family:Bangers,Impact,sans-serif;font-weight:400;letter-spacing:.06em;color:#ffe58a}
+.alb .lgo .ocode{font-size:13px;padding:2px 6px}
+
+/* Magic-booster */
+.bst.m{background:linear-gradient(170deg,var(--c1) 0%,#120c08 58%,var(--c2) 100%)}
+.bst.m::before,.bst.m::after{background:repeating-linear-gradient(90deg,rgba(232,184,74,.5) 0 2px,rgba(0,0,0,.35) 2px 4px)}
+.bst.m .lg{top:6.5%;height:17%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.bst.m .lg img{flex:1 1 0;min-height:0;width:auto;filter:invert(1) drop-shadow(0 0 6px rgba(232,184,74,.8))}
+.bst.m .lg span{flex:none}
+.bst.m .lg span{font-family:Cinzel,Georgia,serif;font-size:clamp(10px,2.4vw,15px);line-height:1.05;color:#f6dd8f}
+.bst.m .ar{top:26%;bottom:15%;left:7%;right:7%;border-radius:6px;box-shadow:0 0 0 2px #c9962c,0 0 0 5px #1a0f06,0 8px 18px rgba(0,0,0,.6)}
+.bst.m .ar img{transform:none;object-position:50% 30%}
+.bst.m .nm{color:#f6dd8f;font-family:Cinzel,Georgia,serif;letter-spacing:.08em}
+.bst.m.coll{background:linear-gradient(170deg,#1a1a1a 0%,#000 50%,#3a2a08 100%)}
+.bst.m.coll .ar{box-shadow:0 0 0 2px #fff4c2,0 0 18px 3px rgba(255,211,77,.7)}
+.box.m .lg img{filter:invert(1);height:70%}
+.box.m b,.box.m .lg span{font-family:Cinzel,Georgia,serif;color:#f6dd8f}
+.alb .lgo img.sic{filter:invert(1);height:34px}
+.g-mtg .ov{background:radial-gradient(90% 60% at 50% 40%,#5a2a0c,#0d0a07 80%)}
+.g-mtg .ov.gold{animation:goldm 1s}
+@keyframes goldm{30%{background:radial-gradient(90% 60% at 50% 40%,#ffd34d,#c9541a 60%,#0d0a07)}}
+.g-mtg .kpi.hl{background:linear-gradient(135deg,#8a4a12,#c9962c)}
+.g-mtg .kpi.hl span{color:#fff3d6}
+.g-mtg .si.hot{background:linear-gradient(150deg,#a92616,#c9962c)}
+.g-mtg .sheet{background:rgba(10,6,2,.7)}
+.g-mtg .pk .lock{background:rgba(13,10,7,.8)}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01s!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b8fbff"/><stop offset=".5" stop-color="#19e3ff"/><stop offset="1" stop-color="#2a5bff"/></linearGradient>
+  <symbol id="gem" viewBox="0 0 24 24"><path d="M6 3h12l4 6-10 12L2 9z" fill="url(#gg)" stroke="#003b5c" stroke-width="1.5" stroke-linejoin="round"/><path d="M2 9h20M9 3 7 9l5 12 5-12-2-6" fill="none" stroke="#003b5c" stroke-width="1" opacity=".55"/></symbol>
+  <symbol id="sigil" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#1a0f06" stroke="#e8b84a" stroke-width="2.5"/><g stroke="#1a0f06" stroke-width="1.2"><circle cx="20" cy="8.5" r="4.6" fill="#f7f0d2"/><circle cx="30.9" cy="16.4" r="4.6" fill="#4aa3df"/><circle cx="26.8" cy="29.3" r="4.6" fill="#5a4a62"/><circle cx="13.2" cy="29.3" r="4.6" fill="#d2442f"/><circle cx="9.1" cy="16.4" r="4.6" fill="#62bf6d"/></g><circle cx="20" cy="20" r="3" fill="#e8b84a"/></symbol>
+  <symbol id="lore" viewBox="0 0 40 40"><path d="M20 2 35.6 11v18L20 38 4.4 29V11z" fill="#0b1130" stroke="#e9c46a" stroke-width="2.4" stroke-linejoin="round"/><g stroke="#0b1130" stroke-width="1"><path d="M20 7 29 12.2 20 20z" fill="#f2b632"/><path d="M29 12.2V22.6L20 20z" fill="#8a4fc4"/><path d="M29 22.6 20 27.8 20 20z" fill="#2f9e5a"/><path d="M20 27.8 11 22.6 20 20z" fill="#c8304a"/><path d="M11 22.6V12.2L20 20z" fill="#2f7fd1"/><path d="M11 12.2 20 7 20 20z" fill="#9aa8bf"/></g><path d="M20 15.5l1.3 3.2 3.2 1.3-3.2 1.3L20 24.5l-1.3-3.2-3.2-1.3 3.2-1.3z" fill="#fff8d6"/><path d="M20 30.5v4" stroke="#e9c46a" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="helm" viewBox="0 0 40 40"><g stroke="#f6c945" stroke-width="3" stroke-linecap="round"><path d="M20 2v36M2 20h36M7.3 7.3l25.4 25.4M32.7 7.3 7.3 32.7"/></g><circle cx="20" cy="20" r="12.5" fill="none" stroke="#7a1018" stroke-width="5"/><circle cx="20" cy="20" r="12.5" fill="none" stroke="#e0333f" stroke-width="3"/><circle cx="20" cy="20" r="5" fill="#f6c945" stroke="#7a1018" stroke-width="2"/><g fill="#f6c945"><circle cx="20" cy="2.8" r="2.6"/><circle cx="20" cy="37.2" r="2.6"/><circle cx="2.8" cy="20" r="2.6"/><circle cx="37.2" cy="20" r="2.6"/><circle cx="7.8" cy="7.8" r="2.4"/><circle cx="32.2" cy="32.2" r="2.4"/><circle cx="32.2" cy="7.8" r="2.4"/><circle cx="7.8" cy="32.2" r="2.4"/></g></symbol>
+  <symbol id="ball" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#fff" stroke="#111" stroke-width="3"/><path d="M2 20a18 18 0 0 1 36 0z" fill="#ff2e88" stroke="#111" stroke-width="3"/><circle cx="20" cy="20" r="6" fill="#fff" stroke="#111" stroke-width="3"/></symbol>
+</defs></svg>
+
+<div class="load" id="load">
+  <svg><use href="#ball"/></svg>
+  <b style="font-size:24px">Packkist</b>
+  <div class="soft" id="loadtxt">Echte kaartprijzen ophalen…</div>
+  <div class="pb"><i id="loadbar"></i></div>
+</div>
+
+<header class="top"><div class="wrap">
+  <button class="brand" id="gameBtn" aria-label="Wissel van spel"><svg><use data-gi href="#ball"/></svg><span id="gameName">Pokémon</span><span class="chev">▾</span></button>
+  <button class="lvl" data-go="me" aria-label="Level en profiel"><b id="lvl">1</b><span class="xp"><i id="xpbar"></i></span></button>
+  <button class="pill dia" data-go="rew" id="dia" aria-label="Diamanten"><svg class="gem"><use href="#gem"/></svg><span>0</span></button>
+  <div class="pill eur" id="bal">€0</div>
+</div></header>
+
+<main class="wrap">
+  <section id="v-packs">
+    <div class="games" id="games"></div>
+    <div class="hero">
+      <svg class="ball"><use data-gi href="#ball"/></svg>
+      <h1 id="herot">Rip je eerste pack!</h1>
+      <p id="herop">Koop echte boosters, scheur ze zelf open en ontdek wat je kaarten op Cardmarket waard zijn.</p>
+      <div class="cta"><button class="b-gold" data-go="rew">Draai het rad</button><button class="b-ghost" data-go="battle">Battle</button></div>
+    </div>
+    <div class="quick">
+      <button class="qk a" data-go="rew"><b>Dagbonus</b><span id="qDaily">klaar</span><i class="dot" id="qDailyDot" hidden>!</i></button>
+      <button class="qk b" data-go="rew"><b>Fortuinrad</b><span id="qWheel">klaar</span><i class="dot" id="qWheelDot" hidden>!</i></button>
+      <button class="qk c" data-go="rew"><b>Missies</b><span id="qMis">0/4</span><i class="dot" id="qMisDot" hidden>!</i></button>
+    </div>
+    <div class="seg" id="shopSeg" style="--n:2;margin-top:14px"><button data-shop2="boost">Echte boosters</button><button data-shop2="myst">Mystery packs</button></div>
+    <div id="feedwrap" hidden><div class="sect"><h2>Jouw laatste pulls</h2></div><div class="feed" id="feed"></div></div>
+    <div id="boostBox">
+      <div class="sect"><h2>Boosters</h2><span class="soft small" id="boostSub">10 kaarten per pack · scheur zelf open</span></div>
+      <div id="sealedWrap" hidden><div class="sect" style="margin-top:4px"><h2>Ongeopend</h2><span class="soft small">uit je boxen</span></div><div class="sealed" id="sealed"></div></div>
+      <div class="bgrid" id="boosters"></div>
+    </div>
+    <div id="mystBox" hidden>
+      <div id="dealbox"></div>
+      <div class="sect"><h2>Mystery packs</h2><span class="soft small">1 kaart per pack</span></div>
+      <div class="packs" id="packs"></div>
+    </div>
+    <p class="disc"><span id="discSrc">Prijzen: Cardmarket-trendprijs via de Pokémon TCG API, elke 24 uur ververst.</span> Boosterprijzen zijn vaste richtprijzen. Verkopen levert 85% van de marktwaarde op. Slabs zijn fictieve beoordelingen. Alles is nepgeld; je wint geen echte kaarten. <b>Versie 9</b> (One Piece).</p>
+  </section>
+
+  <section id="v-battle" hidden>
+    <div class="sect"><h2>Pack Battle</h2></div>
+    <p class="soft" style="margin:0">Jij en een rivaal openen dezelfde packs. Wie de hoogste totale waarde trekt, wint <b>alle</b> kaarten van allebei, plus 3 diamanten.</p>
+    <h3 style="margin-top:16px">Kies je pack</h3>
+    <div class="packs" id="bpacks" style="margin-top:10px"></div>
+    <h3 style="margin-top:16px">Rondes</h3>
+    <div class="seg" style="--n:3" id="brounds"></div>
+    <button class="b-pink" id="bGo" style="width:100%;min-height:58px;font-size:18px;margin-top:6px">Start battle</button>
+    <div class="kpis" id="bstats"></div>
+  </section>
+
+  <section id="v-up" hidden>
+    <div class="sect"><h2>Upgrade</h2></div>
+    <p class="soft" style="margin:0">Zet een kaart in en kies hoeveel keer zo veel waarde je wilt. Win je, dan krijg je een duurdere kaart. Verlies je, dan is je kaart weg.</p>
+    <div class="ug">
+      <button class="slot" id="ugIn">Tik om een kaart te kiezen</button>
+      <div class="slot" id="ugOut">Doel</div>
+    </div>
+    <div class="seg" style="--n:5" id="mults"></div>
+    <div class="gauge"><svg viewBox="0 0 100 100"><defs><linearGradient id="ga" x1="0" x2="1"><stop offset="0" stop-color="#19e3ff"/><stop offset="1" stop-color="#3dff8f"/></linearGradient></defs><circle cx="50" cy="50" r="44" fill="none" stroke="#432591" stroke-width="9"/><circle id="arc" cx="50" cy="50" r="44" fill="none" stroke="url(#ga)" stroke-width="9" stroke-dasharray="0 999" stroke-linecap="round"/></svg>
+      <div class="needle" id="needle"></div><div class="mid"><div><b id="chance">0%</b><span class="soft small">kans</span></div></div></div>
+    <button class="b-pink" id="ugGo" style="width:100%;min-height:58px;font-size:18px" disabled>Upgrade</button>
+  </section>
+
+  <section id="v-vault" hidden>
+    <div class="sect"><h2>Kluis</h2><span class="soft small" id="dexTxt"></span></div>
+    <div class="seg" id="vSeg" style="--n:2"><button data-vs="cards">Kaarten</button><button data-vs="album">Album</button></div>
+    <div id="vAlbum" hidden></div>
+    <div id="vCards">
+    <div class="kpis" id="vk"></div>
+    <div class="vt"><select id="vsort" aria-label="Sorteren"><option value="v">Hoogste waarde</option><option value="t">Nieuwste</option><option value="s">Slabs eerst</option><option value="a">Naam</option></select>
+      <button class="b-ghost" id="vmode">Selecteren</button>
+      <button class="b-ghost" id="vselLow" hidden>Onder €1</button><button class="b-ghost" id="vselDup" hidden>Dubbelen</button></div>
+    <div class="vg" id="vg"></div>
+    <div class="sticky" id="vbar" hidden><button class="b-ghost" id="vclear" style="flex:.6;background:var(--panel)">Wissen</button><button class="b-cyan" id="vdust"></button><button class="b-gold" id="vsell">Verkoop</button></div>
+    </div>
+  </section>
+
+  <section id="v-rew" hidden>
+    <div class="sect"><h2>Fortuinrad</h2><span class="soft small" id="wheelTxt"></span></div>
+    <div class="wheelbox"><div class="pin"></div><svg viewBox="0 0 200 200"><g id="wheelG"></g></svg><div class="hub"></div></div>
+    <button class="b-gold full" id="wFree" style="width:100%">Gratis draai</button>
+    <div class="wpay" id="wPay"></div>
+    <div class="sect"><h2>Dagelijkse streak</h2><span class="soft small" id="streakTxt"></span></div>
+    <div class="days" id="days"></div>
+    <button class="b-green" id="dailyClaim" style="width:100%;min-height:54px">Claim</button>
+    <div class="sect"><h2>Diamanten kopen</h2><span class="soft small">met je krediet</span></div>
+    <div class="shop" id="dbuy"></div>
+    <div class="sect"><h2>Diamantwinkel</h2><span class="soft small">extra krediet ophalen</span></div>
+    <div class="shop" id="dshop"></div>
+    <div class="sect"><h2>Missies van vandaag</h2><span class="soft small">nieuwe om middernacht</span></div>
+    <div class="ms" id="ms"></div>
+    <div class="sect"><h2>Prestaties</h2><span class="soft small" id="achTxt"></span></div>
+    <div class="ach" id="ach"></div>
+  </section>
+
+  <section id="v-me" hidden>
+    <div class="sect"><h2>Profiel</h2></div>
+    <div class="kpis" id="pk"></div>
+    <div id="best"></div>
+    <div class="sect"><h2>Geschiedenis</h2></div>
+    <div class="list" id="hist"></div>
+    <div class="sect"><h2>Instellingen</h2></div>
+    <div class="sw"><span>Geluid</span><button id="sSound"></button></div>
+    <div class="sw"><span>Snel draaien</span><button id="sFast"></button></div>
+    <div class="sw"><span>Auto-verkoop kaarten onder</span><button id="sAuto"></button></div>
+    <div class="sw"><span>Album beschermen: bulk en auto-verkoop verkopen alleen dubbelen</span><button id="sAlbum"></button></div>
+    <button class="b-ghost" id="reset" style="width:100%;margin-top:8px">Opnieuw beginnen</button>
+  </section>
+</main>
+
+<nav class="tabs" id="tabs">
+  <button data-v="packs" aria-current="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M5 7h14M9 12h6"/></svg>Packs</button>
+  <button data-v="battle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20 14 10M14 4h6v6M20 20 10 10M10 4H4v6"/></svg>Battle</button>
+  <button data-v="up"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5M5 12l7-7 7 7"/></svg>Upgrade</button>
+  <button data-v="vault"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="15" rx="2"/><circle cx="12" cy="12.5" r="3"/><path d="M3 9h3M18 9h3"/></svg>Kluis</button>
+  <button data-v="rew"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18M12 8c-2-4-6-4-6-1s6 1 6 1 6 2 6-1-4-3-6 1"/></svg>Beloning<i class="dot" id="rewDot" hidden></i></button>
+</nav>
+
+<div class="sheet" id="sheet"><div class="in" id="sheetIn"></div></div>
+<div class="ov" id="ov"></div>
+<canvas id="fx"></canvas>
+<div class="toast" id="toast"></div>
+
+<script>
+{
+const API = 'https://api.pokemontcg.io/v2';
+const DAY = 864e5, RTP = .90, START = 100, START_DIA = 50;
+
+const SETS = {base1:'Base Set',base2:'Jungle',base3:'Fossil',base4:'Base Set 2',base5:'Team Rocket',gym1:'Gym Heroes',gym2:'Gym Challenge',
+  neo1:'Neo Genesis',neo2:'Neo Discovery',neo4:'Neo Destiny',sm115:'Hidden Fates',sma:'Shiny Vault',swsh45:'Shining Fates',swsh45sv:'Shiny Vault',
+  swsh7:'Evolving Skies',cel25:'Celebrations',cel25c:'Classic Collection',swsh12pt5:'Crown Zenith',swsh12pt5gg:'Galarian Gallery',
+  sv1:'Scarlet & Violet',sv2:'Paldea Evolved',sv3:'Obsidian Flames',sv3pt5:'151',sv4pt5:'Paldean Fates',sv6pt5:'Shrouded Fable',
+  sv8:'Surging Sparks',sv8pt5:'Prismatic Evolutions',sv10:'Destined Rivals',me1:'Mega Evolution'};
+const VINTAGE = ['base1','base2','base3','base4','base5','gym1','gym2','neo1','neo2','neo4'];
+const EEVEE = /eevee|vaporeon|jolteon|flareon|espeon|umbreon|leafeon|glaceon|sylveon/i;
+const ZARD = /charizard|charmander|charmeleon/i;
+const LEGEND = /mewtwo|\bmew\b|lugia|ho-oh|rayquaza|giratina|arceus|dialga|palkia|zekrom|reshiram|kyogre|groudon/i;
+
+const PACKS = [
+  {id:'starter', name:'Starter', price:1, lvl:1, c:['#5b6cff','#00c2ff']},
+  {id:'brons', name:'Brons', price:2.5, lvl:1, c:['#ff8a3d','#ff3d6e']},
+  {id:'zilver', name:'Zilver', price:5, lvl:1, c:['#9fb4ff','#6a5cff']},
+  {id:'eevee', name:'Eevee', price:8, lvl:2, c:['#ffb347','#ff5ec4'], f:c => EEVEE.test(c.n), tag:'Thema'},
+  {id:'goud', name:'Goud', price:10, lvl:2, c:['#ffd000','#ff7a1a']},
+  {id:'vintage', name:'Vintage', price:20, lvl:4, c:['#00c389','#0077ff'], f:c => VINTAGE.includes(c.set), tag:'1999–2002'},
+  {id:'platina', name:'Platina', price:25, lvl:5, c:['#00e0ff','#7a2cff']},
+  {id:'slab', name:'Slab', price:30, lvl:6, c:['#c9d6ea','#6f86a8'], f:c => c.p >= 2, slab:true, tag:'Alleen slabs'},
+  {id:'legendes', name:'Legendes', price:35, lvl:7, c:['#7a2cff','#ff2e88'], f:c => LEGEND.test(c.n), tag:'Thema'},
+  {id:'charizard', name:'Charizard', price:40, lvl:8, c:['#ff3d00','#ffb300'], f:c => ZARD.test(c.n), tag:'Thema'},
+  {id:'diamant', name:'Diamant', price:50, lvl:10, c:['#19e3ff','#2a5bff']},
+  {id:'meester', name:'Meester', price:100, lvl:13, c:['#b25cff','#ff2e88']},
+  {id:'legende', name:'Mythisch', price:250, lvl:18, c:['#ff2e88','#ffd000']},
+  {gm:'mtg', id:'m-novice', name:'Leerling', price:1, lvl:1, c:['#7a6a55','#3a2f24']},
+  {gm:'mtg', id:'m-rune', name:'Rune', price:2.5, lvl:1, c:['#2f7fc1','#122a4a']},
+  {gm:'mtg', id:'m-vuur', name:'Vuur', price:5, lvl:1, c:['#e8742c','#7a1408']},
+  {gm:'mtg', id:'m-draken', name:'Draken', price:8, lvl:2, c:['#b3261e','#e8b84a'], f:c => c.fl.includes('D'), tag:'Thema'},
+  {gm:'mtg', id:'m-goud', name:'Goud', price:10, lvl:2, c:['#e8b84a','#6b4a10']},
+  {gm:'mtg', id:'m-oud', name:'Oude School', price:20, lvl:4, c:['#8a6a44','#2b1d10'], f:c => MOLD.includes(c.set), tag:'1994–1995'},
+  {gm:'mtg', id:'m-pw', name:'Planeswalker', price:25, lvl:5, c:['#3b3b7a','#b8a2ff'], f:c => c.fl.includes('P'), tag:'Thema'},
+  {gm:'mtg', id:'m-slab', name:'Slab', price:30, lvl:6, c:['#c9d6ea','#6f86a8'], f:c => c.p >= 2, slab:true, tag:'Alleen slabs'},
+  {gm:'mtg', id:'m-legend', name:'Legendarisch', price:35, lvl:7, c:['#5a3410','#ffcc4d'], f:c => c.fl.includes('L'), tag:'Thema'},
+  {gm:'mtg', id:'m-mythic', name:'Mythic', price:50, lvl:10, c:['#e8742c','#ffd34d'], f:c => c.r === 'Mythic Rare', tag:'Alleen mythics'},
+  {gm:'mtg', id:'m-aarts', name:'Aartsmagiër', price:100, lvl:13, c:['#3a1f5c','#d36bff']},
+  {gm:'mtg', id:'m-oer', name:'Oermagie', price:250, lvl:18, c:['#1a1a1a','#ffd34d']},
+  {gm:'lor', id:'l-druppel', name:'Inktdruppel', price:1, lvl:1, c:['#5a6a8a','#1a2240']},
+  {gm:'lor', id:'l-glans', name:'Glans', price:2.5, lvl:1, c:['#2f7fd1','#0f2a5a']},
+  {gm:'lor', id:'l-amber', name:'Amber', price:5, lvl:1, c:['#f2b632','#8a3a0c']},
+  {gm:'lor', id:'l-prinses', name:'Prinsessen', price:8, lvl:2, c:['#e46aa8','#5a2a8a'], f:c => c.fl.includes('Q'), tag:'Thema'},
+  {gm:'lor', id:'l-schurk', name:'Schurken', price:8, lvl:2, c:['#3a0f4a','#2f9e5a'], f:c => c.fl.includes('V'), tag:'Thema'},
+  {gm:'lor', id:'l-goud', name:'Goud', price:10, lvl:2, c:['#e9c46a','#6b4a10']},
+  {gm:'lor', id:'l-fab', name:'Mickey & vrienden', price:15, lvl:3, c:['#c8304a','#1a1a1a'], f:c => c.fl.includes('M'), tag:'Thema'},
+  {gm:'lor', id:'l-eerste', name:'Eerste Hoofdstuk', price:20, lvl:4, c:['#6a4a2a','#1a1240'], f:c => c.set === '1', tag:'2023'},
+  {gm:'lor', id:'l-promo', name:'Promo', price:25, lvl:5, c:['#0f4a7a','#e9c46a'], f:c => c.fl.includes('p'), tag:'Promo-kaarten'},
+  {gm:'lor', id:'l-slab', name:'Slab', price:30, lvl:6, c:['#c9d6ea','#6f86a8'], f:c => c.p >= 2, slab:true, tag:'Alleen slabs'},
+  {gm:'lor', id:'l-legend', name:'Legendarisch', price:35, lvl:7, c:['#8a4fc4','#f2b632'], f:c => c.r === 'Legendary', tag:'Alleen legendaries'},
+  {gm:'lor', id:'l-ench', name:'Enchanted', price:75, lvl:10, c:['#2a1a6a','#fff0a8'], f:c => /Enchanted|Iconic/.test(c.r), tag:'Alleen enchanted'},
+  {gm:'lor', id:'l-ster', name:'Sterrenstof', price:100, lvl:13, c:['#0b1130','#b07cff']},
+  {gm:'lor', id:'l-kasteel', name:'Droomkasteel', price:250, lvl:18, c:['#1a1240','#fbe4a0']},
+  {gm:'op', id:'o-stro', name:'Strohoed', price:1, lvl:1, c:['#c9a040','#5a3a10']},
+  {gm:'op', id:'o-zee', name:'Open zee', price:2.5, lvl:1, c:['#2fb6d6','#0b3a6a']},
+  {gm:'op', id:'o-premie', name:'Premie', price:5, lvl:1, c:['#e0c79a','#7a4a1a']},
+  {gm:'op', id:'o-luffy', name:'Luffy', price:8, lvl:2, c:['#e0333f','#f6c945'], f:c => c.fl.includes('f'), tag:'Thema'},
+  {gm:'op', id:'o-goud', name:'Goud', price:10, lvl:2, c:['#f6c945','#6b4a10']},
+  {gm:'op', id:'o-keizer', name:'Keizers', price:15, lvl:3, c:['#5a1a7a','#e0333f'], f:c => c.fl.includes('y'), tag:'Thema'},
+  {gm:'op', id:'o-leader', name:'Leaders', price:20, lvl:4, c:['#0a4a8a','#f6c945'], f:c => /^Leader/.test(c.r), tag:'Alleen leaders'},
+  {gm:'op', id:'o-promo', name:'Promo', price:25, lvl:5, c:['#2a7a3a','#ffe58a'], f:c => c.fl.includes('p'), tag:'Promo-kaarten'},
+  {gm:'op', id:'o-slab', name:'Slab', price:30, lvl:6, c:['#c9d6ea','#6f86a8'], f:c => c.p >= 2, slab:true, tag:'Alleen slabs'},
+  {gm:'op', id:'o-alt', name:'Parallel', price:35, lvl:7, c:['#1a2a5a','#c77dff'], f:c => c.fl.includes('a'), tag:'Alleen alt-art'},
+  {gm:'op', id:'o-sp', name:'SP', price:50, lvl:10, c:['#a0561a','#ffe066'], f:c => /[smt]/.test(c.fl), tag:'SP, manga en TR'},
+  {gm:'op', id:'o-schat', name:'Schatkist', price:100, lvl:13, c:['#3a2006','#f6c945']},
+  {gm:'op', id:'o-onepiece', name:'De One Piece', price:250, lvl:18, c:['#04141b','#ffe066']},
+];
+const EDGES = [0, .3, .7, 1.5, 4, 12, Infinity];
+const TIERS = [['Gewoon','var(--t0)'],['Gewoon','var(--t0)'],['Mooi','var(--t1)'],['Zeldzaam','var(--t2)'],['Episch','var(--t3)'],['Legendarisch','var(--t4)']];
+const THRILL = {normaal:[.14,.045,.009,.0015], hoog:[.10,.05,.016,.004], max:[.06,.04,.022,.009]};
+// Slabs: cijfer, waardevermenigvuldiger, kans in een pack (w), kans bij laten beoordelen (wg)
+const GRADES = [{g:10, m:3.5, w:15, wg:8, c:'linear-gradient(90deg,#ff2e88,#ffb800)', t:'GEM MINT'},
+  {g:9, m:1.7, w:40, wg:30, c:'linear-gradient(90deg,#2a5bff,#19e3ff)', t:'MINT'},
+  {g:8, m:1.2, w:30, wg:35, c:'linear-gradient(90deg,#0aa35a,#3dff8f)', t:'NM-MT'},
+  {g:7, m:.95, w:15, wg:20, c:'linear-gradient(90deg,#555a7a,#8f8db3)', t:'NM'},
+  {g:6, m:.8, w:0, wg:7, c:'linear-gradient(90deg,#444,#777)', t:'EX-MT'}];
+const SLAB_CH = .05;
+const EMULT = GRADES.reduce((s,x)=>s + x.w*x.m, 0) / GRADES.reduce((s,x)=>s + x.w, 0);
+const MULTS = [1.5, 2, 3, 5, 10];
+const STREAK = [[2,5],[3,5],[4,10],[5,10],[6,15],[8,20],[15,50]];   // [euro, diamanten]
+const WHEEL = [
+  {t:'€0,50', e:.5, w:20, c:'#ff2e88'}, {t:'5', d:5, w:18, c:'#2a5bff'}, {t:'€1', e:1, w:16, c:'#ff7a1a'}, {t:'10', d:10, w:11, c:'#7a2cff'},
+  {t:'€2', e:2, w:12, c:'#00a3a3'}, {t:'BOOST', b:3, w:7, c:'#ff3355'}, {t:'€5', e:5, w:7, c:'#0aa35a'}, {t:'25', d:25, w:5, c:'#00b8e6'},
+  {t:'€10', e:10, w:3, c:'#ffb800'}, {t:'€50', e:50, w:1, c:'#d4a000'}];
+const WHEEL_WAIT = 3 * 36e5;
+// beloningen: ongeveer 10-20% van wat je uitgeeft om de missie te halen
+const MISSIONS = [
+  {id:'open5', t:'Open 5 packs', n:5, e:4, d:10}, {id:'open20', t:'Open 20 packs', n:20, e:12, d:30},
+  {id:'hit', t:'Pull een Zeldzame kaart of beter', n:1, e:3, d:10}, {id:'big10', t:'Pull een kaart van €10+', n:1, e:8, d:20},
+  {id:'slab', t:'Pull een slab', n:1, e:8, d:20}, {id:'up1', t:'Doe een upgrade', n:1, e:3, d:10},
+  {id:'battle', t:'Speel 2 battles', n:2, e:5, d:15}, {id:'batwin', t:'Win een battle', n:1, e:6, d:15},
+  {id:'spend50', t:'Geef €50 uit aan packs', n:50, e:10, d:25}, {id:'sell10', t:'Verkoop 10 kaarten', n:10, e:3, d:10},
+  {id:'wheel', t:'Draai aan het rad', n:1, e:2, d:10}, {id:'grade', t:'Laat een kaart beoordelen', n:1, e:5, d:30}];
+const MIS_BONUS = [10, 30];   // extra als je alle 4 missies van de dag claimt
+// [id, titel, omschrijving, diamanten, test, euro]
+const ACH = [
+  ['first', 'Eerste rip', 'Open je eerste pack', 10, s => s.opened >= 1, 5],
+  ['p50', 'Verslaafd', 'Open 50 packs', 50, s => s.opened >= 50, 25],
+  ['p250', 'Packmonster', 'Open 250 packs', 150, s => s.opened >= 250, 100],
+  ['slab1', 'Ingelijst', 'Krijg je eerste slab', 25, s => s.slabs >= 1, 10],
+  ['g10', 'Gem Mint', 'Krijg een slab met een 10', 75, s => s.g10, 40],
+  ['v50', 'Grote vis', 'Pull een kaart van €50+', 50, s => (s.best?.v || 0) >= 50, 20],
+  ['v250', 'Jackpot', 'Pull een kaart van €250+', 150, s => (s.best?.v || 0) >= 250, 75],
+  ['up3', 'Gokker', 'Win 3 upgrades', 40, s => s.upWins >= 3, 15],
+  ['bat5', 'Kampioen', 'Win 5 battles', 60, s => s.batWins >= 5, 25],
+  ['dex50', 'Verzamelaar', '50 verschillende kaarten', 40, s => s.dex.length >= 50, 10],
+  ['dex250', 'Pokédex-held', '250 verschillende kaarten', 120, s => s.dex.length >= 250, 50],
+  ['lvl10', 'Level 10', 'Bereik level 10', 80, s => lvlOf(s.xp) >= 10, 40],
+  ['streak7', 'Trouw', '7 dagen op rij ingelogd', 75, s => s.daily.streak >= 7, 30],
+  ['set1', 'Setmeester', 'Maak een album compleet', 250, s => Object.values(s.albumRew || {}).some(v => v >= 4), 100],
+  ['box1', 'Grote jongen', 'Koop een booster box', 50, s => s.boxes >= 1, 25],
+];
+const RIVALS = ['Rivaal Blauw','Team Raket','Kampioen Lance','Gym Leider','Trainer Rood','Professor'];
+const GAMES = {
+  pkm:{name:'Pokémon', sub:'Pokémon TCG', icon:'ball', rivals:RIVALS, hero:['Rip je eerste pack!','Koop echte boosters, scheur ze zelf open en ontdek wat je kaarten op Cardmarket waard zijn.'],
+    src:'Prijzen: Cardmarket-trendprijs via de Pokémon TCG API, elke 24 uur ververst.', rev:'Reverse Holo', def:'brons', theme:'#12072e'},
+  mtg:{name:'Magic', sub:'The Gathering', icon:'sigil', rivals:['Vuurmagiër','Necromancer','Drakenbezweerder','Elfenhoeder','Artefactsmid','Zeeheks'],
+    hero:['Open je eerste booster!','Koop echte Magic-boosters, scheur ze open en ontdek wat je kaarten op Cardmarket waard zijn.'],
+    src:'Prijzen: Cardmarket-trendprijs via Scryfall, elke 3 dagen ververst.', rev:'Foil', def:'m-rune', theme:'#0d0a07', load:'Echte prijzen van Cardmarket.'},
+  lor:{name:'Lorcana', sub:'Disney', icon:'lore', rivals:['Illumineer Mila','Inktheks','Schurkenclub','Sterrenroeper','Glimmerwacht','Dromenvanger'],
+    hero:['Open je eerste booster!','Koop echte Disney Lorcana-boosters, scheur ze open en ontdek wat je kaarten echt waard zijn.'],
+    src:'Prijzen: TCGplayer-marktprijs (omgerekend naar euro) via Lorcast, elke 3 dagen ververst.', rev:'Foil', def:'l-glans', theme:'#070b1f', load:'Echte marktprijzen via Lorcast.'},
+  op:{name:'One Piece', sub:'Card Game', icon:'helm', rivals:['Kapitein Roodbaard','Vice-admiraal Storm','Premiejager Jax','Zeeheks Mira','Navigator Lin','Stuurman Kobe'],
+    hero:['Hijs de zeilen!','Koop echte One Piece-boosters, scheur ze open en ontdek wat je kaarten echt waard zijn.'],
+    src:'Prijzen: TCGplayer-marktprijs (omgerekend naar euro) via TCGCSV, dagelijks ververst.', rev:'Foil', def:'o-zee', theme:'#04141b', load:'Echte marktprijzen via TCGplayer.'},
+};
+const gmOf = x => (x && x.gm) || 'pkm';
+const inGame = x => gmOf(x) === S.game;
+// ---------- Magic: sets en mystery packs ----------
+const MSETS = {mkm:'Murders at Karlov Manor', otj:'Outlaws of Thunder Junction', blb:'Bloomburrow', dsk:'Duskmourn', fdn:'Foundations', dft:'Aetherdrift',
+  tdm:'Tarkir: Dragonstorm', fin:'Final Fantasy', eoe:'Edge of Eternities', mh3:'Modern Horizons 3', ltr:'Lord of the Rings', mh2:'Modern Horizons 2', '4ed':'Fourth Edition', '3ed':'Revised Edition'};
+const MOLD = ['3ed','4ed'];
+// ---------- Lorcana: sets ----------
+const LSETS = {'1':'The First Chapter', '2':'Rise of the Floodborn', '3':'Into the Inklands', '4':"Ursula's Return", '5':'Shimmering Skies', '6':'Azurite Sea',
+  '7':"Archazia's Island", '8':'Reign of Jafar', '9':'Fabled', '10':'Whispers in the Well', '11':'Winterspell', '12':'Wilds Unknown', '13':'Attack of the Vine!', '14':'Hyperia City'};
+const LPROMO = {P1:'Promo Set 1', P2:'Promo Set 2', P3:'Promo Set 3', D23:'D23 Collection', cp:'Challenge Promo', C2:'Lorcana Challenge Year 3', DIS:'EPCOT Festival of the Arts'};
+const FAB = /^(Mickey Mouse|Minnie Mouse|Donald Duck|Daisy Duck|Goofy|Pluto)\b/;
+const OSETS = {'OP-PR':'One Piece-promo\'s'};   // wordt gevuld bij het laden
+const setName = id => SETS[id] || MSETS[id] || LSETS[id] || LPROMO[id] || OSETS[id] || '';
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const eur = v => '€' + (v || 0).toLocaleString('nl-NL', {minimumFractionDigits:2, maximumFractionDigits:2});
+const eur0 = v => v >= 1000 ? '€' + Math.round(v).toLocaleString('nl-NL') : eur(v);
+const GEM = '<svg class="gem"><use href="#gem"/></svg>';
+const r2 = v => Math.round(v * 100) / 100;
+const dstr = d => d.getFullYear() + '-' + (d.getMonth()+1) + '-' + d.getDate();
+const today = () => dstr(new Date());
+const yesterday = () => { const d = new Date(); d.setDate(d.getDate()-1); return dstr(d); };
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const wpick = (a, key = 'w') => { let x = Math.random() * a.reduce((s,o)=>s+o[key],0); for (const o of a){ x -= o[key]; if (x <= 0) return o; } return a[a.length-1]; };
+const store = {
+  get(k, d){ try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch { return d; } },
+  set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
+};
+const fresh = () => ({bal:START, dia:START_DIA, xp:0, vault:[], uid:1, opened:0, spent:0, sold:0, ups:0, upWins:0, bats:0, batWins:0, slabs:0, g10:false,
+  best:null, hist:[], feed:[], dex:[], wheelAt:0, daily:{last:'', streak:0}, mis:{day:'', list:[]}, ach:{}, sound:true, fast:false, thrill:{},
+  boost:0, auto:0, deal:{day:'', n:0}, dFrac:0, rounds:1, bpack:'brons', shop:'boost', sealed:{}, albumRew:{}, keepAlbum:true, vtab:'cards', qty:1, game:'pkm'});
+let S = store.get('pk3', null);
+if (!S){ // overstap vanaf vorige versie: kluis en level blijven, krediet minstens €100
+  const o = store.get('pk2', null); S = fresh();
+  if (o) Object.assign(S, {xp:o.xp||0, vault:(o.vault||[]).map(c => ({...c, g:null, raw:c.v})), uid:o.uid||1, opened:o.opened||0, spent:o.spent||0,
+    sold:o.sold||0, best:o.best||null, feed:o.feed||[], bal:Math.max(START, o.bal||0)});
+}
+S = Object.assign(fresh(), S);
+const save = () => store.set('pk3', S);
+
+let POOL = [], MP = [], BYID = new Map(), PK = {};
+const MPG = {pkm:[], mtg:[], lor:[], op:[]}, LOADED = {pkm:false, mtg:false, lor:false, op:false};
+const SELL = .85;
+
+// ---------- geluid & effecten ----------
+let AC;
+function tone(f, d = .08, type = 'square', vol = .05, when = 0){
+  if (!S.sound) return;
+  try {
+    AC ||= new (window.AudioContext || window.webkitAudioContext)();
+    const o = AC.createOscillator(), g = AC.createGain(), t = AC.currentTime + when;
+    o.type = type; o.frequency.value = f; g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.0001, t + d);
+    o.connect(g).connect(AC.destination); o.start(t); o.stop(t + d);
+  } catch {}
+}
+const tick = () => tone(850 + Math.random()*250, .03, 'square', .03);
+const coin = () => { tone(1320, .08, 'sine', .07); tone(1760, .14, 'sine', .07, .07); };
+function fanfare(tier){
+  const notes = [[523],[523,659],[523,659,784],[523,659,784,1047],[523,659,784,1047,1319,1568,2093]][Math.min(tier,4)];
+  notes.forEach((f,i) => tone(f, .28, 'triangle', .08, i * .085));
+}
+const buzz = ms => { try { navigator.vibrate?.(ms); } catch {} };
+const fx = $('fx'), cx = fx.getContext('2d'); let parts = [];
+function confetti(n, colors = ['#ff2e88','#19e3ff','#ffd000','#3dff8f','#b25cff','#fff']){
+  fx.width = innerWidth; fx.height = innerHeight; const start = !parts.length;
+  for (let i=0;i<n;i++) parts.push({x:innerWidth/2 + (Math.random()-.5)*80, y:innerHeight*.42, vx:(Math.random()-.5)*16, vy:-Math.random()*15-4, s:Math.random()*7+4, c:colors[i%colors.length], r:Math.random()*6, life:130});
+  if (start) requestAnimationFrame(stepFx);
+}
+function stepFx(){
+  cx.clearRect(0,0,fx.width,fx.height);
+  parts = parts.filter(p => p.life-- > 0);
+  for (const p of parts){ p.vy += .35; p.x += p.vx; p.y += p.vy; p.vx *= .99; p.r += .2;
+    cx.save(); cx.translate(p.x,p.y); cx.rotate(p.r); cx.fillStyle = p.c; cx.fillRect(-p.s/2,-p.s/4,p.s,p.s/2); cx.restore(); }
+  if (parts.length) requestAnimationFrame(stepFx); else cx.clearRect(0,0,fx.width,fx.height);
+}
+function toast(t){ const el = $('toast'); el.innerHTML = t; el.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('on'), 2600); }
+function bump(id){ const b = $(id); b.classList.remove('bump'); void b.offsetWidth; b.classList.add('bump'); }
+function addEur(v){ S.bal = r2(S.bal + v); bump('bal'); }
+function addDia(n){ S.dia += n; bump('dia'); }
+// diamanten voor goede pulls: Episch 3, Legendarisch 10
+function hitDia(cards){
+  const d = cards.reduce((t, c) => t + (c.t >= 4 ? 10 : c.t >= 3 ? 3 : 0), 0);
+  if (d){ addDia(d); setTimeout(() => toast(`+${d} ${GEM} voor je hits`), 1200); }
+}
+// kaarten omzetten naar diamanten: 8 per euro waarde
+const DUST = 8;
+const dustOf = cs => cs.reduce((t, c) => t + Math.max(1, Math.floor(c.v * DUST)), 0);
+function dustIds(ids){
+  const set = new Set(ids), cs = S.vault.filter(c => set.has(c.u)); if (!cs.length) return;
+  const d = dustOf(cs); S.vault = S.vault.filter(c => !set.has(c.u)); addDia(d);
+  save(); renderAll(); coin(); toast(`${cs.length} kaart${cs.length > 1 ? 'en' : ''} omgezet · +${d} ${GEM}`);
+}
+// diamanten kopen met krediet (nepgeld)
+const DBUY = [{e:5, d:30, t:'Handvol'}, {e:20, d:130, t:'Zakje', x:'+8%'}, {e:50, d:350, t:'Kist', x:'+17%', hot:1}];
+// betalen met diamanten: 12 diamanten per euro; wisselen in de winkel kost altijd meer (minstens 13,3 per euro)
+const DIA_RATE = 12;
+const diaCost = e => Math.max(5, Math.ceil(e * DIA_RATE / 5) * 5);
+const dia = n => `${n.toLocaleString('nl-NL')} ${GEM}`;
+function payDia(e){
+  const d = diaCost(e);
+  if (S.dia < d){ toast('Niet genoeg diamanten'); return false; }
+  S.dia -= d; bump('dia'); addXP(e); return true;
+}
+
+// ---------- data ----------
+function priceOf(c){
+  const cm = c.cardmarket?.prices || {};
+  let tp = 0;
+  for (const x of Object.values(c.tcgplayer?.prices || {})) if (x?.market) { tp = x.market * .92; break; }
+  return r2(cm.trendPrice || cm.averageSellPrice || cm.avg30 || tp || 0);
+}
+function revOf(c, p){ const r = c.cardmarket?.prices?.reverseHoloTrend; return r2(Math.max(.05, r || p * 1.3)); }
+async function fetchSet(id){
+  const cached = store.get('pk-c-' + id, null);
+  if (cached && Date.now() - cached.t < DAY) return cached.c;
+  const out = [];
+  for (let page = 1; page < 6; page++){
+    const r = await fetch(`${API}/cards?q=set.id:${id}&pageSize=250&page=${page}&select=id,name,rarity,images,cardmarket,tcgplayer`);
+    if (!r.ok) throw new Error(r.status);
+    const j = await r.json();
+    for (const c of j.data){ const p = Math.max(.02, priceOf(c)); out.push([c.id, c.name, c.images?.small || '', p, c.rarity || 'Common', revOf(c, p)]); }
+    if (page * 250 >= j.totalCount) break;
+  }
+  store.set('pk-c-' + id, {t:Date.now(), c:out});
+  return out;
+}
+async function loadPool(){
+  const ids = Object.keys(SETS), q = [...ids]; let done = 0, fails = 0;
+  const work = async () => { while (q.length){ const id = q.shift();
+    try { for (const [i,n,s,p,r,rp] of await fetchSet(id)) POOL.push({i, n, s, p, r, rp, set:id}); } catch { fails++; }
+    $('loadbar').style.width = (++done / ids.length * 100) + '%'; } };
+  await Promise.all([work(), work(), work(), work()]);
+  return fails < ids.length;
+}
+
+// ---------- Magic via Scryfall ----------
+const SCRY = 'https://api.scryfall.com';
+const mimg = (id, size = 'small') => `https://cards.scryfall.io/${size}/front/${id[0]}/${id[1]}/${id}.jpg`;
+const RNAME = {common:'Common', uncommon:'Uncommon', rare:'Rare', mythic:'Mythic Rare', special:'Special', bonus:'Special'};
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+async function fetchMtg(id){
+  const cached = store.get('mt-c2-' + id, null);
+  if (cached && Date.now() - cached.t < 3 * DAY) return cached.c;
+  const out = [];
+  let url = `${SCRY}/cards/search?q=${encodeURIComponent('e:' + id + ' game:paper')}&unique=prints&order=set`;
+  while (url){
+    const r = await fetch(url, {headers:{Accept:'application/json'}});
+    if (!r.ok) throw new Error(r.status);
+    const j = await r.json();
+    for (const c of j.data){
+      if (c.promo || c.digital || c.oversized || (c.promo_types || []).includes('serialized')) continue;   // genummerde oplages tellen niet mee
+      const pr = c.prices || {}, usd = v => v ? +v * .92 : 0;
+      let p = +pr.eur || usd(pr.usd), pf = +pr.eur_foil || usd(pr.usd_foil);
+      const fin = c.finishes || [];
+      if (!fin.includes('nonfoil') && pf) p = pf;
+      if (!p && !pf) continue;
+      p = r2(Math.max(.02, p || pf)); pf = r2(Math.max(.02, pf || p * 1.6));
+      const fe = c.frame_effects || [], tl = c.type_line || '';
+      let fl = '';
+      if (c.booster) fl += 'b';
+      if (fe.includes('showcase') || fe.includes('extendedart') || c.border_color === 'borderless' || (c.full_art && !/Basic Land/.test(tl))) fl += 'v';
+      if (/Basic Land/.test(tl)) fl += 'l';
+      if (/Legendary/.test(tl)) fl += 'L';
+      if (/Dragon/.test(tl)) fl += 'D';
+      if (/Planeswalker/.test(tl)) fl += 'P';
+      if (!fin.includes('foil')) fl += 'n';
+      if (!fin.includes('nonfoil')) fl += 'F';
+      out.push([c.id, c.name.split(' // ')[0], p, pf, c.rarity, fl, c.collector_number]);
+    }
+    url = j.has_more ? j.next_page : null;
+    if (url) await sleep(110);
+  }
+  store.set('mt-c2-' + id, {t:Date.now(), c:out});
+  return out;
+}
+async function loadMtg(onProg){
+  const ids = Object.keys(MSETS), q = [...ids]; let done = 0, fails = 0;
+  const work = async () => { while (q.length){ const id = q.shift();
+    try { for (const [i,n,p,pf,r,fl,cn] of await fetchMtg(id)) POOL.push({gm:'mtg', i, n, s:mimg(i), p, rp:pf, r:RNAME[r] || 'Common', fl, cn, set:id}); } catch { fails++; }
+    onProg?.(++done / ids.length); await sleep(60); } };
+  await Promise.all([work(), work()]);
+  return fails < ids.length;
+}
+// ---------- Lorcana via Lorcast ----------
+const limg = (id, size = 'small') => `https://cards.lorcast.io/card/digital/${size}/${id}.avif`;
+async function fetchLor(code){
+  const cached = store.get('lc-c1-' + code, null);
+  if (cached && Date.now() - cached.t < 3 * DAY) return cached.c;
+  const r = await fetch(`https://api.lorcast.com/v0/sets/${encodeURIComponent(code)}/cards`, {headers:{Accept:'application/json'}});
+  if (!r.ok) throw new Error(r.status);
+  const out = [];
+  for (const c of await r.json()){
+    if (c.layout === 'landscape' || c.lang && c.lang !== 'en') continue;
+    const pr = c.prices || {}, usd = +pr.usd * .92 || 0, uf = +pr.usd_foil * .92 || 0;
+    if (!usd && !uf) continue;
+    const p = r2(Math.max(.02, usd || uf)), pf = r2(Math.max(.02, uf || p * 3));
+    const cl = c.classifications || [], ty = c.type || [];
+    let fl = '';
+    if (cl.includes('Princess') || cl.includes('Queen')) fl += 'Q';
+    if (cl.includes('Villain')) fl += 'V';
+    if (cl.includes('Hero')) fl += 'H';
+    if (FAB.test(c.name)) fl += 'M';
+    if (ty.includes('Song')) fl += 'S';
+    if (LPROMO[code]) fl += 'p';
+    out.push([c.id, c.version ? c.name + ' – ' + c.version : c.name, p, pf, String(c.rarity || 'Common').replace('Super_rare', 'Super Rare'), fl, c.collector_number]);
+  }
+  store.set('lc-c1-' + code, {t:Date.now(), c:out});
+  return out;
+}
+async function loadLor(onProg){
+  const ids = [...Object.keys(LSETS), ...Object.keys(LPROMO)], q = [...ids]; let done = 0, fails = 0;
+  const work = async () => { while (q.length){ const id = q.shift();
+    try { for (const [i,n,p,pf,r,fl,cn] of await fetchLor(id)) POOL.push({gm:'lor', i, n, s:limg(i), p, rp:pf, r, fl, cn, set:id}); } catch { if (LSETS[id]) fails++; }
+    onProg?.(++done / ids.length); await sleep(120); } };
+  await Promise.all([work(), work()]);
+  return fails < Object.keys(LSETS).length;
+}
+// ---------- One Piece via TCGCSV (dagelijks bestand naast de app) ----------
+const oimg = (pid, size = 200) => `https://tcgplayer-cdn.tcgplayer.com/product/${pid}_${size}w.jpg`;
+const ORN = {C:'Common', UC:'Uncommon', R:'Rare', SR:'Super Rare', SEC:'Secret Rare', L:'Leader', TR:'Treasure Rare', PR:'Promo', P:'Promo', SP:'Special Card'};
+const OCOL = [['#b5141f','#f6c945'],['#0a4a8a','#2fb6d6'],['#2a7a3a','#f6c945'],['#5a1a7a','#e0333f'],['#a0561a','#ffe58a'],['#1a2a5a','#f08a2c']];
+async function loadOp(onProg){
+  try {
+    onProg?.(.2);
+    const r = await fetch('onepiece.json', {cache:'no-cache'});
+    if (!r.ok) throw new Error(r.status);
+    const j = await r.json(); onProg?.(.7);
+    j.sets.forEach((x, k) => { OSETS[x.id] = x.name;
+      if (!BOOSTERS.some(b => b.id === 'o' + x.id)) BOOSTERS.push({gm:'op', id:'o' + x.id, set:x.id, name:x.name, year:+x.date.slice(0, 4),
+        price:x.pack ? Math.max(2, Math.round(x.pack * .92 * 2) / 2) : 0, era:'op', c:OCOL[k % OCOL.length], kind:/^EB/.test(x.id) ? 'eb' : /^PRB/.test(x.id) ? 'prb' : 'op'}); });
+    for (const [pid, n, usd, r0, fl, cn, set] of j.cards){
+      const p = r2(Math.max(.02, usd * .92));
+      const r = fl.includes('m') ? 'Manga Rare' : fl.includes('t') ? 'Treasure Rare' : fl.includes('s') ? 'Special Card' : (ORN[r0] || r0) + (fl.includes('a') ? ' Parallel' : '');
+      POOL.push({gm:'op', i:'o' + pid, n, s:oimg(pid), p, rp:p, r, fl, cn, set});
+    }
+    onProg?.(1);
+    return true;
+  } catch { return false; }
+}
+const LOADERS = {mtg:loadMtg, lor:loadLor, op:loadOp};
+const OVAR = /[amst]/;
+const LBIG = /Enchanted|Epic|Iconic/;
+// pools, album en kluisprijzen opbouwen voor één spel
+function setupGame(gm){
+  const mine = POOL.filter(c => gmOf(c) === gm);
+  MPG[gm] = mine.filter(c => c.p >= .1 && (gm !== 'mtg' || ((c.fl.includes('b') || c.fl.includes('v')) && !c.fl.includes('F'))));
+  if (gm === 'pkm') MP = MPG.pkm;
+  for (const c of mine) BYID.set(c.i, c);
+  if (gm === 'pkm') for (const c of mine) (SETCARDS[c.set] ||= []).push(c);
+  else if (gm === 'op'){ const seen = new Set();   // album: elke kaart van de set; parallels, SP en manga tellen mee
+    for (const c of mine) if (OSETS[c.set] && c.set !== 'OP-PR' && !OVAR.test(c.fl) && !seen.has(c.set + '|' + c.cn)){ seen.add(c.set + '|' + c.cn); (SETCARDS[c.set] ||= []).push(c); } }
+  else if (gm === 'lor'){ const seen = new Set();   // album: elke kaart van de set; enchanted- en epic-versies tellen mee
+    for (const c of mine) if (LSETS[c.set] && !LBIG.test(c.r) && !seen.has(c.set + '|' + c.n)){ seen.add(c.set + '|' + c.n); (SETCARDS[c.set] ||= []).push(c); } }
+  else { const seen = new Set();   // album: één kaart per naam, de gewone boosterversie
+    for (const c of mine) if (c.fl.includes('b') && !c.fl.includes('v') && !seen.has(c.set + '|' + c.n)){ seen.add(c.set + '|' + c.n); (SETCARDS[c.set] ||= []).push(c); } }
+  for (const c of S.vault) if (gmOf(c) === gm){ const p = BYID.get(c.i); if (p){ c.raw = c.rev ? p.rp : p.p; c.v = r2(c.raw * (c.g ? gradeOf(c.g).m : 1)); } }
+  LOADED[gm] = true;
+}
+
+// ---------- packs: kansen zo dat de verwachte waarde 90% van de prijs is ----------
+function buildPack(P, thrill){
+  const base = MPG[gmOf(P)], pool = P.f ? base.filter(P.f) : base;
+  const slabF = P.slab ? EMULT : 1 + SLAB_CH * (EMULT - 1);
+  let price = P.price;
+  for (let attempt = 0; attempt < 6; attempt++){
+    const bands = EDGES.slice(0,-1).map((lo,k) => pool.filter(c => c.p >= lo*price && c.p < EDGES[k+1]*price));
+    const av = b => b.reduce((s,c)=>s+c.p,0) / b.length;
+    let hw = THRILL[thrill].map((w,k) => bands[k+2].length ? w : 0);
+    const T = RTP * price / slabF;
+    let w = null;
+    for (let it = 0; it < 50; it++){
+      const H = hw.reduce((a,b)=>a+b,0), E = hw.reduce((s,x,k)=>s + (x ? x*av(bands[k+2]) : 0), 0), R = 1 - H;
+      const low = [0,1].filter(k => bands[k].length);
+      let w0 = 0, w1 = 0;
+      if (low.length === 2){ const v0 = av(bands[0]), v1 = av(bands[1]); w1 = Math.min(R, Math.max(0, (T - E - R*v0) / (v1 - v0))); w0 = R - w1; }
+      else if (low.length === 1){ low[0] ? w1 = R : w0 = R; }
+      const ws = [w0, w1, ...hw], tot = ws.reduce((a,b)=>a+b,0);
+      const ev = ws.reduce((s,x,k)=>s + (x ? x/tot*av(bands[k]) : 0), 0);
+      w = {ws:ws.map(x=>x/tot), ev};
+      if (Math.abs(ev - T) <= T * .02 || H < 1e-4) break;
+      if (ev > T) hw = hw.map(x => x * .8); else if (H < .6) hw = hw.map(x => x * 1.15); else break;
+    }
+    if (w.ev <= T * 1.05 || attempt === 5){
+      const hi = w.ws.slice(2).reduce((a,b)=>a+b,0), lo = 1 - hi, nhi = Math.min(.9, hi * 2);
+      const wsb = w.ws.map((x,k) => k < 2 ? (lo ? x * (1-nhi)/lo : 0) : (hi ? x * nhi/hi : 0));   // geluksboost: dubbele kans op hits
+      return {price, bands, ws:w.ws, wsb, ev:w.ev * slabF, pool, slab:!!P.slab};
+    }
+    price = Math.ceil(w.ev * slabF / RTP);
+  }
+}
+function pack(id, th){
+  const P = PACKS.find(p => p.id === id); th ||= S.thrill[id] || 'normaal';
+  return PK[id + th] ||= Object.assign(buildPack(P, th), {P, th});
+}
+function drawRaw(B, boost){
+  const ws = boost ? B.wsb : B.ws; let x = Math.random();
+  for (let k=0;k<ws.length;k++){ x -= ws[k]; if (x <= 0 && B.bands[k].length) return pick(B.bands[k]); }
+  return pick(B.bands.find(b => b.length));
+}
+const gradeRoll = key => wpick(GRADES.filter(g => g[key] > 0), key);
+function mkCard(raw, B){
+  const G = (B.slab || Math.random() < SLAB_CH) ? gradeRoll('w') : null;
+  const v = r2(raw.p * (G ? G.m : 1));
+  return {i:raw.i, n:raw.n, s:raw.s, raw:raw.p, v, g:G?.g ?? null, set:raw.set, t:tierOf(v, B.price), ...(raw.gm ? {gm:raw.gm} : {})};
+}
+function tierOf(v, price){ let k = 0; while (k < 5 && v >= EDGES[k+1]*price) k++; return k; }
+const tc = t => TIERS[t][1];
+const gradeOf = g => GRADES.find(x => x.g === g);
+
+function imgEl(c){ return c.s ? `<img class="cimg" src="${esc(c.s)}" alt="${esc(c.n)}" loading="lazy" onerror="this.outerHTML='<div class=cb>'+this.alt+'</div>'">` : `<div class="cb">${esc(c.n)}</div>`; }
+function cardEl(c){
+  if (!c.g) return imgEl(c);
+  const G = gradeOf(c.g);
+  return `<div class="slab"><div class="lab" style="--gc:${G.c}"><span>${esc(c.n)}<br>${G.t}</span><b>${c.g}</b></div><div class="si2">${imgEl(c)}</div></div>`;
+}
+
+// ---------- level ----------
+const xpFor = l => Math.round(40 * (l-1) ** 1.6);
+const lvlOf = xp => { let l = 1; while (xp >= xpFor(l+1)) l++; return l; };
+function addXP(x){
+  const before = lvlOf(S.xp); S.xp += x; const after = lvlOf(S.xp);
+  if (after > before){
+    const be = after * 2, bd = 10 + after * 2;
+    addEur(be); addDia(bd);
+    const nw = PACKS.filter(p => p.lvl > before && p.lvl <= after).map(p => p.name);
+    setTimeout(() => { fanfare(4); confetti(160); toast(`LEVEL ${after}! +${eur(be)} en +${bd} ${GEM}` + (nw.length ? `<br>Nieuw: ${esc(nw.join(', '))} pack` : '')); }, 400);
+  }
+}
+function addSpend(v){
+  S.dFrac += v; const d = Math.floor(S.dFrac / 2); if (d){ S.dFrac -= d * 2; addDia(d); }   // 1 diamant per €2 uitgegeven
+  addXP(v); S.spent = r2(S.spent + v); prog('spend50', v);
+}
+
+// ---------- missies & prestaties ----------
+function ensureMissions(){
+  if (S.mis.day === today()) return;
+  S.mis = {day:today(), list:[...MISSIONS].sort(() => Math.random() - .5).slice(0, 4).map(m => ({id:m.id, p:0, c:false}))};
+}
+function prog(id, n = 1){
+  ensureMissions();
+  for (const m of S.mis.list) if (m.id === id && !m.c){ const d = MISSIONS.find(x=>x.id===id), was = m.p < d.n; m.p = Math.min(d.n, r2(m.p + n)); if (was && m.p >= d.n) setTimeout(() => toast('Missie klaar: ' + esc(d.t)), 900); }
+}
+function checkAch(){
+  checkAlbum();
+  for (const [id, t, , d, f, e] of ACH) if (!S.ach[id] && f(S)){ S.ach[id] = 1; addDia(d); if (e) addEur(e); setTimeout(() => { fanfare(3); confetti(80); toast(`Prestatie: ${esc(t)} · +${eur(e)} en +${d} ${GEM}`); }, 1400); }
+}
+function addDex(i){ if (!S.dex.includes(i)) S.dex.push(i); }
+// album: verkoop nooit het laatste exemplaar van een kaart als albumbescherming aan staat
+function albumSafe(list){
+  if (!S.keepAlbum) return list;
+  const cnt = ownMap();
+  return [...list].sort((a,b) => a.v - b.v).filter(c => { const k = ownKey(c); if (cnt[k] > 1){ cnt[k]--; return true; } return false; });
+}
+const MILES = [[.25,10,0],[.5,25,0],[.75,50,5],[1,200,25]];   // [aandeel, diamanten, euro]
+let SETCARDS = {};
+function albums(all){
+  const out = [], seen = new Set();
+  for (const B of BOOSTERS){ if (!all && !inGame(B)) continue;
+    if (B.gm === 'mtg' || B.gm === 'lor' || B.gm === 'op'){ const id = bset(B); if (!seen.has(id) && SETCARDS[id]?.length){ seen.add(id); out.push({id, name:setName(id), gm:B.gm}); } continue; } for (const [id, name] of [[B.id, B.name], ...(B.sub ? [[B.sub, B.sub === 'swsh12pt5gg' ? 'Galarian Gallery' : B.sub === 'sma' ? 'Hidden Fates Shiny Vault' : 'Shining Fates Shiny Vault']] : [])])
+    if (SETCARDS[id]?.length) out.push({id, name}); }
+  return out;
+}
+const ownKey = c => c.gm === 'mtg' ? 'm|' + c.set + '|' + c.n : c.gm === 'lor' ? 'l|' + c.set + '|' + c.n : c.gm === 'op' ? 'o|' + c.set + '|' + (c.cn || c.n) : c.i;   // Magic: elke versie van een kaart telt voor het album
+function ownMap(){ const m = {}; for (const c of S.vault) m[ownKey(c)] = (m[ownKey(c)] || 0) + 1; return m; }
+function checkAlbum(){
+  if (!Object.keys(SETCARDS).length) return;
+  const own = ownMap();
+  for (const A of albums(true)){
+    const tot = SETCARDS[A.id].length, have = SETCARDS[A.id].filter(c => own[ownKey(c)]).length, done = S.albumRew[A.id] || 0;
+    let lv = done; while (lv < MILES.length && have / tot >= MILES[lv][0]) lv++;
+    for (let k = done; k < lv; k++){ const [f, d, e] = MILES[k]; addDia(d); if (e) addEur(e);
+      setTimeout(() => { fanfare(f === 1 ? 4 : 3); if (f === 1) confetti(260); toast(`Album ${esc(A.name)} ${Math.round(f*100)}%! +${d} ${GEM}${e ? ' en +' + eur(e) : ''}`); }, 1800 + k * 300); }
+    S.albumRew[A.id] = lv;
+  }
+}
+function recordBest(c, pk){ if (!S.best || c.v > S.best.v) S.best = {n:c.n, s:c.s, v:c.v, t:c.t, g:c.g, pack:pk}; }
+
+// ---------- deal van de dag ----------
+const DEAL_OFF = .15, DEAL_MAX = 5;
+function dealPack(){
+  const d = today() + S.game, cand = PACKS.filter(p => inGame(p) && p.lvl <= Math.max(3, lvlOf(S.xp)));
+  let h = 0; for (const ch of d) h = (h * 31 + ch.charCodeAt(0)) % 9973;
+  return cand[h % cand.length];
+}
+const dealLeft = () => S.deal.day === today() ? DEAL_MAX - S.deal.n : DEAL_MAX;
+const priceFor = (B, deal) => deal ? r2(B.price * (1 - DEAL_OFF)) : B.price;
+
+// ---------- bovenbalk ----------
+const fmtWait = ms => { const m = Math.max(1, Math.ceil(ms/60e3)); return m >= 60 ? Math.floor(m/60) + 'u ' + (m%60) + 'm' : m + ' min'; };
+function renderTop(){
+  $('bal').textContent = eur0(S.bal);
+  $('dia').querySelector('span').textContent = S.dia;
+  const l = lvlOf(S.xp), a = xpFor(l), z = xpFor(l+1);
+  $('lvl').textContent = l; $('xpbar').style.width = ((S.xp - a) / (z - a) * 100) + '%';
+  ensureMissions();
+  const misReady = S.mis.list.filter(m => !m.c && m.p >= MISSIONS.find(x=>x.id===m.id).n).length;
+  const dailyReady = S.daily.last !== today(), wheelReady = Date.now() >= S.wheelAt + WHEEL_WAIT;
+  const n = misReady + dailyReady + wheelReady;
+  $('rewDot').hidden = !n; $('rewDot').textContent = n;
+  $('qDaily').textContent = dailyReady ? 'klaar om te claimen' : `${S.daily.streak} dagen streak`; $('qDailyDot').hidden = !dailyReady;
+  $('qWheel').textContent = wheelReady ? 'gratis draai klaar' : 'over ' + fmtWait(S.wheelAt + WHEEL_WAIT - Date.now()); $('qWheelDot').hidden = !wheelReady;
+  $('qMis').textContent = `${S.mis.list.filter(m=>m.c).length}/4 geclaimd`; $('qMisDot').hidden = !misReady;
+}
+
+// ---------- packs ----------
+function packTile(P, sel){
+  const B = pack(P.id), seen = new Set(), top = [...B.pool].sort((a,b)=>b.p-a.p).filter(c => !seen.has(c.n) && seen.add(c.n)).slice(0,3);
+  const locked = lvlOf(S.xp) < P.lvl;
+  const fan = [top[1],top[0],top[2]].filter(Boolean).map(c => P.slab ? cardEl({...c, g:10}) : imgEl(c)).join('');
+  return `<button class="pk" data-p="${P.id}" style="--c1:${P.c[0]};--c2:${P.c[1]}${sel ? ';outline:4px solid #fff;outline-offset:2px' : ''}">
+    ${P.tag ? `<span class="badge">${esc(P.tag)}</span>` : ''}
+    <div class="fan">${fan}</div>
+    <h3>${esc(P.name)}</h3>
+    <div class="up">Tot ${eur0((top[0]?.p || 0) * (P.slab ? GRADES[0].m : 1))}</div>
+    <span class="pr">${eur(B.price)}</span>
+    ${locked ? `<div class="lock"><div><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Level ${P.lvl}</div></div>` : ''}
+  </button>`;
+}
+function renderPacks(){
+  renderGames();
+  const m = S.shop === 'myst';
+  $('boostBox').hidden = m; $('mystBox').hidden = !m;
+  document.querySelectorAll('[data-shop2]').forEach(b => b.setAttribute('aria-pressed', (b.dataset.shop2 === 'myst') === m));
+  renderBoosters();
+  $('packs').innerHTML = PACKS.filter(inGame).map(P => packTile(P)).join('');
+  const D = dealPack(), B = pack(D.id), left = dealLeft();
+  const mid = new Date(); mid.setHours(24,0,0,0);
+  $('dealbox').innerHTML = left > 0 ? `<button class="deal" data-deal="${D.id}"><span class="tag">-15%</span><div style="flex:1"><div class="small" style="font-weight:700">Deal van de dag · nog ${left}× · eindigt over ${fmtWait(mid - Date.now())}</div><b>${esc(D.name)} pack</b> <s>${eur(B.price)}</s> <b>${eur(priceFor(B, true))}</b></div></button>` : '';
+  $('herot').textContent = GAMES[S.game].hero[0]; $('herop').textContent = GAMES[S.game].hero[1];
+  if (S.opened){ $('herot').textContent = S.bal < 2 ? 'Krediet bijna op!' : pick(['Nog één pack?','Voel je het al?','Deze wordt het!','De jackpot loert…']);
+    $('herop').textContent = S.bal < 2 ? 'Verkoop kaarten, draai het rad of wissel diamanten in.' : `${S.opened} packs geopend · beste pull ${S.best ? S.best.n + ' (' + eur(S.best.v) + ')' : '–'}`; }
+  const feed = S.feed.filter(inGame);
+  $('feedwrap').hidden = !feed.length;
+  $('feed').innerHTML = feed.map(c => `<div style="--tc:${tc(c.t)}">${cardEl(c)}<span class="tagv">${eur(c.v)}</span></div>`).join('');
+}
+$('packs').addEventListener('click', e => { const b = e.target.closest('[data-p]'); if (b) openSheet(b.dataset.p); });
+$('dealbox').addEventListener('click', e => { const b = e.target.closest('[data-deal]'); if (b) openSheet(b.dataset.deal, true); });
+
+let cur = {id:null, deal:false};
+function openSheet(id, deal = false){
+  const P = PACKS.find(p => p.id === id);
+  if (lvlOf(S.xp) < P.lvl) return toast(`Bereik level ${P.lvl} voor het ${esc(P.name)} pack`);
+  cur = {id, deal: deal || (dealPack().id === id && dealLeft() > 0)}; drawSheet(); $('sheet').classList.add('on');
+}
+const fmtPct = w => (w*100 >= 1 ? (w*100).toFixed(1) : w*100 >= .1 ? (w*100).toFixed(2) : (w*100).toFixed(3)).replace('.', ',') + '%';
+function drawSheet(){
+  const B = pack(cur.id), P = B.P, price = priceFor(B, cur.deal);
+  const seen = new Set(), chase = [...B.pool].sort((a,b)=>b.p-a.p).filter(c => !seen.has(c.n) && seen.add(c.n)).slice(0,5);
+  const ws = S.boost ? B.wsb : B.ws;
+  const rows = B.bands.map((b,k) => ({k, w:ws[k], lo:b.length ? Math.min(...b.map(c=>c.p)) : 0, hi:b.length ? Math.max(...b.map(c=>c.p)) : 0, n:b.length})).filter(r => r.w > 0 && r.n);
+  $('sheetIn').innerHTML = `<div class="hd"><h2>${esc(P.name)} pack</h2><button class="x" data-close aria-label="Sluiten">✕</button></div>
+    <div class="soft small">${B.pool.length} mogelijke kaarten · verwachte waarde ${eur(B.ev)}${cur.deal ? ' · <b style="color:var(--yellow)">deal -15%</b>' : ''}</div>
+    <div class="sect" style="margin:14px 0 4px"><h3>Topkaarten</h3></div>
+    <div class="chase">${chase.map(c => `<div>${B.slab ? cardEl({...c, g:10}) : imgEl(c)}<span class="tagv">${eur0(c.p * (B.slab ? GRADES[0].m : 1))}</span></div>`).join('')}</div>
+    <h3>Thrill level</h3>
+    <div class="seg">${Object.keys(THRILL).map(t => `<button data-th="${t}" aria-pressed="${t===B.th}">${t[0].toUpperCase()+t.slice(1)}</button>`).join('')}</div>
+    <div class="soft small">Hoger = vaker weinig, maar meer kans op een topkaart. Zelfde prijs.</div>
+    ${S.boost ? `<div class="boostline"><b>Geluksboost actief</b> · dubbele kans op hits · nog ${S.boost} pack${S.boost>1?'s':''}</div>` : ''}
+    <div class="odds">${rows.reverse().map(r => `<div><i style="background:${tc(r.k)};color:${tc(r.k)}"></i><span>${TIERS[r.k][0]} · ${eur(r.lo)} – ${eur0(r.hi)}</span><b>${fmtPct(r.w)}</b></div>`).join('')}</div>
+    <div class="soft small">${B.slab ? 'Elke kaart komt als slab: cijfer 10 (×3,5), 9 (×1,7), 8 (×1,2) of 7 (×0,95).' : 'Plus 5% kans dat je kaart als slab komt: tot 3,5× de waarde.'}</div>
+    <div class="qty"><div class="qh"><span>Aantal packs</span><b id="qN"></b></div>
+      <input type="range" id="qR" min="1" max="10" step="1" value="${S.qty}" aria-label="Aantal packs, 1 tot 10">
+      <div class="ticks">${Array.from({length:10}, (_, k) => `<span>${k+1}</span>`).join('')}</div></div>
+    <div class="buy"><button class="b-pink" id="qE" data-buy></button><button class="b-dia" id="qD" data-dbuy></button></div>
+    <p class="dnote" id="qDeal"></p>
+    <p class="dnote">Je hebt ${dia(S.dia)}. Met diamanten betaal je ${DIA_RATE} per euro, dus duurder dan met krediet.</p>`;
+  const upd = () => {
+    const n = S.qty, dl = cur.deal && dealLeft() >= n, pe = r2(priceFor(B, dl) * n), pd = diaCost(B.price * n);
+    $('qN').textContent = n + (n > 1 ? ' packs' : ' pack');
+    $('qE').dataset.buy = n; $('qE').disabled = S.bal < pe; $('qE').innerHTML = `Open ${n > 1 ? n + '× ' : ''}· ${eur(pe)}`;
+    $('qD').dataset.dbuy = n; $('qD').disabled = S.dia < pd; $('qD').innerHTML = `${n > 1 ? n + '× ' : 'Open '}· ${dia(pd)}`;
+    $('qDeal').textContent = cur.deal ? (dl ? `Deal van de dag: -${DEAL_OFF * 100}% op deze ${n} packs` : `De deal geldt nog voor ${dealLeft()} pack${dealLeft() > 1 ? 's' : ''}; kies minder voor korting`) : '';
+  };
+  upd();
+  $('qR').oninput = () => { const v = +$('qR').value; if (v !== S.qty){ S.qty = v; tick(); upd(); } };
+  $('qR').onchange = save;
+}
+$('sheet').addEventListener('click', e => {
+  if (e.target === $('sheet') || e.target.closest('[data-close]')) return $('sheet').classList.remove('on');
+  const th = e.target.closest('[data-th]'); if (th){ S.thrill[cur.id] = th.dataset.th; save(); drawSheet(); tick(); return; }
+  const b = e.target.closest('[data-buy]'); if (b) return rip(cur.id, +b.dataset.buy, cur.deal);
+  const db = e.target.closest('[data-dbuy]'); if (db) return rip(cur.id, +db.dataset.dbuy, false, true);
+  const dbb = e.target.closest('[data-dbbuy]'); if (dbb) return openBooster(dbb.dataset.dbbuy, false, true);
+  const dpr = e.target.closest('[data-dprod]'); if (dpr){ const [id, k] = dpr.dataset.dprod.split('|'); return buyProduct(id, k, true); }
+  const pk = e.target.closest('[data-pick]'); if (pk) return sheetPick(+pk.dataset.pick);
+  const bb = e.target.closest('[data-bbuy]'); if (bb) return openBooster(bb.dataset.bbuy);
+  const bs = e.target.closest('[data-bseal]'); if (bs) return openBooster(bs.dataset.bseal, true);
+  const bq = e.target.closest('[data-bquick]'); if (bq) return quickOpen(bq.dataset.bquick);
+  const pr = e.target.closest('[data-prod]'); if (pr){ const [id, k] = pr.dataset.prod.split('|'); return buyProduct(id, k); }
+  const al = e.target.closest('[data-af]'); if (al){ albumFilter = al.dataset.af; return albumSheet(al.dataset.as); }
+  const vd = e.target.closest('[data-vact]'); if (vd) return vaultAction(vd.dataset.vact, +vd.dataset.u);
+});
+
+// ---------- de rol ----------
+function runReels(B, rows, titleHTML, labels){
+  return new Promise(done => {
+    const ov = $('ov'); ov.classList.add('on'); ov.classList.remove('gold'); document.body.style.overflow = 'hidden';
+    const n = rows.length, gap = n > 4 ? 5 : 12, fit = ((innerHeight - 110 - gap * (n - 1)) / n - 8) * 63/88;
+    const W = Math.max(34, Math.min(innerWidth * (n > 1 ? .25 : .34), n > 1 ? 112 : 160, fit)), G = n > 4 ? 5 : 8, H = W * 88/63 + 8, N = 54, WIN = 46;
+    ov.innerHTML = `<div class="ovtitle">${titleHTML}</div><div class="reels" style="gap:${gap}px">${rows.map((_,r) => `${labels ? `<div class="rl">${labels[r]}</div>` : ''}<div class="reel" style="--w:${W}px;--g:${G}px;--h:${H}px"><div class="strip"></div></div>`).join('')}</div>`;
+    const reels = [...ov.querySelectorAll('.reel')];
+    const maxT = Math.max(...rows.map(c => c.t));
+    const dur = (S.fast ? 1500 : 5000) + (maxT >= 4 && !S.fast ? 1400 : 0);   // spanning: langer remmen bij een topkaart
+    let finished = 0;
+    reels.forEach((reel, r) => {
+      const items = Array.from({length:N}, () => mkCard(drawRaw(B), B));
+      items[WIN] = rows[r];
+      if (Math.random() < .6){ const hb = [...B.bands].reverse().find(b => b.length && b[0].p > B.price*1.5); if (hb) items[WIN + (Math.random()<.5?1:-1)] = mkCard(pick(hb), B); }
+      const strip = reel.querySelector('.strip');
+      strip.innerHTML = items.map(c => `<div class="it" style="--tc:${tc(c.t)}">${cardEl(c)}<span class="tagv">${eur0(c.v)}</span></div>`).join('');
+      const center = reel.clientWidth / 2, step = W + G, jitter = (Math.random() - .5) * W * .8;
+      const target = WIN * step + W/2 - center + jitter;
+      let last = 0, t0 = 0;
+      const ease = t => 1 - (1 - t) ** 4;
+      const frame = ts => {
+        t0 ||= ts; const t = Math.min(1, (ts - t0) / (dur + r * (n > 3 ? 110 : 300)));
+        const x = target * ease(t);
+        strip.style.transform = `translateX(${-x}px)`;
+        const idx = Math.floor((x + center) / step);
+        if (idx !== last && r === 0){ last = idx; tick(); }
+        if (t < 1) requestAnimationFrame(frame);
+        else { strip.children[WIN].style.transform = 'scale(1.08)'; if (++finished === reels.length){ if (maxT >= 4) ov.classList.add('gold'); setTimeout(done, 500); } }
+      };
+      requestAnimationFrame(frame);
+    });
+  });
+}
+
+async function rip(id, n, deal, byDia){
+  const B = pack(id);
+  if (byDia || (deal && dealLeft() < n)) deal = false;
+  const price = priceFor(B, deal);
+  if (byDia){ if (!payDia(price * n)) return; }
+  else { if (S.bal < price * n) return toast('Niet genoeg krediet'); S.bal = r2(S.bal - price * n); addSpend(price * n); }
+  if (deal){ if (S.deal.day !== today()) S.deal = {day:today(), n:0}; S.deal.n += n; }
+  $('sheet').classList.remove('on');
+  const boost = S.boost > 0;
+  S.opened += n; if (boost) S.boost = Math.max(0, S.boost - n);
+  prog('open5', n); prog('open20', n);
+  const cards = Array.from({length:n}, () => mkCard(drawRaw(B, boost), B));
+  save(); renderTop();
+  await runReels(B, cards, `${esc(B.P.name)} pack${boost ? ' · BOOST' : ''}`);
+  result(B, cards, price, deal);
+}
+function result(B, cards, price, deal){
+  const cost = r2(price * cards.length);
+  for (const c of cards){
+    c.u = S.uid++; c.at = Date.now(); c.pack = B.P.name;
+    recordBest(c, c.pack);
+    S.feed.unshift({n:c.n, s:c.s, v:c.v, t:c.t, g:c.g, gm:c.gm}); addDex(c.i);
+    if (c.t >= 3) prog('hit'); if (c.v >= 10) prog('big10');
+    if (c.g){ S.slabs++; prog('slab'); addDia(3); if (c.g === 10) S.g10 = true; }
+  }
+  S.feed = S.feed.slice(0, 20); hitDia(cards);
+  const tot = r2(cards.reduce((s,c)=>s+c.v,0)), topT = Math.max(...cards.map(c=>c.t));
+  S.hist.unshift({p:B.P.name, n:cards.length, cost, val:tot, top:cards.reduce((a,b)=>b.v>a.v?b:a).n}); S.hist = S.hist.slice(0, 30);
+  const auto = cards.filter(c => S.auto && !c.g && c.v < S.auto), keep = cards.filter(c => !auto.includes(c));
+  const autoV = r2(auto.reduce((s,c)=>s+c.v,0) * SELL);
+  if (auto.length){ addEur(autoV); S.sold = r2(S.sold + autoV); prog('sell10', auto.length); }
+  S.vault.unshift(...keep);
+  checkAch(); save(); renderAll();
+  if (topT >= 2){ fanfare(topT); buzz(topT >= 4 ? [80,60,200] : 60); } else tone(330, .2, 'sine', .06);
+  if (topT >= 3 || cards.some(c => c.g)) confetti(topT >= 4 ? 260 : 100);
+  const diff = r2(tot - cost), slabs = cards.filter(c => c.g);
+  $('ov').innerHTML = `<div class="win">
+    <div class="tierlbl" style="--tc:${tc(topT)}">${TIERS[topT][0].toUpperCase()}</div>
+    ${slabs.length ? `<div class="slabnote">SLAB! +${3*slabs.length} diamanten</div>` : ''}
+    <div class="cards">${[...cards].sort((a,b) => cards.length > 3 ? b.v - a.v : 0).map(c => `<div class="wc ${cards.length>3?'xs':cards.length>1?'sm':''}" style="--tc:${tc(c.t)}">${cardEl(c)}${cards.length > 3 ? `<span class="tagv">${eur0(c.v)}</span>` : ''}</div>`).join('')}</div>
+    <div><b style="font-size:18px">${cards.length > 3 ? (() => { const b = cards.reduce((a,x) => x.v > a.v ? x : a); return 'Beste: ' + esc(b.n) + (b.g ? ' · slab ' + b.g : '') + ' · ' + cards.length + ' kaarten'; })() : cards.map(c=>esc(c.n) + (c.g ? ' · slab ' + c.g : '')).join(' · ')}</b><div class="soft small">${esc(setName(cards[0].set))}${cards.length>1?' e.a.':''}</div></div>
+    <div class="wv" style="color:${diff>=0?'var(--green)':'#fff'}">${eur(tot)}</div>
+    <div class="soft">${diff >= 0 ? `+${eur(diff)} winst!` : `Betaald ${eur(cost)}`}${auto.length ? ` · ${auto.length} auto-verkocht (+${eur(autoV)})` : ''}</div>
+    <div class="acts">
+      ${keep.length ? `<button class="b-gold" id="rSell">Verkoop · ${eur(keep.reduce((s,c)=>s+c.v,0) * SELL)}</button><button class="b-ghost" id="rKeep">Houden</button>` : `<button class="b-ghost full" id="rKeep">Sluiten</button>`}
+      <button class="b-pink full" id="rAgain" ${S.bal < cost ? 'disabled' : ''}>Nog een keer · ${eur(cost)}</button>
+    </div></div>`;
+  const ids = keep.map(c => c.u);
+  if ($('rSell')) $('rSell').onclick = () => { sellIds(ids); closeOv(); };
+  $('rKeep').onclick = () => { closeOv(); if (keep.length) toast('In je kluis'); };
+  $('rAgain').onclick = () => rip(B.P.id, cards.length, deal && dealLeft() >= cards.length);
+}
+function closeOv(){ $('ov').classList.remove('on','gold'); $('ov').innerHTML = ''; document.body.style.overflow = ''; renderAll(); }
+function sellIds(ids){
+  const set = new Set(ids); let got = 0, n = 0;
+  S.vault = S.vault.filter(c => { if (set.has(c.u)){ got += c.v * SELL; n++; return false; } return true; });
+  got = r2(got); addEur(got); S.sold = r2(S.sold + got); prog('sell10', n);
+  save(); renderAll(); coin();
+  toast(`${n} kaart${n===1?'':'en'} verkocht · +${eur(got)}`);
+}
+
+// ---------- echte boosters ----------
+const BOOSTERS = [
+  {id:'sv1', name:'Scarlet & Violet', year:2023, price:4, era:'sv', c:['#d4002a','#7b1fa2']},
+  {id:'sv2', name:'Paldea Evolved', year:2023, price:4.5, era:'sv', c:['#1e88e5','#2e7d32']},
+  {id:'sv3', name:'Obsidian Flames', year:2023, price:4.5, era:'sv', c:['#212121','#ff6d00']},
+  {id:'me1', name:'Mega Evolution', year:2025, price:5.5, era:'sv', c:['#0d47a1','#00bcd4']},
+  {id:'sv8', name:'Surging Sparks', year:2024, price:5.5, era:'sv', c:['#ffb300','#e65100']},
+  {id:'sv10', name:'Destined Rivals', year:2025, price:6, era:'sv', c:['#4a148c','#d50000']},
+  {id:'sv6pt5', name:'Shrouded Fable', year:2024, price:6, era:'sv', c:['#263238','#7e57c2']},
+  {id:'sv3pt5', name:'151', year:2023, price:7.5, era:'sv', c:['#e3262f','#1d3fbf'], ss:{'Illustration Rare':.09}},
+  {id:'sv4pt5', name:'Paldean Fates', year:2024, price:7.5, era:'sv', c:['#311b92','#c9a400'], ss:{'Illustration Rare':.02}},
+  {id:'swsh12pt5', name:'Crown Zenith', year:2023, price:8, era:'swsh', c:['#0d1b4c','#c9a227'], sub:'swsh12pt5gg', subRate:.3},
+  {id:'swsh45', name:'Shining Fates', year:2021, price:10, era:'swsh', c:['#101010','#00b8d4'], sub:'swsh45sv', subRate:.25},
+  {id:'sv8pt5', name:'Prismatic Evolutions', year:2025, price:12, era:'sv', c:['#ec407a','#7c4dff'], ss:{'Special Illustration Rare':.022}},
+  {id:'swsh7', name:'Evolving Skies', year:2021, price:20, era:'swsh', c:['#01579b','#00bfa5']},
+  {id:'sm115', name:'Hidden Fates', year:2019, price:30, era:'swsh', c:['#1a1a1a','#b8912a'], sub:'sma', subRate:.25},
+  {id:'base3', name:'Fossil', year:1999, price:120, era:'wotc', c:['#6d4c41','#ffb74d']},
+  {id:'base2', name:'Jungle', year:1999, price:130, era:'wotc', c:['#2e7d32','#9ccc65']},
+  {id:'base5', name:'Team Rocket', year:2000, price:150, era:'wotc', c:['#111111','#c62828']},
+  {id:'neo1', name:'Neo Genesis', year:2000, price:160, era:'wotc', c:['#1b5e20','#f9a825']},
+  {id:'base1', name:'Base Set', year:1999, price:350, era:'wotc', c:['#1565c0','#ffca28']},
+  // Magic: richtprijzen in euro (eigen schatting)
+  {gm:'mtg', id:'mkm', name:'Murders at Karlov Manor', year:2024, price:5.5, era:'play', c:['#5a1a1a','#1d2b3a']},
+  {gm:'mtg', id:'otj', name:'Outlaws of Thunder Junction', year:2024, price:4.5, era:'play', c:['#8a4a1a','#2b1a0c']},
+  {gm:'mtg', id:'dsk', name:'Duskmourn', year:2024, price:5.5, era:'play', c:['#3a0f1f','#101418']},
+  {gm:'mtg', id:'fdn', name:'Foundations', year:2024, price:5.5, era:'play', c:['#1d3b72','#c9962c']},
+  {gm:'mtg', id:'dft', name:'Aetherdrift', year:2025, price:4.5, era:'play', c:['#c9541a','#1a2a4a']},
+  {gm:'mtg', id:'blb', name:'Bloomburrow', year:2024, price:6.5, era:'play', c:['#2f7a3a','#c99a3a']},
+  {gm:'mtg', id:'tdm', name:'Tarkir: Dragonstorm', year:2025, price:7, era:'play', c:['#7a1a12','#1d3b52']},
+  {gm:'mtg', id:'eoe', name:'Edge of Eternities', year:2025, price:7, era:'play', c:['#1a1450','#3a8adf']},
+  {gm:'mtg', id:'ltr', name:'Lord of the Rings', year:2023, price:8.5, era:'draft', c:['#3a2a10','#c9962c']},
+  {gm:'mtg', id:'fin', name:'Final Fantasy', year:2025, price:9, era:'play', c:['#101c4a','#8ab8ff']},
+  {gm:'mtg', id:'mh3', name:'Modern Horizons 3', year:2024, price:10, era:'play', c:['#3a1a5a','#2fa38f']},
+  {gm:'mtg', id:'mh2', name:'Modern Horizons 2', year:2021, price:10, era:'draft', c:['#5a1a3a','#d36b2f']},
+  {gm:'mtg', id:'blb-c', set:'blb', name:'Bloomburrow Collector', year:2024, price:28, era:'coll', c:['#2f7a3a','#ffd34d']},
+  {gm:'mtg', id:'mh3-c', set:'mh3', name:'Modern Horizons 3 Collector', year:2024, price:45, era:'coll', c:['#3a1a5a','#ffd34d']},
+  {gm:'mtg', id:'fin-c', set:'fin', name:'Final Fantasy Collector', year:2025, price:65, era:'coll', c:['#101c4a','#ffd34d']},
+  {gm:'mtg', id:'4ed', name:'Fourth Edition', year:1995, price:50, era:'vint', c:['#4a3420','#b08a52']},
+  {gm:'mtg', id:'3ed', name:'Revised Edition', year:1994, price:180, era:'vint', c:['#5a4a3a','#d8c4a0']},
+  // Lorcana: richtprijzen in euro (eigen schatting)
+  {gm:'lor', id:'l1', set:'1', name:'The First Chapter', year:2023, price:6.5, era:'lor', c:['#8a5a1a','#1a1240']},
+  {gm:'lor', id:'l2', set:'2', name:'Rise of the Floodborn', year:2023, price:3, era:'lor', c:['#2a6a8a','#1a1240']},
+  {gm:'lor', id:'l3', set:'3', name:'Into the Inklands', year:2024, price:3, era:'lor', c:['#2f9e5a','#14243a']},
+  {gm:'lor', id:'l4', set:'4', name:"Ursula's Return", year:2024, price:3, era:'lor', c:['#5a1a6a','#0f2a3a']},
+  {gm:'lor', id:'l5', set:'5', name:'Shimmering Skies', year:2024, price:3, era:'lor', c:['#3a6ad1','#1a1240']},
+  {gm:'lor', id:'l6', set:'6', name:'Azurite Sea', year:2024, price:3, era:'lor', c:['#1a7aa8','#0b1a3a']},
+  {gm:'lor', id:'l7', set:'7', name:"Archazia's Island", year:2025, price:3.5, era:'lor', c:['#2f8a6a','#3a1a5a']},
+  {gm:'lor', id:'l8', set:'8', name:'Reign of Jafar', year:2025, price:4, era:'lor', c:['#c8304a','#2a1240']},
+  {gm:'lor', id:'l9', set:'9', name:'Fabled', year:2025, price:9.5, era:'lor', c:['#8a4fc4','#1a1a4a']},
+  {gm:'lor', id:'l10', set:'10', name:'Whispers in the Well', year:2025, price:7, era:'lor', c:['#1a5a7a','#0b1130']},
+  {gm:'lor', id:'l11', set:'11', name:'Winterspell', year:2026, price:7, era:'lor', c:['#6ab0e0','#1a2a5a']},
+  {gm:'lor', id:'l12', set:'12', name:'Wilds Unknown', year:2026, price:4.5, era:'lor', c:['#4a8a2a','#1a2a1a']},
+  {gm:'lor', id:'l13', set:'13', name:'Attack of the Vine!', year:2026, price:4.5, era:'lor', c:['#2f9e5a','#3a1a4a']},
+  {gm:'lor', id:'l14', set:'14', name:'Hyperia City', year:2026, price:4.5, era:'lor', c:['#d17a2f','#1a1a5a']},
+];
+const bset = B => B.set || B.id;
+const ERA = {sv:'Scarlet & Violet', swsh:'Sword & Shield', wotc:'Vintage', play:'Play Booster', draft:'Draft Booster', vint:'Vintage', coll:'Collector Booster', lor:'Booster', op:'Booster'};
+const MCOUNT = {play:14, draft:15, vint:15, coll:15, lor:12, op:12};
+// kans per pack (benadering van echte pull rates)
+const RS_SV = {'Double Rare':.16, 'Ultra Rare':.065, 'ACE SPEC Rare':.05};
+const SS_SV = {'Special Illustration Rare':.012, 'Hyper Rare':.006, 'Mega Hyper Rare':.002, 'Illustration Rare':.08, 'Shiny Ultra Rare':.03, 'Shiny Rare':.22};
+const RS_SW = {'Rare Secret':.012, 'Rare Rainbow':.02, 'Rare Ultra':.06, 'Radiant Rare':.05, 'Amazing Rare':.05, 'Rare Holo VMAX':.04, 'Rare Holo VSTAR':.05, 'Rare Holo V':.16, 'Rare Holo GX':.14};
+const SUBW = {'Trainer Gallery Rare Holo':10, 'Rare Shiny':10, 'Rare Shiny GX':4, 'Rare Holo V':3, 'Rare Holo VSTAR':2, 'Rare Holo VMAX':1.5, 'Rare Ultra':1, 'Rare Secret':.3};
+const SPECIAL = new Set(['Illustration Rare','Special Illustration Rare','Hyper Rare','Mega Hyper Rare','Shiny Rare','Shiny Ultra Rare']);
+const plain = r => r === 'Common' || r === 'Uncommon' || r === 'Rare';
+const ago = (k, n) => k === 1 ? 'elk pack' : '1 op ' + Math.max(2, Math.round(1/n));
+const BD = {};
+// Magic: kaartgroepen per set
+function mdata(B){
+  const all = POOL.filter(c => c.gm === 'mtg' && c.set === bset(B)), bo = all.filter(c => c.fl.includes('b'));
+  const base = bo.filter(c => !c.fl.includes('v') && !c.fl.includes('l'));
+  const grp = a => Object.values(a.reduce((m, c) => ((m[c.n] ||= []).push(c), m), {}));   // versies van dezelfde kaart delen één plek
+  const by = r => grp(base.filter(c => c.r === r));
+  const d = {all, C:by('Common'), U:by('Uncommon'), R:by('Rare'), M:[...by('Mythic Rare'), ...by('Special')],
+    L:grp(all.filter(c => c.fl.includes('l') && !c.fl.includes('F'))), V:all.filter(c => c.fl.includes('v') && !c.fl.includes('l') && /Rare|Special/.test(c.r) && (B.era === 'coll' || !c.fl.includes('F'))),
+    VCU:all.filter(c => c.fl.includes('v') && !c.fl.includes('l') && /Common|Uncommon/.test(c.r))};
+  if (!d.U.length) d.U = d.C; if (!d.R.length) d.R = d.U; if (!d.M.length) d.M = d.R; if (!d.L.length) d.L = d.C;
+  const coll = B.era === 'coll';
+  if (!coll) d.VCU = d.VCU.filter(c => !c.fl.includes('F'));
+  const seen = new Set();
+  d.top = [...(coll ? all : [...bo, ...d.V])].filter(c => !c.fl.includes('l')).sort((a,b) => (coll ? Math.max(b.p, b.rp) - Math.max(a.p, a.rp) : b.p - a.p)).filter(c => !seen.has(c.n) && seen.add(c.n)).slice(0, 5);
+  d.art = [...base].sort((a,b) => b.p - a.p).find(c => /Rare/.test(c.r)) || base[0];
+  d.Vw = mkW(d.V); d.VCUw = mkW(d.VCU); d.k = 1;
+  return d;
+}
+// speciale varianten: duurdere versies zijn zeldzamer (gewicht 1/wortel(prijs))
+function mkW(a){ const cum = []; let t = 0; for (const c of a){ t += 1 / Math.sqrt(Math.max(.25, c.p)); cum.push(t); } return {a, cum, t}; }
+function pw(W){ const x = Math.random() * W.t; let lo = 0, hi = W.cum.length - 1; while (lo < hi){ const m = (lo + hi) >> 1; if (W.cum[m] < x) lo = m + 1; else hi = m; } return W.a[lo]; }
+function genMtg(B){
+  const d = BD[B.id], out = [], R = Math.random, k = d.k, V = () => pw(d.Vw), P = g => pick(pick(g));
+  const add = (c, foil, slot) => c && out.push({gm:'mtg', i:c.i, n:c.n, s:c.s, r:c.r, set:c.set, v:foil && !c.fl.includes('n') ? c.rp : c.p, rev:!!foil && !c.fl.includes('n'), slot});
+  const rm = (myth = .135, vr = .08) => R() < vr * k && d.V.length ? V() : P(R() < myth ? d.M : d.R);
+  const anyR = (w) => { const x = R(); return x < w[0] ? P(d.C) : x < w[0] + w[1] ? P(d.U) : x < w[0] + w[1] + w[2] ? P(d.R) : P(d.M); };
+  if (B.era === 'play'){
+    for (let k=0;k<7;k++) add(P(d.C), 0, 'c');
+    for (let k=0;k<3;k++) add(P(d.U), 0, 'u');
+    add(P(d.L), R() < .2, 'l');
+    const w = anyR([.42, .42, .13]); add(/Rare/.test(w.r) && R() < .2 * k && d.V.length ? V() : w, 0, 'w');
+    add(anyR([.6, .28, .1]), 1, 'f');
+    add(rm(), 0, 'h');
+  } else if (B.era === 'draft'){
+    for (let k=0;k<10;k++) add(P(d.C), 0, 'c');
+    for (let k=0;k<3;k++) add(P(d.U), 0, 'u');
+    R() < .33 ? add(anyR([.7, .2, .08]), 1, 'f') : add(P(d.C), 0, 'c');
+    add(rm(.125, .03), 0, 'h');
+  } else if (B.era === 'vint'){
+    for (let k=0;k<11;k++) add(P(d.C), 0, 'c');
+    for (let k=0;k<3;k++) add(P(d.U), 0, 'u');
+    add(P(d.R), 0, 'h');
+  } else {   // collector booster
+    for (let k=0;k<5;k++) add(P(d.C), 1, 'c');
+    for (let k=0;k<3;k++) add(P(d.U), 1, 'u');
+    add(P(d.L), 1, 'l');
+    for (let j=0;j<2;j++) add(d.VCU.length && R() < Math.min(1, 2 * k) ? pw(d.VCUw) : P(d.U), 1, 'w');
+    for (let j=0;j<2;j++) add(R() < .6 * k && d.V.length ? V() : P(R() < .2 ? d.M : d.R), 0, 'h');
+    add(P(R() < .2 ? d.M : d.R), 1, 'h');
+    add(d.V.length && R() < k ? V() : P(d.M), 1, 'h');
+  }
+  return out;
+}
+// Lorcana: 6 commons, 3 uncommons, 2 rares (of hoger) en 1 foil van elke zeldzaamheid
+function ldata(B){
+  const all = POOL.filter(c => c.gm === 'lor' && c.set === bset(B)), by = r => all.filter(c => c.r === r);
+  const d = {all, C:by('Common'), U:by('Uncommon'), R:by('Rare'), SR:by('Super Rare'), L:by('Legendary'), E:by('Enchanted'), EP:by('Epic'), IC:by('Iconic'), k:1};
+  if (!d.U.length) d.U = d.C; if (!d.R.length) d.R = d.U; if (!d.SR.length) d.SR = d.R; if (!d.L.length) d.L = d.SR;
+  const seen = new Set();
+  d.top = [...all].sort((a,b) => b.p - a.p).filter(c => !seen.has(c.n) && seen.add(c.n)).slice(0, 5);
+  d.art = [...d.L, ...d.SR].sort((a,b) => b.p - a.p)[0] || all[0];
+  return d;
+}
+const LODDS = {ic:1/2000, en:1/96, en9:1/72, ep:1/8};
+// One Piece: 7 commons, 3 uncommons (soms een leader), 1 rare en 1 hit-slot
+function odata(B){
+  const all = POOL.filter(c => c.gm === 'op' && c.set === bset(B)), base = all.filter(c => !OVAR.test(c.fl)), by = r => base.filter(c => c.r === r);
+  const d = {all, C:by('Common'), U:by('Uncommon'), R:by('Rare'), SR:by('Super Rare'), SEC:by('Secret Rare'), L:by('Leader'),
+    A:all.filter(c => c.fl.includes('a') && !/[mst]/.test(c.fl)), SP:all.filter(c => c.fl.includes('s') && !c.fl.includes('m')), M:all.filter(c => c.fl.includes('m')), T:all.filter(c => c.fl.includes('t')), k:1};
+  if (!d.C.length) d.C = d.R; if (!d.U.length) d.U = d.C; if (!d.R.length) d.R = d.U; if (!d.SR.length) d.SR = d.R;
+  const seen = new Set();
+  d.top = [...all].sort((a,b) => b.p - a.p).filter(c => !seen.has(c.n) && seen.add(c.n)).slice(0, 5);
+  d.art = [...d.SEC, ...d.SR, ...d.L].sort((a,b) => b.p - a.p)[0] || all[0];
+  return d;
+}
+const OODDS = {m:1/288, t:1/144, s:1/72, a:1/6, sec:1/24, sr:1/4};
+function oth(d){ const k = d.k, t = []; let x = 0;
+  for (const [g, w, kk] of [[d.M, OODDS.m, 1], [d.T, OODDS.t, 1], [d.SP, OODDS.s, 1], [d.A, OODDS.a, 1], [d.SEC, OODDS.sec, 0], [d.SR, OODDS.sr, 0]]){ x += g.length ? w * (kk ? k : 1) : 0; t.push(x); }
+  return t; }
+function genOp(B){
+  const d = BD[B.id], out = [], R = Math.random;
+  const add = (c, slot) => c && out.push({gm:'op', i:c.i, n:c.n, s:c.s, r:c.r, set:c.set, v:c.p, rev:false, slot});
+  for (let j=0;j<7;j++) add(pick(d.C), 'c');
+  for (let j=0;j<3;j++) add(j === 2 && d.L.length && R() < .3 ? pick(d.L) : pick(d.U), 'u');
+  add(pick(d.R), 'r');
+  const x = R(), t = oth(d), g = [d.M, d.T, d.SP, d.A, d.SEC, d.SR], k = t.findIndex(v => x < v);
+  add(pick(k >= 0 ? g[k] : d.R), 'h');
+  return out;
+}
+function oev(d){
+  const a = g => g.length ? g.reduce((s,c)=>s+c.p,0) / g.length : 0, t = oth(d), g = [d.M, d.T, d.SP, d.A, d.SEC, d.SR];
+  let hit = 0, prev = 0; t.forEach((v, k) => { hit += (v - prev) * a(g[k]); prev = v; }); hit += (1 - prev) * a(d.R);
+  return 7 * a(d.C) + 2 * a(d.U) + (d.L.length ? .3 * a(d.L) + .7 * a(d.U) : a(d.U)) + a(d.R) + hit;
+}
+function genLor(B){
+  const d = BD[B.id], out = [], R = Math.random, k = d.k;
+  const add = (c, foil, slot) => c && out.push({gm:'lor', i:c.i, n:c.n, s:c.s, r:c.r, set:c.set, v:foil ? c.rp : c.p, rev:!!foil && !LBIG.test(c.r), slot});
+  for (let j=0;j<6;j++) add(pick(d.C), 0, 'c');
+  for (let j=0;j<3;j++) add(pick(d.U), 0, 'u');
+  for (let j=0;j<2;j++){ const x = R(); add(pick(x < .08 ? d.L : x < .28 ? d.SR : d.R), 0, 'r'); }
+  const x = R(), [t1, t2, t3] = lth(d);
+  if (x < t1) add(pick(d.IC), 1, 'h');
+  else if (x < t2) add(pick(d.E), 1, 'h');
+  else if (x < t3) add(pick(d.EP), 1, 'h');
+  else { const y = R(); add(pick(y < .55 ? d.C : y < .8 ? d.U : y < .92 ? d.R : y < .97 ? d.SR : d.L), 1, 'h'); }
+  return out;
+}
+// drempels voor de foil-slot: iconic, enchanted, epic
+function lth(d){ const k = d.k, nw = d.EP.length > 0, t1 = d.IC.length ? LODDS.ic * k : 0, t2 = t1 + (d.E.length ? (nw ? LODDS.en9 : LODDS.en) * k : 0); return [t1, t2, t2 + (nw ? LODDS.ep * k : 0)]; }
+// exacte gemiddelde waarde van een Lorcana-pack
+function lev(d){
+  const a = (g, f) => g.length ? g.reduce((s,c)=>s+(f ? c.rp : c.p),0) / g.length : 0, [t1, t2, t3] = lth(d);
+  const rest = .55 * a(d.C, 1) + .25 * a(d.U, 1) + .12 * a(d.R, 1) + .05 * a(d.SR, 1) + .03 * a(d.L, 1);
+  return 6 * a(d.C) + 3 * a(d.U) + 2 * (.72 * a(d.R) + .2 * a(d.SR) + .08 * a(d.L)) + t1 * a(d.IC, 1) + (t2 - t1) * a(d.E, 1) + (t3 - t2) * a(d.EP, 1) + (1 - t3) * rest;
+}
+function bdata(B){
+  if (BD[B.id]) return BD[B.id];
+  if (B.gm === 'op'){
+    const d = BD[B.id] = odata(B), sim = () => oev(d);
+    d.ev = sim();
+    if (!B.price) B.price = Math.max(2, Math.ceil(d.ev / .85 * 2) / 2);   // nog geen marktprijs voor een los pack
+    if (d.ev > .95 * B.price){
+      let lo = .3, hi = 1; for (let j = 0; j < 12; j++){ d.k = (lo + hi) / 2; if (sim() > .95 * B.price) hi = d.k; else lo = d.k; }
+      d.k = lo; d.ev = sim();
+      if (d.ev > .95 * B.price) B.price = Math.ceil(d.ev / .95 * 2) / 2;
+    }
+    return d; }
+  if (B.gm === 'lor'){
+    const d = BD[B.id] = ldata(B), sim = () => lev(d);
+    d.ev = sim();
+    if (d.ev > .95 * B.price){
+      let lo = .3, hi = 1; for (let j = 0; j < 12; j++){ d.k = (lo + hi) / 2; if (sim() > .95 * B.price) hi = d.k; else lo = d.k; }
+      d.k = lo; d.ev = sim();
+      if (d.ev > .95 * B.price) B.price = Math.ceil(d.ev / .95 * 2) / 2;
+    }
+    return d; }
+  if (B.gm === 'mtg'){
+    const d = BD[B.id] = mdata(B), sim = n => { let t = 0; for (let j = 0; j < n; j++) t += genMtg(B).reduce((s,c)=>s+c.v,0); return t / n; };
+    d.ev = sim(1500);
+    if (B.era !== 'vint' && d.ev > .95 * B.price){   // dure varianten zeldzamer maken tot een pack gemiddeld hooguit 95% van de prijs oplevert
+      let lo = .3, hi = 1; for (let j = 0; j < 7; j++){ d.k = (lo + hi) / 2; if (sim(500) > .95 * B.price) hi = d.k; else lo = d.k; }
+      d.k = lo; d.ev = sim(1500);
+      if (d.ev > .95 * B.price) B.price = Math.ceil(d.ev / .95 * 2) / 2;   // nog steeds te veel waarde: prijs iets omhoog
+    }
+    return d; }
+  const cards = POOL.filter(c => c.set === B.id), g = {};
+  for (const c of cards) (g[c.r] ||= []).push(c);
+  const sub = B.sub ? POOL.filter(c => c.set === B.sub) : [];
+  const rs = B.era === 'wotc' ? {'Rare Secret':.01, 'Rare Holo':.33} : B.era === 'sv' ? RS_SV : {...RS_SW, 'Rare Holo':.3};
+  const roll = (tbl, extra) => { const t = Object.entries({...tbl, ...extra}).filter(([r]) => g[r]?.length); return t; };
+  const d = {cards, g, sub, rsT:roll(rs, {}), ssT:B.era === 'sv' ? roll(SS_SV, B.ss || {}) : [],
+    revPool:cards.filter(c => plain(c.r) || c.r === 'Rare Holo')};
+  d.top = [...cards, ...sub].sort((a,b) => b.p - a.p).slice(0, 5);
+  BD[B.id] = d;
+  let tot = 0; for (let k = 0; k < 1500; k++) tot += genBooster(B).reduce((s,c)=>s+c.v,0);   // gemiddelde waarde per pack
+  d.ev = tot / 1500;
+  return d;
+}
+function rollT(t){ let x = Math.random(); for (const [r, w] of t){ if (x < w) return r; x -= w; } return null; }
+function genBooster(B){
+  if (B.gm === 'mtg') return genMtg(B);
+  if (B.gm === 'lor') return genLor(B);
+  if (B.gm === 'op') return genOp(B);
+  const d = BD[B.id], g = d.g, out = [];
+  const com = g.Common || d.cards, unc = g.Uncommon || com, rare = g.Rare || g['Rare Holo'] || unc;
+  const add = (c, rev, slot) => c && out.push({i:c.i, n:c.n, s:c.s, r:c.r, set:c.set, v:rev ? c.rp : c.p, rev:!!rev, slot});
+  const nc = B.era === 'wotc' ? 7 : B.era === 'swsh' ? 5 : 4;
+  for (let k=0;k<nc;k++) add(pick(com), 0, 'c');
+  for (let k=0;k<3;k++) add(pick(unc), 0, 'u');
+  if (B.era === 'sv'){
+    add(pick(d.revPool), 1, 'r');
+    const sr = rollT(d.ssT);
+    sr ? add(pick(g[sr]), 0, 'h') : add(pick(d.revPool), 1, 'r');
+  } else if (B.era === 'swsh'){
+    if (d.sub.length && Math.random() < B.subRate){
+      const sw = Object.entries(SUBW).filter(([r]) => d.sub.some(c => c.r === r));
+      const r = wpick(sw.map(([r,w]) => ({r, w}))).r; add(pick(d.sub.filter(c => c.r === r)), 0, 'h');
+    } else add(pick(d.revPool), 1, 'r');
+  }
+  const rr = rollT(d.rsT);
+  add(rr ? pick(g[rr]) : pick(rare), 0, 'h');
+  return out;
+}
+function setLogo(id, name, gm){
+  if (gm === 'op') return `<span class="ocode">${esc(id)}</span>`;
+  if (gm === 'lor') return `<span class="lhex">${esc(id)}</span>`;
+  return gm === 'mtg' ? `<img class="sic" src="https://svgs.scryfall.io/sets/${id}.svg" alt="${esc(name)}" onerror="this.outerHTML='<span>'+this.alt+'</span>'">`
+    : `<img src="https://images.pokemontcg.io/${id}/logo.png" alt="${esc(name)}" onerror="this.outerHTML='<span>'+this.alt+'</span>'">`;
+}
+function bstHTML(B, big){
+  if (B.gm === 'op'){
+    const a = BD[B.id]?.art, flap = big ? '<div class="fl r"></div><div class="fl l"></div><i class="tline"></i>' : '';
+    return `<div class="bst o" style="--c1:${B.c[0]};--c2:${B.c[1]}">
+      <div class="lg"><span class="ocode">${esc(bset(B))}</span><span class="ln">${esc(B.name)}</span></div>
+      <div class="ar">${a ? `<img src="${esc(hires(a.s))}" alt="" onerror="this.remove()">` : ''}</div>
+      <div class="nm">${big ? '12 KAARTEN' : B.kind === 'eb' ? 'EXTRA BOOSTER' : B.kind === 'prb' ? 'PREMIUM BOOSTER' : 'BOOSTER PACK'}</div><div class="sh"></div>${flap}</div>`;
+  }
+  if (B.gm === 'lor'){
+    const a = BD[B.id]?.art, flap = big ? '<div class="fl r"></div><div class="fl l"></div><i class="tline"></i>' : '';
+    return `<div class="bst l" style="--c1:${B.c[0]};--c2:${B.c[1]}">
+      <div class="lg"><span class="lhex">${esc(bset(B))}</span><span class="ln">${esc(B.name)}</span></div>
+      <div class="ar">${a ? `<img src="${limg(a.i, 'normal')}" alt="" onerror="this.remove()">` : ''}</div>
+      <div class="nm">${big ? '12 KAARTEN' : 'BOOSTER'}</div><div class="sh"></div>${flap}</div>`;
+  }
+  if (B.gm === 'mtg'){
+    const d = BD[B.id], a = d?.art, flap = big ? '<div class="fl r"></div><div class="fl l"></div><i class="tline"></i>' : '';
+    return `<div class="bst m ${B.era === 'coll' ? 'coll' : ''}" style="--c1:${B.c[0]};--c2:${B.c[1]}">
+      <div class="lg"><img src="https://svgs.scryfall.io/sets/${bset(B)}.svg" alt="" onerror="this.remove()"><span>${esc(MSETS[bset(B)])}</span></div>
+      <div class="ar">${a ? `<img src="${mimg(a.i, 'art_crop')}" alt="" onerror="this.remove()">` : ''}</div>
+      <div class="nm">${big ? MCOUNT[B.era] + ' KAARTEN' : esc(ERA[B.era]).toUpperCase()}</div><div class="sh"></div>${flap}</div>`;
+  }
+  const d = BD[B.id], art = d?.top.find(c => c.set === B.id) || d?.top[0];
+  return `<div class="bst" style="--c1:${B.c[0]};--c2:${B.c[1]}">
+    <div class="lg"><img src="https://images.pokemontcg.io/${B.id}/logo.png" alt="${esc(B.name)}" onerror="this.outerHTML='<span>'+this.alt+'</span>'"></div>
+    <div class="ar">${art?.s ? `<img src="${esc(art.s)}" alt="" onerror="this.remove()">` : ''}</div>
+    <div class="nm">${big ? '10 KAARTEN' : esc(ERA[B.era])}</div><div class="sh"></div>${big ? '<div class="fl r"></div><div class="fl l"></div><i class="tline"></i>' : ''}</div>`;
+}
+const MAIN = ['sv1','sv2','sv3','sv8','sv10','me1','swsh7'];
+function products(B){
+  const L = [];
+  if (B.gm === 'op'){
+    L.push({k:'bundle', name:'Halve display', n:12, f:.92}, {k:'box', name:'Booster box', n:24, f:.82});
+    return L.map(x => ({...x, price:Math.round(B.price * x.n * x.f)}));
+  }
+  if (B.gm === 'lor'){
+    L.push({k:'bundle', name:"Illumineer's Trove", n:8, f:.95}, {k:'box', name:'Booster box', n:24, f:.8});
+    return L.map(x => ({...x, price:Math.round(B.price * x.n * x.f)}));
+  }
+  if (B.gm === 'mtg'){
+    if (B.era === 'play') L.push({k:'bundle', name:'Bundel', n:9, f:.95}, {k:'box', name:'Play Booster Display', n:36, f:.75});
+    else if (B.era === 'coll') L.push({k:'box', name:'Collector Booster Display', n:12, f:.9});
+    else L.push({k:'box', name:B.era === 'draft' ? 'Draft Booster Display' : 'Booster box', n:36, f:B.era === 'vint' ? .9 : .8});
+    return L.map(x => ({...x, price:Math.round(B.price * x.n * x.f)}));
+  }
+  if (B.era === 'wotc') L.push({k:'box', name:'Booster box', n:36, f:.85});
+  else { L.push({k:'bundle', name:'Booster bundel', n:6, f:.9}); L.push(MAIN.includes(B.id) ? {k:'box', name:'Booster box', n:36, f:.72} : {k:'etb', name:'Elite Trainer Box', n:9, f:.95}); }
+  return L.map(x => ({...x, price:Math.round(B.price * x.n * x.f)}));
+}
+function boxHTML(B, x){ if (B.gm === 'op') return `<div class="box o" style="--c1:${B.c[0]};--c2:${B.c[1]}"><div class="lg">${setLogo(bset(B), B.name, 'op')}</div><b>${x.n} BOOSTERS</b><div class="sh"></div></div>`;
+  if (B.gm === 'lor') return `<div class="box l" style="--c1:${B.c[0]};--c2:${B.c[1]}"><div class="lg">${setLogo(bset(B), B.name, 'lor')}</div><b>${x.k === 'bundle' ? 'TROVE' : x.n + ' BOOSTERS'}</b><div class="sh"></div></div>`;
+  if (B.gm === 'mtg') return `<div class="box m" style="--c1:${B.c[0]};--c2:${B.c[1]}"><div class="lg">${setLogo(bset(B), MSETS[bset(B)], 'mtg')}</div><b>${x.k === 'bundle' ? 'BUNDEL' : x.n + ' BOOSTERS'}</b><div class="sh"></div></div>`;
+  return `<div class="box" style="--c1:${B.c[0]};--c2:${B.c[1]}"><div class="lg"><img src="https://images.pokemontcg.io/${B.id}/logo.png" alt="${esc(B.name)}" onerror="this.outerHTML='<span>'+this.alt+'</span>'"></div><b>${x.k === 'etb' ? 'ELITE TRAINER BOX' : x.n + ' BOOSTERS'}</b><div class="sh"></div></div>`; }
+function buyProduct(id, k, byDia){
+  const B = BOOSTERS.find(b => b.id === id), x = products(B).find(p => p.k === k);
+  if (byDia){ if (!payDia(x.price)) return; }
+  else { if (S.bal < x.price) return toast('Niet genoeg krediet'); S.bal = r2(S.bal - x.price); addSpend(x.price); } if (k === 'box') S.boxes = (S.boxes || 0) + 1;
+  const sd = S.sealed[id] || {n:0, c:0}, per = x.price / x.n;
+  S.sealed[id] = {n:sd.n + x.n, c:r2((sd.n * sd.c + x.n * per) / (sd.n + x.n))};
+  checkAch(); save(); renderAll(); fanfare(3); confetti(80);
+  toast(`${esc(x.name)} gekocht: ${x.n} packs ongeopend`);
+  boosterSheet(id);
+}
+function renderBoosters(){
+  const sl = Object.entries(S.sealed).filter(([id, v]) => { const B = BOOSTERS.find(b => b.id === id); return v.n > 0 && B && inGame(B); });
+  $('sealedWrap').hidden = !sl.length;
+  $('sealed').innerHTML = sl.map(([id, v]) => { const B = BOOSTERS.find(b => b.id === id); return B && inGame(B) ? `<button class="bt" data-b="${id}" style="position:relative"><span class="sbadge">${v.n}×</span>${bstHTML(B)}<h3>${esc(B.name)}</h3></button>` : ''; }).join('');
+  $('boosters').innerHTML = BOOSTERS.filter(B => inGame(B) && POOL.some(c => c.set === bset(B))).map(B => { const d = bdata(B), n = S.sealed[B.id]?.n;
+    return `<button class="bt" data-b="${B.id}" style="position:relative">${n ? `<span class="sbadge">${n} ongeopend</span>` : ''}${bstHTML(B)}<h3>${esc(B.name)}</h3><div class="bp"><span class="era">${B.year}</span><b>${eur(B.price)}</b></div><span class="soft small">Top ${eur0(d.top[0]?.p || 0)}</span></button>`; }).join('');
+}
+$('boosters').addEventListener('click', e => { const b = e.target.closest('[data-b]'); if (b) boosterSheet(b.dataset.b); });
+$('sealed').addEventListener('click', e => { const b = e.target.closest('[data-b]'); if (b) boosterSheet(b.dataset.b); });
+$('shopSeg').addEventListener('click', e => { const b = e.target.closest('[data-shop2]'); if (!b) return; S.shop = b.dataset.shop2; save(); tick(); renderPacks(); });
+function boosterSheet(id){
+  const B = BOOSTERS.find(b => b.id === id), d = bdata(B);
+  const MSLOT = {play:'7 commons, 3 uncommons, 1 land, 1 wildcard (elke zeldzaamheid), 1 foil en 1 rare of mythic', draft:'10 commons, 3 uncommons, 1 rare of mythic en soms een foil',
+    vint:'11 commons, 3 uncommons en 1 rare', coll:'9 foils, 2 showcase- of borderless-kaarten en 4 rares of mythics (2 daarvan foil)'};
+  const slots = B.gm === 'op' ? '7 commons, 3 uncommons (soms een leader), 1 rare en 1 hit-slot: super rare, secret rare, parallel, SP, treasure rare of manga (12 kaarten)' : B.gm === 'lor' ? '6 commons, 3 uncommons, 2 rares of hoger en 1 foil van elke zeldzaamheid (12 kaarten)' : B.gm === 'mtg' ? MSLOT[B.era] + ` (${MCOUNT[B.era]} kaarten)` : B.era === 'wotc' ? '7 commons, 3 uncommons en 1 rare (1 op 3 is holo)' : B.era === 'swsh' ? '5 commons, 3 uncommons, 1 reverse holo en 1 rare' : '4 commons, 3 uncommons, 2 reverse holo’s en 1 rare';
+  const odds = B.gm !== 'pkm' && B.gm ? [] : [...d.ssT, ...d.rsT.filter(([r]) => r !== 'Rare Holo' || B.era !== 'sv')].sort((a,b) => a[1] - b[1]);
+  if (B.sub) odds.push([B.sub === 'swsh12pt5gg' ? 'Galarian Gallery' : 'Shiny Vault', B.subRate]);
+  if (B.gm === 'op'){ const t = oth(d), nm = ['Manga Rare', 'Treasure Rare', 'SP-kaart', 'Parallel (alt-art)', 'Secret Rare', 'Super Rare'];
+    let prev = 0; t.forEach((v, k) => { if (v > prev) odds.push([nm[k], v - prev]); prev = v; });
+    if (d.L.length) odds.push(['Leader', .3]); odds.reverse(); }
+  if (B.gm === 'lor'){ const [t1, t2, t3] = lth(d);
+    odds.push(['Super Rare of Legendary', 1 - (1 - .28) ** 2], ['Legendary', 1 - .92 ** 2], ['Foil Legendary', .03 * (1 - t3)]);
+    if (t3 > t2) odds.push(['Epic', t3 - t2]);
+    if (t2 > t1) odds.push(['Enchanted', t2 - t1]);
+    if (t1) odds.push(['Iconic', t1]); }
+  if (B.gm === 'mtg'){ odds.length = 0;
+    const k = d.k;
+    const MOD = {play:[['Mythic Rare', .135 + .03], ['Borderless of showcase rare', (.08 + .026) * k], ['Foil rare of mythic', .12], ['Extra rare (wildcard)', .16]],
+      draft:[['Mythic Rare', .125], ['Borderless of showcase rare', .03 * k], ['Foil', .33]],
+      vint:[['Rare', 1]], coll:[['Borderless of showcase rare', 1 - (1 - .6 * k) ** 2 * (1 - k)], ['Foil rare of mythic', 1], ['Mythic Rare', .45]]};
+    odds.push(...MOD[B.era].filter(([r]) => !/Borderless/.test(r) || d.V.length)); }
+  $('sheetIn').innerHTML = `<div class="hd"><h2>${esc(B.name)}</h2><button class="x" data-close aria-label="Sluiten">✕</button></div>
+    <div style="display:flex;gap:14px;align-items:flex-start">
+      <div style="width:110px;flex:none">${bstHTML(B)}</div>
+      <div><div class="soft small">${esc(ERA[B.era])} · ${B.year}</div><div class="wv" style="font-size:34px;margin:4px 0">${eur(B.price)}</div>
+        <div class="small">Inhoud: ${slots}.</div>
+        <div class="small soft" style="margin-top:6px">Gemiddelde waarde per pack ≈ ${eur(d.ev)}</div></div></div>
+    <div class="sect" style="margin:14px 0 4px"><h3>Topkaarten</h3></div>
+    <div class="chase">${d.top.map(c => `<div>${imgEl(c)}<span class="tagv">${eur0(c.p)}</span></div>`).join('')}</div>
+    <h3>Kansen per pack</h3>
+    <div class="odds">${odds.map(([r, w]) => `<div><i style="background:${SPECIAL.has(r) || /Secret|Rainbow|Gallery|Vault|Hyper|Borderless|Enchanted|Iconic|Manga|Treasure|SP-kaart/.test(r) ? 'var(--t4)' : /Ultra|VMAX|VSTAR|Double|ACE|Radiant|Amazing|Mythic|Foil|Epic|Legendary|Parallel/.test(r) ? 'var(--t3)' : 'var(--t2)'}"></i><span>${esc(r)}</span><b>${w >= 1 ? 'elk pack' : ago(0, w)}</b></div>`).join('')}</div>
+    ${S.sealed[B.id]?.n ? `<div class="boostline" style="flex-wrap:wrap"><b>${S.sealed[B.id].n} ongeopende packs</b><span class="soft small">uit je boxen</span></div>
+      <div class="buy"><button class="b-green" data-bseal="${B.id}">Scheur 1 open</button><button class="b-cyan" data-bquick="${B.id}">Open alle ${S.sealed[B.id].n} snel</button></div>` : ''}
+    <div class="buy" style="grid-template-columns:1fr"><button class="b-pink" data-bbuy="${B.id}" ${S.bal < B.price ? 'disabled' : ''}>Koop 1 pack en open · ${eur(B.price)}</button>
+      <button class="b-dia" data-dbbuy="${B.id}" ${S.dia < diaCost(B.price) ? 'disabled' : ''}>Of met diamanten · ${dia(diaCost(B.price))}</button></div>
+    <p class="dnote">Je hebt ${dia(S.dia)} · ${DIA_RATE} ${GEM} per euro</p>
+    <div class="sect" style="margin:16px 0 8px"><h3>Boxen en bundels</h3><span class="soft small">goedkoper per pack</span></div>
+    ${products(B).map(x => `<div class="prod">${boxHTML(B, x)}<div><b>${esc(x.name)}</b><span class="soft small">${x.n} packs · ${eur(x.price / x.n)} per pack</span></div><div style="display:grid;gap:6px"><button class="b-gold" data-prod="${B.id}|${x.k}" ${S.bal < x.price ? 'disabled' : ''}>${eur0(x.price)}</button><button class="b-dia" data-dprod="${B.id}|${x.k}" ${S.dia < diaCost(x.price) ? 'disabled' : ''}>${dia(diaCost(x.price))}</button></div></div>`).join('')}
+    ${S.bal < B.price ? '<p class="soft small" style="text-align:center">Niet genoeg krediet. Verkoop kaarten, draai het rad of wissel diamanten in.</p>' : ''}`;
+  $('sheet').classList.add('on');
+}
+
+// scheurgeluid: korte ruisstoot
+function rip1(){
+  if (!S.sound) return;
+  try {
+    AC ||= new (window.AudioContext || window.webkitAudioContext)();
+    const len = AC.sampleRate * .05, buf = AC.createBuffer(1, len, AC.sampleRate), ch = buf.getChannelData(0);
+    for (let i = 0; i < len; i++) ch[i] = (Math.random()*2-1) * (1 - i/len);
+    const src = AC.createBufferSource(), f = AC.createBiquadFilter(), gn = AC.createGain();
+    f.type = 'bandpass'; f.frequency.value = 2500 + Math.random()*2500; gn.gain.value = .25;
+    src.buffer = buf; src.connect(f).connect(gn).connect(AC.destination); src.start();
+  } catch {}
+}
+let tilt = false;
+function enableTilt(){
+  if (tilt) return; tilt = true;
+  const on = () => addEventListener('deviceorientation', e => { if (e.gamma == null) return; const el = document.querySelector('.deck'); if (el){ el.style.setProperty('--mx', (50 + e.gamma * 1.6) + '%'); el.style.setProperty('--my', (50 + (e.beta - 40) * 1.2) + '%'); } });
+  try { if (window.DeviceOrientationEvent?.requestPermission) DeviceOrientationEvent.requestPermission().then(r => r === 'granted' && on()).catch(() => {}); else on(); } catch {}
+}
+const hires = s => !s ? '' : s.includes('scryfall') || s.includes('lorcast') ? s.replace('/small/', '/normal/') : s.includes('tcgplayer') ? s.replace('_200w', '_400w') : s.replace(/\.png$/, '_hires.png');
+
+function openBooster(id, sealed, byDia){
+  const B = BOOSTERS.find(b => b.id === id); bdata(B);
+  let cost = B.price;
+  if (sealed){ const sd = S.sealed[id]; if (!sd?.n) return; cost = sd.c; if (!--sd.n) delete S.sealed[id]; }
+  else if (byDia){ if (!payDia(B.price)) return; }
+  else { if (S.bal < B.price) return toast('Niet genoeg krediet'); S.bal = r2(S.bal - B.price); addSpend(B.price); }
+  $('sheet').classList.remove('on');
+  S.opened++; prog('open5'); prog('open20');
+  const cards = genBooster(B); cards.cost = cost;
+  for (const c of cards){ c.t = tierOf(c.v, B.price); const im = new Image(); im.src = hires(c.s); }
+  save(); renderTop();
+  tearScreen(B, cards);
+}
+function tearScreen(B, cards){
+  const ov = $('ov'); ov.classList.add('on'); ov.classList.remove('gold'); document.body.style.overflow = 'hidden';
+  ov.innerHTML = `<div class="tz"><div class="ovtitle" style="margin:0">${esc(B.name)}</div>${bstHTML(B, true)}
+    <div class="arrow"><i></i></div><p class="hint">Sleep je vinger over de bovenkant om te scheuren</p>
+    <button class="b-ghost" id="autoTear">Automatisch openen</button></div>`;
+  const pk = ov.querySelector('.bst'); let p = 0, lastX = null, lastSnd = 0, done = false;
+  const set = v => { p = Math.min(1, v); pk.style.setProperty('--p', p); if (p >= 1) finish(); };
+  const finish = () => {
+    if (done) return; done = true; enableTilt();
+    rip1(); setTimeout(rip1, 60); buzz(40);
+    pk.querySelector('.fl.l').classList.add('fly'); pk.querySelector('.fl.r').style.opacity = 0;
+    setTimeout(() => pk.classList.add('gone'), 450);
+    setTimeout(() => stackScreen(B, cards), 900);
+  };
+  pk.addEventListener('pointerdown', e => { lastX = e.clientX; pk.setPointerCapture?.(e.pointerId); enableTilt(); });
+  pk.addEventListener('pointermove', e => {
+    if (lastX == null || done) return;
+    const dx = Math.abs(e.clientX - lastX); lastX = e.clientX;
+    if (dx > 0){ set(p + dx / pk.clientWidth * .9); const now = performance.now(); if (now - lastSnd > 45){ lastSnd = now; rip1(); } }
+  });
+  const up = () => { lastX = null; };
+  pk.addEventListener('pointerup', up); pk.addEventListener('pointercancel', up);
+  $('autoTear').onclick = () => { enableTilt(); const st = p, t0 = performance.now();
+    const f = now => { const k = Math.min(1, (now - t0) / 700); set(st + (1 - st) * k); if (now - lastSnd > 45){ lastSnd = now; rip1(); } if (k < 1 && !done) requestAnimationFrame(f); };
+    requestAnimationFrame(f); };
+}
+function stackScreen(B, cards){
+  const N = cards.length, faceDown = new Set([N - 1]);
+  if (B.era === 'sv' && cards[N-2]?.slot === 'h') faceDown.add(N - 2);
+  if (B.era === 'swsh' && cards[N-2]?.slot === 'h') faceDown.add(N - 2);
+  if ((B.gm === 'mtg' && B.era !== 'vint') || B.gm === 'lor' || B.gm === 'op') faceDown.add(N - 2);
+  const ov = $('ov');
+  ov.innerHTML = `<div class="stk">
+    <div class="stkhd"><span id="sCnt"></span><b id="sTot"></b></div>
+    <div class="deck" id="deck">${cards.map((c,k) => `<div class="sc" data-k="${k}" style="z-index:${N-k};transform:translate(${(k%3-1)*2}px,${Math.min(k,4)*3}px)">
+      <div class="fp ${faceDown.has(k) ? 'down' : ''}"><div class="fr ${c.rev || !plain(c.r) ? 'holo' : ''}"><img src="${esc(hires(c.s))}" data-s="${esc(c.s)}" alt="${esc(c.n)}" draggable="false" onerror="if(this.dataset.s){this.src=this.dataset.s;this.dataset.s=''}else this.outerHTML='<div class=cb>'+this.alt+'</div>'"></div>
+      <div class="bk ${c.t >= 3 ? 'gl' : ''}" style="--tc:${tc(c.t)}"></div></div></div>`).join('')}</div>
+    <div class="scap" id="scap"></div>
+    <div class="mini" id="mini"></div>
+    <button class="b-ghost" id="skipAll">Alles tonen</button></div>`;
+  let i = 0, shown = 0;
+  const deck = $('deck'), els = [...deck.children];
+  const cap = () => {
+    const c = cards[i], down = els[i].querySelector('.fp').classList.contains('down');
+    $('sCnt').textContent = `Kaart ${i+1} van ${N}`;
+    $('sTot').textContent = eur(cards.slice(0, shown).reduce((s,x)=>s+x.v,0));
+    $('scap').innerHTML = down ? `<b>${B.gm === 'op' ? (i === N-1 ? 'De hit-slot…' : 'De rare…') : B.gm === 'lor' ? (i === N-1 ? 'De foil…' : 'De rare…') : i === N-1 ? (B.gm === 'mtg' ? 'De rare-slot…' : 'De rare…') : (B.gm === 'mtg' && B.era !== 'coll' ? 'De foil…' : 'Een speciale kaart…')}</b><span class="soft">Tik om om te draaien</span>`
+      : `<b>${esc(c.n)}</b><span class="soft small">${esc(c.r)}${c.rev ? ' · ' + GAMES[gmOf(c)].rev : ''}</span><div class="v" style="color:${c.v >= 1 ? 'var(--yellow)' : '#fff'}">${eur(c.v)}</div>`;
+  };
+  const reveal = () => {
+    const c = cards[i]; shown = i + 1;
+    if (c.t >= 2 || !plain(c.r)){ fanfare(Math.max(1, c.t)); buzz(c.t >= 4 ? [80,60,200] : 50); }
+    else tone(500 + i*40, .06, 'triangle', .05);
+    if (c.t >= 4) { confetti(220); ov.classList.add('gold'); setTimeout(() => ov.classList.remove('gold'), 1000); }
+    else if (c.t >= 3) confetti(90);
+    cap();
+  };
+  const flip = () => { els[i].querySelector('.fp').classList.remove('down'); reveal(); };
+  const next = dir => {
+    const fp = els[i].querySelector('.fp');
+    if (fp.classList.contains('down')) return flip();
+    const el = els[i], c = cards[i];
+    el.style.transform = `translate(${dir * 130}%, -10%) rotate(${dir * 25}deg)`; el.classList.add('out');
+    $('mini').insertAdjacentHTML('beforeend', `<div style="--tc:${tc(c.t)}">${imgEl(c)}</div>`);
+    tick();
+    i++;
+    if (i >= N) return setTimeout(() => boosterSummary(B, cards), 350);
+    if (!els[i].querySelector('.fp').classList.contains('down')) reveal(); else cap();
+  };
+  reveal();
+  let sx = null, dx = 0;
+  deck.addEventListener('pointermove', e => { const r = deck.getBoundingClientRect(); deck.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 100) + '%'); deck.style.setProperty('--my', ((e.clientY - r.top) / r.height * 100) + '%');
+    if (sx == null || i >= N) return; dx = e.clientX - sx; els[i].style.transition = 'none'; els[i].style.transform = `translate(${dx}px,0) rotate(${dx/18}deg)`; });
+  deck.addEventListener('pointerdown', e => { sx = e.clientX; dx = 0; deck.setPointerCapture?.(e.pointerId); });
+  const end = () => { if (sx == null || i >= N) return; sx = null; els[i].style.transition = '';
+    if (Math.abs(dx) > 60) next(Math.sign(dx)); else { els[i].style.transform = ''; if (Math.abs(dx) < 10) next(-1); } };
+  deck.addEventListener('pointerup', end); deck.addEventListener('pointercancel', () => { sx = null; if (i < N){ els[i].style.transition = ''; els[i].style.transform = ''; } });
+  $('skipAll').onclick = () => boosterSummary(B, cards);
+}
+function boosterSummary(B, cards){
+  const now = Date.now();
+  for (const c of cards){ c.u = S.uid++; c.at = now; c.pack = B.name; c.g = null; c.raw = c.v; addDex(c.i); recordBest(c, B.name); }
+  const best = cards.reduce((a,b) => b.v > a.v ? b : a); hitDia(cards);
+  if (best.t >= 3 || !plain(best.r)) prog('hit'); if (best.v >= 10) prog('big10');
+  if (best.v >= 1) { S.feed.unshift({n:best.n, s:best.s, v:best.v, t:best.t, g:null, gm:best.gm}); S.feed = S.feed.slice(0, 20); }
+  const tot = r2(cards.reduce((s,c)=>s+c.v,0));
+  const cost = cards.cost ?? B.price, left = S.sealed[B.id]?.n || 0;
+  S.hist.unshift({p:B.name + ' booster', n:1, cost, val:tot, top:best.n}); S.hist = S.hist.slice(0, 30);
+  S.vault.unshift(...cards);
+  const auto = S.auto ? albumSafe(cards.filter(c => c.v < S.auto)) : [], keep = cards.filter(c => !auto.includes(c));
+  const autoV = r2(auto.reduce((s,c)=>s+c.v,0) * SELL);
+  if (auto.length){ const au = new Set(auto.map(c => c.u)); S.vault = S.vault.filter(c => !au.has(c.u)); addEur(autoV); S.sold = r2(S.sold + autoV); prog('sell10', auto.length); }
+  checkAch(); save(); renderAll();
+  const diff = r2(tot - cost), bulk = albumSafe(keep.filter(c => c.v < 1));
+  const sv = a => eur(a.reduce((s,c)=>s+c.v,0) * SELL);
+  $('ov').classList.remove('gold');
+  $('ov').innerHTML = `<div class="win" style="max-width:720px">
+    <div class="tierlbl" style="--tc:${diff >= 0 ? 'var(--green)' : tc(best.t)}">${diff >= 0 ? 'WINST!' : 'PACK GEOPEND'}</div>
+    <div class="sum3"><div><b>${eur(tot)}</b><span>waarde</span></div><div><b>${eur(cost)}</b><span>betaald</span></div><div><b class="${diff>=0?'pos':'neg'}">${diff>=0?'+':''}${eur(diff)}</b><span>verschil</span></div></div>
+    ${auto.length ? `<div class="soft small">${auto.length} kaarten auto-verkocht (+${eur(autoV)})</div>` : ''}
+    <div class="rg">${[...cards].sort((a,b) => b.v - a.v).map(c => `<div style="--tc:${tc(c.t)}${auto.includes(c) ? ';opacity:.35' : ''}">${imgEl(c)}<span class="tagv">${eur(c.v)}</span></div>`).join('')}</div>
+    <div class="acts">
+      ${bulk.length ? `<button class="b-gold" id="bsBulk">Verkoop bulk${S.keepAlbum ? '-dubbelen' : ''} onder €1 · +${sv(bulk)}</button>` : ''}
+      <button class="b-ghost ${bulk.length ? '' : 'full'}" id="bsKeep">Alles houden</button>
+      ${keep.length ? `<button class="b-cyan full" id="bsAll">Verkoop alles · +${sv(keep)}</button>` : ''}
+      ${left ? `<button class="b-green full" id="bsNext">Volgend pack uit je box · nog ${left}</button>` : `<button class="b-pink full" id="bsAgain" ${S.bal < B.price ? 'disabled' : ''}>Nog een pack · ${eur(B.price)}</button>`}
+    </div></div>`;
+  if ($('bsBulk')) $('bsBulk').onclick = () => { sellIds(bulk.map(c => c.u)); closeOv(); };
+  if ($('bsAll')) $('bsAll').onclick = () => { sellIds(keep.map(c => c.u)); closeOv(); };
+  $('bsKeep').onclick = () => { closeOv(); toast('Kaarten in je kluis'); };
+  if ($('bsAgain')) $('bsAgain').onclick = () => openBooster(B.id);
+  if ($('bsNext')) $('bsNext').onclick = () => openBooster(B.id, true);
+}
+// hele voorraad in één keer openen
+function quickOpen(id){
+  const B = BOOSTERS.find(b => b.id === id), sd = S.sealed[id]; if (!sd?.n) return; bdata(B);
+  const n = sd.n, cost = r2(sd.c * n); delete S.sealed[id];
+  $('sheet').classList.remove('on');
+  S.opened += n; prog('open5', n); prog('open20', n);
+  const packs = Array.from({length:n}, () => genBooster(B)), all = packs.flat();
+  for (const c of all) c.t = tierOf(c.v, B.price);
+  save(); renderTop();
+  const ov = $('ov'); ov.classList.add('on'); document.body.style.overflow = 'hidden';
+  ov.innerHTML = `<div class="qo"><div class="ovtitle" style="margin:0">${esc(B.name)}</div><div class="big" id="qN">0</div><div class="soft">van ${n} packs geopend</div><b id="qV" style="font-size:26px;color:var(--yellow)">€0,00</b><div class="hits" id="qH"></div></div>`;
+  let k = 0, v = 0;
+  const step = () => {
+    if (k >= n) return setTimeout(() => boxSummary(B, all, cost, n), 500);
+    const pk = packs[k++]; v += pk.reduce((s,c)=>s+c.v,0); rip1();
+    $('qN').textContent = k; $('qV').textContent = eur(v);
+    const hit = pk.reduce((a,b) => b.v > a.v ? b : a);
+    if (hit.v >= Math.max(3, B.price)){ $('qH').insertAdjacentHTML('beforeend', `<div style="--tc:${tc(hit.t)}">${imgEl(hit)}</div>`); fanfare(Math.min(4, hit.t)); if (hit.t >= 4) confetti(120); }
+    setTimeout(step, S.fast ? 40 : 110);
+  };
+  step();
+}
+function boxSummary(B, all, cost, n){
+  const now = Date.now();
+  for (const c of all){ c.u = S.uid++; c.at = now; c.pack = B.name; c.g = null; c.raw = c.v; addDex(c.i); recordBest(c, B.name); }
+  const sorted = [...all].sort((a,b) => b.v - a.v), best = sorted[0]; hitDia(all);
+  if (sorted.some(c => c.t >= 3 || !plain(c.r))) prog('hit'); if (best.v >= 10) prog('big10');
+  for (const c of sorted.slice(0, 3).reverse()) if (c.v >= 1) S.feed.unshift({n:c.n, s:c.s, v:c.v, t:c.t, g:null, gm:c.gm});
+  S.feed = S.feed.slice(0, 20);
+  const tot = r2(all.reduce((s,c)=>s+c.v,0));
+  S.hist.unshift({p:B.name + ' · ' + n + ' packs', n:1, cost, val:tot, top:best.n}); S.hist = S.hist.slice(0, 30);
+  S.vault.unshift(...all);
+  const auto = S.auto ? albumSafe(all.filter(c => c.v < S.auto)) : [], keep = all.filter(c => !auto.includes(c));
+  const autoV = r2(auto.reduce((s,c)=>s+c.v,0) * SELL);
+  if (auto.length){ const au = new Set(auto.map(c => c.u)); S.vault = S.vault.filter(c => !au.has(c.u)); addEur(autoV); S.sold = r2(S.sold + autoV); prog('sell10', auto.length); }
+  checkAch(); save(); renderAll();
+  const diff = r2(tot - cost), bulk = albumSafe(keep.filter(c => c.v < 1)), sv = a => eur(a.reduce((s,c)=>s+c.v,0) * SELL);
+  const hits = {}; for (const c of all) if (!plain(c.r) && c.r !== 'Rare Holo' || c.v >= 5) hits[c.r] = (hits[c.r] || 0) + 1;
+  if (diff >= 0){ fanfare(4); confetti(200); }
+  $('ov').innerHTML = `<div class="win" style="max-width:720px">
+    <div class="tierlbl" style="--tc:${diff >= 0 ? 'var(--green)' : 'var(--yellow)'}">${diff >= 0 ? 'WINST OP JE BOX!' : n + ' PACKS GEOPEND'}</div>
+    <div class="sum3"><div><b>${eur0(tot)}</b><span>waarde</span></div><div><b>${eur0(cost)}</b><span>betaald</span></div><div><b class="${diff>=0?'pos':'neg'}">${diff>=0?'+':''}${eur0(diff)}</b><span>verschil</span></div></div>
+    <div class="soft small">${all.length} kaarten${auto.length ? ` · ${auto.length} auto-verkocht (+${eur(autoV)})` : ''}${Object.keys(hits).length ? ' · ' + Object.entries(hits).map(([r, k]) => k + '× ' + esc(r)).join(', ') : ''}</div>
+    <h3 style="align-self:flex-start">Beste pulls</h3>
+    <div class="rg">${sorted.slice(0, 12).map(c => `<div style="--tc:${tc(c.t)}">${imgEl(c)}<span class="tagv">${eur(c.v)}</span></div>`).join('')}</div>
+    <div class="acts">
+      ${bulk.length ? `<button class="b-gold" id="bxBulk">Verkoop bulk${S.keepAlbum ? '-dubbelen' : ''} onder €1 · +${sv(bulk)}</button>` : ''}
+      <button class="b-ghost ${bulk.length ? '' : 'full'}" id="bxKeep">Alles houden</button>
+      ${keep.length ? `<button class="b-cyan full" id="bxAll">Verkoop alles · +${sv(keep)}</button>` : ''}
+    </div></div>`;
+  if ($('bxBulk')) $('bxBulk').onclick = () => { sellIds(bulk.map(c => c.u)); closeOv(); };
+  if ($('bxAll')) $('bxAll').onclick = () => { sellIds(keep.map(c => c.u)); closeOv(); };
+  $('bxKeep').onclick = () => { closeOv(); toast('Kaarten in je kluis'); };
+}
+
+// ---------- album ----------
+let albumFilter = 'all';
+const cnum = c => { if (c.cn) return [c.cn.replace(/\d+.*$/, ''), parseInt(c.cn.replace(/^\D+/, ''), 10) || 0]; const m = c.i.slice(c.i.lastIndexOf('-') + 1); const d = parseInt(m.replace(/^\D+/, ''), 10); return [m.replace(/\d+$/, ''), isNaN(d) ? 0 : d]; };
+function renderAlbum(){
+  const own = ownMap(), A = albums();
+  if (!A.length){ $('vAlbum').innerHTML = '<div class="empty">Albums laden…</div>'; return; }
+  const done = A.filter(a => (S.albumRew[a.id] || 0) >= 4).length;
+  $('vAlbum').innerHTML = `<p class="soft small" style="margin:10px 0">Verzamel elke kaart van een set. Beloningen bij 25%, 50%, 75% en 100%. ${done} van ${A.length} albums compleet.</p>` + A.map(a => {
+    const tot = SETCARDS[a.id].length, have = SETCARDS[a.id].filter(c => own[ownKey(c)]).length, pct = have / tot, lv = S.albumRew[a.id] || 0, nx = MILES[lv];
+    return `<button class="alb ${pct >= 1 ? 'full' : ''}" data-alb="${a.id}"><div class="lgo">${setLogo(a.id, a.name, a.gm)}</div>
+      <div><b>${esc(a.name)}</b> <span class="soft small">${have} / ${tot}</span><div class="pbar"><i style="width:${pct * 100}%"></i></div>
+      <span class="soft small">${nx ? `Bij ${nx[0] * 100}%: ${nx[1]} ◆${nx[2] ? ' + ' + eur(nx[2]) : ''}` : 'Compleet!'}</span></div></button>`; }).join('');
+}
+$('vAlbum').addEventListener('click', e => { const b = e.target.closest('[data-alb]'); if (b){ albumFilter = 'all'; albumSheet(b.dataset.alb); } });
+function albumSheet(id){
+  const A = albums(true).find(a => a.id === id), own = ownMap();
+  const cards = [...SETCARDS[id]].sort((a,b) => { const x = cnum(a), y = cnum(b); return x[0].localeCompare(y[0]) || x[1] - y[1]; });
+  const miss = cards.filter(c => !own[ownKey(c)]), have = cards.length - miss.length;
+  const list = albumFilter === 'have' ? cards.filter(c => own[ownKey(c)]) : albumFilter === 'miss' ? miss : cards;
+  $('sheetIn').innerHTML = `<div class="hd"><h2>${esc(A.name)}</h2><button class="x" data-close aria-label="Sluiten">✕</button></div>
+    <div class="soft small">${have} van ${cards.length} kaarten · nog ${miss.length} nodig (samen ${eur0(miss.reduce((s,c)=>s+c.p,0))})</div>
+    <div class="pbar"><i style="width:${have / cards.length * 100}%"></i></div>
+    <div class="seg" style="--n:3">${[['all','Alles'],['have','Heb ik'],['miss','Mis ik']].map(([k, t]) => `<button data-af="${k}" data-as="${id}" aria-pressed="${k === albumFilter}">${t}</button>`).join('')}</div>
+    <div class="ag">${list.map(c => `<div class="${own[ownKey(c)] ? '' : 'miss'}">${imgEl(c)}<span class="no">${esc(c.cn || c.i.slice(c.i.lastIndexOf('-') + 1))}</span>${own[ownKey(c)] > 1 ? `<span class="cnt">×${own[ownKey(c)]}</span>` : ''}<span class="tagv">${eur(c.p)}</span></div>`).join('')}</div>`;
+  $('sheet').classList.add('on');
+}
+
+// ---------- battle ----------
+function renderBattle(){
+  const bp = PACKS.find(p => p.id === S.bpack);
+  if (!bp || !inGame(bp) || lvlOf(S.xp) < bp.lvl) S.bpack = GAMES[S.game].def;
+  $('bpacks').innerHTML = PACKS.filter(p => inGame(p) && (!p.f || p.slab)).map(P => packTile(P, P.id === S.bpack)).join('');
+  $('brounds').innerHTML = [1,3,5].map(n => `<button data-r="${n}" aria-pressed="${n===S.rounds}">${n} ronde${n>1?'s':''}</button>`).join('');
+  const cost = r2(pack(S.bpack).price * S.rounds);
+  $('bGo').textContent = `Start battle · ${eur(cost)}`; $('bGo').disabled = S.bal < cost;
+  $('bstats').innerHTML = `<div class="kpi"><b>${S.bats}</b><span>battles</span></div><div class="kpi"><b>${S.batWins}</b><span>gewonnen</span></div>`;
+}
+$('bpacks').addEventListener('click', e => { const b = e.target.closest('[data-p]'); if (!b) return; const P = PACKS.find(p => p.id === b.dataset.p);
+  if (lvlOf(S.xp) < P.lvl) return toast(`Bereik level ${P.lvl}`); S.bpack = P.id; save(); tick(); renderBattle(); });
+$('brounds').addEventListener('click', e => { const b = e.target.closest('[data-r]'); if (b){ S.rounds = +b.dataset.r; save(); tick(); renderBattle(); } });
+async function battle(){
+  const B = pack(S.bpack), n = S.rounds, cost = r2(B.price * n);
+  if (S.bal < cost) return toast('Niet genoeg krediet');
+  const rival = pick(GAMES[S.game].rivals);
+  S.bal = r2(S.bal - cost); S.opened += n; addSpend(cost); prog('open5', n); prog('open20', n); prog('battle'); S.bats++;
+  save(); renderTop();
+  const me = [], op = [];
+  for (let r = 0; r < n; r++){
+    const a = mkCard(drawRaw(B), B), b = mkCard(drawRaw(B), B);
+    const sm = r2(me.reduce((s,c)=>s+c.v,0)), so = r2(op.reduce((s,c)=>s+c.v,0));
+    await runReels(B, [a, b], `Ronde ${r+1} van ${n}`, [`Jij <span>${eur(sm)}</span>`, `${esc(rival)} <span>${eur(so)}</span>`]);
+    me.push(a); op.push(b);
+    tone(a.v >= b.v ? 880 : 440, .15, 'triangle', .07);
+  }
+  const tm = r2(me.reduce((s,c)=>s+c.v,0)), to = r2(op.reduce((s,c)=>s+c.v,0)), won = tm >= to;
+  const gain = won ? [...me, ...op] : [];
+  for (const c of gain){ c.u = S.uid++; c.at = Date.now(); c.pack = 'Battle'; addDex(c.i); if (c.g){ S.slabs++; if (c.g === 10) S.g10 = true; } recordBest(c, 'Battle'); }
+  if (won){ S.batWins++; prog('batwin'); addDia(3); S.vault.unshift(...gain); }
+  S.hist.unshift({p:'Battle ' + B.P.name, n, cost, val:won ? r2(tm+to) : 0, top:won ? 'gewonnen' : 'verloren'}); S.hist = S.hist.slice(0, 30);
+  checkAch(); save(); renderAll();
+  if (won){ fanfare(4); confetti(220); buzz([80,60,200]); } else { tone(196, .4, 'sawtooth', .06); buzz(250); }
+  $('ov').innerHTML = `<div class="win">
+    <div class="tierlbl" style="--tc:${won ? 'var(--green)' : 'var(--red)'}">${won ? 'GEWONNEN!' : 'VERLOREN'}</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;width:100%">
+      <div><b>Jij</b><div class="wv" style="font-size:32px">${eur(tm)}</div></div>
+      <div><b>${esc(rival)}</b><div class="wv" style="font-size:32px">${eur(to)}</div></div>
+    </div>
+    <div class="cards">${[...me, ...op].map(c => `<div class="wc sm" style="--tc:${tc(c.t)};width:min(90px,20vw)${won ? '' : ';opacity:.4'}">${cardEl(c)}</div>`).join('')}</div>
+    <div class="soft">${won ? `Alle ${gain.length} kaarten (${eur(tm+to)}) staan in je kluis. +3 diamanten.` : 'Je rivaal neemt alles mee. Revanche?'}</div>
+    <div class="acts"><button class="b-ghost" id="bClose">Sluiten</button><button class="b-pink" id="bAgain" ${S.bal < cost ? 'disabled' : ''}>Revanche · ${eur(cost)}</button></div></div>`;
+  $('bClose').onclick = closeOv;
+  $('bAgain').onclick = battle;
+}
+$('bGo').onclick = battle;
+
+// ---------- kluis ----------
+const sel = new Set(); let selMode = false;
+function renderVault(){
+  const al = S.vtab === 'album';
+  $('vAlbum').hidden = !al; $('vCards').hidden = al;
+  document.querySelectorAll('[data-vs]').forEach(b => b.setAttribute('aria-pressed', (b.dataset.vs === 'album') === al));
+  if (al){ $('dexTxt').textContent = `${GAMES[S.game].name}-albums`; return renderAlbum(); }
+  const so = $('vsort').value;
+  const a = S.vault.filter(inGame).sort(so === 'v' ? (x,y)=>y.v-x.v : so === 'a' ? (x,y)=>x.n.localeCompare(y.n) : so === 's' ? (x,y)=>(!!y.g - !!x.g) || y.v-x.v : (x,y)=>y.at-x.at);
+  const tot = a.reduce((s,c)=>s+c.v,0), all = S.vault.reduce((s,c)=>s+c.v,0);
+  $('dexTxt').textContent = `${GAMES[S.game].name}-kaarten`;
+  $('vk').innerHTML = `<div class="kpi"><b>${a.length}</b><span>kaarten · ${a.filter(c=>c.g).length} slabs</span></div><div class="kpi"><b>${eur0(tot)}</b><span>waarde ${esc(GAMES[S.game].name)}</span></div><div class="kpi hl"><b>${eur0(all + S.bal)}</b><span>totaal vermogen (alle spellen)</span></div>`;
+  $('vg').innerHTML = a.length ? a.map(c => `<button class="vc ${sel.has(c.u)?'sel':''}" data-u="${c.u}" style="--tc:${tc(c.t)}" aria-label="${esc(c.n)} ${eur(c.v)}">${cardEl(c)}<span class="tagv">${eur0(c.v)}</span></button>`).join('')
+    : `<div class="empty" style="grid-column:1/-1">Je kluis is leeg. Rip een pack!</div>`;
+  $('vmode').textContent = selMode ? 'Klaar' : 'Selecteren';
+  $('vselLow').hidden = !selMode; $('vselDup').hidden = !selMode;
+  $('vbar').hidden = !sel.size;
+  $('vsell').textContent = `Verkoop ${sel.size} · ${eur(a.filter(c => sel.has(c.u)).reduce((s,c)=>s+c.v,0) * SELL)}`;
+  $('vdust').innerHTML = `Naar ${GEM} ${dustOf(a.filter(c => sel.has(c.u)))}`;
+}
+$('vg').addEventListener('click', e => { const b = e.target.closest('[data-u]'); if (!b) return; const u = +b.dataset.u;
+  if (selMode){ sel.has(u) ? sel.delete(u) : sel.add(u); tick(); renderVault(); } else cardSheet(u); });
+$('vsort').onchange = renderVault;
+$('vmode').onclick = () => { selMode = !selMode; if (!selMode) sel.clear(); renderVault(); };
+$('vselLow').onclick = () => { albumSafe(S.vault.filter(c => inGame(c) && c.v < 1 && !c.g)).forEach(c => sel.add(c.u)); renderVault(); };
+$('vselDup').onclick = () => { const seen = new Set(); S.vault.filter(c => inGame(c) && !c.g).sort((a,b) => b.v - a.v).forEach(c => { if (seen.has(c.i)) sel.add(c.u); else seen.add(c.i); }); renderVault(); };
+$('vSeg').addEventListener('click', e => { const b = e.target.closest('[data-vs]'); if (!b) return; S.vtab = b.dataset.vs; save(); tick(); renderVault(); });
+$('vclear').onclick = () => { sel.clear(); renderVault(); };
+$('vdust').onclick = () => { dustIds([...sel]); sel.clear(); selMode = false; renderVault(); };
+$('vsell').onclick = () => { sellIds([...sel]); sel.clear(); selMode = false; renderVault(); };
+const GRADE_COST = 25;
+function cardSheet(u){
+  const c = S.vault.find(x => x.u === u); if (!c) return;
+  $('sheetIn').innerHTML = `<div class="hd"><h2>${esc(c.n)}</h2><button class="x" data-close aria-label="Sluiten">✕</button></div>
+    <div style="display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap">
+      <div class="wc" style="--tc:${tc(c.t)};width:min(200px,50vw);animation:none">${cardEl(c)}</div>
+      <div style="flex:1 1 160px"><div class="wv" style="font-size:36px">${eur(c.v)}</div>
+        <div class="soft small">${esc(setName(c.set))} · uit ${esc(c.pack || '')}${c.g ? ` · slab ${c.g} (losse kaart ${eur(c.raw)})` : ''}</div>
+        <div style="display:flex;flex-direction:column;gap:8px;margin-top:14px">
+          <button class="b-gold" data-vact="sell" data-u="${u}">Verkoop · ${eur(c.v * SELL)}</button>
+          <button class="b-cyan" data-vact="dust" data-u="${u}">Omzetten · ${GEM} ${dustOf([c])}</button>
+          ${c.g ? '' : `<button class="b-cyan" data-vact="grade" data-u="${u}" ${S.dia < GRADE_COST ? 'disabled' : ''}>Laat beoordelen · ${GEM} ${GRADE_COST}</button>`}
+          <button class="b-pink" data-vact="up" data-u="${u}">Upgraden</button>
+        </div></div></div>
+    ${c.g ? '' : `<p class="soft small">Beoordelen maakt er een slab van: cijfer 6 (×0,8), 7 (×0,95), 8 (×1,2), 9 (×1,7) of 10 (×3,5).</p>`}`;
+  $('sheet').classList.add('on');
+}
+function vaultAction(act, u){
+  const c = S.vault.find(x => x.u === u); if (!c) return;
+  if (act === 'sell'){ $('sheet').classList.remove('on'); sellIds([u]); }
+  if (act === 'dust'){ $('sheet').classList.remove('on'); dustIds([u]); }
+  if (act === 'up'){ $('sheet').classList.remove('on'); ugCard = u; go('up'); }
+  if (act === 'grade'){
+    if (S.dia < GRADE_COST || c.g) return;
+    S.dia -= GRADE_COST; prog('grade'); save(); renderTop();
+    $('sheetIn').innerHTML = `<div style="text-align:center;padding:30px 0"><svg style="width:70px;height:70px;animation:spin 1s linear infinite"><use href="#${GAMES[S.game].icon}"/></svg><h2 style="margin-top:12px">Kaart wordt beoordeeld…</h2></div>`;
+    const tk = setInterval(tick, 140);
+    setTimeout(() => {
+      clearInterval(tk);
+      const G = gradeRoll('wg'); c.raw = c.raw || c.v; c.g = G.g; c.v = r2(c.raw * G.m); if (G.g >= 9) c.t = Math.max(c.t, 3);
+      S.slabs++; if (G.g === 10) S.g10 = true;
+      recordBest(c, 'Beoordeeld');
+      checkAch(); save(); renderAll();
+      if (G.g >= 9){ fanfare(G.g === 10 ? 4 : 3); confetti(G.g === 10 ? 240 : 90); } else tone(300, .25, 'sine', .06);
+      cardSheet(u); toast(`Cijfer ${G.g} · nieuwe waarde ${eur(c.v)}`);
+    }, 2200);
+  }
+}
+
+// ---------- upgrade ----------
+let ugCard = null, ugMult = 2, ugBusy = false, needleDeg = 0;
+const ugChance = () => Math.min(.95, RTP / ugMult);
+function renderUp(){
+  if (ugCard && !S.vault.some(c => c.u === ugCard && inGame(c))) ugCard = null;
+  const c = S.vault.find(x => x.u === ugCard);
+  $('ugIn').innerHTML = c ? `${cardEl(c)}<span class="tagv">${eur(c.v)}</span>` : 'Tik om een kaart te kiezen';
+  $('ugOut').innerHTML = c ? `<div><b style="font-size:26px;color:#fff">${eur(c.v * ugMult)}</b><br>doelwaarde</div>` : 'Doel';
+  $('mults').innerHTML = MULTS.map(m => `<button data-m="${m}" aria-pressed="${m===ugMult}">${String(m).replace('.',',')}×</button>`).join('');
+  const ch = ugChance(), L = 2 * Math.PI * 44;
+  $('arc').setAttribute('stroke-dasharray', `${ch*L} ${L}`);
+  $('chance').textContent = Math.round(ch * 100) + '%';
+  $('ugGo').disabled = !c || ugBusy;
+}
+$('mults').addEventListener('click', e => { const b = e.target.closest('[data-m]'); if (b && !ugBusy){ ugMult = +b.dataset.m; tick(); renderUp(); } });
+$('ugIn').onclick = () => {
+  if (ugBusy) return;
+  const a = S.vault.filter(inGame).sort((x,y)=>y.v-x.v);
+  $('sheetIn').innerHTML = `<div class="hd"><h2>Kies een kaart</h2><button class="x" data-close aria-label="Sluiten">✕</button></div>
+    <div class="vg">${a.length ? a.map(c => `<button class="vc" data-pick="${c.u}" style="--tc:${tc(c.t)}">${cardEl(c)}<span class="tagv">${eur0(c.v)}</span></button>`).join('') : '<div class="empty" style="grid-column:1/-1">Je kluis is leeg.</div>'}</div>`;
+  $('sheet').classList.add('on');
+};
+function sheetPick(u){ ugCard = u; $('sheet').classList.remove('on'); renderUp(); }
+$('ugGo').onclick = () => {
+  const c = S.vault.find(x => x.u === ugCard); if (!c || ugBusy) return;
+  ugBusy = true; renderUp();
+  const ch = ugChance(), won = Math.random() < ch, target = c.v * ugMult;
+  S.ups++; prog('up1');
+  const land = won ? (Math.random() * .9 + .05) * ch * 360 : ch*360 + (Math.random() * .9 + .05) * (1-ch) * 360;
+  needleDeg += 360 * 5 - (needleDeg % 360) + land;
+  $('needle').style.transform = `rotate(${needleDeg}deg)`;
+  const tk = setInterval(tick, 100); setTimeout(() => clearInterval(tk), 2500);
+  setTimeout(() => {
+    S.vault = S.vault.filter(x => x.u !== c.u);
+    if (won){
+      const nc = pick([...MPG[gmOf(c)]].sort((a,b) => Math.abs(a.p - target) - Math.abs(b.p - target)).slice(0, 6));
+      const card = {u:S.uid++, i:nc.i, n:nc.n, s:nc.s, raw:nc.p, v:nc.p, g:null, set:nc.set, at:Date.now(), pack:'Upgrade', t:Math.min(5, Math.max(2, c.t + 1)), ...(nc.gm ? {gm:nc.gm, r:nc.r} : {})};
+      S.vault.unshift(card); S.upWins++; addDex(nc.i); recordBest(card, 'Upgrade');
+      fanfare(4); confetti(180); buzz([60,40,140]); ugCard = card.u;
+      toast(`GEWONNEN! ${esc(card.n)} · ${eur(card.v)}`);
+    } else { tone(196, .4, 'sawtooth', .06); buzz(220); toast('Helaas… kaart verloren'); ugCard = null; }
+    ugBusy = false; checkAch(); save(); renderAll();
+  }, 3300);
+};
+
+// ---------- fortuinrad ----------
+let wheelDeg = 0, wheelBusy = false;
+function drawWheel(){
+  const n = WHEEL.length, a = 360 / n, R = 98, c = 100;
+  const pt = (deg, r) => { const t = (deg - 90) * Math.PI / 180; return [c + r*Math.cos(t), c + r*Math.sin(t)]; };
+  $('wheelG').innerHTML = WHEEL.map((s,k) => {
+    const [x1,y1] = pt(k*a, R), [x2,y2] = pt((k+1)*a, R), [tx,ty] = pt(k*a + a/2, R*.68);
+    const label = s.d ? `${s.t}◆` : s.t;
+    return `<path d="M${c} ${c}L${x1} ${y1}A${R} ${R} 0 0 1 ${x2} ${y2}Z" fill="${s.c}" stroke="#fff" stroke-width="1.5"/>
+      <text x="${tx}" y="${ty}" fill="#fff" font-size="${label.length > 4 ? 10 : 13}" font-weight="900" text-anchor="middle" dominant-baseline="middle" transform="rotate(${k*a + a/2} ${tx} ${ty})" font-family="Rubik,sans-serif">${label}</text>`;
+  }).join('') + `<circle cx="100" cy="100" r="98" fill="none" stroke="#fff" stroke-width="3"/>`;
+  $('wheelG').style.transform = `rotate(${wheelDeg}deg)`;
+}
+// betaalde draaien: aantal -> diamanten
+const WSPIN = [[1, 20], [2, 50], [5, 100], [10, 150]];
+const wval = s => (s.e || 0) + (s.d || 0) / 12 + (s.b ? 4 : 0);
+function spinWheel(paid, n = 1){
+  if (wheelBusy) return;
+  if (paid){ const c = WSPIN.find(x => x[0] === n)[1]; if (S.dia < c) return toast('Niet genoeg diamanten'); S.dia -= c; }
+  else { n = 1; if (Date.now() < S.wheelAt + WHEEL_WAIT) return; S.wheelAt = Date.now(); }
+  wheelBusy = true; prog('wheel', n); save(); renderTop(); renderRew();
+  const res = Array.from({length:n}, () => wpick(WHEEL));
+  const top = res.reduce((a, b) => wval(b) > wval(a) ? b : a);   // het rad landt op de beste prijs
+  const k = WHEEL.indexOf(top), a = 360 / WHEEL.length;
+  const land = 360 - (k*a + a/2) + (Math.random() - .5) * a * .7;
+  wheelDeg += 360 * 6 - (wheelDeg % 360) + land;
+  const g = $('wheelG'); g.style.transition = 'transform 4.6s cubic-bezier(.12,.75,.1,1)'; g.style.transform = `rotate(${wheelDeg}deg)`;
+  const tk = setInterval(tick, 120); setTimeout(() => clearInterval(tk), 3600);
+  setTimeout(() => {
+    const e = r2(res.reduce((t, s) => t + (s.e || 0), 0)), d = res.reduce((t, s) => t + (s.d || 0), 0), b = res.reduce((t, s) => t + (s.b || 0), 0);
+    if (e) addEur(e); if (d) addDia(d); if (b) S.boost += b;
+    toast([e && '+' + eur(e), d && `+${d} ${GEM}`, b && `boost voor ${b} packs`].filter(Boolean).join(' · '));
+    if (top.e >= 10 || top.d >= 25 || top.b){ fanfare(4); confetti(180); } else { fanfare(2); coin(); }
+    wheelBusy = false; save(); renderAll();
+    if (n > 1){
+      $('sheetIn').innerHTML = `<div class="hd"><h2>${n}× gedraaid</h2><button class="x" data-close aria-label="Sluiten">✕</button></div>
+        <div class="wres">${res.map((s, i) => `<span style="--c:${s.c};animation-delay:${i * 60}ms">${s.d ? s.t + ' ◆' : s.b ? 'Boost ×3' : s.t}</span>`).join('')}</div>
+        <div class="sum3"><div><b>${eur(e)}</b><span>krediet</span></div><div><b>${d}</b><span>diamanten</span></div><div><b>${b}</b><span>boost-packs</span></div></div>
+        <div class="buy" style="grid-template-columns:1fr"><button class="b-ghost" data-close>Top!</button></div>`;
+      $('sheet').classList.add('on');
+    }
+  }, 4700);
+}
+$('wFree').onclick = () => spinWheel(false);
+$('wPay').addEventListener('click', ev => { const b = ev.target.closest('[data-ws]'); if (b) spinWheel(true, +b.dataset.ws); });
+
+// ---------- beloningen ----------
+const SHOP = [
+  {id:'x5', t:'€3 krediet', d:'Wissel diamanten in voor geld', cost:50, e:3},
+  {id:'x18', t:'€10 krediet', d:'Betere koers', cost:150, e:10},
+  {id:'x55', t:'€30 krediet', d:'Beste koers', cost:400, e:30, hot:1},
+  {id:'boost', t:'Geluksboost', d:'Dubbele kans op hits voor 3 packs', cost:30, b:3, hot:1},
+];
+function renderRew(){
+  ensureMissions();
+  const free = Date.now() >= S.wheelAt + WHEEL_WAIT;
+  $('wFree').disabled = !free || wheelBusy; $('wPay').innerHTML = WSPIN.map(([n, c]) => `<button class="b-cyan" data-ws="${n}" ${S.dia < c || wheelBusy ? 'disabled' : ''}><b>×${n}</b><span>${GEM} ${c}</span></button>`).join('');
+  $('wFree').textContent = free ? 'Gratis draai' : 'Gratis over ' + fmtWait(S.wheelAt + WHEEL_WAIT - Date.now());
+  $('wheelTxt').textContent = 'elke 3 uur gratis';
+  const claimed = S.daily.last === today();
+  const streak = claimed ? S.daily.streak : (S.daily.last === yesterday() ? S.daily.streak : 0);
+  const nowIdx = claimed ? (streak - 1) % 7 : streak % 7;
+  $('days').innerHTML = STREAK.map(([e,d],k) => `<div class="${k < nowIdx || (claimed && k === nowIdx) ? 'done' : ''} ${k===nowIdx && !claimed ? 'now' : ''}">Dag ${k+1}<b>€${e}</b>+${d}◆</div>`).join('');
+  $('streakTxt').textContent = streak ? `${streak} dag${streak>1?'en':''} op rij` : '';
+  $('dailyClaim').disabled = claimed;
+  $('dailyClaim').innerHTML = claimed ? 'Morgen weer een beloning' : `Claim €${STREAK[nowIdx][0]} + ${STREAK[nowIdx][1]} ${GEM}`;
+  $('dbuy').innerHTML = DBUY.map((x, k) => `<button class="si ${x.hot ? 'hot' : ''}" data-db="${k}" ${S.bal < x.e ? 'disabled' : ''}><b>${GEM} ${x.d}</b><span class="small">${x.t}${x.x ? ' · ' + x.x + ' extra' : ''}</span><span class="cost">${eur0(x.e)}</span></button>`).join('');
+  $('dshop').innerHTML = SHOP.map(s => `<button class="si ${s.hot?'hot':''}" data-shop="${s.id}" ${S.dia < s.cost ? 'disabled' : ''}><b>${s.t}</b><span class="small">${s.d}</span><span class="cost">${GEM} ${s.cost}</span></button>`).join('');
+  $('ms').innerHTML = S.mis.list.map((m,k) => { const d = MISSIONS.find(x=>x.id===m.id), done = m.p >= d.n;
+    return `<div class="m ${done?'done':''}"><div><b>${esc(d.t)}</b><div class="soft small">${d.id==='spend50' ? eur(m.p)+' / '+eur(d.n) : m.p+' / '+d.n} · ${d.e ? '€'+d.e+' + ' : ''}${d.d} ◆</div></div>
+      <button class="${done && !m.c ? 'b-green' : 'b-ghost'}" data-claim="${k}" ${!done || m.c ? 'disabled' : ''}>${m.c ? 'Gedaan' : 'Claim'}</button>
+      <div class="bar"><i style="width:${m.p/d.n*100}%"></i></div></div>`; }).join('')
+    + `<div class="m ${S.mis.bonus ? 'done' : ''}"><div><b>Bonus: claim alle 4 missies</b><div class="soft small">${S.mis.list.filter(m => m.c).length} / 4 · €${MIS_BONUS[0]} + ${MIS_BONUS[1]} ◆</div></div>
+      <button class="b-ghost" disabled>${S.mis.bonus ? 'Gedaan' : 'Automatisch'}</button><div class="bar"><i style="width:${S.mis.list.filter(m => m.c).length / 4 * 100}%"></i></div></div>`;
+  $('achTxt').textContent = `${Object.keys(S.ach).length} / ${ACH.length}`;
+  $('ach').innerHTML = ACH.map(([id,t,d,r,,e]) => `<div class="${S.ach[id]?'ok':''}"><b>${esc(t)}</b>${esc(d)} · €${e} + ${r} ◆</div>`).join('');
+}
+$('dailyClaim').onclick = () => {
+  if (S.daily.last === today()) return;
+  S.daily.streak = S.daily.last === yesterday() ? S.daily.streak + 1 : 1; S.daily.last = today();
+  const [e, d] = STREAK[(S.daily.streak - 1) % 7];
+  addEur(e); addDia(d); checkAch(); save(); renderAll(); fanfare(3); confetti(100);
+  toast(`Dag ${S.daily.streak}: +€${e} en +${d} ${GEM}`);
+};
+$('dbuy').addEventListener('click', e => { const b = e.target.closest('[data-db]'); if (!b) return; const x = DBUY[+b.dataset.db];
+  if (S.bal < x.e) return toast('Niet genoeg krediet'); S.bal = r2(S.bal - x.e); addDia(x.d); fanfare(3); confetti(60); toast(`+${x.d} ${GEM}`); save(); renderAll(); });
+$('dshop').addEventListener('click', e => { const b = e.target.closest('[data-shop]'); if (!b) return; const s = SHOP.find(x => x.id === b.dataset.shop);
+  if (S.dia < s.cost) return; S.dia -= s.cost;
+  if (s.e){ addEur(s.e); coin(); toast(`+${eur(s.e)} krediet`); }
+  if (s.b){ S.boost += s.b; fanfare(3); toast(`Geluksboost actief voor ${S.boost} packs`); }
+  save(); renderAll(); });
+$('ms').addEventListener('click', e => { const b = e.target.closest('[data-claim]'); if (!b) return; const m = S.mis.list[+b.dataset.claim], d = MISSIONS.find(x=>x.id===m.id);
+  if (m.c || m.p < d.n) return; m.c = true; if (d.e) addEur(d.e); addDia(d.d); fanfare(2); confetti(50); toast(`${d.e ? '+€'+d.e+' en ' : ''}+${d.d} ${GEM}`);
+  if (!S.mis.bonus && S.mis.list.every(x => x.c)){ S.mis.bonus = true; addEur(MIS_BONUS[0]); addDia(MIS_BONUS[1]);
+    setTimeout(() => { fanfare(4); confetti(200); toast(`Alle missies klaar! +€${MIS_BONUS[0]} en +${MIS_BONUS[1]} ${GEM}`); }, 900); }
+  save(); renderAll(); });
+
+// ---------- profiel ----------
+const AUTO = [0, .25, .5, 1, 2];
+function renderMe(){
+  const vv = S.vault.reduce((s,c)=>s+c.v,0), net = r2(S.bal + vv - START);
+  $('pk').innerHTML = [[`Level ${lvlOf(S.xp)}`, `${Math.round(S.xp)} XP · volgende bij ${xpFor(lvlOf(S.xp)+1)}`, 1],[S.opened,'packs geopend'],[eur0(S.spent),'uitgegeven'],[eur0(S.sold),'verkocht'],
+    [S.slabs,'slabs'],[`${S.upWins}/${S.ups}`,'upgrades gewonnen'],[`${S.batWins}/${S.bats}`,'battles gewonnen'],[`<span class="${net>=0?'pos':'neg'}">${net>=0?'+':''}${eur0(net)}</span>`,'resultaat incl. bonussen']]
+    .map(([b,s,h]) => `<div class="kpi ${h?'hl':''}"><b>${b}</b><span>${s}</span></div>`).join('');
+  $('best').innerHTML = S.best ? `<div class="kpi" style="display:flex;gap:14px;align-items:center"><div class="wc sm" style="--tc:${tc(S.best.t)};width:96px;animation:none">${cardEl(S.best)}</div>
+    <div><span class="soft small">Beste pull ooit</span><b style="font-size:20px">${esc(S.best.n)}</b><div style="font-size:26px;font-weight:900">${eur(S.best.v)}</div><span class="soft small">${esc(S.best.pack)}</span></div></div>` : '';
+  $('hist').innerHTML = S.hist.length ? S.hist.map(h => { const d = r2(h.val - h.cost); return `<div><span>${esc(h.p)}${h.n>1 && !h.p.startsWith('Battle') ? ' ' + h.n + '×' : ''} <span class="soft">· ${esc(h.top)}</span></span><span class="${d>=0?'pos':'neg'}">${d>=0?'+':''}${eur(d)}</span></div>`; }).join('') : '<div class="soft">Nog niets geopend.</div>';
+  $('sSound').textContent = S.sound ? 'Aan' : 'Uit';
+  $('sFast').textContent = S.fast ? 'Aan' : 'Uit';
+  $('sAuto').textContent = S.auto ? eur(S.auto) : 'Uit';
+  $('sAlbum').textContent = S.keepAlbum ? 'Aan' : 'Uit';
+}
+$('sSound').onclick = () => { S.sound = !S.sound; save(); renderMe(); tick(); };
+$('sFast').onclick = () => { S.fast = !S.fast; save(); renderMe(); };
+$('sAlbum').onclick = () => { S.keepAlbum = !S.keepAlbum; save(); renderMe(); };
+$('sAuto').onclick = () => { S.auto = AUTO[(AUTO.indexOf(S.auto) + 1) % AUTO.length]; save(); renderMe(); };
+$('reset').onclick = () => { const b = $('reset');
+  if (b.dataset.s){ S = fresh(); save(); renderAll(); toast('Opnieuw begonnen met €100'); delete b.dataset.s; b.textContent = 'Opnieuw beginnen'; }
+  else { b.dataset.s = 1; b.textContent = 'Zeker weten? Tik nogmaals'; setTimeout(() => { delete b.dataset.s; b.textContent = 'Opnieuw beginnen'; }, 4000); } };
+
+// ---------- spel wisselen ----------
+function applyTheme(){
+  const G = GAMES[S.game];
+  document.body.classList.toggle('g-mtg', S.game === 'mtg');
+  document.body.classList.toggle('g-lor', S.game === 'lor');
+  document.body.classList.toggle('g-op', S.game === 'op');
+  $('gameName').textContent = G.name;
+  document.querySelectorAll('use[data-gi]').forEach(u => u.setAttribute('href', '#' + G.icon));
+  document.querySelector('meta[name=theme-color]').content = G.theme;
+  $('discSrc').textContent = G.src;
+  $('boostSub').textContent = S.game === 'lor' || S.game === 'op' ? '12 kaarten per pack · scheur zelf open' : S.game === 'mtg' ? '14–15 kaarten per pack · scheur zelf open' : '10 kaarten per pack · scheur zelf open';
+  document.title = 'Packkist · ' + G.name;
+}
+const gameBtn = (k, pressed, soon) => `<button class="gbtn" ${soon ? 'disabled' : `data-game="${k}"`} aria-pressed="${pressed}"><svg><use href="#${soon ? 'gem' : GAMES[k].icon}"/></svg><div><b>${soon || GAMES[k].name}</b><span>${soon ? 'binnenkort' : GAMES[k].sub}</span></div></button>`;
+function renderGames(){ $('games').innerHTML = Object.keys(GAMES).map(k => gameBtn(k, k === S.game)).join(''); }
+async function setGame(gm){
+  $('sheet').classList.remove('on');
+  if (gm === S.game || !GAMES[gm]) return;
+  if (!LOADED[gm]){
+    const ov = $('ov'); ov.classList.add('on'); document.body.style.overflow = 'hidden';
+    ov.innerHTML = `<div class="qo"><svg style="width:80px;height:80px;animation:spin 2s linear infinite"><use href="#${GAMES[gm].icon}"/></svg><b style="font-size:22px">${esc(GAMES[gm].name)}-kaarten ophalen…</b><div class="soft">${esc(GAMES[gm].load)} Eerste keer duurt dit even.</div><div class="pbar" style="width:80%"><i id="glb" style="width:0"></i></div></div>`;
+    const ok = await LOADERS[gm](f => { const b = $('glb'); if (b) b.style.width = f * 100 + '%'; });
+    closeOv();
+    if (!ok) return toast('Kon de kaarten niet ophalen. Probeer het later opnieuw.');
+    setupGame(gm);
+  }
+  S.game = gm; save(); applyTheme(); tick(); fanfare(2);
+  renderAll(); scrollTo(0, 0);
+}
+$('games').addEventListener('click', e => { const b = e.target.closest('[data-game]'); if (b) setGame(b.dataset.game); });
+$('gameBtn').onclick = () => {
+  $('sheetIn').innerHTML = `<div class="hd"><h2>Kies je spel</h2><button class="x" data-close aria-label="Sluiten">✕</button></div>
+    <div class="glist">${Object.keys(GAMES).map(k => gameBtn(k, k === S.game)).join('')}${gameBtn('', false, 'Yu-Gi-Oh!')}</div>
+    <p class="soft small">Je krediet, diamanten, level en missies gelden voor alle spellen. Kluis en album zijn per spel.</p>`;
+  $('sheet').classList.add('on');
+};
+$('sheetIn').addEventListener('click', e => { const b = e.target.closest('[data-game]'); if (b) setGame(b.dataset.game); });
+
+// ---------- navigatie ----------
+let view = 'packs';
+function go(v){
+  view = v;
+  document.querySelectorAll('#tabs button').forEach(x => x.setAttribute('aria-current', x.dataset.v === v));
+  ['packs','battle','up','vault','rew','me'].forEach(k => $('v-' + k).hidden = k !== v);
+  renderAll(); scrollTo(0,0);
+}
+document.addEventListener('click', e => { const b = e.target.closest('[data-v],[data-go]'); if (b && !b.closest('.sheet')) go(b.dataset.v || b.dataset.go); });
+function renderAll(){
+  renderTop();
+  ({packs:renderPacks, battle:renderBattle, up:renderUp, vault:renderVault, rew:renderRew, me:renderMe})[view]();
+}
+setInterval(() => { renderTop(); if (view === 'rew' && !wheelBusy) renderRew(); }, 30e3);
+
+// ---------- start ----------
+(async () => {
+  const ok = await loadPool();
+  if (!ok || !POOL.length){
+    $('loadtxt').textContent = 'Kon de kaartprijzen niet ophalen. Controleer je internet.';
+    const b = document.createElement('button'); b.className = 'b-pink'; b.textContent = 'Opnieuw proberen'; b.onclick = () => location.reload();
+    $('load').append(b); return;
+  }
+  setupGame('pkm');   // kluis volgt de markt
+  if (!GAMES[S.game]) S.game = 'pkm';
+  if (S.game !== 'pkm'){
+    $('loadtxt').textContent = GAMES[S.game].name + '-kaarten ophalen…'; $('loadbar').style.width = '0';
+    if (await LOADERS[S.game](f => $('loadbar').style.width = f * 100 + '%')) setupGame(S.game); else S.game = 'pkm';
+  }
+  applyTheme();
+  try { Object.keys(localStorage).filter(k => k.startsWith('pk-s-')).forEach(k => localStorage.removeItem(k)); } catch {}   // kluis volgt de markt
+  ensureMissions(); save();
+  drawWheel();
+  $('load').remove();
+  renderAll();
+  if (S.daily.last !== today()) setTimeout(() => toast('Je dagbonus staat klaar!'), 900);
+})();
+}
+</script>
+</body>
+</html>
