@@ -1,4 +1,4 @@
-name: One Piece-prijzen verversen
+name: Kaartprijzen verversen (One Piece en Riftbound)
 
 on:
   schedule:
@@ -19,12 +19,14 @@ jobs:
         with:
           python-version: "3.12"
       - name: Prijzen ophalen
-        run: python pokepacks/onepiece.py pokepacks/onepiece.json
+        run: |
+          python pokepacks/onepiece.py pokepacks/onepiece.json
+          python pokepacks/riftbound.py pokepacks/riftbound.json
       - name: Opslaan
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add pokepacks/onepiece.json
+          git add pokepacks/onepiece.json pokepacks/riftbound.json
           git diff --cached --quiet && exit 0
-          git commit -m "One Piece-prijzen bijgewerkt"
+          git commit -m "Kaartprijzen bijgewerkt"
           git push
