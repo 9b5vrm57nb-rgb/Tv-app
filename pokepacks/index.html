@@ -3,6 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Packkist">
+<meta name="theme-color" content="#12072e">
 <meta name="nieuw" content="Het Kerstpack en Packkist Wrapped, je jaaroverzicht">
 <meta name="theme-color" content="#12072e">
 <title>Packkist</title>
@@ -226,6 +233,7 @@ h1,h2,h3{margin:0;line-height:1.1}
 .wlist{list-style:none;padding:0;margin:8px 0;font-size:19px;display:flex;flex-direction:column;gap:8px}
 .wtap{margin-top:30px;font-size:13px;opacity:.7;animation:fLive 1.6s infinite}
 .newsl{padding-left:0;list-style:none;display:flex;flex-direction:column;gap:10px;margin:8px 0 16px}.newsl li{background:var(--panel);border-radius:12px;padding:12px;line-height:1.35}
+.lbcall.pcall{background:linear-gradient(110deg,#ffd84a,#ff7a59);animation:none}
 .lbj{background:var(--panel);border-radius:16px;padding:14px}.lbj p{margin:6px 0}
 .lbf{display:flex;gap:8px}.lbf input{flex:1;min-width:0;font:inherit;font-size:16px;font-weight:700;min-height:44px;border-radius:14px;border:0;background:var(--panel2);color:var(--ink);padding:0 12px}
 .lbl{display:flex;flex-direction:column;gap:6px}
@@ -975,6 +983,7 @@ body.g-rb{--bg:#090a14;--bg2:#10142a;--panel:#161c33;--panel2:#1e2747;--line:#2c
     <button class="potd" id="potd" hidden></button>
     <button class="evt" id="evt" hidden></button>
     <button class="night" id="night" hidden></button>
+    <button class="lbcall pcall" id="pushCall" hidden><span class="lbi">🔔</span><div><b>Meldingen aanzetten</b><span>Krijg een seintje op je telefoon als er een nieuwe versie van Packkist is.</span></div><span class="go">Aanzetten</span></button>
     <button class="lbcall xcall" id="xCall" hidden><span class="lbi">📲</span><div><b>Al eerder gespeeld?</b><span>Zet je voortgang over van je browser of een ander toestel met een overzetcode.</span></div><span class="go">Overzetten</span></button>
     <button class="lbcall" id="lbCall" data-go="lb" hidden><span class="lbi">🏆</span><div><b>Nieuw: de ranglijst</b><span>Kies een naam en speel tegen je vrienden: level, duurste kaart en packs.</span></div><span class="go">Doe mee</span></button>
     <div class="hero">
@@ -1008,7 +1017,7 @@ body.g-rb{--bg:#090a14;--bg2:#10142a;--panel:#161c33;--panel2:#1e2747;--line:#2c
       <div class="sect"><h2>Mystery packs</h2><span class="soft small">1 kaart per pack</span></div>
       <div class="packs" id="packs"></div>
     </div>
-    <p class="disc"><span id="discSrc">Prijzen: Cardmarket-trendprijs via de Pokémon TCG API, elke 24 uur ververst.</span> Boosterprijzen zijn vaste richtprijzen. Verkopen levert 85% van de marktwaarde op. Slabs zijn fictieve beoordelingen. Alles is nepgeld; je wint geen echte kaarten. <b>Versie 33</b> (Kerstpack en Packkist Wrapped).</p>
+    <p class="disc"><span id="discSrc">Prijzen: Cardmarket-trendprijs via de Pokémon TCG API, elke 24 uur ververst.</span> Boosterprijzen zijn vaste richtprijzen. Verkopen levert 85% van de marktwaarde op. Slabs zijn fictieve beoordelingen. Alles is nepgeld; je wint geen echte kaarten. <b>Versie 34</b> (Kerstpack en Packkist Wrapped).</p>
   </section>
 
   <section id="v-battle" hidden>
@@ -1091,6 +1100,8 @@ body.g-rb{--bg:#090a14;--bg2:#10142a;--panel:#161c33;--panel2:#1e2747;--line:#2c
     <div class="sw"><span>Snel draaien</span><button id="sFast"></button></div>
     <div class="sw"><span>Auto-verkoop kaarten onder</span><button id="sAuto"></button></div>
     <div class="sw"><span>Album beschermen: bulk en auto-verkoop verkopen alleen dubbelen</span><button id="sAlbum"></button></div>
+    <div class="sect" id="pushSect"><h2>Meldingen</h2></div>
+    <div class="xfer" id="pushBox"></div>
     <div class="sect" id="xferSect"><h2>Voortgang overzetten</h2></div>
     <div class="xfer">
       <p class="soft small" style="margin:0 0 10px">Zet je Packkist op je beginscherm, of speel je op een ander toestel? Die app heeft zijn eigen geheugen. Maak hier een code en vul die daar in: je geld, diamanten, kluis, level en ranglijstnaam gaan mee.</p>
@@ -2023,6 +2034,7 @@ function packTile(P, sel, gift){
 }
 function renderPacks(){
   $('xCall').hidden = !!(S.opened || S.lb?.name || S.vault.length);
+  $('pushCall').hidden = !pushOffer();
   $('lbCall').hidden = !!S.lb?.name || !$('xCall').hidden;
   renderPotd(); renderEvt(); renderNight(); renderFest(); $('wrapB').hidden = !wrapOpen() || !S.opened; $('wrapB').classList.toggle('new', !S.wrapSeen);
   const hasProd = S.game === 'pkm' && EPROD.length > 0;
@@ -3166,13 +3178,14 @@ async function showWrapped(){
 $('wrapB').onclick = () => showWrapped();
 
 // ---------- wat is er nieuw (na een update, één keer) ----------
-const NEWS = {33:['🎄 Het <b>Kerstpack</b>: 5 kaarten uit alle sets met extra kans op toppers en sneeuw bij het openen. Vanaf 31 december wordt het het Nieuwjaarspack met vuurwerk.', '🎁 <b>Packkist Wrapped 2026</b>: je jaaroverzicht met je beste pull, favoriete spel en geluksdag. Deel het met je vrienden!']};
+const NEWS = {33:['🔔 <b>Meldingen op je telefoon</b>: zet ze aan in Profiel en krijg een seintje bij elke nieuwe versie.'], 34:['🎄 Het <b>Kerstpack</b>: 5 kaarten uit alle sets met extra kans op toppers en sneeuw bij het openen. Vanaf 31 december wordt het het Nieuwjaarspack met vuurwerk.', '🎁 <b>Packkist Wrapped 2026</b>: je jaaroverzicht met je beste pull, favoriete spel en geluksdag. Deel het met je vrienden!']};
 function whatsNew(){
   const v = myVer(), seen = S.seenVer || 0; S.seenVer = v; save();
-  if (!seen || !NEWS[v] || seen >= v || !S.opened) return;
+  const items = Object.keys(NEWS).map(Number).filter(k => k > seen && k <= v).sort((a, b) => b - a).flatMap(k => NEWS[k]);
+  if (!seen || !items.length || !S.opened) return;
   setTimeout(() => {
     $('sheetIn').innerHTML = `<div class="hd"><h2>Nieuw in Packkist</h2><button class="x" data-close aria-label="Sluiten">✕</button></div>
-      <ul class="newsl">${NEWS[v].map(t => `<li>${t}</li>`).join('')}</ul><button class="b-gold full" data-close>Top!</button>`;
+      <ul class="newsl">${items.map(t => `<li>${t}</li>`).join('')}</ul><button class="b-gold full" data-close>Top!</button>`;
     $('sheet').classList.add('on');
   }, 1200);
 }
@@ -3961,6 +3974,55 @@ $('lb').addEventListener('click', e => {
 });
 setInterval(() => lbSend(), 120000);
 document.addEventListener('visibilitychange', () => { if (document.hidden) lbSend(); });
+// ---------- pushmeldingen op je telefoon (via de service worker en Supabase) ----------
+const PUSH_KEY = 'BPIuj2yv3Nc4pWkwSML_I4lr9kwCUJQoeclkz0dnO0czNBFNrPxzRnO5H0-BWo-8H5bg5JiunKAW_JmnjVouckA';
+const isIOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+const pushCan = () => 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
+const pushState = () => !pushCan() ? (isIOS && !standalone ? 'ios' : 'nee') : Notification.permission === 'denied' ? 'geweigerd' : S.push?.on && Notification.permission === 'granted' ? 'aan' : 'uit';
+const pushOffer = () => { const st = pushState(); return (st === 'uit' || st === 'ios') && !S.push?.hide && (S.opened > 0 || S.lb?.name); };
+const b64u = s => { const p = '='.repeat((4 - s.length % 4) % 4), b = atob((s + p).replace(/-/g, '+').replace(/_/g, '/')); return Uint8Array.from(b, c => c.charCodeAt(0)); };
+async function pushOn(){
+  const st = pushState();
+  if (st === 'ios') return pushHelp();
+  if (st === 'nee') return toast('Je browser ondersteunt geen meldingen');
+  if (st === 'geweigerd') return toast('Meldingen zijn geweigerd. Zet ze aan bij de instellingen van je telefoon.');
+  try {
+    const reg = await navigator.serviceWorker.register('sw.js');
+    const perm = await Notification.requestPermission();
+    if (perm !== 'granted'){ renderPush(); return toast('Geen toestemming voor meldingen'); }
+    await navigator.serviceWorker.ready;
+    const sub = await reg.pushManager.getSubscription() || await reg.pushManager.subscribe({userVisibleOnly:true, applicationServerKey:b64u(PUSH_KEY)});
+    const r = await fetch(LB_URL + '/rpc/save_push', {method:'POST', headers:lbH(), body:JSON.stringify({p_sub:sub.toJSON(), p_id:S.lb?.id || null, p_secret:S.lb?.key || null})});
+    if (!r.ok || await r.json() !== 'ok') throw 0;
+    S.push = {on:1}; save(); renderAll(); toast('Meldingen staan aan! Je krijgt een seintje bij nieuwe versies.'); fanfare(2);
+  } catch { toast('Meldingen aanzetten lukte niet. Probeer het opnieuw.'); }
+}
+async function pushOff(){
+  try { const reg = await navigator.serviceWorker.getRegistration(); const sub = await reg?.pushManager.getSubscription();
+    if (sub){ await fetch(LB_URL + '/rpc/remove_push', {method:'POST', headers:lbH(), body:JSON.stringify({p_endpoint:sub.endpoint})}).catch(() => {}); await sub.unsubscribe(); } } catch {}
+  S.push = {on:0, hide:1}; save(); renderAll(); toast('Meldingen staan uit');
+}
+function pushHelp(){
+  $('sheetIn').innerHTML = `<div class="hd"><h2>Meldingen op je iPhone</h2><button class="x" data-close aria-label="Sluiten">✕</button></div>
+    <p>Op een iPhone werken meldingen alleen als Packkist op je beginscherm staat:</p>
+    <ol class="newsl" style="padding-left:0"><li>Tik onderaan in Safari op <b>Deel</b> (het vierkantje met het pijltje).</li><li>Kies <b>Zet op beginscherm</b> en tik op <b>Voeg toe</b>.</li><li>Open Packkist via het nieuwe icoon en tik daar op <b>Meldingen aanzetten</b>.</li></ol>
+    <p class="soft small">Staat Packkist al op je beginscherm maar zie je deze uitleg toch? Verwijder het icoon en zet het opnieuw op je beginscherm. Neem je voortgang mee met een overzetcode (Profiel → Voortgang overzetten).</p>
+    <button class="b-gold full" data-close>Oké</button>`;
+  $('sheet').classList.add('on');
+}
+function renderPush(){
+  const st = pushState(), el = $('pushBox'); if (!el) return;
+  el.innerHTML = st === 'aan' ? `<p style="margin:0 0 10px"><b>Meldingen staan aan</b> ✓ Je krijgt een seintje op je telefoon als er een nieuwe versie is.</p><button class="b-ghost full" id="pOff">Meldingen uitzetten</button>`
+    : st === 'geweigerd' ? `<p class="soft small" style="margin:0">Je hebt meldingen geweigerd. Zet ze aan bij de instellingen van je telefoon (Instellingen → Meldingen → Packkist).</p>`
+    : st === 'nee' ? `<p class="soft small" style="margin:0">Deze browser ondersteunt geen meldingen.</p>`
+    : `<p class="soft small" style="margin:0 0 10px">Krijg een seintje op je telefoon als er een nieuwe versie van Packkist is.${st === 'ios' ? ' Op een iPhone moet Packkist daarvoor op je beginscherm staan.' : ''}</p><button class="b-gold full" id="pOn">Meldingen aanzetten</button>`;
+  if ($('pOn')) $('pOn').onclick = pushOn; if ($('pOff')) $('pOff').onclick = pushOff;
+}
+$('pushCall').onclick = () => pushOn();
+// bestaand abonnement stil bijwerken (het kan na een tijd veranderen)
+if (pushCan() && Notification.permission === 'granted' && S.push?.on) navigator.serviceWorker.register('sw.js').then(r => r.pushManager.getSubscription()).then(sub => {
+  if (sub) fetch(LB_URL + '/rpc/save_push', {method:'POST', headers:lbH(), body:JSON.stringify({p_sub:sub.toJSON(), p_id:S.lb?.id || null, p_secret:S.lb?.key || null})}).catch(() => {}); }).catch(() => {});
 // ---------- voortgang overzetten (bv. naar de app op je beginscherm) ----------
 async function gz(str){ const buf = await new Response(new Blob([str]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer();
   const u = new Uint8Array(buf); let b = ''; for (let i = 0; i < u.length; i += 0x8000) b += String.fromCharCode(...u.subarray(i, i + 0x8000)); return btoa(b); }
@@ -4148,6 +4210,7 @@ setTimeout(trSync, 3000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) trSync(); });
 
 function renderMe(){
+  renderPush();
   const vv = S.vault.reduce((s,c)=>s+c.v,0), net = r2(S.bal + vv - START);
   $('pk').innerHTML = [[`Level ${lvlOf(S.xp)}`, `${Math.round(S.xp)} XP · volgende bij ${xpFor(lvlOf(S.xp)+1)}`, 1],[S.opened,'packs geopend'],[eur0(S.spent),'uitgegeven'],[eur0(S.sold),'verkocht'],
     [S.slabs,'slabs'],[`${S.upWins}/${S.ups}`,'upgrades gewonnen'],[`${S.batWins}/${S.bats}`,'battles gewonnen'],[`<span class="${net>=0?'pos':'neg'}">${net>=0?'+':''}${eur0(net)}</span>`,'resultaat incl. bonussen']]
