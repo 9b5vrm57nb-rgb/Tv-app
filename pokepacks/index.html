@@ -886,7 +886,7 @@ body.g-rb{--bg:#090a14;--bg2:#10142a;--panel:#161c33;--panel2:#1e2747;--line:#2c
       <div class="sect"><h2>Mystery packs</h2><span class="soft small">1 kaart per pack</span></div>
       <div class="packs" id="packs"></div>
     </div>
-    <p class="disc"><span id="discSrc">Prijzen: Cardmarket-trendprijs via de Pokémon TCG API, elke 24 uur ververst.</span> Boosterprijzen zijn vaste richtprijzen. Verkopen levert 85% van de marktwaarde op. Slabs zijn fictieve beoordelingen. Alles is nepgeld; je wint geen echte kaarten. <b>Versie 21</b> (ontbrekende kaartplaatjes en update-balk).</p>
+    <p class="disc"><span id="discSrc">Prijzen: Cardmarket-trendprijs via de Pokémon TCG API, elke 24 uur ververst.</span> Boosterprijzen zijn vaste richtprijzen. Verkopen levert 85% van de marktwaarde op. Slabs zijn fictieve beoordelingen. Alles is nepgeld; je wint geen echte kaarten. <b>Versie 22</b> (alles selecteren in de kluis).</p>
   </section>
 
   <section id="v-battle" hidden>
@@ -922,7 +922,7 @@ body.g-rb{--bg:#090a14;--bg2:#10142a;--panel:#161c33;--panel2:#1e2747;--line:#2c
     <div id="vitr"></div>
     <div class="kpis" id="vk"></div>
     <div class="vt"><select id="vsort" aria-label="Sorteren"><option value="v">Hoogste waarde</option><option value="t">Nieuwste</option><option value="s">Slabs eerst</option><option value="a">Naam</option></select>
-      <button class="b-ghost" id="vmode">Selecteren</button>
+      <button class="b-ghost" id="vmode">Selecteren</button><button class="b-ghost" id="vselAll">Alles selecteren</button>
       <button class="b-ghost" id="vselLow" hidden>Onder €1</button><button class="b-ghost" id="vselDup" hidden>Dubbelen</button></div>
     <div class="vg" id="vg"></div>
     <div class="sticky" id="vbar" hidden><button class="b-ghost" id="vclear" style="flex:.6;background:var(--panel)">Wissen</button><button class="b-cyan" id="vdust"></button><button class="b-gold" id="vsell">Verkoop</button></div>
@@ -3136,6 +3136,8 @@ function renderVault(){
     : `<div class="empty" style="grid-column:1/-1">Je kluis is leeg. Rip een pack!</div>`;
   $('vmode').textContent = selMode ? 'Klaar' : 'Selecteren';
   $('vselLow').hidden = !selMode; $('vselDup').hidden = !selMode;
+  const sellable = a.filter(c => !c.lk), allOn = selMode && sellable.length > 0 && sellable.every(c => sel.has(c.u));
+  $('vselAll').textContent = !selMode ? 'Alles selecteren' : allOn ? 'Niets' : 'Alles'; $('vselAll').hidden = !sellable.length;
   $('vbar').hidden = !sel.size;
   $('vsell').textContent = `Verkoop ${sel.size} · ${eur(a.filter(c => sel.has(c.u)).reduce((s,c)=>s+c.v,0) * sellR())}`;
   $('vdust').innerHTML = `Naar ${GEM} ${dustOf(a.filter(c => sel.has(c.u)))}`;
@@ -3144,6 +3146,10 @@ $('vg').addEventListener('click', e => { const b = e.target.closest('[data-u]');
   if (selMode){ if (S.vault.find(c => c.u === u)?.lk) return toast('Verzamelkaarten kun je niet verkopen'); sel.has(u) ? sel.delete(u) : sel.add(u); tick(); renderVault(); } else cardSheet(u); });
 $('vsort').onchange = renderVault;
 $('vmode').onclick = () => { selMode = !selMode; if (!selMode) sel.clear(); renderVault(); };
+$('vselAll').onclick = () => {
+  const all = S.vault.filter(c => inGame(c) && !c.lk);
+  if (selMode && all.every(c => sel.has(c.u))) sel.clear(); else { selMode = true; all.forEach(c => sel.add(c.u)); }
+  tick(); renderVault(); };
 $('vselLow').onclick = () => { albumSafe(S.vault.filter(c => inGame(c) && c.v < 1 && !c.g)).forEach(c => sel.add(c.u)); renderVault(); };
 $('vselDup').onclick = () => { const seen = new Set(); S.vault.filter(c => inGame(c) && !c.g && !c.lk).sort((a,b) => b.v - a.v).forEach(c => { if (seen.has(c.i)) sel.add(c.u); else seen.add(c.i); }); renderVault(); };
 $('vSeg').addEventListener('click', e => { const b = e.target.closest('[data-vs]'); if (!b) return; S.vtab = b.dataset.vs; save(); tick(); renderVault(); });
