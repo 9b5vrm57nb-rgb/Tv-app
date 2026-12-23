@@ -86,3 +86,5 @@ verboden booster (de duurste van het spel, -25%, 1 per nacht) aan, en koopt die 
 **Update-balk (versie 21).** De app kijkt elke paar minuten (en als je hem weer opent) of er online een nieuwere versie staat. Is dat zo, dan verschijnt bovenaan een balk met "Vernieuwen"; je voortgang blijft bewaard.
 
 **Alles selecteren (versie 22).** In de kluis selecteert "Alles selecteren" in één tik alle kaarten van het huidige spel (behalve verzamelkaarten), om ze te verkopen of om te zetten in diamanten. Nog een keer tikken ("Niets") maakt de selectie leeg.
+
+**Kluis per kaartset en vitrine beschermd (versie 23).** In de kluis kies je met een keuzelijst één kaartset (met aantal kaarten) of alle sets; "Alles selecteren", "Onder €1" en "Dubbelen" werken dan alleen binnen die set. Kaarten die in je vitrine staan krijgen een label "Vitrine" en worden nooit verkocht, omgezet of gebruikt voor een upgrade; haal ze eerst uit de vitrine als je dat wel wilt.
