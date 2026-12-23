@@ -10,7 +10,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Packkist">
 <meta name="theme-color" content="#12072e">
-<meta name="nieuw" content="Het Kerstpack en Packkist Wrapped, je jaaroverzicht">
+<meta name="nieuw" content="Het Kerstpack, Packkist Wrapped, de seizoenspas en profielen van vrienden">
 <meta name="theme-color" content="#12072e">
 <title>Packkist</title>
 <meta name="description" content="Open Pokémon-, Magic-, Disney Lorcana-, One Piece- en Riftbound-packs, mystery packs met een draaiende rol, win kaarten en slabs met hun echte Cardmarket-waarde, verdien diamanten, draai aan het fortuinrad, battle en upgrade.">
@@ -234,6 +234,24 @@ h1,h2,h3{margin:0;line-height:1.1}
 .wtap{margin-top:30px;font-size:13px;opacity:.7;animation:fLive 1.6s infinite}
 .newsl{padding-left:0;list-style:none;display:flex;flex-direction:column;gap:10px;margin:8px 0 16px}.newsl li{background:var(--panel);border-radius:12px;padding:12px;line-height:1.35}
 .lbcall.pcall{background:linear-gradient(110deg,#ffd84a,#ff7a59);animation:none}
+.lbr[data-prof]{cursor:pointer}
+.prof{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.prof .kpi{padding:10px;text-align:center}.prof .kpi b{font-size:22px}
+.pbest{display:flex;gap:12px;align-items:center;background:linear-gradient(120deg,rgba(255,216,74,.2),rgba(255,79,163,.2));border-radius:14px;padding:10px;margin-top:10px}
+.pbest img{width:64px;border-radius:5px}.pbest div{display:flex;flex-direction:column}.pbest b{font-size:16px}.pbest span{font-weight:900;color:var(--yellow);font-size:18px}
+.pvit{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.pvit>div{position:relative;text-align:center;display:flex;flex-direction:column;gap:2px}
+.pvit img{width:100%;border-radius:6px;box-shadow:0 6px 16px rgba(0,0,0,.4)}.pvit b{font-size:11.5px;line-height:1.2}.pvit span{font-weight:900;color:var(--yellow);font-size:13px}
+.pvit em{position:absolute;top:4px;left:4px;font-style:normal;font-size:10px;font-weight:900;background:linear-gradient(90deg,#ff2e88,#ffb800);border-radius:6px;padding:1px 5px}
+.spass{background:linear-gradient(150deg,#2a1270,#5b2a86 60%,#b3001b);border-radius:20px;padding:14px;margin:0 0 6px;box-shadow:inset 0 0 0 1px rgba(255,216,74,.35)}
+.sph{display:flex;align-items:center;gap:10px}.sph div{flex:1;display:flex;flex-direction:column}.sph b{font-size:20px;font-weight:900}.sph span{font-size:13px;color:var(--soft)}
+.sph button{min-height:38px;padding:0 14px}
+.spbar{height:10px;border-radius:6px;background:rgba(255,255,255,.15);margin:10px 0 6px;overflow:hidden}.spbar i{display:block;height:100%;background:linear-gradient(90deg,#ffd84a,#ff4fa3)}
+.sptrack{display:flex;gap:8px;overflow-x:auto;padding:10px 2px 4px;scroll-behavior:smooth;scrollbar-width:none}.sptrack::-webkit-scrollbar{display:none}
+.spt{flex:none;width:86px;min-height:0;padding:8px 6px;border-radius:14px;background:rgba(0,0,0,.3);display:flex;flex-direction:column;align-items:center;gap:3px;position:relative;opacity:.6}
+.spt small{font-size:11px;color:var(--soft)}.spt span{font-size:26px}.spt em{font-style:normal;font-size:11px;line-height:1.15;text-align:center;font-weight:700}
+.spt u{text-decoration:none;font-size:11px;font-weight:900;margin-top:2px}
+.spt.can{opacity:1;background:linear-gradient(160deg,#ffd84a,#ff9a3c);color:#2a1200;box-shadow:0 0 14px rgba(255,216,74,.6);animation:lbGlow 2s infinite}.spt.can small{color:#5a2a00}
+.spt.got{opacity:1;background:rgba(46,229,157,.18)}.spt.got u{color:#2ee59d}
+.spt.big{width:110px;box-shadow:inset 0 0 0 2px #ffd84a}
 .lbj{background:var(--panel);border-radius:16px;padding:14px}.lbj p{margin:6px 0}
 .lbf{display:flex;gap:8px}.lbf input{flex:1;min-width:0;font:inherit;font-size:16px;font-weight:700;min-height:44px;border-radius:14px;border:0;background:var(--panel2);color:var(--ink);padding:0 12px}
 .lbl{display:flex;flex-direction:column;gap:6px}
@@ -1017,7 +1035,7 @@ body.g-rb{--bg:#090a14;--bg2:#10142a;--panel:#161c33;--panel2:#1e2747;--line:#2c
       <div class="sect"><h2>Mystery packs</h2><span class="soft small">1 kaart per pack</span></div>
       <div class="packs" id="packs"></div>
     </div>
-    <p class="disc"><span id="discSrc">Prijzen: Cardmarket-trendprijs via de Pokémon TCG API, elke 24 uur ververst.</span> Boosterprijzen zijn vaste richtprijzen. Verkopen levert 85% van de marktwaarde op. Slabs zijn fictieve beoordelingen. Alles is nepgeld; je wint geen echte kaarten. <b>Versie 34</b> (Kerstpack en Packkist Wrapped).</p>
+    <p class="disc"><span id="discSrc">Prijzen: Cardmarket-trendprijs via de Pokémon TCG API, elke 24 uur ververst.</span> Boosterprijzen zijn vaste richtprijzen. Verkopen levert 85% van de marktwaarde op. Slabs zijn fictieve beoordelingen. Alles is nepgeld; je wint geen echte kaarten. <b>Versie 34</b> (Kerstpack, Wrapped, seizoenspas en vriendenprofielen).</p>
   </section>
 
   <section id="v-battle" hidden>
@@ -1062,6 +1080,7 @@ body.g-rb{--bg:#090a14;--bg2:#10142a;--panel:#161c33;--panel2:#1e2747;--line:#2c
   </section>
 
   <section id="v-rew" hidden>
+    <div id="season"></div>
     <div class="sect"><h2>Fortuinrad</h2><span class="soft small" id="wheelTxt"></span></div>
     <div class="wheelbox"><div class="pin"></div><svg viewBox="0 0 200 200"><g id="wheelG"></g></svg><div class="hub"></div></div>
     <button class="b-gold full" id="wFree" style="width:100%">Gratis draai</button>
@@ -1876,7 +1895,46 @@ function GS(gm = S.game){
 // weekcompetitie: duurste pull en packs van deze week (week loopt van maandag tot zondag)
 function wkState(){ const w = weekNum(); if (S.wk?.w !== w) S.wk = {w, best:0, bn:'', bi:null, packs:0}; return S.wk; }
 const wkLeft = () => { const d = new Date(); d.setHours(24, 0, 0, 0); while (d.getDay() !== 1) d.setDate(d.getDate() + 1); const ms = d - Date.now(), dd = Math.floor(ms / 864e5); return dd >= 1 ? `${dd}d ${Math.floor(ms % 864e5 / 36e5)}u` : fmtWait(ms); };
-function addOpen(n){ wkState().packs += n; S.opened += n; GS().o += n; if (S.game === evGame()) evState().o += n; }
+// seizoenspas: punten voor packs, dagbonus, missies, ruilen en graderen; 50 trappen met beloningen
+const SEASON = {id:'s1', name:'Seizoen 1', start:'2026-12-24', end:'2027-03-31', per:100, tiers:50};
+function spState(){ if (S.sp?.s !== SEASON.id) S.sp = {s:SEASON.id, pts:0, cl:[]}; return S.sp; }
+const spLive = () => { const d = window.PK_DATE || isoD(); return d >= SEASON.start && d <= SEASON.end; };
+function spAdd(p){ if (!spLive()) return; const P = spState(), before = Math.floor(P.pts / SEASON.per); P.pts += p; const after = Math.min(SEASON.tiers, Math.floor(P.pts / SEASON.per));
+  if (after > before && before < SEASON.tiers) setTimeout(() => toast(`Seizoenspas: trap ${after} bereikt! Claim je beloning bij Beloning.`), 700); }
+function spReward(k){
+  if (k === SEASON.tiers) return {t:'Gegarandeerde topkaart + badge', i:'👑', top:1, badge:'Seizoen 1 voltooid'};
+  if (k === 25) return {t:'€50 + badge', i:'🏅', e:50, badge:'Seizoen 1 halverwege'};
+  if (k % 10 === 0) return {t:'2 mengelsmoes-packs', i:'🎲', mix:2};
+  if (k % 5 === 0) return {t:'Mengelsmoes-pack', i:'🎲', mix:1};
+  return k % 2 ? {t:`${10 + k * 2} diamanten`, i:'💎', d:10 + k * 2} : {t:eur(5 + k), i:'💶', e:5 + k};
+}
+const spClaimable = () => { if (!spLive() && !S.sp) return []; const P = spState(), got = Math.min(SEASON.tiers, Math.floor(P.pts / SEASON.per)); return Array.from({length:got}, (_, i) => i + 1).filter(k => !P.cl.includes(k)); };
+function spClaim(k){
+  const P = spState(); if (P.cl.includes(k) || Math.floor(P.pts / SEASON.per) < k) return;
+  const R = spReward(k); P.cl.push(k);
+  if (R.d) addDia(R.d); if (R.e) addEur(R.e);
+  if (R.mix) for (let j = 0; j < R.mix; j++) freeList().push({id:pick(PACKS.filter(inGame)).id});
+  if (R.badge) (S.badges ||= []).push({g:S.game, wk:k, t:R.badge});
+  if (R.top){ const pool = (MPG[S.game] || []).filter(c => !c.promo && c.p <= 250).sort((a, b) => b.p - a.p), top = pool.slice(0, Math.max(5, Math.floor(pool.length * .02)));
+    const c = pick(top); if (c){ const card = {u:S.uid++, i:c.i, n:c.n, s:c.s, raw:c.p, v:c.p, g:null, set:c.set, at:Date.now(), pack:'Seizoenspas', t:5, ...(c.gm ? {gm:c.gm, r:c.r} : {})};
+      S.vault.unshift(card); addDex(card.i); recordBest(card, 'Seizoenspas'); toast(`👑 Topkaart: ${esc(c.n)} (${eur(c.p)})!`); } }
+  fanfare(R.top || R.badge ? 4 : 2); confetti(R.top ? 300 : 70); if (!R.top) toast(`Trap ${k}: ${R.t}`);
+  save(); renderAll();
+}
+function renderSeason(){
+  const el = $('season'); if (!el) return;
+  if (!spLive() && !S.sp){ el.innerHTML = ''; return; }
+  const P = spState(), lvl = Math.min(SEASON.tiers, Math.floor(P.pts / SEASON.per)), cur = P.pts % SEASON.per, cl = spClaimable();
+  const days = Math.max(0, Math.ceil((new Date(SEASON.end + 'T23:59:59') - Date.now()) / 864e5));
+  el.innerHTML = `<div class="spass"><div class="sph"><div><b>${SEASON.name}</b><span>Trap ${lvl} van ${SEASON.tiers} · nog ${days} dagen</span></div>${cl.length ? `<button class="b-gold" id="spAll">Claim ${cl.length}</button>` : ''}</div>
+    <div class="spbar"><i style="width:${lvl >= SEASON.tiers ? 100 : cur / SEASON.per * 100}%"></i></div><small class="soft">${lvl >= SEASON.tiers ? 'Alle trappen gehaald!' : `${cur}/${SEASON.per} punten naar trap ${lvl + 1}`} · pack +10 · dagbonus +30 · missie +20 · ruil +25 · grader +15</small>
+    <div class="sptrack" id="spTrack">${Array.from({length:SEASON.tiers}, (_, i) => { const k = i + 1, R = spReward(k), got = P.cl.includes(k), can = !got && lvl >= k;
+      return `<button class="spt ${got ? 'got' : can ? 'can' : ''} ${R.top || R.badge ? 'big' : ''}" data-sp="${k}"><small>${k}</small><span>${R.i}</span><em>${esc(R.t)}</em>${got ? '<u>✓</u>' : can ? '<u>Claim</u>' : ''}</button>`; }).join('')}</div></div>`;
+  if ($('spAll')) $('spAll').onclick = () => cl.forEach(spClaim);
+  requestAnimationFrame(() => { const t = $('spTrack'), b = t?.querySelector(`[data-sp="${Math.max(1, Math.min(SEASON.tiers, (cl[0] || lvl + 1)))}"]`); if (t && b) t.scrollLeft = b.offsetLeft - 20; });
+}
+document.addEventListener('click', e => { const b = e.target.closest('[data-sp]'); if (b && b.classList.contains('can')) spClaim(+b.dataset.sp); });
+function addOpen(n){ spAdd(10 * n); wkState().packs += n; S.opened += n; GS().o += n; if (S.game === evGame()) evState().o += n; }
 // ---------- weekevent: elke week een ander spel in de spotlight ----------
 const EV_OFF = .1, EV_TIERS = [{n:10, e:10, d:50}, {n:25, e:25, d:100}, {n:50, e:50, d:250, pack:true}];
 const weekNum = () => Math.floor((new Date(today() + 'T12:00:00') - new Date('2026-01-05T12:00:00')) / (7 * 864e5));   // 5 jan 2026 is een maandag
@@ -2007,7 +2065,7 @@ function renderTop(){
   ensureMissions();
   const misReady = S.mis.list.filter(m => !m.c && m.p >= MISSIONS.find(x=>x.id===m.id).n).length;
   const dailyReady = S.daily.last !== today(), wheelReady = Date.now() >= S.wheelAt + WHEEL_WAIT;
-  const n = misReady + dailyReady + wheelReady;
+  const n = misReady + dailyReady + wheelReady + (spClaimable().length ? 1 : 0);
   $('rewDot').hidden = !n; $('rewDot').textContent = n;
   $('lbDot').hidden = !!S.lb?.name && !trPending();
   $('qDaily').textContent = dailyReady ? 'klaar om te claimen' : `${S.daily.streak} dagen streak`; $('qDailyDot').hidden = !dailyReady;
@@ -3178,7 +3236,7 @@ async function showWrapped(){
 $('wrapB').onclick = () => showWrapped();
 
 // ---------- wat is er nieuw (na een update, één keer) ----------
-const NEWS = {33:['🔔 <b>Meldingen op je telefoon</b>: zet ze aan in Profiel en krijg een seintje bij elke nieuwe versie.'], 34:['🎄 Het <b>Kerstpack</b>: 5 kaarten uit alle sets met extra kans op toppers en sneeuw bij het openen. Vanaf 31 december wordt het het Nieuwjaarspack met vuurwerk.', '🎁 <b>Packkist Wrapped 2026</b>: je jaaroverzicht met je beste pull, favoriete spel en geluksdag. Deel het met je vrienden!']};
+const NEWS = {33:['🔔 <b>Meldingen op je telefoon</b>: zet ze aan in Profiel en krijg een seintje bij elke nieuwe versie.'], 34:['🏆 <b>Seizoenspas</b>: verdien punten met packs, je dagbonus en missies, en claim bij Beloning 50 trappen met beloningen tot een gegarandeerde topkaart.', '👤 <b>Profiel van vrienden</b>: tik bij Vrienden op een naam en bekijk hun vitrine, badges en beste pull.', '📲 <b>Persoonlijke meldingen</b>: een seintje bij een ruilvoorstel, als je kaart terug is van de grader en als iemand je inhaalt in de weekcompetitie.', '🎄 Het <b>Kerstpack</b>: 5 kaarten uit alle sets met extra kans op toppers en sneeuw bij het openen. Vanaf 31 december wordt het het Nieuwjaarspack met vuurwerk.', '🎁 <b>Packkist Wrapped 2026</b>: je jaaroverzicht met je beste pull, favoriete spel en geluksdag. Deel het met je vrienden!']};
 function whatsNew(){
   const v = myVer(), seen = S.seenVer || 0; S.seenVer = v; save();
   const items = Object.keys(NEWS).map(Number).filter(k => k > seen && k <= v).sort((a, b) => b - a).flatMap(k => NEWS[k]);
@@ -3703,7 +3761,8 @@ function vaultAction(act, u){
   if (act.startsWith('grade-')){
     const o = GSPEED[act.slice(6)]; if (!o || c.g || c.gr || c.tr) return;
     if (S.dia < o.d) return toast('Niet genoeg diamanten');
-    S.dia -= o.d; c.gr = {until:Date.now() + o.h * 36e5, sp:act.slice(6)}; prog('grade'); save(); renderAll();
+    S.dia -= o.d; c.gr = {until:Date.now() + o.h * 36e5, sp:act.slice(6)}; prog('grade'); spAdd(15); save(); renderAll();
+    if (S.lb?.name) rpc('schedule_note', {...me(), p_at:new Date(c.gr.until).toISOString(), p_title:'🔍 Terug van de grader!', p_body:`${c.n.slice(0, 60)} heeft een cijfer gekregen. Kom kijken of het een 10 is!`, p_tag:'gr-' + c.u}).catch(() => {});
     $('sheet').classList.remove('on'); toast(`${esc(c.n)} is onderweg naar de grader. Terug over ${o.h === 1 ? '1 uur' : o.h + ' uur'}.`); coin();
     return;
   }
@@ -3846,6 +3905,7 @@ const SHOP = [
   {id:'boost', t:'Geluksboost', d:'Dubbele kans op hits voor 3 packs', cost:30, b:3, hot:1},
 ];
 function renderRew(){
+  renderSeason();
   ensureMissions();
   const free = Date.now() >= S.wheelAt + WHEEL_WAIT;
   $('wFree').disabled = !free || wheelBusy; $('wPay').innerHTML = WSPIN.map(([n, c]) => `<button class="b-cyan" data-ws="${n}" ${S.dia < c || wheelBusy ? 'disabled' : ''}><b>×${n}</b><span>${GEM} ${c}</span></button>`).join('');
@@ -3878,7 +3938,7 @@ $('dailyClaim').onclick = () => {
   if (S.daily.last === today()) return;
   S.daily.streak = S.daily.last === yesterday() ? S.daily.streak + 1 : 1; S.daily.last = today();
   const [e, d] = STREAK[(S.daily.streak - 1) % 7];
-  addEur(e); addDia(d); checkAch(); save(); renderAll(); fanfare(3); confetti(100);
+  addEur(e); addDia(d); spAdd(30); checkAch(); save(); renderAll(); fanfare(3); confetti(100);
   toast(`Dag ${S.daily.streak}: +€${e} en +${d} ${GEM}`);
 };
 $('dbuy').addEventListener('click', e => { const b = e.target.closest('[data-db]'); if (!b) return; const x = DBUY[+b.dataset.db];
@@ -3889,7 +3949,7 @@ $('dshop').addEventListener('click', e => { const b = e.target.closest('[data-sh
   if (s.b){ S.boost += s.b; fanfare(3); toast(`Geluksboost actief voor ${S.boost} packs`); }
   save(); renderAll(); });
 $('ms').addEventListener('click', e => { const b = e.target.closest('[data-claim]'); if (!b) return; const m = S.mis.list[+b.dataset.claim], d = MISSIONS.find(x=>x.id===m.id);
-  if (m.c || m.p < d.n) return; m.c = true; if (d.e) addEur(d.e); addDia(d.d); fanfare(2); confetti(50); toast(`${d.e ? '+€'+d.e+' en ' : ''}+${d.d} ${GEM}`);
+  if (m.c || m.p < d.n) return; m.c = true; if (d.e) addEur(d.e); addDia(d.d); spAdd(20); fanfare(2); confetti(50); toast(`${d.e ? '+€'+d.e+' en ' : ''}+${d.d} ${GEM}`);
   S.mis.n = (S.mis.n ?? S.mis.list.filter(x => x.c).length - 1) + 1;
   // meteen een nieuwe missie in de plaats, een andere dan de missies die er al staan
   const busy = new Set(S.mis.list.map(x => x.id)), cand = MISSIONS.filter(x => !busy.has(x.id));
@@ -3916,10 +3976,35 @@ async function lbSend(force){
     const r = await fetch(LB_URL + '/rpc/submit_score', {method:'POST', headers:lbH(), body:JSON.stringify({p_id:L.id, p_secret:L.key, p_name:L.name,
       p_level:m.level, p_packs:m.packs, p_best:m.best, p_best_name:m.best_name, p_best_img:m.best_img})});
     const t = r.ok ? await r.json() : 'fout';
-    if (t === 'ok'){ lbLast = sig;
+    if (t === 'ok'){ lbLast = sig; profSend();
       const W = wkState(); if (W.best || W.packs) fetch(LB_URL + '/rpc/submit_week', {method:'POST', headers:lbH(), body:JSON.stringify({p_id:L.id, p_secret:L.key, p_week:W.w, p_best:W.best, p_best_name:W.bn, p_best_img:W.bi, p_packs:W.packs})}).catch(() => {}); }
     return t;
   } catch { return 'net'; } finally { lbBusy = false; }
+}
+// profiel voor je vrienden: vitrine (max 6 kaarten), badges en favoriete spel
+let profLast = '';
+function profSend(){
+  if (!S.lb?.name) return;
+  const V = S.vitr || {}, order = [S.game, ...Object.keys(V).filter(g => g !== S.game)], cards = [];
+  for (const g of order) for (const u of V[g] || []){ const c = S.vault.find(x => x.u === u); if (c && cards.length < 6) cards.push({n:c.n.slice(0, 60), s:/^https:\/\//.test(c.s || '') ? c.s.slice(0, 300) : '', v:r2(c.v), g:c.g || null, gm:gmOf(c)}); }
+  const badges = (S.badges || []).slice(-12).map(b => ({t:(b.t || '').slice(0, 40), g:b.g}));
+  const fav = Object.entries(S.gs || {}).filter(([g]) => GAMES[g]).sort((a, b) => b[1].o - a[1].o)[0]?.[0] || S.game;
+  const sig = JSON.stringify([cards, badges, fav]); if (sig === profLast) return;
+  rpc('save_profile', {...me(), p_vitr:cards, p_badges:badges, p_fav:fav}).then(r => { if (r === 'ok') profLast = sig; }).catch(() => {});
+}
+async function profSheet(id){
+  $('sheetIn').innerHTML = `<div class="hd"><h2>Profiel</h2><button class="x" data-close aria-label="Sluiten">✕</button></div><p class="soft">Laden…</p>`; $('sheet').classList.add('on');
+  let P = null; try { const r = await fetch(`${LB_URL}/scores?id=eq.${id}&select=name,level,packs,best,best_name,best_img,vitr,badges,fav,created_at`, {headers:lbH()}); if (r.ok) P = (await r.json())[0]; } catch {}
+  if (!P){ $('sheetIn').innerHTML = `<div class="hd"><h2>Profiel</h2><button class="x" data-close aria-label="Sluiten">✕</button></div><p class="soft">Dit profiel is niet bereikbaar.</p>`; return; }
+  const V = P.vitr || [], B = P.badges || [], G = GAMES[P.fav], mine = P.name === S.lb?.name;
+  $('sheetIn').innerHTML = `<div class="hd"><h2>${esc(P.name)}${mine ? ' (jij)' : ''}</h2><button class="x" data-close aria-label="Sluiten">✕</button></div>
+    <div class="prof"><div class="kpi"><b>${P.level}</b><span>level</span></div><div class="kpi"><b>${(+P.packs).toLocaleString('nl-BE')}</b><span>packs</span></div><div class="kpi"><b>${G ? `<svg style="width:26px;height:26px;vertical-align:middle"><use href="#${G.icon}"/></svg>` : '–'}</b><span>${G ? esc(G.name) : 'favoriet spel'}</span></div></div>
+    ${+P.best ? `<div class="pbest">${P.best_img ? `<img src="${esc(P.best_img)}" alt="" onerror="this.remove()">` : ''}<div><small class="soft">Beste pull ooit</small><b>${esc(P.best_name || '')}</b><span>${eur(+P.best)}</span></div></div>` : ''}
+    <h3 style="margin:14px 0 8px">Vitrine</h3>
+    ${V.length ? `<div class="pvit">${V.map(c => `<div>${c.s ? `<img src="${esc(c.s)}" alt="" loading="lazy" onerror="this.remove()">` : '<div class="cb">' + esc(c.n) + '</div>'}${c.g ? `<em>PSA ${c.g}</em>` : ''}<b>${esc(c.n)}</b><span>${eur(+c.v)}</span></div>`).join('')}</div>` : `<p class="soft small">${mine ? 'Zet kaarten in je vitrine (Kluis) om ze hier te laten zien.' : 'Nog niets in de vitrine.'}</p>`}
+    ${B.length ? `<h3 style="margin:14px 0 8px">Badges</h3><div class="bdg">${B.map(b => `<span><svg><use href="#${GAMES[b.g]?.icon || 'ball'}"/></svg>${esc(b.t)}</span>`).join('')}</div>` : ''}
+    <p class="soft small" style="margin-top:12px">Speelt mee sinds ${new Date(P.created_at).toLocaleDateString('nl-BE', {day:'numeric', month:'long', year:'numeric'})}</p>
+    ${!mine && S.lb?.name ? `<button class="b-gold full" data-ft2="tr" style="margin-top:6px">Ruil met ${esc(P.name)}</button>` : ''}`;
 }
 async function lbLoad(){
   const tab = S.lbTab || 'week', ord = tab === 'level' ? 'level.desc,packs.desc' : tab === 'best' ? 'best.desc' : 'packs.desc';
@@ -3946,14 +4031,14 @@ function renderLb(){
     return;
   }
   const f = LB_TABS[tab][1];
-  const rows = (lbRows || []).map((c, k) => `<div class="lbr ${c.id === L.id ? 'me' : ''}"><span class="lbn">${k < 3 ? ['🥇','🥈','🥉'][k] : k + 1}</span>
+  const rows = (lbRows || []).map((c, k) => `<div class="lbr ${c.id === L.id ? 'me' : ''}" data-prof="${esc(c.id)}"><span class="lbn">${k < 3 ? ['🥇','🥈','🥉'][k] : k + 1}</span>
     ${(tab === 'best' || tab === 'week') && c.best_img ? `<img src="${esc(c.best_img)}" alt="" loading="lazy" onerror="this.remove()">` : ''}
     <div class="lbt"><b>${esc(c.name)}</b>${(tab === 'best' || tab === 'week') && c.best_name ? `<span class="soft small">${esc(c.best_name)}</span>` : ''}</div><i>${f(c)}</i></div>`).join('');
   $('lb').innerHTML = `<div class="seg" id="lbSeg" style="--n:4">${Object.entries(LB_TABS).map(([k, v]) => `<button data-lbt="${k}" aria-pressed="${k === tab}">${v[0]}</button>`).join('')}</div>
     ${tab === 'week' ? `<div class="wkbox"><b>🏆 Weekcompetitie: duurste pull</b><span>Nog ${wkLeft()} · de winnaar krijgt maandag een gouden badge, €25 en 2 gratis mengelsmoes-packs</span>
       ${lbPrev ? `<small>Vorige week won <b>${esc(lbPrev.name)}</b> met ${esc(lbPrev.best_name || '')} (${eur(+lbPrev.best)})</small>` : ''}</div>` : ''}
     <div class="lbl">${lbErr ? `<p class="soft small">${lbErr}</p>` : lbRows ? rows || `<p class="soft small">${tab === 'week' ? 'Deze week heeft nog niemand iets getrokken. Open een pack en zet de eerste score neer!' : 'Nog niemand op de ranglijst.'}</p>` : '<p class="soft small">Laden…</p>'}</div>
-    <p class="soft small" style="margin-top:8px">Je speelt als <b>${esc(L.name)}</b> · <button class="lnk" id="lbRen">naam wijzigen</button></p>`;
+    <p class="soft small" style="margin-top:8px">Tik op een naam om het profiel en de vitrine te bekijken.<br>Je speelt als <b>${esc(L.name)}</b> · <button class="lnk" id="lbRen">naam wijzigen</button></p>`;
 }
 async function lbJoin(){
   const nm = $('lbName').value.trim().replace(/\s+/g, ' ');
@@ -3965,9 +4050,10 @@ async function lbJoin(){
   const t = await lbSend(true);
   if (t !== 'ok'){ L.name = old; S.lb = L; save();
     $('lbMsg').textContent = t === 'bezet' ? 'Die naam is al bezet. Kies een andere.' : t === 'naam' ? 'Kies een naam van 2 tot 18 tekens.' : 'Kon de ranglijst niet bereiken. Probeer het opnieuw.'; return; }
-  save(); toast(lbEdit ? 'Naam gewijzigd' : `Welkom op de ranglijst, ${esc(nm)}!`); lbEdit = false; renderTop(); lbLoad(); renderLb();
+  save(); toast(lbEdit ? 'Naam gewijzigd' : `Welkom op de ranglijst, ${esc(nm)}!`); lbEdit = false; renderTop(); lbLoad(); renderLb(); pushResave();
 }
 $('xCall').onclick = () => { go('me'); setTimeout(() => { $('xferSect').scrollIntoView({block:'start'}); scrollBy(0, -90); $('xIn').focus(); }, 50); };
+$('lb').addEventListener('click', e => { const pr = e.target.closest('[data-prof]'); if (pr && !e.target.closest('button')) return profSheet(pr.dataset.prof); });
 $('lb').addEventListener('click', e => {
   const b = e.target.closest('[data-lbt]'); if (b){ S.lbTab = b.dataset.lbt; save(); tick(); lbRows = null; renderLb(); lbLoad(); return; }
   if (e.target.closest('#lbRen')){ lbEdit = true; renderLb(); $('lbName').focus(); }
@@ -4013,16 +4099,17 @@ function pushHelp(){
 }
 function renderPush(){
   const st = pushState(), el = $('pushBox'); if (!el) return;
-  el.innerHTML = st === 'aan' ? `<p style="margin:0 0 10px"><b>Meldingen staan aan</b> ✓ Je krijgt een seintje op je telefoon als er een nieuwe versie is.</p><button class="b-ghost full" id="pOff">Meldingen uitzetten</button>`
+  el.innerHTML = st === 'aan' ? `<p style="margin:0 0 10px"><b>Meldingen staan aan</b> ✓ Je krijgt een seintje bij nieuwe versies${S.lb?.name ? ', ruilvoorstellen, als je kaart terug is van de grader en als iemand je inhaalt in de weekcompetitie' : '. Kies een naam bij Vrienden om ook persoonlijke meldingen te krijgen (ruilen, grader, weekcompetitie)'}.</p><button class="b-ghost full" id="pOff">Meldingen uitzetten</button>`
     : st === 'geweigerd' ? `<p class="soft small" style="margin:0">Je hebt meldingen geweigerd. Zet ze aan bij de instellingen van je telefoon (Instellingen → Meldingen → Packkist).</p>`
     : st === 'nee' ? `<p class="soft small" style="margin:0">Deze browser ondersteunt geen meldingen.</p>`
     : `<p class="soft small" style="margin:0 0 10px">Krijg een seintje op je telefoon als er een nieuwe versie van Packkist is.${st === 'ios' ? ' Op een iPhone moet Packkist daarvoor op je beginscherm staan.' : ''}</p><button class="b-gold full" id="pOn">Meldingen aanzetten</button>`;
   if ($('pOn')) $('pOn').onclick = pushOn; if ($('pOff')) $('pOff').onclick = pushOff;
 }
 $('pushCall').onclick = () => pushOn();
-// bestaand abonnement stil bijwerken (het kan na een tijd veranderen)
-if (pushCan() && Notification.permission === 'granted' && S.push?.on) navigator.serviceWorker.register('sw.js').then(r => r.pushManager.getSubscription()).then(sub => {
-  if (sub) fetch(LB_URL + '/rpc/save_push', {method:'POST', headers:lbH(), body:JSON.stringify({p_sub:sub.toJSON(), p_id:S.lb?.id || null, p_secret:S.lb?.key || null})}).catch(() => {}); }).catch(() => {});
+// bestaand abonnement stil bijwerken (het kan na een tijd veranderen) en aan je ranglijstnaam koppelen voor persoonlijke meldingen
+function pushResave(){ if (pushCan() && Notification.permission === 'granted' && S.push?.on) navigator.serviceWorker.register('sw.js').then(r => r.pushManager.getSubscription()).then(sub => {
+  if (sub) fetch(LB_URL + '/rpc/save_push', {method:'POST', headers:lbH(), body:JSON.stringify({p_sub:sub.toJSON(), p_id:S.lb?.id || null, p_secret:S.lb?.key || null})}).catch(() => {}); }).catch(() => {}); }
+pushResave();
 // ---------- voortgang overzetten (bv. naar de app op je beginscherm) ----------
 async function gz(str){ const buf = await new Response(new Blob([str]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer();
   const u = new Uint8Array(buf); let b = ''; for (let i = 0; i < u.length; i += 0x8000) b += String.fromCharCode(...u.subarray(i, i + 0x8000)); return btoa(b); }
@@ -4131,7 +4218,7 @@ async function trSync(){
       S.trDone[t.code] = 1; if (mine) S.vault = S.vault.filter(c => c !== mine);
       const g = t.mine ? t.b_card : t.a_card, who = t.mine ? t.b_name : t.a_name;
       const nc = {...g, u:S.uid++, at:Date.now(), pack:'Ruil met ' + who}; delete nc.tr; delete nc.lk;
-      S.vault.unshift(nc); addDex(nc.i); ch = true;
+      S.vault.unshift(nc); addDex(nc.i); ch = true; spAdd(25);
       toast(`Ruil gelukt! Je kreeg ${esc(nc.n)} van ${esc(who)}`); fanfare(3); confetti(140);
     } else if ((t.status === 'declined' || t.status === 'cancelled') && mine){ delete mine.tr; ch = true; }
   }
