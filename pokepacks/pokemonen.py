@@ -66,7 +66,8 @@ def aantal(t, standaard):
 
 
 def kaal(n):
-    return re.sub(r'[^a-z0-9]', '', re.sub(r'\s*\([^)]*\)|\s+-\s+.*$', '', n.lower()))
+    n = re.sub(r'\s*\([^)]*\)|\s+-\s+.*$', '', n)
+    return re.sub(r'[^a-z0-9]', '', n.lower()) + ('#EX' if re.search(r'\bEX\b', n) else '')   # oude EX-kaarten niet verwarren met nieuwe ex
 
 
 def main(out):
@@ -155,6 +156,8 @@ def main(out):
         if not kand:
             return None
         best = min(kand, key=lambda c: abs(c[0] - pid))   # de versie die rond dezelfde tijd uitkwam
+        if abs(best[0] - pid) > 120000:
+            return None   # jaren verschil: niet dezelfde promo
         gebruikt[best[0]] = best
         return best[0]
 
@@ -166,7 +169,8 @@ def main(out):
         eigen = val[3] if len(val) > 3 else None
         for p in prods:
             nm = p['name']
-            soort = 'etb' if re.search(r'Elite Trainer Box', nm) else 'mini' if re.search(r'Mini Tin', nm) else 'tin' if re.search(r'\bTin\b', nm) else None
+            soort = ('etb' if re.search(r'Elite Trainer Box', nm) else 'mini' if re.search(r'Mini Tin', nm) else 'tin' if re.search(r'\bTin\b', nm)
+                     else 'prem' if re.search(r'Premium Collection', nm) else 'box' if re.search(r'\b(?:ex|EX|GX|V|VMAX|VSTAR)\s+(?:Collection\s+)?Box\b', nm) else None)
             if not soort or WEG.search(nm) or not p.get('imageCount'):
                 continue
             q = pr.get(p['productId'], {})
@@ -176,8 +180,8 @@ def main(out):
             ed, t = tekst(p)
             if ed.get('Number'):
                 continue
-            n = aantal(t, {'etb': 9, 'tin': 4, 'mini': 2}[soort])
-            if not 1 <= n <= 12:
+            n = aantal(t, {'etb': 9, 'tin': 4, 'mini': 2, 'prem': 6, 'box': 4}[soort])
+            if not 1 <= n <= 16:
                 continue
             d = g['publishedOn'][:10] if eigen else datum(p['productId'])
             if eigen and eigen in sid_sets:
@@ -193,6 +197,10 @@ def main(out):
                 namen.append(keus)
             for m in re.finditer(r'promo cards?\s+(?:each\s+)?featuring\s+([^•\n]+?)(?:\s*•|\s{2,}|\.|$)', t, re.I):
                 namen += [x.strip() for x in re.split(r',\s*(?:and\s+)?|\s+and\s+|\s+or\s+', m.group(1)) if x.strip()]
+            if not namen and soort in ('prem', 'box'):   # beschrijving noemt de promo niet: haal de namen uit de productnaam
+                kern = re.sub(r'^.*?(?:Collection|Celebration|Heroes|Fates|Evolutions|Rivals)\s+(?=\S+\s+(?:ex|EX|V|GX|VMAX|VSTAR)\b)', '', nm)
+                kern = re.sub(r'\s*(?:Ultra-)?Premium Collection.*$|\s*(?:Collection\s+)?Box.*$|\s*\[.*$', '', kern)
+                namen += [x.strip() for x in re.split(r'\s*&\s*|\s+and\s+', kern) if re.search(r'\b(?:ex|EX|V|GX|VMAX|VSTAR)$', x.strip())]
             if keus:   # tin met een keuze (bv. Mega Charizard X of Y): alleen de promo van deze versie
                 namen = [x for x in namen if kaal(keus) in kaal(x)] or namen[:1]
             pro, seen = [], set()
