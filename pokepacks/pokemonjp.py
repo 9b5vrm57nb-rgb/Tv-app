@@ -31,6 +31,16 @@ def get(path):
             time.sleep(2 + poging * 3)
 
 
+def tcgdex(code, cn):
+    """Reserveplaatje uit TCGdex (open kaartdatabase) als TCGplayer er geen heeft."""
+    try:
+        req = urllib.request.Request(f'https://api.tcgdex.net/v2/ja/sets/{code}/{cn}', headers={'User-Agent': 'packkist-data/1.0'})
+        img = json.load(urllib.request.urlopen(req, timeout=30)).get('image')
+        return img + '/low.webp' if img else 0
+    except Exception:
+        return 0
+
+
 def main(out):
     today = datetime.date.today().isoformat()
     sets, cards, onbekend = [], [], {}
@@ -50,6 +60,13 @@ def main(out):
             continue
         sid = 'J-' + ab
         n = 0
+        # TCGplayer heeft niet voor elke variant een foto; leen dan die van dezelfde kaart (zelfde nummer)
+        foto = {}
+        for p in prods:
+            if p.get('imageCount'):
+                num = next((e['value'] for e in p.get('extendedData', []) if e['name'] == 'Number'), None)
+                if num:
+                    foto.setdefault(num.split('/')[0], p['productId'])
         for p in prods:
             ed = {e['name']: e['value'] for e in p.get('extendedData', [])}
             if not ed.get('Number'):
@@ -69,7 +86,11 @@ def main(out):
             nm = re.sub(r'\s*\([^)]*\)', '', p['name'])
             nm = re.sub(r'\s+-\s+\d+/\d+$', '', nm).strip()
             normal, holo = pr.get('Normal', 0), pr.get('Holofoil', 0) or pr.get('Reverse Holofoil', 0)
-            cards.append([p['productId'], nm, round(normal, 2), round(holo, 2), r, fl, ed['Number'].split('/')[0], sid])
+            cn = ed['Number'].split('/')[0]
+            row = [p['productId'], nm, round(normal, 2), round(holo, 2), r, fl, cn, sid]
+            if not p.get('imageCount'):
+                row.append(foto.get(cn) or tcgdex(ab, cn))   # 0 = geen foto bekend
+            cards.append(row)
             n += 1
         if n:
             hc = bool(re.search(r'High Class|Shiny Treasure|Terastal Fest|VSTAR Universe|VMAX Climax|Shiny Star V', g['name']))

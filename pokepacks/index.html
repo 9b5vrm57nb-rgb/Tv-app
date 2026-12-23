@@ -880,7 +880,7 @@ body.g-rb{--bg:#090a14;--bg2:#10142a;--panel:#161c33;--panel2:#1e2747;--line:#2c
       <div class="sect"><h2>Mystery packs</h2><span class="soft small">1 kaart per pack</span></div>
       <div class="packs" id="packs"></div>
     </div>
-    <p class="disc"><span id="discSrc">Prijzen: Cardmarket-trendprijs via de Pokémon TCG API, elke 24 uur ververst.</span> Boosterprijzen zijn vaste richtprijzen. Verkopen levert 85% van de marktwaarde op. Slabs zijn fictieve beoordelingen. Alles is nepgeld; je wint geen echte kaarten. <b>Versie 19</b> (god packs en nachtmarkt).</p>
+    <p class="disc"><span id="discSrc">Prijzen: Cardmarket-trendprijs via de Pokémon TCG API, elke 24 uur ververst.</span> Boosterprijzen zijn vaste richtprijzen. Verkopen levert 85% van de marktwaarde op. Slabs zijn fictieve beoordelingen. Alles is nepgeld; je wint geen echte kaarten. <b>Versie 20</b> (ontbrekende kaartplaatjes aangevuld).</p>
   </section>
 
   <section id="v-battle" hidden>
@@ -1329,9 +1329,9 @@ async function loadJp(){
     j.sets.forEach((x, k) => { JSETS[x.id] = x.name + ' (JP)';
       if (!BOOSTERS.some(b => b.id === x.id)) BOOSTERS.push({id:x.id, code:x.code, name:x.name, year:+x.date.slice(0, 4), jp:1, hc:x.hc,
         price:Math.max(1, Math.round(x.pack * .92 * 2) / 2), era:'jp', c:JCOL[k % JCOL.length]}); });
-    for (const [pid, n, usd, usdh, jr, fl, cn, set] of j.cards){
+    for (const [pid, n, usd, usdh, jr, fl, cn, set, alt] of j.cards){
       const p = r2(Math.max(.02, (usd || usdh) * .92)), rp = r2(Math.max(.02, (usdh || usd * 2.5) * .92));
-      POOL.push({i:'j' + pid, n, s:oimg(pid), p, rp, r:fl.includes('M') ? 'Master Ball-patroon' : JRN[jr] || 'Rare', jr, fl, cn, set, jp:1});
+      POOL.push({i:'j' + pid, n, s:pimg(pid, alt), s2:/^J-SV/.test(set) ? `https://assets.tcgdex.net/ja/SV/${set.slice(2)}/${cn}/low.webp` : '', p, rp, r:fl.includes('M') ? 'Master Ball-patroon' : JRN[jr] || 'Rare', jr, fl, cn, set, jp:1});
     }
     return true;
   } catch { return false; }
@@ -1430,6 +1430,8 @@ async function loadLor(onProg){
 }
 // ---------- One Piece via TCGCSV (dagelijks bestand naast de app) ----------
 const oimg = (pid, size = 200) => `https://tcgplayer-cdn.tcgplayer.com/product/${pid}_${size}w.jpg`;
+// alt: undefined = eigen foto, getal = foto van een ander product (zelfde kaart), tekst = volledige url van een andere bron, 0 = geen foto
+const pimg = (pid, alt) => alt === undefined ? oimg(pid) : typeof alt === 'string' ? alt : alt ? oimg(alt) : '';
 const ORN = {C:'Common', UC:'Uncommon', R:'Rare', SR:'Super Rare', SEC:'Secret Rare', L:'Leader', TR:'Treasure Rare', PR:'Promo', P:'Promo', SP:'Special Card'};
 const OCOL = [['#b5141f','#f6c945'],['#0a4a8a','#2fb6d6'],['#2a7a3a','#f6c945'],['#5a1a7a','#e0333f'],['#a0561a','#ffe58a'],['#1a2a5a','#f08a2c']];
 async function loadOp(onProg){
@@ -1524,10 +1526,10 @@ async function loadSw(onProg){
     j.sets.forEach((x, k) => { XSETS[x.id] = x.name;
       if (!BOOSTERS.some(b => b.id === 'sw-' + x.id)) BOOSTERS.push({gm:'sw', id:'sw-' + x.id, set:x.id, code:x.id.replace(/^D-/, ''), name:x.name, year:+x.date.slice(0, 4),
         price:Math.max(2, Math.round(x.pack * .92 * 2) / 2), era:x.line === 'd' ? 'swd' : 'swu', c:XCOL[k % XCOL.length]}); });
-    for (const [pid, n, usd, usdf, rc, fl, cn, set, asp] of j.cards){
+    for (const [pid, n, usd, usdf, rc, fl, cn, set, asp, alt] of j.cards){
       const p = r2(Math.max(.02, (usd || usdf) * .92)), rp = r2(Math.max(.02, (usdf || usd * 2.5) * .92));
       const r = fl.includes('s') ? 'Showcase' : fl.includes('f') ? 'Hyperspace Foil' : fl.includes('h') ? 'Hyperspace ' + XRN[rc] : XRN[rc] || rc;
-      POOL.push({gm:'sw', i:'z' + pid, n, s:oimg(pid), p, rp, r, rc, fl, cn, set, asp, fo:!usd});
+      POOL.push({gm:'sw', i:'z' + pid, n, s:pimg(pid, alt), p, rp, r, rc, fl, cn, set, asp, fo:!usd});
     }
     onProg?.(1);
     return true;
@@ -1634,7 +1636,7 @@ function tierOf(v, price){ let k = 0; while (k < 5 && v >= EDGES[k+1]*price) k++
 const tc = t => TIERS[t][1];
 const gradeOf = g => GRADES.find(x => x.g === g);
 
-function imgEl(c){ return c.s ? `<img class="cimg" src="${esc(c.s)}" alt="${esc(c.n)}" loading="lazy" onerror="this.outerHTML='<div class=cb>'+this.alt+'</div>'">` : `<div class="cb">${esc(c.n)}</div>`; }
+function imgEl(c){ return c.s ? `<img class="cimg" src="${esc(c.s)}" alt="${esc(c.n)}" loading="lazy" ${c.s2 ? ` data-b="${esc(c.s2)}"` : ''} onerror="if(this.dataset.b){this.src=this.dataset.b;this.dataset.b=''}else this.outerHTML='<div class=cb>'+this.alt+'</div>'">` : `<div class="cb">${esc(c.n)}</div>`; }
 function cardEl(c){
   if (!c.g) return imgEl(c);
   const G = gradeOf(c.g);
@@ -2701,7 +2703,7 @@ function enableTilt(){
   const on = () => addEventListener('deviceorientation', e => { if (e.gamma == null) return; const el = document.querySelector('.deck'); if (el){ el.style.setProperty('--mx', (50 + e.gamma * 1.6) + '%'); el.style.setProperty('--my', (50 + (e.beta - 40) * 1.2) + '%'); } });
   try { if (window.DeviceOrientationEvent?.requestPermission) DeviceOrientationEvent.requestPermission().then(r => r === 'granted' && on()).catch(() => {}); else on(); } catch {}
 }
-const hires = s => !s ? '' : s.includes('scryfall') || s.includes('lorcast') ? s.replace('/small/', '/normal/') : s.includes('tcgplayer') ? s.replace('_200w', '_400w') : s.replace(/\.png$/, '_hires.png');
+const hires = s => !s ? '' : s.includes('scryfall') || s.includes('lorcast') ? s.replace('/small/', '/normal/') : s.includes('tcgplayer') ? s.replace('_200w', '_400w') : s.includes('tcgdex') ? s.replace('/low.', '/high.') : s.includes('coruscant') ? s : s.replace(/\.png$/, '_hires.png');
 
 function openBooster(id, sealed, byDia, potd){
   const B = BOOSTERS.find(b => b.id === id); bdata(B);
@@ -2851,7 +2853,7 @@ function stackScreen(B, cards){
   ov.innerHTML = `<div class="stk">
     <div class="stkhd"><span id="sCnt"></span><b id="sTot"></b></div>
     <div class="deck" id="deck">${cards.map((c,k) => `<div class="sc" data-k="${k}" style="z-index:${N-k};transform:translate(${(k%3-1)*2}px,${Math.min(k,4)*3}px)">
-      <div class="fp ${faceDown.has(k) ? 'down' : ''}"><div class="fr ${c.rev || !plain(c.r) ? 'holo' : ''}"><img src="${esc(hires(c.s))}" data-s="${esc(c.s)}" alt="${esc(c.n)}" draggable="false" onerror="if(this.dataset.s){this.src=this.dataset.s;this.dataset.s=''}else this.outerHTML='<div class=cb>'+this.alt+'</div>'"></div>
+      <div class="fp ${faceDown.has(k) ? 'down' : ''}"><div class="fr ${c.rev || !plain(c.r) ? 'holo' : ''}"><img src="${esc(hires(c.s))}" data-s="${esc(c.s)}"${c.s2 ? ` data-b="${esc(c.s2)}"` : ''} alt="${esc(c.n)}" draggable="false" onerror="if(this.dataset.s){this.src=this.dataset.s;this.dataset.s=''}else if(this.dataset.b){this.src=this.dataset.b;this.dataset.b=''}else this.outerHTML='<div class=cb>'+this.alt+'</div>'"></div>
       <div class="bk ${c.t >= 3 ? 'gl' : ''}" style="--tc:${tc(c.t)}"></div></div></div>`).join('')}</div>
     <div class="scap" id="scap"></div>
     <div class="mini" id="mini"></div>
