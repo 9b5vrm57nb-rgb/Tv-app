@@ -203,6 +203,15 @@ h1,h2,h3{margin:0;line-height:1.1}
 @keyframes grPop{0%{transform:scale(.3)}60%{transform:scale(1.8)}100%{transform:scale(1)}}
 .grrev h2{font-size:30px;margin:0}
 .lbcall.pcall{background:linear-gradient(110deg,#ffd84a,#ff7a59);animation:none}
+.evb{display:inline-block;font-size:11.5px;font-weight:900;border-radius:999px;padding:2px 8px;margin-top:4px;align-self:flex-start}
+.evb.g{background:rgba(46,229,157,.2);color:#2ee59d}.evb.o{background:rgba(255,154,60,.2);color:#ffb35c}.evb.r{background:rgba(255,45,85,.2);color:#ff6b8a}
+.evc.g{color:#2ee59d}.evc.o{color:#ffb35c}.evc.r{color:#ff6b8a}
+.bigw{display:flex;gap:12px;align-items:flex-start;background:rgba(255,154,60,.15);border:1px solid rgba(255,154,60,.5);border-radius:14px;padding:12px;margin:6px 0}.bigw span{font-size:30px}.bigw p{margin:0;line-height:1.4}
+.pot{display:flex;gap:14px;align-items:center;background:var(--panel);border-radius:16px;padding:14px}
+.pot>div:last-child{flex:1;display:flex;flex-direction:column;gap:8px}.pot button{align-self:flex-start;min-height:40px;padding:0 16px}
+.potj{position:relative;width:74px;height:84px;flex:none;border-radius:16px 16px 22px 22px;background:rgba(255,255,255,.08);border:3px solid #ffd84a;overflow:hidden;display:grid;place-items:center}
+.potj .potf{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(180deg,#ffd84a,#ff9a3c);transition:height .6s}.potj b{position:relative;font-size:15px;font-weight:900;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.lbcall.ncall{background:linear-gradient(110deg,#2ee59d,#0b6e4f);color:#fff;animation:none}.lbcall.ncall .go{background:#fff;color:#0b6e4f}
 .lbj{background:var(--panel);border-radius:16px;padding:14px}.lbj p{margin:6px 0}
 .lbf{display:flex;gap:8px}.lbf input{flex:1;min-width:0;font:inherit;font-size:16px;font-weight:700;min-height:44px;border-radius:14px;border:0;background:var(--panel2);color:var(--ink);padding:0 12px}
 .lbl{display:flex;flex-direction:column;gap:6px}
@@ -950,6 +959,7 @@ body.g-rb{--bg:#090a14;--bg2:#10142a;--panel:#161c33;--panel2:#1e2747;--line:#2c
     <button class="potd" id="potd" hidden></button>
     <button class="evt" id="evt" hidden></button>
     <button class="night" id="night" hidden></button>
+    <button class="lbcall ncall" id="noodCall" hidden><span class="lbi">🛟</span><div><b>Noodfonds: €25</b><span>Bijna blut? Je krijgt één keer per dag €25 om weer verder te spelen.</span></div><span class="go">Ophalen</span></button>
     <button class="lbcall pcall" id="pushCall" hidden><span class="lbi">🔔</span><div><b>Meldingen aanzetten</b><span>Krijg een seintje op je telefoon als er een nieuwe versie van Packkist is.</span></div><span class="go">Aanzetten</span></button>
     <button class="lbcall xcall" id="xCall" hidden><span class="lbi">📲</span><div><b>Al eerder gespeeld?</b><span>Zet je voortgang over van je browser of een ander toestel met een overzetcode.</span></div><span class="go">Overzetten</span></button>
     <button class="lbcall" id="lbCall" data-go="lb" hidden><span class="lbi">🏆</span><div><b>Nieuw: de ranglijst</b><span>Kies een naam en speel tegen je vrienden: level, duurste kaart en packs.</span></div><span class="go">Doe mee</span></button>
@@ -984,7 +994,7 @@ body.g-rb{--bg:#090a14;--bg2:#10142a;--panel:#161c33;--panel2:#1e2747;--line:#2c
       <div class="sect"><h2>Mystery packs</h2><span class="soft small">1 kaart per pack</span></div>
       <div class="packs" id="packs"></div>
     </div>
-    <p class="disc"><span id="discSrc">Prijzen: Cardmarket-trendprijs via de Pokémon TCG API, elke 24 uur ververst.</span> Boosterprijzen zijn vaste richtprijzen. Verkopen levert 85% van de marktwaarde op. Slabs zijn fictieve beoordelingen. Alles is nepgeld; je wint geen echte kaarten. <b>Versie 33</b> (meldingen op je telefoon).</p>
+    <p class="disc"><span id="discSrc">Prijzen: Cardmarket-trendprijs via de Pokémon TCG API, elke 24 uur ververst.</span> Boosterprijzen zijn vaste richtprijzen. Verkopen levert 85% van de marktwaarde op. Slabs zijn fictieve beoordelingen. Alles is nepgeld; je wint geen echte kaarten. <b>Versie 34</b> (meer lijn in je geld).</p>
   </section>
 
   <section id="v-battle" hidden>
@@ -1034,6 +1044,8 @@ body.g-rb{--bg:#090a14;--bg2:#10142a;--panel:#161c33;--panel2:#1e2747;--line:#2c
     <button class="b-gold full" id="wFree" style="width:100%">Gratis draai</button>
     <div class="wpay" id="wPay"></div>
     <button class="b-gold full" id="wPack" style="width:100%;margin-top:10px" hidden></button>
+    <div class="sect"><h2>Spaarpot</h2><span class="soft small">€1 per uur, maximaal €20</span></div>
+    <div class="pot" id="pot"></div>
     <div class="sect"><h2>Dagelijkse streak</h2><span class="soft small" id="streakTxt"></span></div>
     <div class="days" id="days"></div>
     <button class="b-green" id="dailyClaim" style="width:100%;min-height:54px">Claim</button>
@@ -1974,7 +1986,7 @@ function renderTop(){
   ensureMissions();
   const misReady = S.mis.list.filter(m => !m.c && m.p >= MISSIONS.find(x=>x.id===m.id).n).length;
   const dailyReady = S.daily.last !== today(), wheelReady = Date.now() >= S.wheelAt + WHEEL_WAIT;
-  const n = misReady + dailyReady + wheelReady;
+  const n = misReady + dailyReady + wheelReady + (potNow() >= POT_MAX ? 1 : 0);
   $('rewDot').hidden = !n; $('rewDot').textContent = n;
   $('lbDot').hidden = !!S.lb?.name && !trPending();
   $('qDaily').textContent = dailyReady ? 'klaar om te claimen' : `${S.daily.streak} dagen streak`; $('qDailyDot').hidden = !dailyReady;
@@ -2002,6 +2014,7 @@ function packTile(P, sel, gift){
 function renderPacks(){
   $('xCall').hidden = !!(S.opened || S.lb?.name || S.vault.length);
   $('pushCall').hidden = !pushOffer();
+  $('noodCall').hidden = !noodNodig();
   $('lbCall').hidden = !!S.lb?.name || !$('xCall').hidden;
   renderPotd(); renderEvt(); renderNight();
   const hasProd = S.game === 'pkm' && EPROD.length > 0;
@@ -2039,7 +2052,7 @@ function drawSheet(){
   const ws = S.boost ? B.wsb : B.ws;
   const rows = B.bands.map((b,k) => ({k, w:ws[k], lo:b.length ? Math.min(...b.map(c=>c.p)) : 0, hi:b.length ? Math.max(...b.map(c=>c.p)) : 0, n:b.length})).filter(r => r.w > 0 && r.n);
   $('sheetIn').innerHTML = `<div class="hd"><h2>${esc(P.name)} pack</h2><button class="x" data-close aria-label="Sluiten">✕</button></div>
-    <div class="soft small">${B.pool.length} mogelijke kaarten · verwachte waarde ${eur(B.ev)}${cur.deal ? ' · <b style="color:var(--yellow)">deal -15%</b>' : ''}</div>
+    <div class="soft small">${B.pool.length} mogelijke kaarten · verwachte waarde ${eur(B.ev)} · <b class="evc ${evCls(Math.round(B.ev / price * 100))}">gem. ${Math.round(B.ev / price * 100)}% terug</b>${cur.deal ? ' · <b style="color:var(--yellow)">deal -15%</b>' : ''}</div>
     <div class="sect" style="margin:14px 0 4px"><h3>Topkaarten</h3></div>
     <div class="chase">${chase.map(c => `<div>${B.slab ? cardEl({...c, g:10}) : imgEl(c)}<span class="tagv">${eur0(c.p * (B.slab ? GRADES[0].m : 1))}</span></div>`).join('')}</div>
     <h3>Thrill level</h3>
@@ -2126,13 +2139,26 @@ function mixCards(B, n){
   }
   return out.sort((a, b) => a.v - b.v);
 }
+// grote uitgave (meer dan een derde van je geld): eerst bevestigen
+let bigPass = false;
+function bigOk(cost, ev, name, again){
+  if (bigPass || cost < 10 || cost <= S.bal / 3 || cost > S.bal) return true;
+  const pc = Math.round(cost / S.bal * 100), back = ev != null ? Math.round(ev / cost * 100) : null;
+  $('sheetIn').innerHTML = `<div class="hd"><h2>Grote uitgave</h2><button class="x" data-close aria-label="Sluiten">✕</button></div>
+    <div class="bigw"><span>⚠️</span><p><b>${esc(name)}</b> kost <b>${eur(cost)}</b>: dat is <b>${pc}%</b> van je geld.${back != null ? ` Gemiddeld krijg je <b class="evc ${evCls(back)}">${back}%</b> terug${back < 50 ? ', dus je verliest waarschijnlijk het grootste deel' : ''}.` : ''}</p></div>
+    <p class="soft small">Na deze aankoop heb je nog ${eur(S.bal - cost)}.</p>
+    <div class="buy"><button class="b-gold" id="bigYes">Ja, kopen</button><button class="b-ghost" data-close>Toch niet</button></div>`;
+  $('sheet').classList.add('on');
+  $('bigYes').onclick = () => { $('sheet').classList.remove('on'); bigPass = true; try { again(); } finally { bigPass = false; } };
+  return false;
+}
 async function rip(id, n, deal, byDia, free){
   const B = free ? pack(id, 'normaal') : pack(id);
   if (free || byDia || (deal && dealLeft() < n)) deal = false;
   const price = free ? 0 : priceFor(B, deal);
   if (free){ n = 1; }   // telt als 1 pack, maar bevat een mengelsmoes van 5 kaarten
   else if (byDia){ if (!payDia(price * n)) return; }
-  else { if (S.bal < price * n) return toast('Niet genoeg krediet'); S.bal = r2(S.bal - price * n); addSpend(price * n); }
+  else { if (S.bal < price * n) return toast('Niet genoeg krediet'); if (!bigOk(price * n, B.ev * n, `${n}× ${B.P.name} pack`, () => rip(id, n, deal, byDia, free))) return; S.bal = r2(S.bal - price * n); addSpend(price * n); }
   if (deal){ if (S.deal.day !== today()) S.deal = {day:today(), n:0}; S.deal.n += n; }
   $('sheet').classList.remove('on');
   const boost = S.boost > 0;
@@ -2620,7 +2646,18 @@ function lev(d){
   const rest = .55 * a(d.C, 1) + .25 * a(d.U, 1) + .12 * a(d.R, 1) + .05 * a(d.SR, 1) + .03 * a(d.L, 1);
   return 6 * a(d.C) + 3 * a(d.U) + 2 * (.72 * a(d.R) + .2 * a(d.SR) + .08 * a(d.L)) + t1 * a(d.IC, 1) + (t2 - t1) * a(d.E, 1) + (t3 - t2) * a(d.EP, 1) + (1 - t3) * rest;
 }
+// eerlijkere prijs: een pack kost nooit meer dan de duurste kaart die erin kan zitten plus €1000
+const PRICE_ROOM = 1000;
 function bdata(B){
+  const had = !!BD[B.id], d = bdata0(B);
+  const top = d?.top?.[0]?.p || 0;
+  if (!had && d && !B.mkt && top && B.price > top + PRICE_ROOM){ B.mkt = B.price; B.price = Math.ceil(top + PRICE_ROOM); }
+  return d;
+}
+const evPct = (B, price) => { const d = BD[B.id]; return d && price ? Math.round(d.ev / price * 100) : null; };
+const evCls = p => p >= 80 ? 'g' : p >= 50 ? 'o' : 'r';
+const evTag = (B, price) => { const p = evPct(B, price); return p == null ? '' : `<span class="evb ${evCls(p)}">gem. ${p}% terug</span>`; };
+function bdata0(B){
   if (BD[B.id]) return BD[B.id];
   if (B.gm === 'op' || B.gm === 'rb' || B.gm === 'fk' || B.gm === 'pw' || B.gm === 'sw' || B.gm === 'db' || B.era === 'jp' || B.era === 'en'){
     const d = BD[B.id] = B.era === 'en' ? edata(B) : B.era === 'jp' ? jdata(B) : B.gm === 'db' ? ydata(B) : B.gm === 'sw' ? xdata(B) : B.gm === 'pw' ? wdata(B) : B.gm === 'fk' ? fdata(B) : B.gm === 'rb' ? rdata(B) : odata(B),
@@ -2885,6 +2922,7 @@ function prodSheet(id){
 }
 function buyTin(x){
   if (S.bal < x.eur) return toast('Niet genoeg krediet');
+  if (!bigOk(x.eur, null, x.name, () => buyTin(x))) return;
   S.bal = r2(S.bal - x.eur); addSpend(x.eur);
   const pro = x.promo.map(p => EPROMO.get(p)).filter(Boolean), bs = prodBoost(x), now = Date.now();
   const got = pro.map(c => ({u:S.uid++, i:c.i, n:c.n, s:c.s, raw:c.p, v:c.p, g:null, set:c.set, at:now, pack:x.name, r:'Promo', t:tierOf(c.p, x.eur / x.n)}));
@@ -2907,7 +2945,7 @@ function buyTin(x){
 function buyProduct(id, k, byDia){
   const B = BOOSTERS.find(b => b.id === id), x = products(B).find(p => p.k === k);
   if (byDia){ if (!payDia(x.price)) return; }
-  else { if (S.bal < x.price) return toast('Niet genoeg krediet'); S.bal = r2(S.bal - x.price); addSpend(x.price); } if (k === 'box'){ S.boxes = (S.boxes || 0) + 1; GS().bx++; }
+  else { if (S.bal < x.price) return toast('Niet genoeg krediet'); if (!bigOk(x.price, bdata(B).ev * x.n, `${x.name} ${B.name}`, () => buyProduct(id, k, byDia))) return; S.bal = r2(S.bal - x.price); addSpend(x.price); } if (k === 'box'){ S.boxes = (S.boxes || 0) + 1; GS().bx++; }
   const sd = S.sealed[id] || {n:0, c:0}, per = x.price / x.n;
   S.sealed[id] = {n:sd.n + x.n, c:r2((sd.n * sd.c + x.n * per) / (sd.n + x.n))};
   checkAch(); save(); renderAll(); fanfare(3); confetti(80);
@@ -2927,7 +2965,7 @@ function renderBoosters(){
   if (intl){ const n = {}; for (const B of BOOSTERS) if (!B.gm && !B.jp) n[bg(B)] = (n[bg(B)] || 0) + 1;
     $('eraSel').innerHTML = `<option value="">Alle tijdperken (${Object.values(n).reduce((a, b) => a + b, 0)})</option>` + Object.keys(EGRP).filter(k => n[k]).map(k => `<option value="${k}" ${k === eg ? 'selected' : ''}>${EGRP[k]} (${n[k]})</option>`).join(''); }
   $('boosters').innerHTML = BOOSTERS.filter(B => inGame(B) && (!pk || sp.is(B) === jpOn) && (!eg || bg(B) === eg) && POOL.some(c => c.set === bset(B))).sort((a, b) => pk && (jpOn || sp.newest || intl) ? (b.date || b.year + '') .localeCompare(a.date || a.year + '') : 0).map(B => { const d = bdata(B), n = S.sealed[B.id]?.n;
-    return `<button class="bt" data-b="${B.id}" style="position:relative">${n ? `<span class="sbadge">${n} ongeopend</span>` : ''}${bstHTML(B)}<h3>${esc(B.name)}</h3><div class="bp"><span class="era">${B.year}</span><b>${bprice(B) < B.price ? `<s class="soft" style="font-size:.7em">${eur(B.price)}</s> ` : ''}${eur(bprice(B))}</b></div><span class="soft small">Top ${eur0(d.top[0]?.p || 0)}</span></button>`; }).join('');
+    return `<button class="bt" data-b="${B.id}" style="position:relative">${n ? `<span class="sbadge">${n} ongeopend</span>` : ''}${bstHTML(B)}<h3>${esc(B.name)}</h3><div class="bp"><span class="era">${B.year}</span><b>${bprice(B) < B.price ? `<s class="soft" style="font-size:.7em">${eur(B.price)}</s> ` : ''}${eur(bprice(B))}</b></div><span class="soft small">Top ${eur0(d.top[0]?.p || 0)}${B.mkt ? ` · markt ${eur0(B.mkt)}` : ''}</span>${evTag(B, bprice(B))}</button>`; }).join('');
 }
 $('boosters').addEventListener('click', e => { const b = e.target.closest('[data-b]'); if (b) boosterSheet(b.dataset.b); });
 // twee soorten boosters binnen één spel: Pokémon internationaal/Japans, Star Wars Unlimited/Destiny
@@ -2978,7 +3016,7 @@ function boosterSheet(id){
       <div style="width:110px;flex:none">${bstHTML(B)}</div>
       <div><div class="soft small">${esc(ERA[B.era])} · ${B.year}</div><div class="wv" style="font-size:34px;margin:4px 0">${eur(B.price)}</div>
         <div class="small">Inhoud: ${slots}.</div>
-        <div class="small soft" style="margin-top:6px">Gemiddelde waarde per pack ≈ ${eur(d.ev)}</div></div></div>
+        <div class="small soft" style="margin-top:6px">Gemiddelde waarde per pack ≈ ${eur(d.ev)}</div>${evTag(B, bprice(B))}${B.mkt ? `<div class="small soft" style="margin-top:4px">Marktprijs van een verzegeld pack: ${eur(B.mkt)}. In Packkist kost een pack nooit meer dan de duurste kaart erin (${eur(d.top[0]?.p || 0)}) plus €${PRICE_ROOM}.</div>` : ''}</div></div>
     <div class="sect" style="margin:14px 0 4px"><h3>Topkaarten</h3></div>
     <div class="chase">${d.top.map(c => `<div>${imgEl(c)}<span class="tagv">${eur0(c.p)}</span></div>`).join('')}</div>
     <h3>Kansen per pack</h3>
@@ -3019,15 +3057,15 @@ function openBooster(id, sealed, byDia, potd){
   let cost = B.price;
   if (typeof potd === 'string'){ const O = nightOffers().find(o => o.k === potd);
     if (!O || O.B.id !== id || O.left < 1) return toast('De verkoper schudt zijn hoofd. Dit aanbod is op.');
-    cost = O.price; if (S.bal < cost) return toast('Niet genoeg krediet'); S.bal = r2(S.bal - cost); addSpend(cost);
+    cost = O.price; if (S.bal < cost) return toast('Niet genoeg krediet'); if (!bigOk(cost, BD[B.id]?.ev, B.name, () => openBooster(id, sealed, byDia, potd))) return; S.bal = r2(S.bal - cost); addSpend(cost);
     const N = nightUsed(); N[potd] = (N[potd] || 0) + 1; S.nightBuys = (S.nightBuys || 0) + 1; }
   else if (potd){ const P = potdInfo(); if (!P || P.B.id !== id || P.left < 1) return toast('Het pack van de dag is op voor vandaag');
-    cost = P.price; if (S.bal < cost) return toast('Niet genoeg krediet'); S.bal = r2(S.bal - cost); addSpend(cost);
+    cost = P.price; if (S.bal < cost) return toast('Niet genoeg krediet'); if (!bigOk(cost, BD[B.id]?.ev, B.name, () => openBooster(id, sealed, byDia, potd))) return; S.bal = r2(S.bal - cost); addSpend(cost);
     const first = P.left === POTD_MAX; S.potd = {day:today(), n:POTD_MAX - P.left + 1};
     if (first){ addDia(POTD_DIA); setTimeout(() => toast(`Pack van de dag: +${POTD_DIA} ${GEM}`), 1200); } }
   else if (sealed){ const sd = S.sealed[id]; if (!sd?.n) return; cost = sd.c; if (!--sd.n) delete S.sealed[id]; }
   else if (byDia){ cost = bprice(B); if (!payDia(cost)) return; }
-  else { cost = bprice(B); if (S.bal < cost) return toast('Niet genoeg krediet'); S.bal = r2(S.bal - cost); addSpend(cost); }
+  else { cost = bprice(B); if (S.bal < cost) return toast('Niet genoeg krediet'); if (!bigOk(cost, BD[B.id]?.ev, B.name, () => openBooster(id, sealed, byDia, potd))) return; S.bal = r2(S.bal - cost); addSpend(cost); }
   $('sheet').classList.remove('on');
   addOpen(1); prog('open5'); prog('open20');
   const cards = rollPack(B); cards.cost = cost;
@@ -3057,6 +3095,7 @@ async function potdPrep(){   // laadt het spel van vandaag op de achtergrond, zo
   potdLoading = true;
   try { if (await LOADERS[gm]?.()) { setupGame(gm); renderPacks(); } } catch {} finally { potdLoading = false; }
 }
+const isoD = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
 function renderPotd(){
   const P = potdInfo(), el = $('potd');
   if (!P || P.left < 1){ el.hidden = true; potdPrep(); return; }
@@ -3077,7 +3116,7 @@ async function potdSheet(){
       <div><div class="soft small">${esc(GAMES[P.gm].name)} · ${esc(ERA[P.B.era] || '')}</div><h3 style="margin:2px 0">${esc(P.B.name)}</h3>
         <div class="wv" style="font-size:34px;margin:4px 0"><s class="soft" style="font-size:18px">${eur(P.B.price)}</s> ${eur(P.price)}</div>
         <div class="small">Vandaag ${POTD_OFF * 100}% korting, maximaal ${POTD_MAX} packs.${P.left === POTD_MAX ? ` Je eerste pack van de dag geeft ook +${POTD_DIA} ${GEM}.` : ''} Morgen is er een ander spel aan de beurt.</div>
-        <div class="small soft" style="margin-top:6px">Gemiddelde waarde per pack ≈ ${eur(d.ev)}</div></div></div>
+        <div class="small soft" style="margin-top:6px">Gemiddelde waarde per pack ≈ ${eur(d.ev)}</div>${evTag(P.B, P.price)}</div></div>
     <div class="sect" style="margin:14px 0 4px"><h3>Topkaarten</h3></div>
     <div class="chase">${d.top.map(c => `<div>${imgEl(c)}<span class="tagv">${eur0(c.p)}</span></div>`).join('')}</div>
     <div class="buy" style="grid-template-columns:1fr"><button class="b-pink" data-potdbuy="${P.B.id}" ${S.bal < P.price || P.left < 1 ? 'disabled' : ''}>Koop en open · ${eur(P.price)} · nog ${P.left}×</button>
@@ -3713,7 +3752,19 @@ const SHOP = [
   {id:'x55', t:'€30 krediet', d:'Beste koers', cost:400, e:30, hot:1},
   {id:'boost', t:'Geluksboost', d:'Dubbele kans op hits voor 3 packs', cost:30, b:3, hot:1},
 ];
+const POT_RATE = 1, POT_MAX = 20;
+const potNow = () => { if (!S.pot) S.pot = {at:Date.now()}; return Math.min(POT_MAX, Math.floor((Date.now() - S.pot.at) / 36e5 * POT_RATE * 100) / 100); };
+function renderPot(){
+  const v = potNow(), full = v >= POT_MAX, next = full ? 0 : 36e5 - (Date.now() - S.pot.at) % 36e5;
+  $('pot').innerHTML = `<div class="potj"><div class="potf" style="height:${v / POT_MAX * 100}%"></div><b>${eur(v)}</b></div>
+    <div><p style="margin:0">${full ? 'Je spaarpot is vol! Haal hem leeg, anders spaar je niet verder.' : `Elk uur komt er €1 bij, ook als de app dicht is. Volgende euro over ${fmtWait(next)}.`}</p>
+    <button class="b-gold" id="potGo" ${v < 1 ? 'disabled' : ''}>${v < 1 ? 'Nog niets te innen' : 'Innen · ' + eur(Math.floor(v))}</button></div>`;
+  $('potGo').onclick = () => { const e = Math.floor(potNow()); if (e < 1) return; S.pot.at = Date.now() - (potNow() - e) / POT_RATE * 36e5; addEur(e); coin(); toast(`+${eur(e)} uit je spaarpot`); save(); renderAll(); };
+}
+// noodfonds: bijna geen geld en niets meer om te verkopen? één keer per dag €25
+const noodNodig = () => S.bal < 5 && S.vault.filter(c => !c.lk).reduce((t, c) => t + c.v, 0) * sellR() < 15 && S.nood !== isoD();
 function renderRew(){
+  renderPot();
   ensureMissions();
   const free = Date.now() >= S.wheelAt + WHEEL_WAIT;
   $('wFree').disabled = !free || wheelBusy; $('wPay').innerHTML = WSPIN.map(([n, c]) => `<button class="b-cyan" data-ws="${n}" ${S.dia < c || wheelBusy ? 'disabled' : ''}><b>×${n}</b><span>${GEM} ${c}</span></button>`).join('');
@@ -3888,6 +3939,7 @@ function renderPush(){
   if ($('pOn')) $('pOn').onclick = pushOn; if ($('pOff')) $('pOff').onclick = pushOff;
 }
 $('pushCall').onclick = () => pushOn();
+$('noodCall').onclick = () => { if (!noodNodig()) return; S.nood = isoD(); addEur(25); fanfare(2); confetti(60); toast('+€25 uit het noodfonds. Veel succes!'); save(); renderAll(); };
 // bestaand abonnement stil bijwerken (het kan na een tijd veranderen)
 if (pushCan() && Notification.permission === 'granted' && S.push?.on) navigator.serviceWorker.register('sw.js').then(r => r.pushManager.getSubscription()).then(sub => {
   if (sub) fetch(LB_URL + '/rpc/save_push', {method:'POST', headers:lbH(), body:JSON.stringify({p_sub:sub.toJSON(), p_id:S.lb?.id || null, p_secret:S.lb?.key || null})}).catch(() => {}); }).catch(() => {});
