@@ -118,11 +118,11 @@ https://jmp2.uk/plu-672e157d7d5da5000812872d.m3u8
 #EXTINF:-1 group-title="Series" tvg-id="Becker.se@NO" tvg-logo="https://images.pluto.tv/channels/672e157d7d5da5000812872d/colorLogoPNG-1731073515797.png",Becker (Sweden) NO
 https://jmp2.uk/plu-672e1634e482950008c759a5.m3u8
 #EXTINF:-1 group-title="Series" tvg-id="beINDrama1.qa@SD" tvg-logo="https://i.imgur.com/d6AGFro.png",beIN Drama 1 (720p)
-http://edge01.cdn.omxx.net/live/ar/qa/bein/bein_drama_hd/index.m3u8
+http://edge02.cdn.omxx.net/live/ar/qa/bein/bein_drama_hd/index.m3u8
 #EXTINF:-1 group-title="Series" tvg-id="beINSeries1.qa@SD" tvg-logo="https://i.imgur.com/nCkbPOD.png",beIN Series 1 (720p)
-http://edge01.cdn.omxx.net/live/ar/qa/bein/bein_series_hd_1/index.m3u8
+http://edge02.cdn.omxx.net/live/ar/qa/bein/bein_series_hd_1/index.m3u8
 #EXTINF:-1 group-title="Series" tvg-id="beINSeries2.qa@SD" tvg-logo="https://i.imgur.com/c0B8bmf.png",beIN Series 2 (720p)
-http://edge01.cdn.omxx.net/live/ar/qa/bein/bein_series_hd_2/index.m3u8
+http://edge02.cdn.omxx.net/live/ar/qa/bein/bein_series_hd_2/index.m3u8
 #EXTINF:-1 group-title="Series" tvg-id="BET.se@SE" tvg-logo="https://images.pluto.tv/channels/61c1939b8929e40007ff6382/colorLogoPNG.png",BET (Sweden)
 https://jmp2.uk/plu-61c187ef1efe1b0007571711.m3u8
 #EXTINF:-1 group-title="Series" tvg-id="BET.se@DK" tvg-logo="https://images.pluto.tv/channels/61c1939b8929e40007ff6382/colorLogoPNG.png",BET (Sweden) DK
@@ -285,8 +285,6 @@ https://jmp2.uk/plu-62e917b5e354cf0007b97a67.m3u8
 https://amg01446-blueantmediacan-haunttvaussam-samsungau-vcnai.amagi.tv/playlist/amg01446-blueantmediacan-haunttvaussam-samsungau/playlist.m3u8
 #EXTINF:-1 group-title="Series" tvg-id="HauntTV.ca@CA" tvg-logo="https://images.pluto.tv/channels/63934c218ef524000757b122/colorLogoPNG.png",HauntTV CA (720p)
 https://jmp2.uk/plu-63934c218ef524000757b122.m3u8
-#EXTINF:-1 group-title="Series" tvg-id="HBO2.br@SD" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6c/HBO2_logo.svg/960px-HBO2_logo.svg.png",HBO 2 (Brazil) (720p)
-https://streaming.sattvgo.com.br/HBO2/playlist.m3u8
 #EXTINF:-1 group-title="Series" tvg-id="HBO2.pl@SD" tvg-logo="https://i.imgur.com/2e3muOJ.png",HBO 2 (Poland) (1080p)
 http://185.227.34.179:8080/hbo-2-hd/index.m3u8
 #EXTINF:-1 group-title="Series" tvg-id="HBO2.ro@SD" tvg-logo="https://i.imgur.com/53mBgZI.png",HBO 2 (Romania) (576i)
@@ -297,12 +295,10 @@ http://141.94.193.53/HBO2_HD/index.m3u8
 http://45.171.64.30:6060/play/a00i/index.m3u8
 #EXTINF:-1 group-title="Series" tvg-id="HBO3CentralEurope.hu@HD" tvg-logo="https://i.imgur.com/3QIHh2V.png",HBO 3 Central Europe HD (1080p) [Geo-blocked]
 http://141.94.193.53/HBO3_HD/index.m3u8
-#EXTINF:-1 group-title="Series" tvg-id="HBO.br@HD" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/d/de/HBO_logo.svg/960px-HBO_logo.svg.png",HBO (Brazil) HD (720p)
-https://streaming.sattvgo.com.br/HBO/playlist.m3u8
 #EXTINF:-1 group-title="Series" tvg-id="HBO.ro@SD" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/d/de/HBO_logo.svg/960px-HBO_logo.svg.png",HBO (Romania) (576i)
 https://rundle.tv/proxy5.php?src=https://thor1.syndula001.cfd/h1/usergendx172s9rnd.m3u8
-#EXTINF:-1 group-title="Series" tvg-id="HBOXtremeLatinAmerica.us@SD" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/HBO_Xtreme.svg/960px-HBO_Xtreme.svg.png" http-user-agent="Mozilla/5.0 (Linux; Android 16; Pixel 10) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36",HBO Xtreme Latin America (1080p)
-https://cdnbarinas.tvzamora.com/hboxtreme/index.m3u8
+#EXTINF:-1 group-title="Series" tvg-id="HBOXtremeLatinAmerica.us@SD" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/HBO_Xtreme.svg/960px-HBO_Xtreme.svg.png",HBO Xtreme Latin America
+http://181.78.61.202:8000/play/a02a
 #EXTINF:-1 group-title="Series" tvg-id="Heleneetlesgarcons.us@France" tvg-logo="https://i.imgur.com/EjjzjF9.png",Helene et les garcons
 https://jmp2.uk/plu-604f8de01b479400078fb1e7.m3u8
 #EXTINF:-1 group-title="Series" tvg-id="HellsKitchen.us@UK" tvg-logo="https://i.imgur.com/P9eT0O9.png",Hell's Kitchen (1080p)
@@ -510,13 +506,13 @@ https://linear-1287.frequency.stream/mt/vizio/1287/hls/master/playlist.m3u8
 #EXTINF:-1 group-title="Series" tvg-id="ONPhimViet.vn@SD" tvg-logo="https://i.ibb.co/Swvp1vwM/IMG-2525.jpg",ON Phim Viet (1080p)
 https://vmttv.dpdns.org/tv360?id=175
 #EXTINF:-1 group-title="Series" tvg-id="OSNSeriesPrime.ae@SD" tvg-logo="https://i.imgur.com/5UO3QHi.png",OSN Series Prime (1080p)
-http://edge01.cdn.omxx.net/live/ar/ae/osn/crime/index.m3u8
+http://edge02.cdn.omxx.net/live/ar/ae/osn/crime/index.m3u8
 #EXTINF:-1 group-title="Series" tvg-id="OuterSphere.us@SD" tvg-logo="https://provider-static.plex.tv/epg/cms/production/f162df8b-6532-43fe-9202-83a658090651/OuterSphere_1500x1000_Logo_Dark_-_Chris_Connors__1_.png",OuterSphere (1080p)
 https://d3o593mz1glx8d.cloudfront.net/OuterSphere_US.m3u8
 #EXTINF:-1 group-title="Series" tvg-id="ParamountNetwork.nl@SD" tvg-logo="https://i.imgur.com/I0JJySN.png",Paramount Network (Netherlands)
 http://195.184.91.188:8080/play/14/index.m3u8
 #EXTINF:-1 group-title="Series" tvg-id="ParamountNetwork.pl@SD" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9f/Paramount_Network.svg/960px-Paramount_Network.svg.png",Paramount Network (Poland) (1080p)
-http://edge01.cdn.omxx.net/live/pl/pl/unit/paramount_channel_hd/index.m3u8
+http://edge02.cdn.omxx.net/live/pl/pl/unit/paramount_channel_hd/index.m3u8
 #EXTINF:-1 group-title="Series" tvg-id="ParamountNetwork.us@East" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9f/Paramount_Network.svg/960px-Paramount_Network.svg.png",Paramount Network (United States) (1080p)
 http://23.237.104.106:8080/USA_PARAMOUNT_NETWORK/index.m3u8
 #EXTINF:-1 group-title="Series" tvg-id="PBSAntiquesRoadshow.us@SD" tvg-logo="https://i.imgur.com/U9CYaok.png",PBS Antiques Roadshow (1080p)
@@ -732,9 +728,9 @@ https://jmp2.uk/plu-643810f2e8a4aa0008ccf575.m3u8
 #EXTINF:-1 group-title="Series" tvg-id="Skorayapomoshch.ru@SD" tvg-logo="https://cdn2-static.ntv.ru/home/promo/24740/skoraya_pom_llive.jpg",Skoraya pomoshch (1080p)
 https://cdn-dvr.ntv.ru/Skoraja_pomosh/index.m3u8
 #EXTINF:-1 group-title="Series" tvg-id="SkyCrime.it@HD" tvg-logo="https://i.imgur.com/GtzBChY.png",Sky Crime (1080p)
-http://edge01.cdn.omxx.net/live/it/it/unit/sky-crime/index.m3u8
+http://edge02.cdn.omxx.net/live/it/it/unit/sky-crime/index.m3u8
 #EXTINF:-1 group-title="Series" tvg-id="SkySerie.it@SD" tvg-logo="https://i.imgur.com/ofaaIKf.png",Sky Serie (1080p) [Not 24/7]
-http://edge01.cdn.omxx.net/live/it/it/unit/sky-serie/index.m3u8
+http://edge02.cdn.omxx.net/live/it/it/unit/sky-serie/index.m3u8
 #EXTINF:-1 group-title="Series" tvg-id="Smotrim100Lyubov.ru@SD" tvg-logo="https://i.imgur.com/4EFh0nu.png",Smotrim 100% Lyubov (1080p)
 https://stream.smotrim.ru/hls2/fasttv01/playlist_2.m3u8
 #EXTINF:-1 group-title="Series" tvg-id="Smotrim100Muzhskoe.ru@SD" tvg-logo="https://i.imgur.com/UY3fjYU.png",Smotrim 100% Muzhskoe (1080p)
@@ -783,8 +779,8 @@ http://wms.shared.streamshow.it/supertv/mp4:supertv/playlist.m3u8
 https://jmp2.uk/plu-5f24662bebe0f0000767de32.m3u8
 #EXTINF:-1 group-title="Series" tvg-id="Survivor.us@SD" tvg-logo="https://i.imgur.com/Zz9SgY8.png",Survivor (1080p)
 https://amg00627-amg00627c16-samsung-nz-2811.playouts.now.amagi.tv/playlist/amg00627-banijayfast-survivor-samsungnz/playlist.m3u8
-#EXTINF:-1 group-title="Series" tvg-id="SYFY.us@East" tvg-logo="https://i.imgur.com/4fMWhUE.png",SYFY (720p)
-http://23.237.104.106:8080/USA_SYFY/index.m3u8
+#EXTINF:-1 group-title="Series" tvg-id="SYFY.us@East" tvg-logo="https://i.imgur.com/4fMWhUE.png",SYFY (1080p)
+http://edge02.cdn.omxx.net/live/en/us/unit/syfy/index.m3u8
 #EXTINF:-1 group-title="Series" tvg-id="Telecyan.us@HD" tvg-logo="https://i.imgur.com/9BnHCj5.png",Telecyan (720p)
 https://183.giatvcdn.com/giatvplayout7/giatv-211227/playlist.m3u8
 #EXTINF:-1 group-title="Series" tvg-id="TelemundoTelenovelasClasicas.us@SD" tvg-logo="https://i.imgur.com/9bPcYIN.png",Telemundo Telenovelas Clasicas
@@ -802,7 +798,7 @@ https://jmp2.uk/plu-5d48685da7e9f476aa8a1888.m3u8
 #EXTINF:-1 group-title="Series" tvg-id="TheChallenge.us@CA" tvg-logo="https://images.pluto.tv/channels/64f8a22a3efb510008245df0/colorLogoPNG.png",The Challenge CA
 https://jmp2.uk/plu-64f8a22a3efb510008245df0.m3u8
 #EXTINF:-1 group-title="Series" tvg-id="TheChatShowChannel.uk@SD" tvg-logo="https://yt3.googleusercontent.com/aQ_vvywmcBt4X1SmeEMgT3uf7bb1Z__I9XVwabeg7RrSSEuIhswMlvwhyi0Wl4PlLHwXufLgOg=s900-c-k-c0x00ffffff-no-rj",The Chat Show Channel (1080p)
-https://amg00426-littledotstudio-thechatshow-samsungnz-uqmtt.amagi.tv/playlist/amg00426-littledotstudio-thechatshow-samsungnz/playlist.m3u8
+https://amg00426-lds-amg00426c11-rakuten-uk-3888.playouts.now.amagi.tv/playlist.m3u8
 #EXTINF:-1 group-title="Series" tvg-id="TheConners.us@SD" tvg-logo="https://provider-static.plex.tv/epg/cms/production/3acd803e-a5e3-430c-a34e-508123d2bd95/TheConners_1500x1000_Logo_Dark.png",The Conners
 https://jmp2.uk/plu-66e2a94d167a8b000813485d.m3u8
 #EXTINF:-1 group-title="Series" tvg-id="TheDoctors.us@HD" tvg-logo="https://i.imgur.com/2sAz8dZ.png",The Doctors (720p) [Geo-blocked]
@@ -855,12 +851,8 @@ https://cdn.40mediagroup.com/live/c7eds/TLMasSV_SantaAna/SA_LIVE_hls_enc/master.
 http://138.121.15.230:9002/TELENOVELAS/index.m3u8
 #EXTINF:-1 group-title="Series" tvg-id="TNTNovelas.us@Panregional" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/6/67/TNT_Novelas_2025.svg/1920px-TNT_Novelas_2025.svg.png",TNT Novelas (1080p)
 http://190.93.224.42/TNT-NOVELAS/index.m3u8
-#EXTINF:-1 group-title="Series" tvg-id="TNTNovelas.us@Brazil" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/6/67/TNT_Novelas_2025.svg/1920px-TNT_Novelas_2025.svg.png",TNT Novelas Brazil (720p)
-https://streaming.sattvgo.com.br/TNT_NOVELAS/playlist.m3u8
 #EXTINF:-1 group-title="Series" tvg-id="TNTSeriesLatinAmerica.us@Panregional" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c0/TNT_Series_2025.svg/1920px-TNT_Series_2025.svg.png",TNT Series Latin America (1080p)
 http://168.196.127.137:6001/play/a095/index.m3u8
-#EXTINF:-1 group-title="Series" tvg-id="TNTSeriesLatinAmerica.us@Brazil" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c0/TNT_Series_2025.svg/1920px-TNT_Series_2025.svg.png",TNT Series Latin America Brazil (720p)
-https://streaming.sattvgo.com.br/TNT_SERIES/playlist.m3u8
 #EXTINF:-1 group-title="Series" tvg-id="TNTSeriesLatinAmerica.us@South" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c0/TNT_Series_2025.svg/1920px-TNT_Series_2025.svg.png" http-user-agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Safari/537.36 VLC/3.0.18 LibVLC/3.0.18",TNT Series Latin America South
 https://bantel-cdn1.iptvperu.tv:1936/btnscrtn/TNTseries.stream/chunks.m3u8
 #EXTINF:-1 group-title="Series" tvg-id="TodoNovelas.es@SD" tvg-logo="https://i.imgur.com/NuYwGok.png",Todo Novelas (1080p)
@@ -943,6 +935,8 @@ https://jmp2.uk/plu-62b9b63d3bbe9000073c0a2d.m3u8
 https://jmp2.uk/plu-62beb7d7fbf54600076abc7b.m3u8
 #EXTINF:-1 group-title="Series" tvg-id="XPTVUS.es@SD" tvg-logo="https://i.imgur.com/1m7kDmc.png",XPTV US (720p)
 https://janus.xpbroadcasting.com:8443/hls/xptvUS.m3u8
+#EXTINF:-1 group-title="Series" tvg-id="ZeeAlwan.ae@SD" tvg-logo="https://i.imgur.com/OLuCox7.png",Zee Alwan (1080p)
+https://amg01117-amg01117c8-amgplt0643.playout.now3.amagi.tv/ts-eu-w1-n2/playlist/amg01117-amg01117c8-amgplt0643/playlist.m3u8
 #EXTINF:-1 group-title="Nederland" tvg-id="1AlmereTV.nl@SD",1Almere TV (720p)
 https://d3472rjicrodic.cloudfront.net/nlpo/clr-nlpo/709d5260/index.m3u8
 #EXTINF:-1 group-title="Nederland" tvg-id="1TwenteTV.nl@SD",1Twente TV (1080p)
@@ -1357,8 +1351,6 @@ http://edge02.cdn.omxx.net/live/nl/nl/unit/ziggo_sport_4/index.m3u8
 http://edge02.cdn.omxx.net/live/nl/nl/unit/ziggo_sport_5/index.m3u8
 #EXTINF:-1 group-title="Nederland" tvg-id="ZiggoSport6.nl@HD",Ziggo Sport 6 (1080p)
 http://edge02.cdn.omxx.net/live/nl/nl/unit/ziggo_sport_6/index.m3u8
-#EXTINF:-1 group-title="Nederland" tvg-id="NicktoonsScandinavia.nl@SD",Nicktoons Scandinavia (1080p)
-http://edge02.cdn.omxx.net/live/se/se/nickelodeon/nicktoons/index.m3u8
 #EXTINF:-1 group-title="België" tvg-id="ACTV.be@SD",ACTV (504p)
 https://dlgt0tdl2hpq3.cloudfront.net/rtbf/clr-rtbf/4db788c7/index.m3u8
 #EXTINF:-1 group-title="België" tvg-id="ACTV.be@SD",ACTV [Geo-blocked]
@@ -1473,3 +1465,7 @@ https://live-radio-cf-vrt.akamaized.net/groupb/live/0f394a26-c87d-475e-8590-e9c6
 https://bamlive.tv/hls/bamtv.m3u8
 #EXTINF:-1 group-title="België" tvg-id="DisneyChannel.be@SD",Disney Channel
 http://93.92.17.139:9981/stream/channelid/2102298310?profile=pass
+#EXTINF:-1 group-title="België" tvg-id="LaUne.be@SD",La Une (1080p)
+http://41.205.93.154/LA-UNE/index.m3u8
+#EXTINF:-1 group-title="België" tvg-id="Tipik.be@SD",Tipik (1080p)
+http://41.205.93.154/TIPIK/index.m3u8
