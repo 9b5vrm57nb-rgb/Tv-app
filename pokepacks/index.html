@@ -157,6 +157,8 @@ h1,h2,h3{margin:0;line-height:1.1}
 .xfer{background:var(--panel);border-radius:16px;padding:14px}
 .xfcode{font:900 40px Rubik,monospace;letter-spacing:8px;text-align:center;margin-top:12px;color:var(--yellow);user-select:all}
 .lbcall.xcall{background:linear-gradient(110deg,#58d3ff,#7c4dff);color:#fff;animation:none}.lbcall.xcall .go{background:#fff;color:#3a1a8a}
+.mixp{display:flex;gap:12px;align-items:center;background:linear-gradient(120deg,#ff4fa3,#7c4dff 50%,#58d3ff);border-radius:16px;padding:14px;margin:10px 0}
+.mixp span{font-size:34px}.mixp div{display:flex;flex-direction:column}.mixp b{font-size:18px;font-weight:900}.mixp small{font-size:13px;opacity:.9}
 .frun{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:60;display:flex;gap:10px;align-items:center;
   background:rgba(18,7,46,.95);border:2px solid var(--yellow);border-radius:999px;padding:8px 8px 8px 16px;font-size:14px;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.5);white-space:nowrap}
 .frun b{color:var(--yellow)}.frun button{min-height:36px;padding:0 14px;border-radius:999px;background:var(--panel2);font-size:13px}
@@ -939,7 +941,7 @@ body.g-rb{--bg:#090a14;--bg2:#10142a;--panel:#161c33;--panel2:#1e2747;--line:#2c
       <div class="sect"><h2>Mystery packs</h2><span class="soft small">1 kaart per pack</span></div>
       <div class="packs" id="packs"></div>
     </div>
-    <p class="disc"><span id="discSrc">Prijzen: Cardmarket-trendprijs via de Pokémon TCG API, elke 24 uur ververst.</span> Boosterprijzen zijn vaste richtprijzen. Verkopen levert 85% van de marktwaarde op. Slabs zijn fictieve beoordelingen. Alles is nepgeld; je wint geen echte kaarten. <b>Versie 29</b> (gratis packs openen vanzelf na elkaar).</p>
+    <p class="disc"><span id="discSrc">Prijzen: Cardmarket-trendprijs via de Pokémon TCG API, elke 24 uur ververst.</span> Boosterprijzen zijn vaste richtprijzen. Verkopen levert 85% van de marktwaarde op. Slabs zijn fictieve beoordelingen. Alles is nepgeld; je wint geen echte kaarten. <b>Versie 30</b> (gratis packs zijn een mengelsmoes).</p>
   </section>
 
   <section id="v-battle" hidden>
@@ -1926,7 +1928,7 @@ function renderTop(){
   $('qMis').textContent = `${Math.min(4, S.mis.n ?? S.mis.list.filter(m=>m.c).length)}/4 geclaimd`;
   const fl = freeList(), nl = fl.filter(f => f.lk).length;
   $('freeB').hidden = !fl.length;
-  $('freeB').innerHTML = `<svg><use href="#gem"/></svg><span><b>${fl.length} gratis pack${fl.length > 1 ? 's' : ''} klaar</b><small>${nl ? (nl === fl.length ? 'Verzamelpack van je level · alleen om te verzamelen' : nl + ' verzamelpack van je level, ' + (fl.length - nl) + ' van het rad') : 'Gewonnen op het fortuinrad'}${fl.length > 1 ? ' · gaan vanzelf na elkaar open' : ''}</small></span><i>${fl.length > 1 ? 'Open alle' : 'Open'}</i>`; $('qMisDot').hidden = !misReady;
+  $('freeB').innerHTML = `<svg><use href="#gem"/></svg><span><b>${fl.length} gratis mengelsmoes-pack${fl.length > 1 ? 's' : ''} klaar</b><small>${nl ? (nl === fl.length ? 'Verzamelpack van je level · alleen om te verzamelen' : nl + ' verzamelpack van je level, ' + (fl.length - nl) + ' van het rad') : 'Gewonnen op het fortuinrad'} · 5 kaarten uit alle sets${fl.length > 1 ? ' · gaan vanzelf na elkaar open' : ''}</small></span><i>${fl.length > 1 ? 'Open alle' : 'Open'}</i>`; $('qMisDot').hidden = !misReady;
 }
 
 // ---------- packs ----------
@@ -2059,11 +2061,21 @@ function runReels(B, rows, titleHTML, labels){
   });
 }
 
+// gratis mengelsmoes: elke kaart uit een ander mystery pack van het spel, en zo veel mogelijk uit verschillende sets
+function mixCards(B, n){
+  const all = PACKS.filter(inGame), seen = new Set(), out = [];
+  for (let k = 0; k < n; k++){
+    let raw = null;
+    for (let t = 0; t < 15; t++){ const r = drawRaw(pack(pick(all).id, 'normaal')); if (r && (!seen.has(r.set) || t === 14)){ raw = r; break; } }
+    if (!raw) continue; seen.add(raw.set); out.push(mkCard(raw, B));
+  }
+  return out.sort((a, b) => a.v - b.v);
+}
 async function rip(id, n, deal, byDia, free){
   const B = free ? pack(id, 'normaal') : pack(id);
   if (free || byDia || (deal && dealLeft() < n)) deal = false;
   const price = free ? 0 : priceFor(B, deal);
-  if (free){ n = 1; }
+  if (free){ n = 1; }   // telt als 1 pack, maar bevat een mengelsmoes van 5 kaarten
   else if (byDia){ if (!payDia(price * n)) return; }
   else { if (S.bal < price * n) return toast('Niet genoeg krediet'); S.bal = r2(S.bal - price * n); addSpend(price * n); }
   if (deal){ if (S.deal.day !== today()) S.deal = {day:today(), n:0}; S.deal.n += n; }
@@ -2071,10 +2083,10 @@ async function rip(id, n, deal, byDia, free){
   const boost = S.boost > 0;
   addOpen(n); if (boost) S.boost = Math.max(0, S.boost - n);
   prog('open5', n); prog('open20', n);
-  const cards = Array.from({length:n}, () => mkCard(drawRaw(B, boost), B));
+  const cards = free ? mixCards(B, 5) : Array.from({length:n}, () => mkCard(drawRaw(B, boost), B));
   if (free?.lk) cards.forEach(c => c.lk = 1);
   save(); renderTop();
-  await runReels(B, cards, `${esc(B.P.name)} ${free?.lk ? 'verzamelpack' : 'pack'}${boost ? ' · BOOST' : ''}`);
+  await runReels(B, cards, free ? `Mengelsmoes-${free.lk ? 'verzamelpack' : 'pack'} · ${cards.length} kaarten uit verschillende sets` : `${esc(B.P.name)} pack${boost ? ' · BOOST' : ''}`);
   result(B, cards, price, deal);
 }
 function result(B, cards, price, deal){
@@ -3555,7 +3567,7 @@ async function openFree(chain){
   if (gmOf(P) !== S.game){ await setGame(gmOf(P)); if (gmOf(P) !== S.game){ S.free.unshift(f); return; } }
   save(); await rip(f.id, 1, false, false, f);
 }
-const freeSheet = Ps => `<div class="fpk">${Ps.map(P => packTile(P, false, true)).join('')}</div>
+const freeSheet = Ps => `<div class="mixp"><span>🎲</span><div><b>${Ps.length > 1 ? Ps.length + '× ' : ''}Mengelsmoes-pack</b><small>5 kaarten uit alle sets van ${esc(GAMES[S.game].name)} door elkaar</small></div></div>
   <div class="buy" style="grid-template-columns:1fr"><button class="b-gold" data-free>${Ps.length > 1 ? 'Open ze allemaal na elkaar' : 'Open je gratis pack'}</button><button class="b-ghost" data-close>Later openen</button></div>`;
 function spinWheel(paid, n = 1){
   if (wheelBusy) return;

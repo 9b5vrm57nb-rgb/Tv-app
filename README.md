@@ -100,3 +100,5 @@ verboden booster (de duurste van het spel, -25%, 1 per nacht) aan, en koopt die 
 **Voortgang overzetten (versie 28).** Een app op je beginscherm heeft zijn eigen geheugen. In Profiel maak je een overzetcode van 6 tekens (24 uur geldig, via Supabase) of kopieer je je voortgang als tekst; in de andere app vul je die in. Een lege app toont op de startpagina "Al eerder gespeeld?".
 
 **Gratis packs na elkaar (versie 29).** Heb je meerdere gratis packs (van je level of het rad), dan opent één tik ze allemaal: na elk pack telt een balk af ("Volgende gratis pack over 3…") en gaat het volgende vanzelf open. Met "Stop" pauzeer je; "Houden"/"In mijn verzameling" gaat meteen door.
+
+**Mengelsmoes (versie 30).** Gratis packs (van je level of het rad) zijn nu een mengelsmoes: 5 kaarten, elk uit een ander mystery pack van het spel en zo veel mogelijk uit verschillende sets, alles door elkaar.
