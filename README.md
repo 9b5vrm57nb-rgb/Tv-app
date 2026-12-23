@@ -84,3 +84,5 @@ verboden booster (de duurste van het spel, -25%, 1 per nacht) aan, en koopt die 
 **Ontbrekende kaartplaatjes (versie 20).** TCGplayer heeft niet voor elke kaart een foto. Japanse Pokémon-varianten (zoals Master Ball-patronen) lenen nu de foto van dezelfde kaart; wat dan nog ontbreekt komt van TCGdex (open kaartdatabase). Star Wars Destiny-kaarten zonder foto halen hun plaatje uit de community-database van The Coruscant Initiative.
 
 **Update-balk (versie 21).** De app kijkt elke paar minuten (en als je hem weer opent) of er online een nieuwere versie staat. Is dat zo, dan verschijnt bovenaan een balk met "Vernieuwen"; je voortgang blijft bewaard.
+
+**Alles selecteren (versie 22).** In de kluis selecteert "Alles selecteren" in één tik alle kaarten van het huidige spel (behalve verzamelkaarten), om ze te verkopen of om te zetten in diamanten. Nog een keer tikken ("Niets") maakt de selectie leeg.
