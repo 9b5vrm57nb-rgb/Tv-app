@@ -187,6 +187,8 @@ h1,h2,h3{margin:0;line-height:1.1}
 
 /* kluis */
 .vt{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.lkb.vit{background:linear-gradient(90deg,#ffd84a,#ff8c1a);color:#2a1200}
+#vset{max-width:100%;flex:1 1 100%}
 .vt select{font:inherit;font-size:16px;min-height:44px;border-radius:14px;border:0;background:var(--panel2);color:var(--ink);padding:0 10px;font-weight:700}
 .vg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(30%,118px),1fr));gap:10px}
 .vc{position:relative;border-radius:12px;padding:3px;background:var(--tc);min-height:0;box-shadow:0 0 12px color-mix(in srgb,var(--tc) 45%,transparent)}
@@ -886,7 +888,7 @@ body.g-rb{--bg:#090a14;--bg2:#10142a;--panel:#161c33;--panel2:#1e2747;--line:#2c
       <div class="sect"><h2>Mystery packs</h2><span class="soft small">1 kaart per pack</span></div>
       <div class="packs" id="packs"></div>
     </div>
-    <p class="disc"><span id="discSrc">Prijzen: Cardmarket-trendprijs via de Pokémon TCG API, elke 24 uur ververst.</span> Boosterprijzen zijn vaste richtprijzen. Verkopen levert 85% van de marktwaarde op. Slabs zijn fictieve beoordelingen. Alles is nepgeld; je wint geen echte kaarten. <b>Versie 22</b> (alles selecteren in de kluis).</p>
+    <p class="disc"><span id="discSrc">Prijzen: Cardmarket-trendprijs via de Pokémon TCG API, elke 24 uur ververst.</span> Boosterprijzen zijn vaste richtprijzen. Verkopen levert 85% van de marktwaarde op. Slabs zijn fictieve beoordelingen. Alles is nepgeld; je wint geen echte kaarten. <b>Versie 23</b> (filter per kaartset en vitrine beschermd).</p>
   </section>
 
   <section id="v-battle" hidden>
@@ -921,7 +923,7 @@ body.g-rb{--bg:#090a14;--bg2:#10142a;--panel:#161c33;--panel2:#1e2747;--line:#2c
     <div id="vCards">
     <div id="vitr"></div>
     <div class="kpis" id="vk"></div>
-    <div class="vt"><select id="vsort" aria-label="Sorteren"><option value="v">Hoogste waarde</option><option value="t">Nieuwste</option><option value="s">Slabs eerst</option><option value="a">Naam</option></select>
+    <div class="vt"><select id="vsort" aria-label="Sorteren"><option value="v">Hoogste waarde</option><option value="t">Nieuwste</option><option value="s">Slabs eerst</option><option value="a">Naam</option></select><select id="vset" aria-label="Kaartset"></select>
       <button class="b-ghost" id="vmode">Selecteren</button><button class="b-ghost" id="vselAll">Alles selecteren</button>
       <button class="b-ghost" id="vselLow" hidden>Onder €1</button><button class="b-ghost" id="vselDup" hidden>Dubbelen</button></div>
     <div class="vg" id="vg"></div>
@@ -1285,7 +1287,7 @@ function hitDia(cards){
 const DUST = 8;
 const dustOf = cs => cs.reduce((t, c) => t + Math.max(1, Math.floor(c.v * DUST)), 0);
 function dustIds(ids){
-  const set = new Set(ids.filter(u => !S.vault.find(c => c.u === u)?.lk)), cs = S.vault.filter(c => set.has(c.u)); if (!cs.length) return toast('Verzamelkaarten kun je niet omzetten');
+  const set = new Set(ids.filter(u => !S.vault.find(c => c.u === u)?.lk && !isVit(u))), cs = S.vault.filter(c => set.has(c.u)); if (!cs.length) return toast(ids.some(isVit) ? 'Deze kaart staat in je vitrine. Haal hem er eerst uit.' : 'Verzamelkaarten kun je niet omzetten');
   const d = dustOf(cs); S.vault = S.vault.filter(c => !set.has(c.u)); addDia(d);
   save(); renderAll(); coin(); toast(`${cs.length} kaart${cs.length > 1 ? 'en' : ''} omgezet · +${d} ${GEM}`);
 }
@@ -2012,8 +2014,8 @@ function result(B, cards, price, deal){
 }
 function closeOv(){ $('ov').classList.remove('on','gold'); $('ov').innerHTML = ''; document.body.style.overflow = ''; renderAll(); }
 function sellIds(ids){
-  const set = new Set(ids.filter(u => !S.vault.find(c => c.u === u)?.lk)); let got = 0, n = 0;
-  if (!set.size) return toast('Verzamelkaarten kun je niet verkopen');
+  const set = new Set(ids.filter(u => !S.vault.find(c => c.u === u)?.lk && !isVit(u))); let got = 0, n = 0;
+  if (!set.size) return toast(ids.some(isVit) ? 'Deze kaart staat in je vitrine. Haal hem er eerst uit.' : 'Verzamelkaarten kun je niet verkopen');
   S.vault = S.vault.filter(c => { if (set.has(c.u)){ got += c.v * sellR(); n++; return false; } return true; });
   got = r2(got); addEur(got); S.sold = r2(S.sold + got); prog('sell10', n);
   save(); renderAll(); coin();
@@ -3127,31 +3129,39 @@ function renderVault(){
   if (vl){ $('dexTxt').textContent = 'Verzamelwaarde'; return renderValue(); }
   if (al){ $('dexTxt').textContent = `${GAMES[S.game].name}-albums`; return renderAlbum(); }
   const so = $('vsort').value;
-  const a = S.vault.filter(inGame).sort(so === 'v' ? (x,y)=>y.v-x.v : so === 'a' ? (x,y)=>x.n.localeCompare(y.n) : so === 's' ? (x,y)=>(!!y.g - !!x.g) || y.v-x.v : (x,y)=>y.at-x.at);
+  const mine = S.vault.filter(inGame), cnt = {};
+  for (const c of mine) cnt[csetOf(c)] = (cnt[csetOf(c)] || 0) + 1;
+  const VS = S.vset ||= {}; if (VS[S.game] && !cnt[VS[S.game]]) delete VS[S.game];
+  const fs = VS[S.game] || '';
+  $('vset').innerHTML = `<option value="">Alle sets (${mine.length})</option>` + Object.keys(cnt).map(k => [k, setName(k) || k]).sort((x, y) => x[1].localeCompare(y[1]))
+    .map(([k, nm]) => `<option value="${esc(k)}" ${k === fs ? 'selected' : ''}>${esc(nm)} (${cnt[k]})</option>`).join('');
+  $('vset').hidden = Object.keys(cnt).length < 2 && !fs;
+  const a = mine.filter(c => !fs || csetOf(c) === fs).sort(so === 'v' ? (x,y)=>y.v-x.v : so === 'a' ? (x,y)=>x.n.localeCompare(y.n) : so === 's' ? (x,y)=>(!!y.g - !!x.g) || y.v-x.v : (x,y)=>y.at-x.at);
   const tot = a.reduce((s,c)=>s+c.v,0), all = S.vault.reduce((s,c)=>s+c.v,0);
   $('dexTxt').textContent = `${GAMES[S.game].name}-kaarten`;
   renderVitr();
-  $('vk').innerHTML = `<div class="kpi"><b>${a.length}</b><span>kaarten · ${a.filter(c=>c.g).length} slabs</span></div><div class="kpi"><b>${eur0(tot)}</b><span>waarde ${esc(GAMES[S.game].name)}</span></div><div class="kpi hl"><b>${eur0(all + S.bal)}</b><span>totaal vermogen (alle spellen)</span></div>`;
-  $('vg').innerHTML = a.length ? a.map(c => `<button class="vc ${sel.has(c.u)?'sel':''}" data-u="${c.u}" style="--tc:${tc(c.t)}" aria-label="${esc(c.n)} ${eur(c.v)}">${cardEl(c)}${c.lk ? '<span class="lkb">Verzamel</span>' : ''}<span class="tagv">${eur0(c.v)}</span></button>`).join('')
+  $('vk').innerHTML = `<div class="kpi"><b>${a.length}</b><span>kaarten · ${a.filter(c=>c.g).length} slabs</span></div><div class="kpi"><b>${eur0(tot)}</b><span>waarde ${esc(fs ? setName(fs) || fs : GAMES[S.game].name)}</span></div><div class="kpi hl"><b>${eur0(all + S.bal)}</b><span>totaal vermogen (alle spellen)</span></div>`;
+  $('vg').innerHTML = a.length ? a.map(c => `<button class="vc ${sel.has(c.u)?'sel':''}" data-u="${c.u}" style="--tc:${tc(c.t)}" aria-label="${esc(c.n)} ${eur(c.v)}">${cardEl(c)}${c.lk ? '<span class="lkb">Verzamel</span>' : isVit(c.u) ? '<span class="lkb vit">Vitrine</span>' : ''}<span class="tagv">${eur0(c.v)}</span></button>`).join('')
     : `<div class="empty" style="grid-column:1/-1">Je kluis is leeg. Rip een pack!</div>`;
   $('vmode').textContent = selMode ? 'Klaar' : 'Selecteren';
   $('vselLow').hidden = !selMode; $('vselDup').hidden = !selMode;
-  const sellable = a.filter(c => !c.lk), allOn = selMode && sellable.length > 0 && sellable.every(c => sel.has(c.u));
+  const sellable = a.filter(canPick), allOn = selMode && sellable.length > 0 && sellable.every(c => sel.has(c.u));
   $('vselAll').textContent = !selMode ? 'Alles selecteren' : allOn ? 'Niets' : 'Alles'; $('vselAll').hidden = !sellable.length;
   $('vbar').hidden = !sel.size;
   $('vsell').textContent = `Verkoop ${sel.size} · ${eur(a.filter(c => sel.has(c.u)).reduce((s,c)=>s+c.v,0) * sellR())}`;
   $('vdust').innerHTML = `Naar ${GEM} ${dustOf(a.filter(c => sel.has(c.u)))}`;
 }
 $('vg').addEventListener('click', e => { const b = e.target.closest('[data-u]'); if (!b) return; const u = +b.dataset.u;
-  if (selMode){ if (S.vault.find(c => c.u === u)?.lk) return toast('Verzamelkaarten kun je niet verkopen'); sel.has(u) ? sel.delete(u) : sel.add(u); tick(); renderVault(); } else cardSheet(u); });
+  if (selMode){ if (S.vault.find(c => c.u === u)?.lk) return toast('Verzamelkaarten kun je niet verkopen'); if (isVit(u)) return toast('Deze kaart staat in je vitrine en blijft bewaard'); sel.has(u) ? sel.delete(u) : sel.add(u); tick(); renderVault(); } else cardSheet(u); });
 $('vsort').onchange = renderVault;
 $('vmode').onclick = () => { selMode = !selMode; if (!selMode) sel.clear(); renderVault(); };
+$('vset').onchange = e => { (S.vset ||= {})[S.game] = e.target.value; sel.clear(); save(); renderVault(); };
 $('vselAll').onclick = () => {
-  const all = S.vault.filter(c => inGame(c) && !c.lk);
+  const fs = (S.vset || {})[S.game] || '', all = S.vault.filter(c => inGame(c) && canPick(c) && (!fs || csetOf(c) === fs));
   if (selMode && all.every(c => sel.has(c.u))) sel.clear(); else { selMode = true; all.forEach(c => sel.add(c.u)); }
   tick(); renderVault(); };
-$('vselLow').onclick = () => { albumSafe(S.vault.filter(c => inGame(c) && c.v < 1 && !c.g)).forEach(c => sel.add(c.u)); renderVault(); };
-$('vselDup').onclick = () => { const seen = new Set(); S.vault.filter(c => inGame(c) && !c.g && !c.lk).sort((a,b) => b.v - a.v).forEach(c => { if (seen.has(c.i)) sel.add(c.u); else seen.add(c.i); }); renderVault(); };
+$('vselLow').onclick = () => { const fs = (S.vset || {})[S.game] || ''; albumSafe(S.vault.filter(c => inGame(c) && c.v < 1 && !c.g && canPick(c) && (!fs || csetOf(c) === fs))).forEach(c => sel.add(c.u)); renderVault(); };
+$('vselDup').onclick = () => { const seen = new Set(); const fs = (S.vset || {})[S.game] || ''; S.vault.filter(c => inGame(c) && !c.g && !c.lk && (!fs || csetOf(c) === fs)).sort((a,b) => b.v - a.v).forEach(c => { if (seen.has(c.i)){ if (!isVit(c.u)) sel.add(c.u); } else seen.add(c.i); }); renderVault(); };
 $('vSeg').addEventListener('click', e => { const b = e.target.closest('[data-vs]'); if (!b) return; S.vtab = b.dataset.vs; save(); tick(); renderVault(); });
 $('vclear').onclick = () => { sel.clear(); renderVault(); };
 $('vdust').onclick = () => { dustIds([...sel]); sel.clear(); selMode = false; renderVault(); };
@@ -3176,6 +3186,9 @@ function cardSheet(u){
 }
 // ---------- vitrine: je 6 mooiste kaarten per spel bovenaan de kluis ----------
 const VIT_MAX = 6;
+const isVit = u => Object.values(S.vitr || {}).some(L => L.includes(u));
+const csetOf = c => c.set || (c.i.includes('-') ? c.i.split('-')[0] : '') || '?';
+const canPick = c => !c.lk && !isVit(c.u);
 function vitList(){ const V = S.vitr ||= {}; return V[S.game] = (V[S.game] || []).filter(u => S.vault.some(c => c.u === u && inGame(c))); }
 function vitToggle(u){ const L = vitList(), k = L.indexOf(u);
   if (k >= 0) L.splice(k, 1); else if (L.length < VIT_MAX) L.push(u); else { toast('Je vitrine is vol. Haal eerst een kaart weg.'); return false; }
@@ -3255,7 +3268,7 @@ function renderUp(){
 $('mults').addEventListener('click', e => { const b = e.target.closest('[data-m]'); if (b && !ugBusy){ ugMult = +b.dataset.m; tick(); renderUp(); } });
 $('ugIn').onclick = () => {
   if (ugBusy) return;
-  const a = S.vault.filter(c => inGame(c) && !c.lk).sort((x,y)=>y.v-x.v);
+  const a = S.vault.filter(c => inGame(c) && canPick(c)).sort((x,y)=>y.v-x.v);
   $('sheetIn').innerHTML = `<div class="hd"><h2>Kies een kaart</h2><button class="x" data-close aria-label="Sluiten">✕</button></div>
     <div class="vg">${a.length ? a.map(c => `<button class="vc" data-pick="${c.u}" style="--tc:${tc(c.t)}">${cardEl(c)}<span class="tagv">${eur0(c.v)}</span></button>`).join('') : '<div class="empty" style="grid-column:1/-1">Je kluis is leeg.</div>'}</div>`;
   $('sheet').classList.add('on');
