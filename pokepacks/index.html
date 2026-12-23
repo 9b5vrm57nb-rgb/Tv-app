@@ -154,6 +154,9 @@ h1,h2,h3{margin:0;line-height:1.1}
 .lbcall .lbi{font-size:30px}.lbcall div{flex:1;display:flex;flex-direction:column;gap:2px}.lbcall b{font-size:16px;font-weight:900}.lbcall div span{font-size:12.5px;font-weight:600;line-height:1.25}
 .lbcall .go{background:#1b0b3a;color:#fff;border-radius:999px;padding:8px 14px;font-weight:800;font-size:13px;white-space:nowrap}
 @keyframes lbGlow{50%{box-shadow:0 8px 32px rgba(255,79,163,.6)}}
+.xfer{background:var(--panel);border-radius:16px;padding:14px}
+.xfcode{font:900 40px Rubik,monospace;letter-spacing:8px;text-align:center;margin-top:12px;color:var(--yellow);user-select:all}
+.lbcall.xcall{background:linear-gradient(110deg,#58d3ff,#7c4dff);color:#fff;animation:none}.lbcall.xcall .go{background:#fff;color:#3a1a8a}
 .lbj{background:var(--panel);border-radius:16px;padding:14px}.lbj p{margin:6px 0}
 .lbf{display:flex;gap:8px}.lbf input{flex:1;min-width:0;font:inherit;font-size:16px;font-weight:700;min-height:44px;border-radius:14px;border:0;background:var(--panel2);color:var(--ink);padding:0 12px}
 .lbl{display:flex;flex-direction:column;gap:6px}
@@ -900,6 +903,7 @@ body.g-rb{--bg:#090a14;--bg2:#10142a;--panel:#161c33;--panel2:#1e2747;--line:#2c
     <button class="potd" id="potd" hidden></button>
     <button class="evt" id="evt" hidden></button>
     <button class="night" id="night" hidden></button>
+    <button class="lbcall xcall" id="xCall" hidden><span class="lbi">📲</span><div><b>Al eerder gespeeld?</b><span>Zet je voortgang over van je browser of een ander toestel met een overzetcode.</span></div><span class="go">Overzetten</span></button>
     <button class="lbcall" id="lbCall" data-go="lb" hidden><span class="lbi">🏆</span><div><b>Nieuw: de ranglijst</b><span>Kies een naam en speel tegen je vrienden: level, duurste kaart en packs.</span></div><span class="go">Doe mee</span></button>
     <div class="hero">
       <svg class="ball"><use data-gi href="#ball"/></svg>
@@ -932,7 +936,7 @@ body.g-rb{--bg:#090a14;--bg2:#10142a;--panel:#161c33;--panel2:#1e2747;--line:#2c
       <div class="sect"><h2>Mystery packs</h2><span class="soft small">1 kaart per pack</span></div>
       <div class="packs" id="packs"></div>
     </div>
-    <p class="disc"><span id="discSrc">Prijzen: Cardmarket-trendprijs via de Pokémon TCG API, elke 24 uur ververst.</span> Boosterprijzen zijn vaste richtprijzen. Verkopen levert 85% van de marktwaarde op. Slabs zijn fictieve beoordelingen. Alles is nepgeld; je wint geen echte kaarten. <b>Versie 27</b> (ranglijst in de menubalk).</p>
+    <p class="disc"><span id="discSrc">Prijzen: Cardmarket-trendprijs via de Pokémon TCG API, elke 24 uur ververst.</span> Boosterprijzen zijn vaste richtprijzen. Verkopen levert 85% van de marktwaarde op. Slabs zijn fictieve beoordelingen. Alles is nepgeld; je wint geen echte kaarten. <b>Versie 28</b> (voortgang overzetten).</p>
   </section>
 
   <section id="v-battle" hidden>
@@ -1011,6 +1015,14 @@ body.g-rb{--bg:#090a14;--bg2:#10142a;--panel:#161c33;--panel2:#1e2747;--line:#2c
     <div class="sw"><span>Snel draaien</span><button id="sFast"></button></div>
     <div class="sw"><span>Auto-verkoop kaarten onder</span><button id="sAuto"></button></div>
     <div class="sw"><span>Album beschermen: bulk en auto-verkoop verkopen alleen dubbelen</span><button id="sAlbum"></button></div>
+    <div class="sect" id="xferSect"><h2>Voortgang overzetten</h2></div>
+    <div class="xfer">
+      <p class="soft small" style="margin:0 0 10px">Zet je Packkist op je beginscherm, of speel je op een ander toestel? Die app heeft zijn eigen geheugen. Maak hier een code en vul die daar in: je geld, diamanten, kluis, level en ranglijstnaam gaan mee.</p>
+      <button class="b-gold full" id="xMake">Maak overzetcode</button>
+      <div id="xOut" hidden></div>
+      <div class="lbf" style="margin-top:12px"><input id="xIn" placeholder="Code of tekst plakken" autocomplete="off" autocapitalize="characters"><button class="b-ghost" id="xGo">Overzetten</button></div>
+      <p class="small" id="xMsg"></p>
+    </div>
     <button class="b-ghost" id="reset" style="width:100%;margin-top:8px">Opnieuw beginnen</button>
   </section>
 </main>
@@ -1929,7 +1941,8 @@ function packTile(P, sel, gift){
   </button>`;
 }
 function renderPacks(){
-  $('lbCall').hidden = !!S.lb?.name;
+  $('xCall').hidden = !!(S.opened || S.lb?.name || S.vault.length);
+  $('lbCall').hidden = !!S.lb?.name || !$('xCall').hidden;
   renderPotd(); renderEvt(); renderNight();
   const hasProd = S.game === 'pkm' && EPROD.length > 0;
   if (S.shop === 'prod' && !hasProd) S.shop = 'boost';
@@ -3686,12 +3699,49 @@ async function lbJoin(){
     $('lbMsg').textContent = t === 'bezet' ? 'Die naam is al bezet. Kies een andere.' : t === 'naam' ? 'Kies een naam van 2 tot 18 tekens.' : 'Kon de ranglijst niet bereiken. Probeer het opnieuw.'; return; }
   save(); toast(lbEdit ? 'Naam gewijzigd' : `Welkom op de ranglijst, ${esc(nm)}!`); lbEdit = false; renderTop(); lbLoad(); renderLb();
 }
+$('xCall').onclick = () => { go('me'); setTimeout(() => { $('xferSect').scrollIntoView({block:'start'}); scrollBy(0, -90); $('xIn').focus(); }, 50); };
 $('lb').addEventListener('click', e => {
   const b = e.target.closest('[data-lbt]'); if (b){ S.lbTab = b.dataset.lbt; save(); tick(); lbRows = null; renderLb(); lbLoad(); return; }
   if (e.target.closest('#lbRen')){ lbEdit = true; renderLb(); $('lbName').focus(); }
 });
 setInterval(() => lbSend(), 120000);
 document.addEventListener('visibilitychange', () => { if (document.hidden) lbSend(); });
+// ---------- voortgang overzetten (bv. naar de app op je beginscherm) ----------
+async function gz(str){ const buf = await new Response(new Blob([str]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer();
+  const u = new Uint8Array(buf); let b = ''; for (let i = 0; i < u.length; i += 0x8000) b += String.fromCharCode(...u.subarray(i, i + 0x8000)); return btoa(b); }
+async function ungz(b64){ const u = Uint8Array.from(atob(b64), c => c.charCodeAt(0));
+  return await new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('gzip'))).text(); }
+$('xMake').onclick = async () => {
+  const b = $('xMake'); b.disabled = true; b.textContent = 'Even geduld…'; save();
+  let txt = '', code = null;
+  try { txt = 'PK1:' + await gz(JSON.stringify(S)); } catch { txt = 'PK0:' + btoa(unescape(encodeURIComponent(JSON.stringify(S)))); }
+  try { const r = await fetch(LB_URL + '/rpc/put_transfer', {method:'POST', headers:lbH(), body:JSON.stringify({p_data:txt})}); if (r.ok) code = await r.json(); } catch {}
+  b.disabled = false; b.textContent = 'Nieuwe code maken';
+  $('xOut').hidden = false;
+  $('xOut').innerHTML = (code ? `<div class="xfcode">${esc(code)}</div><p class="soft small" style="text-align:center;margin:4px 0 8px">24 uur geldig · open Packkist op je beginscherm, ga naar Profiel en vul deze code in</p>`
+    : `<p class="small">Geen verbinding met de server. Gebruik de tekst hieronder.</p>`) +
+    `<button class="b-ghost full" id="xCopy">Kopieer als tekst (werkt ook zonder code)</button>`;
+  $('xCopy').onclick = async () => { try { await navigator.clipboard.writeText(txt); toast('Gekopieerd. Plak de tekst in de andere app.'); }
+    catch { $('xIn').value = txt; $('xIn').select(); toast('Kopiëren lukte niet automatisch; de tekst staat geselecteerd in het invulveld'); } };
+};
+$('xGo').onclick = async () => {
+  const v = $('xIn').value.trim(); if (!v) return $('xMsg').textContent = 'Vul een code in of plak de tekst.';
+  $('xMsg').textContent = 'Even geduld…';
+  let txt = v;
+  if (!/^PK[01]:/.test(v)){
+    try { const r = await fetch(LB_URL + '/rpc/get_transfer', {method:'POST', headers:lbH(), body:JSON.stringify({p_code:v})}); txt = r.ok ? await r.json() : null; } catch { txt = null; }
+    if (!txt) return $('xMsg').textContent = 'Deze code bestaat niet of is verlopen (24 uur). Maak een nieuwe code.';
+  }
+  let obj = null;
+  try { obj = JSON.parse(txt.startsWith('PK1:') ? await ungz(txt.slice(4)) : decodeURIComponent(escape(atob(txt.slice(4))))); } catch {}
+  if (!obj || typeof obj.bal !== 'number' || !Array.isArray(obj.vault)) return $('xMsg').textContent = 'Deze tekst is geen geldige Packkist-voortgang.';
+  const b = $('xGo');
+  if (!b.dataset.s){ b.dataset.s = 1; b.textContent = 'Zeker? Tik nogmaals';
+    $('xMsg').innerHTML = `Gevonden: level ${lvlOf(obj.xp || 0)}, ${obj.vault.length} kaarten, ${eur(obj.bal)}. <b>Dit vervangt de voortgang op dit toestel.</b>`;
+    setTimeout(() => { delete b.dataset.s; b.textContent = 'Overzetten'; }, 8000); return; }
+  S = obj; store.set('pk3', S);
+  toast('Voortgang overgezet!'); setTimeout(() => location.reload(), 600);
+};
 function renderLbView(){ if (S.lb?.name) lbSend().then(() => lbLoad()); else lbLoad(); renderLb(); }
 function renderMe(){
   const vv = S.vault.reduce((s,c)=>s+c.v,0), net = r2(S.bal + vv - START);
