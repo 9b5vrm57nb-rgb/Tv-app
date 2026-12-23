@@ -40,6 +40,12 @@ h1,h2,h3{margin:0;line-height:1.1}
 
 /* topbalk */
 .top{position:sticky;top:0;z-index:10;background:rgba(18,7,46,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
+.upd{display:none;align-items:center;gap:10px;padding:8px 14px;background:linear-gradient(90deg,#ffcb05,#ff7a59,#ff4fa3);color:#1b0b3a;font-weight:800;font-size:14px;box-shadow:0 2px 12px rgba(0,0,0,.35)}
+.upd.on{display:flex;animation:updIn .4s ease-out}
+.upd span{flex:1;line-height:1.25}
+.upd button{border:0;border-radius:999px;padding:7px 14px;background:#1b0b3a;color:#fff;font:inherit;font-size:13px;cursor:pointer;white-space:nowrap}
+.upd .x{background:transparent;color:#1b0b3a;padding:4px 6px;font-size:16px}
+@keyframes updIn{from{transform:translateY(-100%);opacity:0}to{transform:none;opacity:1}}
 .top .wrap{display:flex;align-items:center;gap:8px;padding-block:9px}
 .brand{font-weight:900;font-size:20px;display:flex;align-items:center;gap:8px;margin-right:auto;background:none;padding:0}
 .brand svg{width:30px;height:30px;flex:none}
@@ -842,7 +848,7 @@ body.g-rb{--bg:#090a14;--bg2:#10142a;--panel:#161c33;--panel2:#1e2747;--line:#2c
   <div class="pb"><i id="loadbar"></i></div>
 </div>
 
-<header class="top"><div class="wrap">
+<header class="top"><div class="upd" id="upd" role="status"><span id="updTxt">Er staat een nieuwe update klaar.</span><button id="updGo">Vernieuwen</button><button class="x" id="updX" aria-label="Later">✕</button></div><div class="wrap">
   <button class="brand" id="gameBtn" aria-label="Wissel van spel" aria-haspopup="menu" aria-expanded="false"><svg><use data-gi href="#ball"/></svg><span id="gameName">Pokémon</span><span class="chev">▾</span></button>
   <button class="lvl" data-go="me" aria-label="Level en profiel"><b id="lvl">1</b><span class="xp"><i id="xpbar"></i></span></button>
   <button class="pill dia" data-go="rew" id="dia" aria-label="Diamanten"><svg class="gem"><use href="#gem"/></svg><span>0</span></button>
@@ -880,7 +886,7 @@ body.g-rb{--bg:#090a14;--bg2:#10142a;--panel:#161c33;--panel2:#1e2747;--line:#2c
       <div class="sect"><h2>Mystery packs</h2><span class="soft small">1 kaart per pack</span></div>
       <div class="packs" id="packs"></div>
     </div>
-    <p class="disc"><span id="discSrc">Prijzen: Cardmarket-trendprijs via de Pokémon TCG API, elke 24 uur ververst.</span> Boosterprijzen zijn vaste richtprijzen. Verkopen levert 85% van de marktwaarde op. Slabs zijn fictieve beoordelingen. Alles is nepgeld; je wint geen echte kaarten. <b>Versie 20</b> (ontbrekende kaartplaatjes aangevuld).</p>
+    <p class="disc"><span id="discSrc">Prijzen: Cardmarket-trendprijs via de Pokémon TCG API, elke 24 uur ververst.</span> Boosterprijzen zijn vaste richtprijzen. Verkopen levert 85% van de marktwaarde op. Slabs zijn fictieve beoordelingen. Alles is nepgeld; je wint geen echte kaarten. <b>Versie 21</b> (ontbrekende kaartplaatjes en update-balk).</p>
   </section>
 
   <section id="v-battle" hidden>
@@ -3477,6 +3483,26 @@ function renderAll(){
   ({packs:renderPacks, battle:renderBattle, up:renderUp, vault:renderVault, rew:renderRew, me:renderMe})[view]();
 }
 setInterval(() => { renderTop(); if (view === 'rew' && !wheelBusy) renderRew(); }, 30e3);
+
+// ---------- update-balk: kijkt of er online een nieuwere versie van de app staat ----------
+const myVer = () => +(document.querySelector('.disc b')?.textContent.match(/\d+/)?.[0] || 0);
+let updSeen = 0, updLast = 0;
+async function checkUpdate(){
+  if (Date.now() - updLast < 20000) return; updLast = Date.now();
+  try {
+    const r = await fetch(location.pathname + '?u=' + Date.now(), {cache:'no-store'}); if (!r.ok) return;
+    const v = +((await r.text()).match(/<b>Versie (\d+)<\/b>/)?.[1] || 0);
+    if (v > myVer() && v !== updSeen){
+      $('updTxt').textContent = `Nieuwe update staat klaar (versie ${v}). Je voortgang blijft bewaard.`;
+      $('upd').classList.add('on'); $('upd').dataset.nv = v;
+    }
+  } catch {}
+}
+$('updGo').onclick = () => { try { save(); } catch {} location.replace(location.pathname + '?v=' + ($('upd').dataset.nv || Date.now())); };
+$('updX').onclick = () => { updSeen = +$('upd').dataset.nv || 0; $('upd').classList.remove('on'); };
+setInterval(checkUpdate, 3 * 60000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) checkUpdate(); });
+setTimeout(checkUpdate, 8000);
 
 // ---------- start ----------
 (async () => {
