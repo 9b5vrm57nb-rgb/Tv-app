@@ -162,6 +162,24 @@ h1,h2,h3{margin:0;line-height:1.1}
 .frun{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:60;display:flex;gap:10px;align-items:center;
   background:rgba(18,7,46,.95);border:2px solid var(--yellow);border-radius:999px;padding:8px 8px 8px 16px;font-size:14px;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.5);white-space:nowrap}
 .frun b{color:var(--yellow)}.frun button{min-height:36px;padding:0 14px;border-radius:999px;background:var(--panel2);font-size:13px}
+.pfeed{width:100%;display:flex;align-items:center;gap:8px;margin:0 0 12px;padding:6px 8px;border-radius:14px;background:rgba(0,0,0,.35);border:1px solid rgba(255,216,74,.4);min-height:0;overflow:hidden;font-weight:500}
+.pfeed .flive{flex:none;background:#ff2d55;color:#fff;font:900 11px Rubik,sans-serif;padding:3px 7px;border-radius:6px;animation:fLive 1.2s infinite}
+@keyframes fLive{50%{opacity:.45}}
+.pfeed .fwin{flex:1;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.pfeed .ftrack{display:inline-flex;align-items:center;gap:12px;white-space:nowrap;animation:fRun var(--d,20s) linear infinite}
+@keyframes fRun{to{transform:translateX(-50%)}}
+.pfeed .fi{display:inline-flex;align-items:center;gap:6px;font-size:13px}.pfeed .fi img{width:22px;aspect-ratio:5/7;object-fit:cover;border-radius:2px}
+.pfeed .fi i{font-style:normal;font-weight:900;color:var(--yellow)}.pfeed .fi em{font-style:normal;font-weight:900;color:#2ee59d}.pfeed .fsep{color:var(--yellow);opacity:.6}
+.lkb.trb{background:linear-gradient(90deg,#58d3ff,#7c4dff)}
+#fSeg #trDot{position:absolute;top:3px;right:6px;transform:scale(.8)}
+.trbox{background:var(--panel);border-radius:16px;padding:14px}
+.trow{background:var(--panel);border-radius:16px;padding:12px;margin-top:10px}.trow.hot{box-shadow:inset 0 0 0 2px var(--yellow)}.trow p{margin:0 0 8px}
+.trp{display:flex;gap:10px;align-items:center}.trv{flex:1;text-align:center;font-size:28px;font-weight:900;display:flex;flex-direction:column;align-items:center;gap:2px}
+.trv small{font-size:12px;font-weight:600;color:var(--soft)}.trv b{font-size:12px;color:var(--soft)}
+.trcode{font:900 26px Rubik,monospace;letter-spacing:4px;color:var(--yellow)}
+.trc{width:min(120px,30vw);display:flex;flex-direction:column;gap:2px;text-align:center}.trc .cimg,.trc .slab{width:100%;border-radius:6px}
+.trc b{font-size:12px;line-height:1.2}.trc span{font-weight:900;color:var(--yellow);font-size:14px}.trc small{font-size:11px;color:var(--soft)}
+.trb{display:flex;gap:8px;margin-top:10px}.trb button{flex:1}
 .lbj{background:var(--panel);border-radius:16px;padding:14px}.lbj p{margin:6px 0}
 .lbf{display:flex;gap:8px}.lbf input{flex:1;min-width:0;font:inherit;font-size:16px;font-weight:700;min-height:44px;border-radius:14px;border:0;background:var(--panel2);color:var(--ink);padding:0 12px}
 .lbl{display:flex;flex-direction:column;gap:6px}
@@ -905,6 +923,7 @@ body.g-rb{--bg:#090a14;--bg2:#10142a;--panel:#161c33;--panel2:#1e2747;--line:#2c
 <main class="wrap">
   <section id="v-packs">
     <button class="freeb" id="freeB" hidden></button>
+    <button class="pfeed" id="pfeed" hidden aria-label="Toppulls van je vrienden"></button>
     <button class="potd" id="potd" hidden></button>
     <button class="evt" id="evt" hidden></button>
     <button class="night" id="night" hidden></button>
@@ -941,7 +960,7 @@ body.g-rb{--bg:#090a14;--bg2:#10142a;--panel:#161c33;--panel2:#1e2747;--line:#2c
       <div class="sect"><h2>Mystery packs</h2><span class="soft small">1 kaart per pack</span></div>
       <div class="packs" id="packs"></div>
     </div>
-    <p class="disc"><span id="discSrc">Prijzen: Cardmarket-trendprijs via de Pokémon TCG API, elke 24 uur ververst.</span> Boosterprijzen zijn vaste richtprijzen. Verkopen levert 85% van de marktwaarde op. Slabs zijn fictieve beoordelingen. Alles is nepgeld; je wint geen echte kaarten. <b>Versie 30</b> (gratis packs zijn een mengelsmoes).</p>
+    <p class="disc"><span id="discSrc">Prijzen: Cardmarket-trendprijs via de Pokémon TCG API, elke 24 uur ververst.</span> Boosterprijzen zijn vaste richtprijzen. Verkopen levert 85% van de marktwaarde op. Slabs zijn fictieve beoordelingen. Alles is nepgeld; je wint geen echte kaarten. <b>Versie 31</b> (ruilen en live toppulls).</p>
   </section>
 
   <section id="v-battle" hidden>
@@ -1004,9 +1023,12 @@ body.g-rb{--bg:#090a14;--bg2:#10142a;--panel:#161c33;--panel2:#1e2747;--line:#2c
   </section>
 
   <section id="v-lb" hidden>
-    <div class="sect"><h2>Ranglijst</h2><span class="soft small">speel tegen je vrienden</span></div>
-    <p class="soft" style="margin:0 0 12px">Wie heeft het hoogste level, de duurste kaart of de meeste packs geopend? Kies een naam en vergelijk je met iedereen die Packkist speelt. Je score wordt vanzelf bijgewerkt.</p>
-    <div id="lb"></div>
+    <div class="sect"><h2>Vrienden</h2><span class="soft small">ranglijst, ruilen en toppulls</span></div>
+    <div class="seg" id="fSeg" style="--n:3;margin-top:0"><button data-ft="lb">Ranglijst</button><button data-ft="tr" style="position:relative">Ruilen<i class="dot" id="trDot" hidden>!</i></button><button data-ft="pl">Toppulls</button></div>
+    <div id="fLb"><p class="soft" style="margin:0 0 12px">Wie heeft het hoogste level, de duurste kaart of de meeste packs geopend? Kies een naam en vergelijk je met iedereen die Packkist speelt. Je score wordt vanzelf bijgewerkt.</p>
+    <div id="lb"></div></div>
+    <div id="fTr" hidden></div>
+    <div id="fPl" hidden></div>
   </section>
   <section id="v-me" hidden>
     <div class="sect"><h2>Profiel</h2></div>
@@ -1038,7 +1060,7 @@ body.g-rb{--bg:#090a14;--bg2:#10142a;--panel:#161c33;--panel2:#1e2747;--line:#2c
   <button data-v="up"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5M5 12l7-7 7 7"/></svg>Upgrade</button>
   <button data-v="vault"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="15" rx="2"/><circle cx="12" cy="12.5" r="3"/><path d="M3 9h3M18 9h3"/></svg>Kluis</button>
   <button data-v="rew"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18M12 8c-2-4-6-4-6-1s6 1 6 1 6 2 6-1-4-3-6 1"/></svg>Beloning<i class="dot" id="rewDot" hidden></i></button>
-  <button data-v="lb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3"/></svg>Ranglijst<i class="dot" id="lbDot" hidden>!</i></button>
+  <button data-v="lb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3"/></svg>Vrienden<i class="dot" id="lbDot" hidden>!</i></button>
 </nav>
 
 <div class="sheet" id="sheet"><div class="in" id="sheetIn"></div></div>
@@ -1354,7 +1376,7 @@ function hitDia(cards){
 const DUST = 8;
 const dustOf = cs => cs.reduce((t, c) => t + Math.max(1, Math.floor(c.v * DUST)), 0);
 function dustIds(ids){
-  const set = new Set(ids.filter(u => !S.vault.find(c => c.u === u)?.lk && !isVit(u))), cs = S.vault.filter(c => set.has(c.u)); if (!cs.length) return toast(ids.some(isVit) ? 'Deze kaart staat in je vitrine. Haal hem er eerst uit.' : 'Verzamelkaarten kun je niet omzetten');
+  const set = new Set(ids.filter(u => !S.vault.find(c => c.u === u)?.lk && !isVit(u) && !isTr(u))), cs = S.vault.filter(c => set.has(c.u)); if (!cs.length) return toast(ids.some(isVit) ? 'Deze kaart staat in je vitrine. Haal hem er eerst uit.' : 'Verzamelkaarten kun je niet omzetten');
   const d = dustOf(cs); S.vault = S.vault.filter(c => !set.has(c.u)); addDia(d);
   save(); renderAll(); coin(); toast(`${cs.length} kaart${cs.length > 1 ? 'en' : ''} omgezet · +${d} ${GEM}`);
 }
@@ -1897,6 +1919,7 @@ function checkAlbum(){
   }
 }
 function recordBest(c, pk){ if (!S.best || c.v > S.best.v) S.best = {n:c.n, s:c.s, v:c.v, t:c.t, g:c.g, pack:pk};
+  feedReport(c);
   const gm = gmOf(c), G = GS(gm), [r1, r2x] = GACH_R[gm] || [];
   G.b = Math.max(G.b, c.v); if (c.g) G.sl++; if (r1?.test(c.r)) G.h1 = 1; if (r2x?.test(c.r)) G.h2 = 1; }
 
@@ -1922,7 +1945,7 @@ function renderTop(){
   const dailyReady = S.daily.last !== today(), wheelReady = Date.now() >= S.wheelAt + WHEEL_WAIT;
   const n = misReady + dailyReady + wheelReady;
   $('rewDot').hidden = !n; $('rewDot').textContent = n;
-  $('lbDot').hidden = !!S.lb?.name;
+  $('lbDot').hidden = !!S.lb?.name && !trPending();
   $('qDaily').textContent = dailyReady ? 'klaar om te claimen' : `${S.daily.streak} dagen streak`; $('qDailyDot').hidden = !dailyReady;
   $('qWheel').textContent = wheelReady ? 'gratis draai klaar' : 'over ' + fmtWait(S.wheelAt + WHEEL_WAIT - Date.now()); $('qWheelDot').hidden = !wheelReady;
   $('qMis').textContent = `${Math.min(4, S.mis.n ?? S.mis.list.filter(m=>m.c).length)}/4 geclaimd`;
@@ -2141,7 +2164,7 @@ let freeRun = null;
 function freeNext(){ if (!freeRun) return; clearInterval(freeRun.tm); if (!freeList().length){ freeRun = null; return; } setTimeout(() => openFree(true), 250); }
 function closeOv(){ $('ov').classList.remove('on','gold'); $('ov').innerHTML = ''; document.body.style.overflow = ''; renderAll(); }
 function sellIds(ids){
-  const set = new Set(ids.filter(u => !S.vault.find(c => c.u === u)?.lk && !isVit(u))); let got = 0, n = 0;
+  const set = new Set(ids.filter(u => !S.vault.find(c => c.u === u)?.lk && !isVit(u) && !isTr(u))); let got = 0, n = 0;
   if (!set.size) return toast(ids.some(isVit) ? 'Deze kaart staat in je vitrine. Haal hem er eerst uit.' : 'Verzamelkaarten kun je niet verkopen');
   S.vault = S.vault.filter(c => { if (set.has(c.u)){ got += c.v * sellR(); n++; return false; } return true; });
   got = r2(got); addEur(got); S.sold = r2(S.sold + got); prog('sell10', n);
@@ -3387,7 +3410,7 @@ function renderVault(){
   $('dexTxt').textContent = `${GAMES[S.game].name}-kaarten`;
   renderVitr();
   $('vk').innerHTML = `<div class="kpi"><b>${a.length}</b><span>kaarten · ${a.filter(c=>c.g).length} slabs</span></div><div class="kpi"><b>${eur0(tot)}</b><span>waarde ${esc(fs ? setName(fs) || fs : GAMES[S.game].name)}</span></div><div class="kpi hl"><b>${eur0(all + S.bal)}</b><span>totaal vermogen (alle spellen)</span></div>`;
-  $('vg').innerHTML = a.length ? a.map(c => `<button class="vc ${sel.has(c.u)?'sel':''}" data-u="${c.u}" style="--tc:${tc(c.t)}" aria-label="${esc(c.n)} ${eur(c.v)}">${cardEl(c)}${c.lk ? '<span class="lkb">Verzamel</span>' : isVit(c.u) ? '<span class="lkb vit">Vitrine</span>' : ''}<span class="tagv">${eur0(c.v)}</span></button>`).join('')
+  $('vg').innerHTML = a.length ? a.map(c => `<button class="vc ${sel.has(c.u)?'sel':''}" data-u="${c.u}" style="--tc:${tc(c.t)}" aria-label="${esc(c.n)} ${eur(c.v)}">${cardEl(c)}${c.lk ? '<span class="lkb">Verzamel</span>' : c.tr ? '<span class="lkb trb">In ruil</span>' : isVit(c.u) ? '<span class="lkb vit">Vitrine</span>' : ''}<span class="tagv">${eur0(c.v)}</span></button>`).join('')
     : `<div class="empty" style="grid-column:1/-1">Je kluis is leeg. Rip een pack!</div>`;
   $('vmode').textContent = selMode ? 'Klaar' : 'Selecteren';
   $('vselLow').hidden = !selMode; $('vselDup').hidden = !selMode;
@@ -3398,7 +3421,7 @@ function renderVault(){
   $('vdust').innerHTML = `Naar ${GEM} ${dustOf(a.filter(c => sel.has(c.u)))}`;
 }
 $('vg').addEventListener('click', e => { const b = e.target.closest('[data-u]'); if (!b) return; const u = +b.dataset.u;
-  if (selMode){ if (S.vault.find(c => c.u === u)?.lk) return toast('Verzamelkaarten kun je niet verkopen'); if (isVit(u)) return toast('Deze kaart staat in je vitrine en blijft bewaard'); sel.has(u) ? sel.delete(u) : sel.add(u); tick(); renderVault(); } else cardSheet(u); });
+  if (selMode){ if (S.vault.find(c => c.u === u)?.lk) return toast('Verzamelkaarten kun je niet verkopen'); if (isVit(u)) return toast('Deze kaart staat in je vitrine en blijft bewaard'); if (isTr(u)) return toast('Deze kaart zit in een ruil'); sel.has(u) ? sel.delete(u) : sel.add(u); tick(); renderVault(); } else cardSheet(u); });
 $('vsort').onchange = renderVault;
 $('vmode').onclick = () => { selMode = !selMode; if (!selMode) sel.clear(); renderVault(); };
 $('vset').onchange = e => { (S.vset ||= {})[S.game] = e.target.value; sel.clear(); save(); renderVault(); };
@@ -3434,7 +3457,8 @@ function cardSheet(u){
 const VIT_MAX = 6;
 const isVit = u => Object.values(S.vitr || {}).some(L => L.includes(u));
 const csetOf = c => c.set || (c.i.includes('-') ? c.i.split('-')[0] : '') || '?';
-const canPick = c => !c.lk && !isVit(c.u);
+const isTr = u => !!S.vault.find(c => c.u === u)?.tr;
+const canPick = c => !c.lk && !isVit(c.u) && !c.tr;
 function vitList(){ const V = S.vitr ||= {}; return V[S.game] = (V[S.game] || []).filter(u => S.vault.some(c => c.u === u && inGame(c))); }
 function vitToggle(u){ const L = vitList(), k = L.indexOf(u);
   if (k >= 0) L.splice(k, 1); else if (L.length < VIT_MAX) L.push(u); else { toast('Je vitrine is vol. Haal eerst een kaart weg.'); return false; }
@@ -3771,7 +3795,144 @@ $('xGo').onclick = async () => {
   S = obj; store.set('pk3', S);
   toast('Voortgang overgezet!'); setTimeout(() => location.reload(), 600);
 };
-function renderLbView(){ if (S.lb?.name) lbSend().then(() => lbLoad()); else lbLoad(); renderLb(); }
+function renderLbView(){
+  const ft = S.ftab || 'lb';
+  document.querySelectorAll('#fSeg button').forEach(b => b.setAttribute('aria-pressed', b.dataset.ft === ft));
+  $('fLb').hidden = ft !== 'lb'; $('fTr').hidden = ft !== 'tr'; $('fPl').hidden = ft !== 'pl';
+  $('trDot').hidden = !trPending();
+  if (ft === 'lb'){ if (S.lb?.name) lbSend().then(() => lbLoad()); else lbLoad(); renderLb(); }
+  else if (ft === 'tr'){ renderTrades(); trSync(); }
+  else { renderFeedList(); feedLoad(); }
+}
+$('fSeg').addEventListener('click', e => { const b = e.target.closest('[data-ft]'); if (!b) return; S.ftab = b.dataset.ft; save(); tick(); renderLbView(); });
+const needName = () => `<div class="lbj"><b>Kies eerst een naam</b><p class="soft small">Om te ruilen of in de feed te komen heb je een naam op de ranglijst nodig.</p><button class="b-gold" data-ft2="lb">Naar de ranglijst</button></div>`;
+document.addEventListener('click', e => { const b = e.target.closest('[data-ft2]'); if (b){ S.ftab = b.dataset.ft2; save(); go('lb'); } });
+const agoT = t => { const m = Math.max(1, Math.round((Date.now() - new Date(t)) / 60000)); return m < 60 ? m + ' min geleden' : m < 1440 ? Math.round(m / 60) + ' uur geleden' : Math.round(m / 1440) + ' dag' + (m >= 2880 ? 'en' : '') + ' geleden'; };
+
+// ---------- live pull-feed: alleen speciale pulls (vanaf €200 of PSA 10) ----------
+const FEED_MIN = 200; let feedQ = [], feedRows = [], feedTm = null;
+function feedReport(c){ if (!S.lb?.name || !(c.v >= FEED_MIN || c.g === 10)) return; feedQ.push(c); clearTimeout(feedTm); feedTm = setTimeout(feedFlush, 1500); }
+async function feedFlush(){
+  while (feedQ.length){ const c = feedQ.shift();
+    try { await rpc('report_pull', {...me(), p_card:c.n, p_img:/^https:\/\//.test(c.s || '') ? c.s : null, p_value:Math.min(100000, r2(c.v)), p_grade:c.g === 10 ? 10 : null, p_game:gmOf(c)}); } catch {} }
+  feedLoad();
+}
+async function feedLoad(){
+  try { const since = new Date(Date.now() - 48 * 3600e3).toISOString();
+    const r = await fetch(`${LB_URL}/pulls?select=name,card,img,value,grade,game,created_at&created_at=gt.${since}&order=created_at.desc&limit=25`, {headers:lbH()});
+    if (r.ok) feedRows = await r.json(); } catch {}
+  renderFeed(); if (view === 'lb' && (S.ftab || 'lb') === 'pl') renderFeedList();
+}
+const feedItem = f => `<span class="fi">${f.img ? `<img src="${esc(f.img)}" alt="" onerror="this.remove()">` : ''}<span><b>${esc(f.name)}</b> trok <b>${esc(f.card)}</b>${f.grade === 10 ? ' <em>PSA 10</em>' : ''} · <i>${eur(+f.value)}</i></span></span>`;
+function renderFeed(){
+  const L = feedRows.slice(0, 12);
+  $('pfeed').hidden = !L.length; if (!L.length) return;
+  const row = L.map(feedItem).join('<span class="fsep">✦</span>');
+  $('pfeed').innerHTML = `<span class="flive">LIVE</span><div class="fwin"><div class="ftrack" style="--d:${8 + L.length * 5}s">${row}<span class="fsep">✦</span>${row}<span class="fsep">✦</span></div></div>`;
+}
+function renderFeedList(){
+  $('fPl').innerHTML = `<p class="soft" style="margin:0 0 12px">Hier verschijnen de echte toppers van iedereen op de ranglijst: kaarten vanaf ${eur(FEED_MIN)} en PSA 10-slabs, van de laatste 48 uur.</p>` +
+    (feedRows.length ? `<div class="lbl">${feedRows.map(f => `<div class="lbr">${f.img ? `<img src="${esc(f.img)}" alt="" loading="lazy" onerror="this.remove()">` : '<span class="lbn">🔥</span>'}
+      <div class="lbt"><b>${esc(f.name)}</b><span class="soft small">${esc(f.card)}${f.grade === 10 ? ' · PSA 10' : ''} · ${agoT(f.created_at)}</span></div><i>${eur(+f.value)}</i></div>`).join('')}</div>`
+      : '<p class="soft small">Nog geen toppulls in de laatste 48 uur. Trek jij de eerste?</p>');
+}
+$('pfeed').onclick = () => { S.ftab = 'pl'; save(); go('lb'); };
+setInterval(feedLoad, 60000); setTimeout(feedLoad, 4000);
+
+// ---------- ruilen met vrienden ----------
+let TR = [], trBusy = false;
+const me = () => ({p_id:S.lb.id, p_secret:S.lb.key});
+async function rpc(fn, body){ const r = await fetch(LB_URL + '/rpc/' + fn, {method:'POST', headers:lbH(), body:JSON.stringify(body)}); if (!r.ok) throw new Error(r.status); return r.json(); }
+const trCard = c => ({i:c.i, n:c.n, s:c.s, v:c.v, raw:c.raw, g:c.g, set:c.set, t:c.t, r:c.r || '', rev:!!c.rev, ...(c.gm ? {gm:c.gm} : {})});
+const trPending = () => TR.some(t => t.mine && t.status === 'answered');
+async function trSync(){
+  if (!S.lb?.name || trBusy) return; trBusy = true;
+  try { TR = await rpc('my_trades', me()) || []; } catch { trBusy = false; return; }
+  let ch = false; S.trDone ||= {};
+  for (const t of TR){
+    const mine = S.vault.find(c => c.tr === t.code);
+    if (t.status === 'accepted' && !S.trDone[t.code]){
+      S.trDone[t.code] = 1; if (mine) S.vault = S.vault.filter(c => c !== mine);
+      const g = t.mine ? t.b_card : t.a_card, who = t.mine ? t.b_name : t.a_name;
+      const nc = {...g, u:S.uid++, at:Date.now(), pack:'Ruil met ' + who}; delete nc.tr; delete nc.lk;
+      S.vault.unshift(nc); addDex(nc.i); ch = true;
+      toast(`Ruil gelukt! Je kreeg ${esc(nc.n)} van ${esc(who)}`); fanfare(3); confetti(140);
+    } else if ((t.status === 'declined' || t.status === 'cancelled') && mine){ delete mine.tr; ch = true; }
+  }
+  for (const c of S.vault) if (c.tr && !TR.some(t => t.code === c.tr)){ delete c.tr; ch = true; }
+  if (ch) save();
+  trBusy = false; renderTop();
+  if (view === 'lb') { $('trDot').hidden = !trPending(); if ((S.ftab || 'lb') === 'tr') renderTrades(); }
+  else if (ch) renderAll();
+}
+const trMini = (c, lbl) => `<div class="trc" style="--tc:${tc(c.t || 0)}">${cardEl(c)}<b>${esc(c.n)}</b><span>${eur(c.v)}</span>${lbl ? `<small>${lbl}</small>` : ''}</div>`;
+const TRST = {open:'wacht op een bod', answered:'bod ontvangen', accepted:'geruild', declined:'geweigerd', cancelled:'geannuleerd'};
+function renderTrades(){
+  if (!S.lb?.name){ $('fTr').innerHTML = needName(); return; }
+  const act = TR.filter(t => t.status === 'open' || t.status === 'answered'), old = TR.filter(t => !act.includes(t)).slice(0, 8);
+  $('fTr').innerHTML = `<p class="soft" style="margin:0 0 12px">Bied een kaart aan en stuur de code naar een vriend. Die kiest een kaart om terug te bieden, en als jij akkoord gaat, wisselen de kaarten vanzelf van kluis.</p>
+    <div class="trbox"><button class="b-gold full" id="trNew">Kaart aanbieden</button>
+      <div class="lbf" style="margin-top:10px"><input id="trCode" placeholder="Code van een vriend" maxlength="6" autocapitalize="characters" autocomplete="off"><button class="b-ghost" id="trLook">Bekijk</button></div><p class="small" id="trMsg"></p></div>
+    ${act.length ? `<div class="sect" style="margin-top:14px"><h2 style="font-size:18px">Lopende ruilen</h2></div>` + act.map(t => {
+      if (t.mine && t.status === 'open') return `<div class="trow"><div class="trp">${trMini(t.a_card, 'jij biedt')}<div class="trv"><b>Code</b><div class="trcode">${t.code}</div><small>${TRST.open}</small></div></div>
+        <div class="trb"><button class="b-gold" data-trshare="${t.code}">Deel code</button><button class="b-ghost" data-trcancel="${t.code}">Annuleren</button></div></div>`;
+      if (t.mine) return `<div class="trow hot"><p><b>${esc(t.b_name)}</b> wil ruilen!</p><div class="trp">${trMini(t.a_card, 'jij geeft')}<div class="trv">⇄</div>${trMini(t.b_card, 'jij krijgt')}</div>
+        <div class="trb"><button class="b-gold" data-trok="${t.code}">Accepteren</button><button class="b-ghost" data-trno="${t.code}">Weigeren</button></div></div>`;
+      return `<div class="trow"><p>Wacht op <b>${esc(t.a_name)}</b></p><div class="trp">${trMini(t.b_card, 'jij geeft')}<div class="trv">⇄</div>${trMini(t.a_card, 'jij krijgt')}</div>
+        <div class="trb"><button class="b-ghost full" data-trcancel="${t.code}">Bod intrekken</button></div></div>`; }).join('') : ''}
+    ${old.length ? `<div class="sect" style="margin-top:14px"><h2 style="font-size:18px">Eerder</h2></div><div class="lbl">${old.map(t => `<div class="lbr"><div class="lbt"><b>${esc(t.mine ? t.a_card.n : t.b_card?.n || '')} ⇄ ${esc(t.mine ? t.b_card?.n || '–' : t.a_card.n)}</b><span class="soft small">${t.mine ? (t.b_name ? 'met ' + esc(t.b_name) : '') : 'met ' + esc(t.a_name)}</span></div><i>${TRST[t.status]}</i></div>`).join('')}</div>` : ''}`;
+  $('trNew').onclick = () => trPicker('Welke kaart bied je aan?', async c => {
+    try { const code = await rpc('create_trade', {...me(), p_card:trCard(c)}); if (!code) throw 0;
+      c.tr = code; save(); toast('Ruil aangemaakt. Deel de code met je vriend.'); await trSync(); trShare(code); } catch { toast('Ruil aanmaken lukte niet. Probeer het opnieuw.'); } });
+  $('trLook').onclick = trLook; $('trCode').onkeydown = e => { if (e.key === 'Enter') trLook(); };
+}
+function trPicker(title, cb){
+  const L = S.vault.filter(c => canPick(c)).sort((a, b) => b.v - a.v).slice(0, 240);
+  $('sheetIn').innerHTML = `<div class="hd"><h2>${title}</h2><button class="x" data-close aria-label="Sluiten">✕</button></div>
+    <p class="soft small">Kaarten uit alle spellen. Verzamelkaarten, vitrinekaarten en kaarten die al in een ruil zitten kun je niet ruilen.</p>
+    <div class="vg">${L.length ? L.map(c => `<button class="vc" data-tpick="${c.u}" style="--tc:${tc(c.t)}">${cardEl(c)}<span class="tagv">${eur0(c.v)}</span></button>`).join('') : '<div class="empty" style="grid-column:1/-1">Geen kaarten om te ruilen.</div>'}</div>`;
+  $('sheet').classList.add('on');
+  trPickCb = cb;
+}
+let trPickCb = null;
+$('sheetIn').addEventListener('click', e => { const b = e.target.closest('[data-tpick]'); if (!b || !trPickCb) return; const c = S.vault.find(x => x.u === +b.dataset.tpick); const cb = trPickCb; trPickCb = null; $('sheet').classList.remove('on'); if (c) cb(c); });
+async function trLook(){
+  const code = $('trCode').value.trim().toUpperCase(); if (code.length !== 6) return $('trMsg').textContent = 'Een code heeft 6 tekens.';
+  $('trMsg').textContent = 'Even geduld…';
+  let t = null; try { t = await rpc('get_trade', {p_code:code}); } catch {}
+  if (!t) return $('trMsg').textContent = 'Deze code bestaat niet.';
+  if (TR.some(x => x.code === code && x.mine)) return $('trMsg').textContent = 'Dit is je eigen ruil.';
+  if (t.status !== 'open' || t.taken) return $('trMsg').textContent = 'Deze ruil is niet meer beschikbaar.';
+  $('trMsg').textContent = '';
+  $('sheetIn').innerHTML = `<div class="hd"><h2>${esc(t.a_name)} biedt aan</h2><button class="x" data-close aria-label="Sluiten">✕</button></div>
+    <div class="trp" style="justify-content:center">${trMini(t.a_card, 'wordt van jou als je ruilt')}</div>
+    <button class="b-gold full" id="trBid" style="margin-top:14px">Kies een kaart om terug te bieden</button>`;
+  $('sheet').classList.add('on');
+  $('trBid').onclick = () => trPicker(`Wat bied je ${esc(t.a_name)} aan?`, async c => {
+    let r = null; try { r = await rpc('answer_trade', {p_code:code, ...me(), p_card:trCard(c)}); } catch {}
+    if (r !== 'ok') return toast(r === 'bezet' ? 'Iemand anders was je net voor.' : 'Bieden lukte niet. Probeer het opnieuw.');
+    c.tr = code; save(); $('trCode').value = ''; toast(`Bod verstuurd! ${esc(t.a_name)} moet nog akkoord gaan.`); trSync(); });
+}
+function trShare(code){
+  const txt = `Ruil met mij in Packkist! Open Vrienden → Ruilen en vul deze code in: ${code}\nhttps://9b5vrm57nb-rgb.github.io/packkist/pokepacks/`;
+  if (navigator.share) navigator.share({text:txt}).catch(() => {});
+  else navigator.clipboard?.writeText(txt).then(() => toast('Code gekopieerd: ' + code), () => toast('Code: ' + code));
+}
+$('fTr').addEventListener('click', async e => {
+  const sh = e.target.closest('[data-trshare]'); if (sh) return trShare(sh.dataset.trshare);
+  const ca = e.target.closest('[data-trcancel]'), ok = e.target.closest('[data-trok]'), no = e.target.closest('[data-trno]');
+  try {
+    if (ca){ await rpc('cancel_trade', {p_code:ca.dataset.trcancel, ...me()}); toast('Geannuleerd'); }
+    else if (ok){ await rpc('decide_trade', {p_code:ok.dataset.trok, ...me(), p_ok:true}); }
+    else if (no){ await rpc('decide_trade', {p_code:no.dataset.trno, ...me(), p_ok:false}); toast('Geweigerd'); }
+    else return;
+  } catch { return toast('Dat lukte niet. Probeer het opnieuw.'); }
+  trSync();
+});
+setInterval(() => { if (S.lb?.name && (view === 'lb' || S.vault.some(c => c.tr))) trSync(); }, 20000);
+setTimeout(trSync, 3000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) trSync(); });
+
 function renderMe(){
   const vv = S.vault.reduce((s,c)=>s+c.v,0), net = r2(S.bal + vv - START);
   $('pk').innerHTML = [[`Level ${lvlOf(S.xp)}`, `${Math.round(S.xp)} XP · volgende bij ${xpFor(lvlOf(S.xp)+1)}`, 1],[S.opened,'packs geopend'],[eur0(S.spent),'uitgegeven'],[eur0(S.sold),'verkocht'],
