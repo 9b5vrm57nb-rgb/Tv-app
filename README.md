@@ -96,3 +96,5 @@ verboden booster (de duurste van het spel, -25%, 1 per nacht) aan, en koopt die 
 **Ranglijst (versie 26).** In Profiel kies je een naam en kom je op de ranglijst met je vrienden, met drie tabbladen: level, duurste kaart en aantal geopende packs. De scores staan in een gratis Supabase-project ("packkist"). Alleen naam, level, packs en duurste kaart gaan online. Elke speler krijgt op zijn toestel een geheime sleutel, zodat niemand anders zijn score kan aanpassen; namen zijn uniek.
 
 **Ranglijst in de menubalk (versie 27).** De ranglijst heeft nu een eigen knop "Ranglijst" onderaan, met een uitroepteken zolang je nog niet meedoet, en op de startpagina staat een uitnodiging "Nieuw: de ranglijst". Ook wie nog geen naam heeft, ziet wie er bovenaan staat.
+
+**Voortgang overzetten (versie 28).** Een app op je beginscherm heeft zijn eigen geheugen. In Profiel maak je een overzetcode van 6 tekens (24 uur geldig, via Supabase) of kopieer je je voortgang als tekst; in de andere app vul je die in. Een lege app toont op de startpagina "Al eerder gespeeld?".
