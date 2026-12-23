@@ -98,3 +98,5 @@ verboden booster (de duurste van het spel, -25%, 1 per nacht) aan, en koopt die 
 **Ranglijst in de menubalk (versie 27).** De ranglijst heeft nu een eigen knop "Ranglijst" onderaan, met een uitroepteken zolang je nog niet meedoet, en op de startpagina staat een uitnodiging "Nieuw: de ranglijst". Ook wie nog geen naam heeft, ziet wie er bovenaan staat.
 
 **Voortgang overzetten (versie 28).** Een app op je beginscherm heeft zijn eigen geheugen. In Profiel maak je een overzetcode van 6 tekens (24 uur geldig, via Supabase) of kopieer je je voortgang als tekst; in de andere app vul je die in. Een lege app toont op de startpagina "Al eerder gespeeld?".
+
+**Gratis packs na elkaar (versie 29).** Heb je meerdere gratis packs (van je level of het rad), dan opent één tik ze allemaal: na elk pack telt een balk af ("Volgende gratis pack over 3…") en gaat het volgende vanzelf open. Met "Stop" pauzeer je; "Houden"/"In mijn verzameling" gaat meteen door.

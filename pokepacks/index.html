@@ -157,6 +157,9 @@ h1,h2,h3{margin:0;line-height:1.1}
 .xfer{background:var(--panel);border-radius:16px;padding:14px}
 .xfcode{font:900 40px Rubik,monospace;letter-spacing:8px;text-align:center;margin-top:12px;color:var(--yellow);user-select:all}
 .lbcall.xcall{background:linear-gradient(110deg,#58d3ff,#7c4dff);color:#fff;animation:none}.lbcall.xcall .go{background:#fff;color:#3a1a8a}
+.frun{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:60;display:flex;gap:10px;align-items:center;
+  background:rgba(18,7,46,.95);border:2px solid var(--yellow);border-radius:999px;padding:8px 8px 8px 16px;font-size:14px;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.5);white-space:nowrap}
+.frun b{color:var(--yellow)}.frun button{min-height:36px;padding:0 14px;border-radius:999px;background:var(--panel2);font-size:13px}
 .lbj{background:var(--panel);border-radius:16px;padding:14px}.lbj p{margin:6px 0}
 .lbf{display:flex;gap:8px}.lbf input{flex:1;min-width:0;font:inherit;font-size:16px;font-weight:700;min-height:44px;border-radius:14px;border:0;background:var(--panel2);color:var(--ink);padding:0 12px}
 .lbl{display:flex;flex-direction:column;gap:6px}
@@ -936,7 +939,7 @@ body.g-rb{--bg:#090a14;--bg2:#10142a;--panel:#161c33;--panel2:#1e2747;--line:#2c
       <div class="sect"><h2>Mystery packs</h2><span class="soft small">1 kaart per pack</span></div>
       <div class="packs" id="packs"></div>
     </div>
-    <p class="disc"><span id="discSrc">Prijzen: Cardmarket-trendprijs via de Pokémon TCG API, elke 24 uur ververst.</span> Boosterprijzen zijn vaste richtprijzen. Verkopen levert 85% van de marktwaarde op. Slabs zijn fictieve beoordelingen. Alles is nepgeld; je wint geen echte kaarten. <b>Versie 28</b> (voortgang overzetten).</p>
+    <p class="disc"><span id="discSrc">Prijzen: Cardmarket-trendprijs via de Pokémon TCG API, elke 24 uur ververst.</span> Boosterprijzen zijn vaste richtprijzen. Verkopen levert 85% van de marktwaarde op. Slabs zijn fictieve beoordelingen. Alles is nepgeld; je wint geen echte kaarten. <b>Versie 29</b> (gratis packs openen vanzelf na elkaar).</p>
   </section>
 
   <section id="v-battle" hidden>
@@ -1923,7 +1926,7 @@ function renderTop(){
   $('qMis').textContent = `${Math.min(4, S.mis.n ?? S.mis.list.filter(m=>m.c).length)}/4 geclaimd`;
   const fl = freeList(), nl = fl.filter(f => f.lk).length;
   $('freeB').hidden = !fl.length;
-  $('freeB').innerHTML = `<svg><use href="#gem"/></svg><span><b>${fl.length} gratis pack${fl.length > 1 ? 's' : ''} klaar</b><small>${nl ? (nl === fl.length ? 'Verzamelpack van je level · alleen om te verzamelen' : nl + ' verzamelpack van je level, ' + (fl.length - nl) + ' van het rad') : 'Gewonnen op het fortuinrad'}</small></span><i>Open</i>`; $('qMisDot').hidden = !misReady;
+  $('freeB').innerHTML = `<svg><use href="#gem"/></svg><span><b>${fl.length} gratis pack${fl.length > 1 ? 's' : ''} klaar</b><small>${nl ? (nl === fl.length ? 'Verzamelpack van je level · alleen om te verzamelen' : nl + ' verzamelpack van je level, ' + (fl.length - nl) + ' van het rad') : 'Gewonnen op het fortuinrad'}${fl.length > 1 ? ' · gaan vanzelf na elkaar open' : ''}</small></span><i>${fl.length > 1 ? 'Open alle' : 'Open'}</i>`; $('qMisDot').hidden = !misReady;
 }
 
 // ---------- packs ----------
@@ -2107,10 +2110,23 @@ function result(B, cards, price, deal){
       ${cost ? `<button class="b-pink full" id="rAgain" ${S.bal < cost ? 'disabled' : ''}>Nog een keer · ${eur(cost)}</button>` : ''}
     </div></div>`;
   const ids = keep.map(c => c.u);
-  if ($('rSell')) $('rSell').onclick = () => { sellIds(ids); closeOv(); };
-  $('rKeep').onclick = () => { closeOv(); if (keep.length) toast('In je kluis'); };
+  if ($('rSell')) $('rSell').onclick = () => { sellIds(ids); closeOv(); freeNext(); };
+  $('rKeep').onclick = () => { closeOv(); if (keep.length) toast('In je kluis'); freeNext(); };
   if ($('rAgain')) $('rAgain').onclick = () => rip(B.P.id, cards.length, deal && dealLeft() >= cards.length);
+  // gratis packs openen vanzelf na elkaar
+  if (freeRun && !cost){
+    const left = freeList().length;
+    if (!left){ freeRun = null; return; }
+    freeRun.n++;
+    const bar = document.createElement('div'); bar.className = 'frun';
+    bar.innerHTML = `<span>Volgende gratis pack over <b id="frT">3</b> … (${freeRun.n} van ${freeRun.n + left})</span><button id="frStop">Stop</button>`;
+    $('ov').appendChild(bar);
+    let t = 3; freeRun.tm = setInterval(() => { t--; if ($('frT')) $('frT').textContent = Math.max(0, t); if (t <= 0){ clearInterval(freeRun.tm); closeOv(); freeNext(true); } }, 1000);
+    $('frStop').onclick = () => { clearInterval(freeRun.tm); freeRun = null; bar.remove(); toast(`Gestopt · nog ${freeList().length} gratis pack${freeList().length > 1 ? 's' : ''} over`); };
+  }
 }
+let freeRun = null;
+function freeNext(){ if (!freeRun) return; clearInterval(freeRun.tm); if (!freeList().length){ freeRun = null; return; } setTimeout(() => openFree(true), 250); }
 function closeOv(){ $('ov').classList.remove('on','gold'); $('ov').innerHTML = ''; document.body.style.overflow = ''; renderAll(); }
 function sellIds(ids){
   const set = new Set(ids.filter(u => !S.vault.find(c => c.u === u)?.lk && !isVit(u))); let got = 0, n = 0;
@@ -3532,14 +3548,15 @@ const WSPIN = [[1, 20], [2, 50], [5, 100], [10, 150]];
 const wval = s => (s.e || 0) + (s.d || 0) / 12 + (s.b ? 4 : 0) + (s.pk ? 1000 : 0);
 // gratis pack van het rad: willekeurig uit alle mystery packs van het spel, ook de dure en die nog op slot zitten
 function winFreePack(){ const all = PACKS.filter(inGame), P = all[Math.floor(Math.random() * all.length)]; freeList().push({id:P.id}); return P; }
-async function openFree(){
-  const f = freeList().shift(); if (!f) return; const P = PACKS.find(p => p.id === f.id);
+async function openFree(chain){
+  if (!chain) freeRun = freeList().length > 1 ? {n:0} : null;   // meerdere gratis packs: ze gaan vanzelf na elkaar open
+  const f = freeList().shift(); if (!f){ freeRun = null; return; } const P = PACKS.find(p => p.id === f.id);
   if (!P) return renderAll();
   if (gmOf(P) !== S.game){ await setGame(gmOf(P)); if (gmOf(P) !== S.game){ S.free.unshift(f); return; } }
   save(); await rip(f.id, 1, false, false, f);
 }
 const freeSheet = Ps => `<div class="fpk">${Ps.map(P => packTile(P, false, true)).join('')}</div>
-  <div class="buy" style="grid-template-columns:1fr"><button class="b-gold" data-free>Open ${Ps.length > 1 ? 'je eerste' : 'je'} gratis pack</button><button class="b-ghost" data-close>Later openen</button></div>`;
+  <div class="buy" style="grid-template-columns:1fr"><button class="b-gold" data-free>${Ps.length > 1 ? 'Open ze allemaal na elkaar' : 'Open je gratis pack'}</button><button class="b-ghost" data-close>Later openen</button></div>`;
 function spinWheel(paid, n = 1){
   if (wheelBusy) return;
   if (paid){ const c = WSPIN.find(x => x[0] === n)[1]; if (S.dia < c) return toast('Niet genoeg diamanten'); S.dia -= c; }
@@ -3590,7 +3607,7 @@ function renderRew(){
   ensureMissions();
   const free = Date.now() >= S.wheelAt + WHEEL_WAIT;
   $('wFree').disabled = !free || wheelBusy; $('wPay').innerHTML = WSPIN.map(([n, c]) => `<button class="b-cyan" data-ws="${n}" ${S.dia < c || wheelBusy ? 'disabled' : ''}><b>×${n}</b><span>${GEM} ${c}</span></button>`).join('');
-  const fp = freeList().length; $('wPack').hidden = !fp; $('wPack').textContent = `Open je gratis pack${fp > 1 ? 's (' + fp + ')' : ''}`;
+  const fp = freeList().length; $('wPack').hidden = !fp; $('wPack').textContent = fp > 1 ? `Open alle ${fp} gratis packs na elkaar` : 'Open je gratis pack';
   $('wFree').textContent = free ? 'Gratis draai' : 'Gratis over ' + fmtWait(S.wheelAt + WHEEL_WAIT - Date.now());
   $('wheelTxt').textContent = 'elke 3 uur gratis';
   const claimed = S.daily.last === today();
