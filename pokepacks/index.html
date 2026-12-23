@@ -40,6 +40,12 @@ h1,h2,h3{margin:0;line-height:1.1}
 
 /* topbalk */
 .top{position:sticky;top:0;z-index:10;background:rgba(18,7,46,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
+.upd{display:none;align-items:center;gap:10px;padding:8px 14px;background:linear-gradient(90deg,#ffcb05,#ff7a59,#ff4fa3);color:#1b0b3a;font-weight:800;font-size:14px;box-shadow:0 2px 12px rgba(0,0,0,.35)}
+.upd.on{display:flex;animation:updIn .4s ease-out}
+.upd span{flex:1;line-height:1.25}
+.upd button{border:0;border-radius:999px;padding:7px 14px;background:#1b0b3a;color:#fff;font:inherit;font-size:13px;cursor:pointer;white-space:nowrap}
+.upd .x{background:transparent;color:#1b0b3a;padding:4px 6px;font-size:16px}
+@keyframes updIn{from{transform:translateY(-100%);opacity:0}to{transform:none;opacity:1}}
 .top .wrap{display:flex;align-items:center;gap:8px;padding-block:9px}
 .brand{font-weight:900;font-size:20px;display:flex;align-items:center;gap:8px;margin-right:auto;background:none;padding:0}
 .brand svg{width:30px;height:30px;flex:none}
@@ -842,7 +848,7 @@ body.g-rb{--bg:#090a14;--bg2:#10142a;--panel:#161c33;--panel2:#1e2747;--line:#2c
   <div class="pb"><i id="loadbar"></i></div>
 </div>
 
-<header class="top"><div class="wrap">
+<header class="top"><div class="upd" id="upd" role="status"><span id="updTxt">Er staat een nieuwe update klaar.</span><button id="updGo">Vernieuwen</button><button class="x" id="updX" aria-label="Later">✕</button></div><div class="wrap">
   <button class="brand" id="gameBtn" aria-label="Wissel van spel" aria-haspopup="menu" aria-expanded="false"><svg><use data-gi href="#ball"/></svg><span id="gameName">Pokémon</span><span class="chev">▾</span></button>
   <button class="lvl" data-go="me" aria-label="Level en profiel"><b id="lvl">1</b><span class="xp"><i id="xpbar"></i></span></button>
   <button class="pill dia" data-go="rew" id="dia" aria-label="Diamanten"><svg class="gem"><use href="#gem"/></svg><span>0</span></button>
@@ -880,7 +886,7 @@ body.g-rb{--bg:#090a14;--bg2:#10142a;--panel:#161c33;--panel2:#1e2747;--line:#2c
       <div class="sect"><h2>Mystery packs</h2><span class="soft small">1 kaart per pack</span></div>
       <div class="packs" id="packs"></div>
     </div>
-    <p class="disc"><span id="discSrc">Prijzen: Cardmarket-trendprijs via de Pokémon TCG API, elke 24 uur ververst.</span> Boosterprijzen zijn vaste richtprijzen. Verkopen levert 85% van de marktwaarde op. Slabs zijn fictieve beoordelingen. Alles is nepgeld; je wint geen echte kaarten. <b>Versie 19</b> (god packs en nachtmarkt).</p>
+    <p class="disc"><span id="discSrc">Prijzen: Cardmarket-trendprijs via de Pokémon TCG API, elke 24 uur ververst.</span> Boosterprijzen zijn vaste richtprijzen. Verkopen levert 85% van de marktwaarde op. Slabs zijn fictieve beoordelingen. Alles is nepgeld; je wint geen echte kaarten. <b>Versie 21</b> (ontbrekende kaartplaatjes en update-balk).</p>
   </section>
 
   <section id="v-battle" hidden>
@@ -1329,9 +1335,9 @@ async function loadJp(){
     j.sets.forEach((x, k) => { JSETS[x.id] = x.name + ' (JP)';
       if (!BOOSTERS.some(b => b.id === x.id)) BOOSTERS.push({id:x.id, code:x.code, name:x.name, year:+x.date.slice(0, 4), jp:1, hc:x.hc,
         price:Math.max(1, Math.round(x.pack * .92 * 2) / 2), era:'jp', c:JCOL[k % JCOL.length]}); });
-    for (const [pid, n, usd, usdh, jr, fl, cn, set] of j.cards){
+    for (const [pid, n, usd, usdh, jr, fl, cn, set, alt] of j.cards){
       const p = r2(Math.max(.02, (usd || usdh) * .92)), rp = r2(Math.max(.02, (usdh || usd * 2.5) * .92));
-      POOL.push({i:'j' + pid, n, s:oimg(pid), p, rp, r:fl.includes('M') ? 'Master Ball-patroon' : JRN[jr] || 'Rare', jr, fl, cn, set, jp:1});
+      POOL.push({i:'j' + pid, n, s:pimg(pid, alt), s2:/^J-SV/.test(set) ? `https://assets.tcgdex.net/ja/SV/${set.slice(2)}/${cn}/low.webp` : '', p, rp, r:fl.includes('M') ? 'Master Ball-patroon' : JRN[jr] || 'Rare', jr, fl, cn, set, jp:1});
     }
     return true;
   } catch { return false; }
@@ -1430,6 +1436,8 @@ async function loadLor(onProg){
 }
 // ---------- One Piece via TCGCSV (dagelijks bestand naast de app) ----------
 const oimg = (pid, size = 200) => `https://tcgplayer-cdn.tcgplayer.com/product/${pid}_${size}w.jpg`;
+// alt: undefined = eigen foto, getal = foto van een ander product (zelfde kaart), tekst = volledige url van een andere bron, 0 = geen foto
+const pimg = (pid, alt) => alt === undefined ? oimg(pid) : typeof alt === 'string' ? alt : alt ? oimg(alt) : '';
 const ORN = {C:'Common', UC:'Uncommon', R:'Rare', SR:'Super Rare', SEC:'Secret Rare', L:'Leader', TR:'Treasure Rare', PR:'Promo', P:'Promo', SP:'Special Card'};
 const OCOL = [['#b5141f','#f6c945'],['#0a4a8a','#2fb6d6'],['#2a7a3a','#f6c945'],['#5a1a7a','#e0333f'],['#a0561a','#ffe58a'],['#1a2a5a','#f08a2c']];
 async function loadOp(onProg){
@@ -1524,10 +1532,10 @@ async function loadSw(onProg){
     j.sets.forEach((x, k) => { XSETS[x.id] = x.name;
       if (!BOOSTERS.some(b => b.id === 'sw-' + x.id)) BOOSTERS.push({gm:'sw', id:'sw-' + x.id, set:x.id, code:x.id.replace(/^D-/, ''), name:x.name, year:+x.date.slice(0, 4),
         price:Math.max(2, Math.round(x.pack * .92 * 2) / 2), era:x.line === 'd' ? 'swd' : 'swu', c:XCOL[k % XCOL.length]}); });
-    for (const [pid, n, usd, usdf, rc, fl, cn, set, asp] of j.cards){
+    for (const [pid, n, usd, usdf, rc, fl, cn, set, asp, alt] of j.cards){
       const p = r2(Math.max(.02, (usd || usdf) * .92)), rp = r2(Math.max(.02, (usdf || usd * 2.5) * .92));
       const r = fl.includes('s') ? 'Showcase' : fl.includes('f') ? 'Hyperspace Foil' : fl.includes('h') ? 'Hyperspace ' + XRN[rc] : XRN[rc] || rc;
-      POOL.push({gm:'sw', i:'z' + pid, n, s:oimg(pid), p, rp, r, rc, fl, cn, set, asp, fo:!usd});
+      POOL.push({gm:'sw', i:'z' + pid, n, s:pimg(pid, alt), p, rp, r, rc, fl, cn, set, asp, fo:!usd});
     }
     onProg?.(1);
     return true;
@@ -1634,7 +1642,7 @@ function tierOf(v, price){ let k = 0; while (k < 5 && v >= EDGES[k+1]*price) k++
 const tc = t => TIERS[t][1];
 const gradeOf = g => GRADES.find(x => x.g === g);
 
-function imgEl(c){ return c.s ? `<img class="cimg" src="${esc(c.s)}" alt="${esc(c.n)}" loading="lazy" onerror="this.outerHTML='<div class=cb>'+this.alt+'</div>'">` : `<div class="cb">${esc(c.n)}</div>`; }
+function imgEl(c){ return c.s ? `<img class="cimg" src="${esc(c.s)}" alt="${esc(c.n)}" loading="lazy" ${c.s2 ? ` data-b="${esc(c.s2)}"` : ''} onerror="if(this.dataset.b){this.src=this.dataset.b;this.dataset.b=''}else this.outerHTML='<div class=cb>'+this.alt+'</div>'">` : `<div class="cb">${esc(c.n)}</div>`; }
 function cardEl(c){
   if (!c.g) return imgEl(c);
   const G = gradeOf(c.g);
@@ -2701,7 +2709,7 @@ function enableTilt(){
   const on = () => addEventListener('deviceorientation', e => { if (e.gamma == null) return; const el = document.querySelector('.deck'); if (el){ el.style.setProperty('--mx', (50 + e.gamma * 1.6) + '%'); el.style.setProperty('--my', (50 + (e.beta - 40) * 1.2) + '%'); } });
   try { if (window.DeviceOrientationEvent?.requestPermission) DeviceOrientationEvent.requestPermission().then(r => r === 'granted' && on()).catch(() => {}); else on(); } catch {}
 }
-const hires = s => !s ? '' : s.includes('scryfall') || s.includes('lorcast') ? s.replace('/small/', '/normal/') : s.includes('tcgplayer') ? s.replace('_200w', '_400w') : s.replace(/\.png$/, '_hires.png');
+const hires = s => !s ? '' : s.includes('scryfall') || s.includes('lorcast') ? s.replace('/small/', '/normal/') : s.includes('tcgplayer') ? s.replace('_200w', '_400w') : s.includes('tcgdex') ? s.replace('/low.', '/high.') : s.includes('coruscant') ? s : s.replace(/\.png$/, '_hires.png');
 
 function openBooster(id, sealed, byDia, potd){
   const B = BOOSTERS.find(b => b.id === id); bdata(B);
@@ -2851,7 +2859,7 @@ function stackScreen(B, cards){
   ov.innerHTML = `<div class="stk">
     <div class="stkhd"><span id="sCnt"></span><b id="sTot"></b></div>
     <div class="deck" id="deck">${cards.map((c,k) => `<div class="sc" data-k="${k}" style="z-index:${N-k};transform:translate(${(k%3-1)*2}px,${Math.min(k,4)*3}px)">
-      <div class="fp ${faceDown.has(k) ? 'down' : ''}"><div class="fr ${c.rev || !plain(c.r) ? 'holo' : ''}"><img src="${esc(hires(c.s))}" data-s="${esc(c.s)}" alt="${esc(c.n)}" draggable="false" onerror="if(this.dataset.s){this.src=this.dataset.s;this.dataset.s=''}else this.outerHTML='<div class=cb>'+this.alt+'</div>'"></div>
+      <div class="fp ${faceDown.has(k) ? 'down' : ''}"><div class="fr ${c.rev || !plain(c.r) ? 'holo' : ''}"><img src="${esc(hires(c.s))}" data-s="${esc(c.s)}"${c.s2 ? ` data-b="${esc(c.s2)}"` : ''} alt="${esc(c.n)}" draggable="false" onerror="if(this.dataset.s){this.src=this.dataset.s;this.dataset.s=''}else if(this.dataset.b){this.src=this.dataset.b;this.dataset.b=''}else this.outerHTML='<div class=cb>'+this.alt+'</div>'"></div>
       <div class="bk ${c.t >= 3 ? 'gl' : ''}" style="--tc:${tc(c.t)}"></div></div></div>`).join('')}</div>
     <div class="scap" id="scap"></div>
     <div class="mini" id="mini"></div>
@@ -3475,6 +3483,26 @@ function renderAll(){
   ({packs:renderPacks, battle:renderBattle, up:renderUp, vault:renderVault, rew:renderRew, me:renderMe})[view]();
 }
 setInterval(() => { renderTop(); if (view === 'rew' && !wheelBusy) renderRew(); }, 30e3);
+
+// ---------- update-balk: kijkt of er online een nieuwere versie van de app staat ----------
+const myVer = () => +(document.querySelector('.disc b')?.textContent.match(/\d+/)?.[0] || 0);
+let updSeen = 0, updLast = 0;
+async function checkUpdate(){
+  if (Date.now() - updLast < 20000) return; updLast = Date.now();
+  try {
+    const r = await fetch(location.pathname + '?u=' + Date.now(), {cache:'no-store'}); if (!r.ok) return;
+    const v = +((await r.text()).match(/<b>Versie (\d+)<\/b>/)?.[1] || 0);
+    if (v > myVer() && v !== updSeen){
+      $('updTxt').textContent = `Nieuwe update staat klaar (versie ${v}). Je voortgang blijft bewaard.`;
+      $('upd').classList.add('on'); $('upd').dataset.nv = v;
+    }
+  } catch {}
+}
+$('updGo').onclick = () => { try { save(); } catch {} location.replace(location.pathname + '?v=' + ($('upd').dataset.nv || Date.now())); };
+$('updX').onclick = () => { updSeen = +$('upd').dataset.nv || 0; $('upd').classList.remove('on'); };
+setInterval(checkUpdate, 3 * 60000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) checkUpdate(); });
+setTimeout(checkUpdate, 8000);
 
 // ---------- start ----------
 (async () => {

@@ -4,7 +4,7 @@ Twee kaartspellen: Star Wars: Unlimited (categorie 79) en Star Wars: Destiny (ca
 Star Wars Miniatures staat ook op TCGCSV, maar heeft geen prijzen. Alleen sets met een echt boosterpack tellen mee.
 Gebruik: python3 starwars.py [uitvoerbestand]
 """
-import datetime, json, re, sys, time, urllib.request
+import datetime, json, re, sys, time, unicodedata, urllib.request
 
 RAR = {'Common': 'C', 'Uncommon': 'U', 'Rare': 'R', 'Legendary': 'L'}
 ASP = {'Vigilance': 'V', 'Command': 'C', 'Aggression': 'A', 'Cunning': 'K', 'Villainy': 'D', 'Heroism': 'H'}
@@ -31,6 +31,27 @@ def prijzen(cat, gid):
         if v:
             out.setdefault(p['productId'], {})[p['subTypeName']] = v
     return out
+
+
+def kaal(t):
+    return re.sub(r'[^a-z0-9]', '', unicodedata.normalize('NFKD', t.lower()).encode('ascii', 'ignore').decode())
+
+
+SWDB = 'https://swdb.coruscant-initiative.org/api/public'
+
+
+def swdb_fotos():
+    """Destiny-plaatjes van de community-database (TCGplayer mist er een deel). Sleutel: (setnaam, nummer)."""
+    fotos = {}
+    try:
+        req = lambda u: json.load(urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent': 'packkist-data/1.0'}), timeout=90))
+        for st in req(SWDB + '/sets/'):
+            for c in req(f"{SWDB}/cards/{st['code']}"):
+                if c.get('imagesrc'):
+                    fotos[(st['name'].lower(), str(c['position']))] = (c['name'].lower(), c['imagesrc'])
+    except Exception as e:
+        print('Destiny-plaatjes niet bereikbaar:', e)
+    return fotos
 
 
 def main(out):
@@ -69,6 +90,8 @@ def main(out):
         if n:
             sets.append({'id': ab, 'name': g['name'], 'date': g['publishedOn'][:10], 'pack': pack, 'line': 'u'})
     # ---- Star Wars: Destiny ----
+    fotos = swdb_fotos()
+    zonder = gevonden = 0
     for g in sorted(get(26, '/groups'), key=lambda g: g['publishedOn']):
         ab = (g['abbreviation'] or '').strip()
         prods, prices = get(26, f"/{g['groupId']}/products"), prijzen(26, g['groupId'])
@@ -87,12 +110,20 @@ def main(out):
             if not v or v > MAXUSD:
                 continue
             nm = re.sub(r'\s*\([^)]*\)', '', p['name']).strip()
-            cards.append([p['productId'], nm, round(v, 2), 0, r, 'd' if ed.get('Die') else '', ed['Number'], sid, KLEUR.get(ed.get('Color'), '')])
+            row = [p['productId'], nm, round(v, 2), 0, r, 'd' if ed.get('Die') else '', ed['Number'], sid, KLEUR.get(ed.get('Color'), '')]
+            if not p.get('imageCount'):
+                zonder += 1
+                f = fotos.get((g['name'].lower(), str(int(ed['Number'])) if ed['Number'].isdigit() else ed['Number']))
+                if f and kaal(f[0]) in kaal(nm):
+                    row.append(f[1])
+                    gevonden += 1
+            cards.append(row)
             n += 1
         if n > 20:
             sets.append({'id': sid, 'name': g['name'], 'date': g['publishedOn'][:10], 'pack': pack, 'line': 'd'})
         else:
             cards = [c for c in cards if c[7] != sid]
+    print(f'Destiny zonder TCGplayer-foto: {zonder}, waarvan {gevonden} met foto uit de community-database')
     data = {'t': today, 'src': 'tcgcsv.com (TCGplayer-marktprijzen, USD)', 'sets': sets, 'cards': cards}
     with open(out, 'w', encoding='utf-8') as f:
         json.dump(data, f, ensure_ascii=False, separators=(',', ':'))

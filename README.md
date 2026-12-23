@@ -80,3 +80,7 @@ Dan gaat er eerst een alarm af met sirenes, trillen en confetti, en liggen alle 
 Tussen 00:00 en 03:00 opent de geheime nachtmarkt: een verkoper biedt een schaduwbooster (-40%, 2 per nacht) en een
 verboden booster (de duurste van het spel, -25%, 1 per nacht) aan, en koopt die nacht je kaarten in voor 95% in plaats van
 85%. Om 23:00 brandt er al een lantaarn als voorbode.
+
+**Ontbrekende kaartplaatjes (versie 20).** TCGplayer heeft niet voor elke kaart een foto. Japanse Pokémon-varianten (zoals Master Ball-patronen) lenen nu de foto van dezelfde kaart; wat dan nog ontbreekt komt van TCGdex (open kaartdatabase). Star Wars Destiny-kaarten zonder foto halen hun plaatje uit de community-database van The Coruscant Initiative.
+
+**Update-balk (versie 21).** De app kijkt elke paar minuten (en als je hem weer opent) of er online een nieuwere versie staat. Is dat zo, dan verschijnt bovenaan een balk met "Vernieuwen"; je voortgang blijft bewaard.
