@@ -180,6 +180,21 @@ h1,h2,h3{margin:0;line-height:1.1}
 .trc{width:min(120px,30vw);display:flex;flex-direction:column;gap:2px;text-align:center}.trc .cimg,.trc .slab{width:100%;border-radius:6px}
 .trc b{font-size:12px;line-height:1.2}.trc span{font-weight:900;color:var(--yellow);font-size:14px}.trc small{font-size:11px;color:var(--soft)}
 .trb{display:flex;gap:8px;margin-top:10px}.trb button{flex:1}
+.wkbox{display:flex;flex-direction:column;gap:3px;background:linear-gradient(120deg,rgba(255,216,74,.25),rgba(255,79,163,.25));border:1px solid rgba(255,216,74,.5);border-radius:14px;padding:10px 12px;margin:0 0 10px}
+.wkbox b{font-size:15px}.wkbox span{font-size:12.5px;color:var(--soft)}.wkbox small{font-size:12.5px;margin-top:2px}
+.grd{background:linear-gradient(160deg,#16324f,#0e1b33);border-radius:18px;padding:12px;margin:0 0 14px;box-shadow:inset 0 0 0 1px rgba(88,211,255,.35)}
+.grd .vhd span{color:var(--soft)}
+.grl{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+.gri{display:flex;gap:10px;align-items:center;background:rgba(255,255,255,.05);border-radius:12px;padding:8px}.gri.ok{box-shadow:inset 0 0 0 2px var(--yellow)}
+.gri>div:last-child{flex:1;display:flex;flex-direction:column;gap:3px}.gri b{font-size:14px}
+.gri button{min-height:36px;padding:0 12px;font-size:13px;align-self:flex-start}
+.grc{position:relative;width:48px;flex:none}.grc .cimg{width:100%;border-radius:4px;filter:saturate(.6) brightness(.7)}.gri.ok .grc .cimg{filter:none}
+.grc .env{position:absolute;inset:0;display:grid;place-items:center;font-size:26px}
+.grt{font-size:13px;font-weight:800;color:#58d3ff}
+.grrev{max-width:420px;margin:auto;padding:30px 18px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px}
+.grbox{width:min(220px,58vw)}.grbox .slab .lab b{transition:transform .3s}.grbox .slab .lab b.pop{animation:grPop .6s cubic-bezier(.2,1.6,.4,1)}
+@keyframes grPop{0%{transform:scale(.3)}60%{transform:scale(1.8)}100%{transform:scale(1)}}
+.grrev h2{font-size:30px;margin:0}
 .lbj{background:var(--panel);border-radius:16px;padding:14px}.lbj p{margin:6px 0}
 .lbf{display:flex;gap:8px}.lbf input{flex:1;min-width:0;font:inherit;font-size:16px;font-weight:700;min-height:44px;border-radius:14px;border:0;background:var(--panel2);color:var(--ink);padding:0 12px}
 .lbl{display:flex;flex-direction:column;gap:6px}
@@ -960,7 +975,7 @@ body.g-rb{--bg:#090a14;--bg2:#10142a;--panel:#161c33;--panel2:#1e2747;--line:#2c
       <div class="sect"><h2>Mystery packs</h2><span class="soft small">1 kaart per pack</span></div>
       <div class="packs" id="packs"></div>
     </div>
-    <p class="disc"><span id="discSrc">Prijzen: Cardmarket-trendprijs via de Pokémon TCG API, elke 24 uur ververst.</span> Boosterprijzen zijn vaste richtprijzen. Verkopen levert 85% van de marktwaarde op. Slabs zijn fictieve beoordelingen. Alles is nepgeld; je wint geen echte kaarten. <b>Versie 31</b> (ruilen en live toppulls).</p>
+    <p class="disc"><span id="discSrc">Prijzen: Cardmarket-trendprijs via de Pokémon TCG API, elke 24 uur ververst.</span> Boosterprijzen zijn vaste richtprijzen. Verkopen levert 85% van de marktwaarde op. Slabs zijn fictieve beoordelingen. Alles is nepgeld; je wint geen echte kaarten. <b>Versie 32</b> (weekcompetitie en grading-dienst).</p>
   </section>
 
   <section id="v-battle" hidden>
@@ -993,6 +1008,7 @@ body.g-rb{--bg:#090a14;--bg2:#10142a;--panel:#161c33;--panel2:#1e2747;--line:#2c
     <div id="vAlbum" hidden></div>
     <div id="vVal" hidden></div>
     <div id="vCards">
+    <div id="grwrap"></div>
     <div id="vitr"></div>
     <div class="kpis" id="vk"></div>
     <div class="vt"><select id="vsort" aria-label="Sorteren"><option value="v">Hoogste waarde</option><option value="t">Nieuwste</option><option value="s">Slabs eerst</option><option value="a">Naam</option></select><select id="vset" aria-label="Kaartset"></select>
@@ -1813,7 +1829,10 @@ function GS(gm = S.game){
     S.gs[gm] = {o:0, b:mine.reduce((m, c) => Math.max(m, c.v), 0), sl:mine.filter(c => c.g).length, bx:0, nd:new Set(mine.map(c => c.i)).size, h1:0, h2:0, al:0}; }
   return S.gs[gm];
 }
-function addOpen(n){ S.opened += n; GS().o += n; if (S.game === evGame()) evState().o += n; }
+// weekcompetitie: duurste pull en packs van deze week (week loopt van maandag tot zondag)
+function wkState(){ const w = weekNum(); if (S.wk?.w !== w) S.wk = {w, best:0, bn:'', bi:null, packs:0}; return S.wk; }
+const wkLeft = () => { const d = new Date(); d.setHours(24, 0, 0, 0); while (d.getDay() !== 1) d.setDate(d.getDate() + 1); const ms = d - Date.now(), dd = Math.floor(ms / 864e5); return dd >= 1 ? `${dd}d ${Math.floor(ms % 864e5 / 36e5)}u` : fmtWait(ms); };
+function addOpen(n){ wkState().packs += n; S.opened += n; GS().o += n; if (S.game === evGame()) evState().o += n; }
 // ---------- weekevent: elke week een ander spel in de spotlight ----------
 const EV_OFF = .1, EV_TIERS = [{n:10, e:10, d:50}, {n:25, e:25, d:100}, {n:50, e:50, d:250, pack:true}];
 const weekNum = () => Math.floor((new Date(today() + 'T12:00:00') - new Date('2026-01-05T12:00:00')) / (7 * 864e5));   // 5 jan 2026 is een maandag
@@ -1919,6 +1938,7 @@ function checkAlbum(){
   }
 }
 function recordBest(c, pk){ if (!S.best || c.v > S.best.v) S.best = {n:c.n, s:c.s, v:c.v, t:c.t, g:c.g, pack:pk};
+  { const W = wkState(); if (c.v > W.best){ W.best = r2(Math.min(100000, c.v)); W.bn = (c.n || '').slice(0, 80); W.bi = /^https:\/\//.test(c.s || '') ? c.s.slice(0, 300) : null; } }
   feedReport(c);
   const gm = gmOf(c), G = GS(gm), [r1, r2x] = GACH_R[gm] || [];
   G.b = Math.max(G.b, c.v); if (c.g) G.sl++; if (r1?.test(c.r)) G.h1 = 1; if (r2x?.test(c.r)) G.h2 = 1; }
@@ -3408,9 +3428,9 @@ function renderVault(){
   const a = mine.filter(c => !fs || csetOf(c) === fs).sort(so === 'v' ? (x,y)=>y.v-x.v : so === 'a' ? (x,y)=>x.n.localeCompare(y.n) : so === 's' ? (x,y)=>(!!y.g - !!x.g) || y.v-x.v : (x,y)=>y.at-x.at);
   const tot = a.reduce((s,c)=>s+c.v,0), all = S.vault.reduce((s,c)=>s+c.v,0);
   $('dexTxt').textContent = `${GAMES[S.game].name}-kaarten`;
-  renderVitr();
+  renderGrading(); renderVitr();
   $('vk').innerHTML = `<div class="kpi"><b>${a.length}</b><span>kaarten · ${a.filter(c=>c.g).length} slabs</span></div><div class="kpi"><b>${eur0(tot)}</b><span>waarde ${esc(fs ? setName(fs) || fs : GAMES[S.game].name)}</span></div><div class="kpi hl"><b>${eur0(all + S.bal)}</b><span>totaal vermogen (alle spellen)</span></div>`;
-  $('vg').innerHTML = a.length ? a.map(c => `<button class="vc ${sel.has(c.u)?'sel':''}" data-u="${c.u}" style="--tc:${tc(c.t)}" aria-label="${esc(c.n)} ${eur(c.v)}">${cardEl(c)}${c.lk ? '<span class="lkb">Verzamel</span>' : c.tr ? '<span class="lkb trb">In ruil</span>' : isVit(c.u) ? '<span class="lkb vit">Vitrine</span>' : ''}<span class="tagv">${eur0(c.v)}</span></button>`).join('')
+  $('vg').innerHTML = a.length ? a.map(c => `<button class="vc ${sel.has(c.u)?'sel':''}" data-u="${c.u}" style="--tc:${tc(c.t)}" aria-label="${esc(c.n)} ${eur(c.v)}">${cardEl(c)}${c.lk ? '<span class="lkb">Verzamel</span>' : c.gr ? '<span class="lkb trb">Bij grader</span>' : c.tr ? '<span class="lkb trb">In ruil</span>' : isVit(c.u) ? '<span class="lkb vit">Vitrine</span>' : ''}<span class="tagv">${eur0(c.v)}</span></button>`).join('')
     : `<div class="empty" style="grid-column:1/-1">Je kluis is leeg. Rip een pack!</div>`;
   $('vmode').textContent = selMode ? 'Klaar' : 'Selecteren';
   $('vselLow').hidden = !selMode; $('vselDup').hidden = !selMode;
@@ -3421,7 +3441,7 @@ function renderVault(){
   $('vdust').innerHTML = `Naar ${GEM} ${dustOf(a.filter(c => sel.has(c.u)))}`;
 }
 $('vg').addEventListener('click', e => { const b = e.target.closest('[data-u]'); if (!b) return; const u = +b.dataset.u;
-  if (selMode){ if (S.vault.find(c => c.u === u)?.lk) return toast('Verzamelkaarten kun je niet verkopen'); if (isVit(u)) return toast('Deze kaart staat in je vitrine en blijft bewaard'); if (isTr(u)) return toast('Deze kaart zit in een ruil'); sel.has(u) ? sel.delete(u) : sel.add(u); tick(); renderVault(); } else cardSheet(u); });
+  if (selMode){ if (S.vault.find(c => c.u === u)?.lk) return toast('Verzamelkaarten kun je niet verkopen'); if (isVit(u)) return toast('Deze kaart staat in je vitrine en blijft bewaard'); if (isTr(u)) return toast('Deze kaart zit in een ruil of is bij de grader'); sel.has(u) ? sel.delete(u) : sel.add(u); tick(); renderVault(); } else cardSheet(u); });
 $('vsort').onchange = renderVault;
 $('vmode').onclick = () => { selMode = !selMode; if (!selMode) sel.clear(); renderVault(); };
 $('vset').onchange = e => { (S.vset ||= {})[S.game] = e.target.value; sel.clear(); save(); renderVault(); };
@@ -3436,6 +3456,10 @@ $('vclear').onclick = () => { sel.clear(); renderVault(); };
 $('vdust').onclick = () => { dustIds([...sel]); sel.clear(); selMode = false; renderVault(); };
 $('vsell').onclick = () => { sellIds([...sel]); sel.clear(); selMode = false; renderVault(); };
 const GRADE_COST = 25;
+// grading-dienst: stuur een kaart op en wacht op het cijfer
+const GSPEED = {std:{t:'Standaard', h:24, d:25}, exp:{t:'Express', h:1, d:75}};
+const inGrading = c => !!c?.gr;
+const gradeReady = c => c?.gr && Date.now() >= c.gr.until;
 function cardSheet(u){
   const c = S.vault.find(x => x.u === u); if (!c) return;
   $('sheetIn').innerHTML = `<div class="hd"><h2>${esc(c.n)}</h2><button class="x" data-close aria-label="Sluiten">✕</button></div>
@@ -3446,23 +3470,54 @@ function cardSheet(u){
         <div style="display:flex;flex-direction:column;gap:8px;margin-top:14px">
           ${c.lk ? `<div class="kpi" style="padding:10px 12px"><b style="font-size:15px">Verzamelkaart</b><span>Uit je level-pack. Niet te verkopen, om te zetten of te upgraden; alleen om te verzamelen.</span></div>` : `<button class="b-gold" data-vact="sell" data-u="${u}">Verkoop · ${eur(c.v * sellR())}</button>
           <button class="b-cyan" data-vact="dust" data-u="${u}">Omzetten · ${GEM} ${dustOf([c])}</button>`}
-          ${c.g ? '' : `<button class="b-cyan" data-vact="grade" data-u="${u}" ${S.dia < GRADE_COST ? 'disabled' : ''}>Laat beoordelen · ${GEM} ${GRADE_COST}</button>`}
+          ${c.g || c.gr || c.tr ? '' : Object.entries(GSPEED).map(([k, o]) => `<button class="b-cyan" data-vact="grade-${k}" data-u="${u}" ${S.dia < o.d ? 'disabled' : ''}>Naar de grader · ${o.t} (${o.h === 1 ? '1 uur' : o.h + ' uur'}) · ${GEM} ${o.d}</button>`).join('')}
+          ${c.gr ? `<div class="kpi" style="padding:10px 12px"><b style="font-size:15px">Bij de grader</b><span>${gradeReady(c) ? 'Het cijfer is binnen! Bekijk het bij "Bij de grader" in je kluis.' : 'Terug over ' + fmtWait(c.gr.until - Date.now())}</span></div>` : ''}
           ${c.lk ? '' : `<button class="b-pink" data-vact="up" data-u="${u}">Upgraden</button>`}
           <button class="b-ghost" data-vit="${u}">${vitList().includes(u) ? 'Uit de vitrine halen' : vitList().length >= VIT_MAX ? 'Vitrine is vol (6)' : 'In de vitrine zetten'}</button>
         </div></div></div>
-    ${c.g ? '' : `<p class="soft small">Beoordelen maakt er een slab van: cijfer 6 (×0,8), 7 (×0,95), 8 (×1,2), 9 (×1,7) of 10 (×3,5).</p>`}`;
+    ${c.g ? '' : `<p class="soft small">De grader beoordeelt je kaart en maakt er een slab van: cijfer 6 (×0,8), 7 (×0,95), 8 (×1,2), 9 (×1,7) of 10 (×3,5). Zolang de kaart weg is, kun je hem niet verkopen of ruilen. Een PSA 10 komt in de toppulls van je vrienden.</p>`}`;
   $('sheet').classList.add('on');
 }
 // ---------- vitrine: je 6 mooiste kaarten per spel bovenaan de kluis ----------
 const VIT_MAX = 6;
 const isVit = u => Object.values(S.vitr || {}).some(L => L.includes(u));
 const csetOf = c => c.set || (c.i.includes('-') ? c.i.split('-')[0] : '') || '?';
-const isTr = u => !!S.vault.find(c => c.u === u)?.tr;
-const canPick = c => !c.lk && !isVit(c.u) && !c.tr;
+const isTr = u => { const c = S.vault.find(x => x.u === u); return !!(c?.tr || c?.gr); };
+const canPick = c => !c.lk && !isVit(c.u) && !c.tr && !c.gr;
 function vitList(){ const V = S.vitr ||= {}; return V[S.game] = (V[S.game] || []).filter(u => S.vault.some(c => c.u === u && inGame(c))); }
 function vitToggle(u){ const L = vitList(), k = L.indexOf(u);
   if (k >= 0) L.splice(k, 1); else if (L.length < VIT_MAX) L.push(u); else { toast('Je vitrine is vol. Haal eerst een kaart weg.'); return false; }
   save(); return true; }
+function renderGrading(){
+  const L = S.vault.filter(c => c.gr && inGame(c));
+  if (!L.length){ $('grwrap').innerHTML = ''; return; }
+  $('grwrap').innerHTML = `<div class="grd"><div class="vhd"><div><b>Bij de grader</b><span>${L.length} kaart${L.length > 1 ? 'en' : ''}</span></div></div>
+    <div class="grl">${L.map(c => { const ok = gradeReady(c);
+      return `<div class="gri ${ok ? 'ok' : ''}"><div class="grc">${imgEl(c)}${ok ? '' : '<span class="env">✉</span>'}</div><div><b>${esc(c.n)}</b><span class="soft small">${GSPEED[c.gr.sp]?.t || ''} · ${eur(c.v)}</span>
+        ${ok ? `<button class="b-gold" data-grshow="${c.u}">Cijfer bekijken</button>` : `<span class="grt">terug over ${fmtWait(c.gr.until - Date.now())}</span>`}</div></div>`; }).join('')}</div></div>`;
+}
+$('grwrap').addEventListener('click', e => { const b = e.target.closest('[data-grshow]'); if (b) gradeReveal(+b.dataset.grshow); });
+function gradeReveal(u){
+  const c = S.vault.find(x => x.u === u); if (!c || !gradeReady(c)) return;
+  const G = gradeRoll('wg'), before = c.v;
+  c.raw = c.raw || c.v; c.g = G.g; c.v = r2(c.raw * G.m); if (G.g >= 9) c.t = Math.max(c.t, 3); delete c.gr;
+  S.slabs++; GS(gmOf(c)).sl++; if (G.g === 10) S.g10 = true;
+  recordBest(c, 'Grader'); checkAch(); save();
+  const ov = $('ov'); ov.classList.add('on'); ov.classList.toggle('gold', G.g === 10); document.body.style.overflow = 'hidden';
+  ov.innerHTML = `<div class="grrev"><p class="soft">De grader heeft gesproken…</p><div class="grbox"><div class="slab"><div class="lab" style="--gc:${G.c}"><span>${esc(c.n)}<br>${G.t}</span><b id="grNum">?</b></div><div class="si2">${imgEl(c)}</div></div></div>
+    <h2 id="grTxt">&nbsp;</h2><p id="grVal" class="soft">&nbsp;</p><button class="b-gold" id="grOk" style="visibility:hidden">Top!</button></div>`;
+  const seq = [6, 7, 8, 9, 10, 7, 9, 8, 10, 6, 9]; let k = 0;
+  const roll = setInterval(() => { $('grNum').textContent = seq[k++ % seq.length]; tick(); }, 110);
+  setTimeout(() => {
+    clearInterval(roll); $('grNum').textContent = G.g; $('grNum').classList.add('pop');
+    $('grTxt').textContent = G.g === 10 ? 'GEM MINT 10!' : G.g === 9 ? 'MINT 9!' : `Cijfer ${G.g} · ${G.t}`;
+    $('grVal').innerHTML = `${eur(before)} → <b>${eur(c.v)}</b>`; $('grOk').style.visibility = 'visible';
+    if (G.g === 10){ fanfare(4); confetti(320); buzz([200, 80, 200]); } else if (G.g === 9){ fanfare(3); confetti(120); } else tone(300, .25, 'sine', .06);
+  }, 2400);
+  $('grOk').onclick = () => closeOv();
+}
+let grNoted = new Set();
+setInterval(() => { const r = S.vault.filter(c => gradeReady(c) && !grNoted.has(c.u)); if (r.length){ r.forEach(c => grNoted.add(c.u)); toast(`${r.length === 1 ? esc(r[0].n) + ' is' : r.length + ' kaarten zijn'} terug van de grader! Kijk in je kluis.`); renderTop(); if (view === 'vault') renderVault(); } }, 30000);
 function renderVitr(){
   const L = vitList(), cs = L.map(u => S.vault.find(c => c.u === u)), tot = cs.reduce((s, c) => s + c.v, 0), has = S.vault.some(inGame);
   if (!has){ $('vitr').innerHTML = ''; return; }
@@ -3500,7 +3555,14 @@ $('sheetIn').addEventListener('click', e => {
   const v = e.target.closest('[data-vit]'); if (v){ const u = +v.dataset.vit; if (vitToggle(u)){ renderVault(); cardSheet(u); } }
 });
 function vaultAction(act, u){
-  const c = S.vault.find(x => x.u === u); if (!c || (c.lk && act !== 'grade')) return;
+  const c = S.vault.find(x => x.u === u); if (!c || (c.lk && !act.startsWith('grade'))) return;
+  if (act.startsWith('grade-')){
+    const o = GSPEED[act.slice(6)]; if (!o || c.g || c.gr || c.tr) return;
+    if (S.dia < o.d) return toast('Niet genoeg diamanten');
+    S.dia -= o.d; c.gr = {until:Date.now() + o.h * 36e5, sp:act.slice(6)}; prog('grade'); save(); renderAll();
+    $('sheet').classList.remove('on'); toast(`${esc(c.n)} is onderweg naar de grader. Terug over ${o.h === 1 ? '1 uur' : o.h + ' uur'}.`); coin();
+    return;
+  }
   if (act === 'sell'){ $('sheet').classList.remove('on'); sellIds([u]); }
   if (act === 'dust'){ $('sheet').classList.remove('on'); dustIds([u]); }
   if (act === 'up'){ $('sheet').classList.remove('on'); ugCard = u; go('up'); }
@@ -3696,7 +3758,8 @@ $('ms').addEventListener('click', e => { const b = e.target.closest('[data-claim
 const AUTO = [0, .25, .5, 1, 2];
 // ---------- ranglijst (Supabase): level, duurste kaart en aantal geopende packs ----------
 const LB_URL = 'https://ustqmhuxaxctjmaatzna.supabase.co/rest/v1', LB_KEY = 'sb_publishable_p_Xtdzsj2ZMcaPui10nfdg_pxYjXIB7';
-const LB_TABS = {level:['Level', c => 'Level ' + c.level], best:['Duurste kaart', c => eur(+c.best)], packs:['Packs', c => (+c.packs).toLocaleString('nl-NL') + ' packs']};
+const LB_TABS = {week:['Deze week', c => eur(+c.best)], level:['Level', c => 'Level ' + c.level], best:['Duurste kaart', c => eur(+c.best)], packs:['Packs', c => (+c.packs).toLocaleString('nl-NL') + ' packs']};
+let lbPrev = null;
 let lbRows = null, lbErr = '', lbLast = '', lbBusy = false, lbEdit = false;
 const lbH = (x = {}) => ({apikey:LB_KEY, Authorization:'Bearer ' + LB_KEY, 'Content-Type':'application/json', ...x});
 const lbMine = () => ({level:lvlOf(S.xp), packs:S.opened || 0, best:r2(Math.min(100000, S.best?.v || 0)), best_name:(S.best?.n || '').slice(0, 80),
@@ -3709,35 +3772,43 @@ async function lbSend(force){
     const r = await fetch(LB_URL + '/rpc/submit_score', {method:'POST', headers:lbH(), body:JSON.stringify({p_id:L.id, p_secret:L.key, p_name:L.name,
       p_level:m.level, p_packs:m.packs, p_best:m.best, p_best_name:m.best_name, p_best_img:m.best_img})});
     const t = r.ok ? await r.json() : 'fout';
-    if (t === 'ok') lbLast = sig;
+    if (t === 'ok'){ lbLast = sig;
+      const W = wkState(); if (W.best || W.packs) fetch(LB_URL + '/rpc/submit_week', {method:'POST', headers:lbH(), body:JSON.stringify({p_id:L.id, p_secret:L.key, p_week:W.w, p_best:W.best, p_best_name:W.bn, p_best_img:W.bi, p_packs:W.packs})}).catch(() => {}); }
     return t;
   } catch { return 'net'; } finally { lbBusy = false; }
 }
 async function lbLoad(){
-  const tab = S.lbTab || 'level', ord = tab === 'level' ? 'level.desc,packs.desc' : tab === 'best' ? 'best.desc' : 'packs.desc';
+  const tab = S.lbTab || 'week', ord = tab === 'level' ? 'level.desc,packs.desc' : tab === 'best' ? 'best.desc' : 'packs.desc';
   try {
+    if (tab === 'week'){
+      const w = weekNum(), q = wk => fetch(`${LB_URL}/weekly?select=id:player,name,best,best_name,best_img,packs&week=eq.${wk}&best=gt.0&order=best.desc,packs.desc&limit=100`, {headers:lbH()});
+      const [r, rp] = await Promise.all([q(w), q(w - 1)]);
+      if (!r.ok) throw 0; lbRows = await r.json(); lbPrev = rp.ok ? (await rp.json())[0] || null : null; lbErr = '';
+    } else {
     const r = await fetch(`${LB_URL}/scores?select=id,name,level,packs,best,best_name,best_img&order=${ord}&limit=100`, {headers:lbH()});
-    if (!r.ok) throw 0; lbRows = await r.json(); lbErr = '';
+    if (!r.ok) throw 0; lbRows = await r.json(); lbErr = ''; }
   } catch { lbErr = 'De ranglijst is nu niet bereikbaar. Probeer het later opnieuw.'; }
   if (view === 'lb') renderLb();
 }
 function renderLb(){
-  const L = S.lb, tab = S.lbTab || 'level';
+  const L = S.lb, tab = S.lbTab || 'week';
   if (!L?.name || lbEdit){
     $('lb').innerHTML = `<div class="lbj"><b>${lbEdit ? 'Nieuwe naam' : 'Doe mee met de ranglijst'}</b><p class="soft small">Kies een naam die je vrienden herkennen. Alleen je naam, level, duurste kaart en aantal packs komen online.</p>
       <div class="lbf"><input id="lbName" maxlength="18" placeholder="Jouw naam" autocomplete="nickname"><button class="b-gold" id="lbJoin">${lbEdit ? 'Opslaan' : 'Meedoen'}</button></div><p class="small" id="lbMsg"></p>${lbEdit ? '<button class="lnk" id="lbCan">annuleren</button>' : ''}</div>`;
     if (lbEdit){ $('lbName').value = L.name; $('lbCan').onclick = () => { lbEdit = false; renderLb(); }; }
     $('lbJoin').onclick = lbJoin; $('lbName').onkeydown = e => { if (e.key === 'Enter') lbJoin(); };
     if (!lbEdit && lbRows?.length) $('lb').insertAdjacentHTML('beforeend', `<div class="sect" style="margin-top:14px"><h2 style="font-size:18px">Nu bovenaan</h2></div><div class="lbl">${lbRows.slice(0, 10).map((c, k) =>
-      `<div class="lbr"><span class="lbn">${k < 3 ? ['🥇','🥈','🥉'][k] : k + 1}</span><div class="lbt"><b>${esc(c.name)}</b></div><i>${LB_TABS[S.lbTab || 'level'][1](c)}</i></div>`).join('')}</div>`);
+      `<div class="lbr"><span class="lbn">${k < 3 ? ['🥇','🥈','🥉'][k] : k + 1}</span><div class="lbt"><b>${esc(c.name)}</b></div><i>${LB_TABS[S.lbTab || 'week'][1](c)}</i></div>`).join('')}</div>`);
     return;
   }
   const f = LB_TABS[tab][1];
   const rows = (lbRows || []).map((c, k) => `<div class="lbr ${c.id === L.id ? 'me' : ''}"><span class="lbn">${k < 3 ? ['🥇','🥈','🥉'][k] : k + 1}</span>
-    ${tab === 'best' && c.best_img ? `<img src="${esc(c.best_img)}" alt="" loading="lazy" onerror="this.remove()">` : ''}
-    <div class="lbt"><b>${esc(c.name)}</b>${tab === 'best' && c.best_name ? `<span class="soft small">${esc(c.best_name)}</span>` : ''}</div><i>${f(c)}</i></div>`).join('');
-  $('lb').innerHTML = `<div class="seg" id="lbSeg" style="--n:3">${Object.entries(LB_TABS).map(([k, v]) => `<button data-lbt="${k}" aria-pressed="${k === tab}">${v[0]}</button>`).join('')}</div>
-    <div class="lbl">${lbErr ? `<p class="soft small">${lbErr}</p>` : lbRows ? rows || '<p class="soft small">Nog niemand op de ranglijst.</p>' : '<p class="soft small">Laden…</p>'}</div>
+    ${(tab === 'best' || tab === 'week') && c.best_img ? `<img src="${esc(c.best_img)}" alt="" loading="lazy" onerror="this.remove()">` : ''}
+    <div class="lbt"><b>${esc(c.name)}</b>${(tab === 'best' || tab === 'week') && c.best_name ? `<span class="soft small">${esc(c.best_name)}</span>` : ''}</div><i>${f(c)}</i></div>`).join('');
+  $('lb').innerHTML = `<div class="seg" id="lbSeg" style="--n:4">${Object.entries(LB_TABS).map(([k, v]) => `<button data-lbt="${k}" aria-pressed="${k === tab}">${v[0]}</button>`).join('')}</div>
+    ${tab === 'week' ? `<div class="wkbox"><b>🏆 Weekcompetitie: duurste pull</b><span>Nog ${wkLeft()} · de winnaar krijgt maandag een gouden badge, €25 en 2 gratis mengelsmoes-packs</span>
+      ${lbPrev ? `<small>Vorige week won <b>${esc(lbPrev.name)}</b> met ${esc(lbPrev.best_name || '')} (${eur(+lbPrev.best)})</small>` : ''}</div>` : ''}
+    <div class="lbl">${lbErr ? `<p class="soft small">${lbErr}</p>` : lbRows ? rows || `<p class="soft small">${tab === 'week' ? 'Deze week heeft nog niemand iets getrokken. Open een pack en zet de eerste score neer!' : 'Nog niemand op de ranglijst.'}</p>` : '<p class="soft small">Laden…</p>'}</div>
     <p class="soft small" style="margin-top:8px">Je speelt als <b>${esc(L.name)}</b> · <button class="lnk" id="lbRen">naam wijzigen</button></p>`;
 }
 async function lbJoin(){
@@ -3795,6 +3866,18 @@ $('xGo').onclick = async () => {
   S = obj; store.set('pk3', S);
   toast('Voortgang overgezet!'); setTimeout(() => location.reload(), 600);
 };
+async function wkClaim(){
+  if (!S.lb?.name) return; const prev = weekNum() - 1; S.wkClaim ||= {}; if (S.wkClaim[prev]) return;
+  try { const r = await fetch(`${LB_URL}/weekly?select=player,best&week=eq.${prev}&best=gt.0&order=best.desc,packs.desc&limit=1`, {headers:lbH()}); if (!r.ok) return;
+    const top = (await r.json())[0]; S.wkClaim[prev] = 1;
+    if (top?.player === S.lb.id){
+      (S.badges ||= []).push({g:S.game, wk:prev, t:'Weekwinnaar duurste pull'}); addEur(25);
+      for (let k = 0; k < 2; k++) freeList().push({id:pick(PACKS.filter(inGame)).id});
+      fanfare(4); confetti(300); toast('Je hebt de weekcompetitie gewonnen! Gouden badge, €25 en 2 gratis mengelsmoes-packs.');
+    }
+    save(); renderAll(); } catch {}
+}
+setTimeout(wkClaim, 6000);
 function renderLbView(){
   const ft = S.ftab || 'lb';
   document.querySelectorAll('#fSeg button').forEach(b => b.setAttribute('aria-pressed', b.dataset.ft === ft));
