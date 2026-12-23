@@ -61,8 +61,8 @@ h1,h2,h3{margin:0;line-height:1.1}
 @keyframes bump{40%{transform:scale(1.18)}}
 
 /* onderbalk */
-.tabs{position:fixed;left:0;right:0;bottom:0;z-index:10;background:rgba(18,7,46,.96);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding-bottom:env(safe-area-inset-bottom)}
-.tabs button{background:none;border-radius:0;min-height:66px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:12px;font-weight:700;color:var(--soft);position:relative;padding:0}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:10;background:rgba(18,7,46,.96);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(6,1fr);padding-bottom:env(safe-area-inset-bottom)}
+.tabs button{background:none;border-radius:0;min-height:66px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11px;font-weight:700;color:var(--soft);position:relative;padding:0}
 .tabs button svg{width:25px;height:25px}
 .tabs button[aria-current=true]{color:#fff}
 .tabs button[aria-current=true] svg{color:var(--pink);filter:drop-shadow(0 0 6px var(--pink))}
@@ -149,6 +149,11 @@ h1,h2,h3{margin:0;line-height:1.1}
 .tinrev .tf.down .fr,.tinrev .tf.down .tagv{visibility:hidden}
 @keyframes tfIn{from{transform:rotateY(90deg)}to{transform:none}}
 @keyframes tinIn{from{transform:scale(.3) rotate(-12deg);opacity:0}to{transform:none;opacity:1}}
+.lbcall{width:100%;display:flex;align-items:center;gap:12px;margin:0 0 14px;padding:12px 14px;border-radius:18px;text-align:left;color:#1b0b3a;
+  background:linear-gradient(110deg,#ffd84a,#ff9a3c 60%,#ff4fa3);box-shadow:0 8px 24px rgba(255,154,60,.35);animation:lbGlow 2.4s ease-in-out infinite}
+.lbcall .lbi{font-size:30px}.lbcall div{flex:1;display:flex;flex-direction:column;gap:2px}.lbcall b{font-size:16px;font-weight:900}.lbcall div span{font-size:12.5px;font-weight:600;line-height:1.25}
+.lbcall .go{background:#1b0b3a;color:#fff;border-radius:999px;padding:8px 14px;font-weight:800;font-size:13px;white-space:nowrap}
+@keyframes lbGlow{50%{box-shadow:0 8px 32px rgba(255,79,163,.6)}}
 .lbj{background:var(--panel);border-radius:16px;padding:14px}.lbj p{margin:6px 0}
 .lbf{display:flex;gap:8px}.lbf input{flex:1;min-width:0;font:inherit;font-size:16px;font-weight:700;min-height:44px;border-radius:14px;border:0;background:var(--panel2);color:var(--ink);padding:0 12px}
 .lbl{display:flex;flex-direction:column;gap:6px}
@@ -895,6 +900,7 @@ body.g-rb{--bg:#090a14;--bg2:#10142a;--panel:#161c33;--panel2:#1e2747;--line:#2c
     <button class="potd" id="potd" hidden></button>
     <button class="evt" id="evt" hidden></button>
     <button class="night" id="night" hidden></button>
+    <button class="lbcall" id="lbCall" data-go="lb" hidden><span class="lbi">🏆</span><div><b>Nieuw: de ranglijst</b><span>Kies een naam en speel tegen je vrienden: level, duurste kaart en packs.</span></div><span class="go">Doe mee</span></button>
     <div class="hero">
       <svg class="ball"><use data-gi href="#ball"/></svg>
       <h1 id="herot">Rip je eerste pack!</h1>
@@ -926,7 +932,7 @@ body.g-rb{--bg:#090a14;--bg2:#10142a;--panel:#161c33;--panel2:#1e2747;--line:#2c
       <div class="sect"><h2>Mystery packs</h2><span class="soft small">1 kaart per pack</span></div>
       <div class="packs" id="packs"></div>
     </div>
-    <p class="disc"><span id="discSrc">Prijzen: Cardmarket-trendprijs via de Pokémon TCG API, elke 24 uur ververst.</span> Boosterprijzen zijn vaste richtprijzen. Verkopen levert 85% van de marktwaarde op. Slabs zijn fictieve beoordelingen. Alles is nepgeld; je wint geen echte kaarten. <b>Versie 26</b> (ranglijst).</p>
+    <p class="disc"><span id="discSrc">Prijzen: Cardmarket-trendprijs via de Pokémon TCG API, elke 24 uur ververst.</span> Boosterprijzen zijn vaste richtprijzen. Verkopen levert 85% van de marktwaarde op. Slabs zijn fictieve beoordelingen. Alles is nepgeld; je wint geen echte kaarten. <b>Versie 27</b> (ranglijst in de menubalk).</p>
   </section>
 
   <section id="v-battle" hidden>
@@ -988,11 +994,14 @@ body.g-rb{--bg:#090a14;--bg2:#10142a;--panel:#161c33;--panel2:#1e2747;--line:#2c
     <div class="ach" id="ach"></div>
   </section>
 
+  <section id="v-lb" hidden>
+    <div class="sect"><h2>Ranglijst</h2><span class="soft small">speel tegen je vrienden</span></div>
+    <p class="soft" style="margin:0 0 12px">Wie heeft het hoogste level, de duurste kaart of de meeste packs geopend? Kies een naam en vergelijk je met iedereen die Packkist speelt. Je score wordt vanzelf bijgewerkt.</p>
+    <div id="lb"></div>
+  </section>
   <section id="v-me" hidden>
     <div class="sect"><h2>Profiel</h2></div>
     <div class="kpis" id="pk"></div>
-    <div class="sect"><h2>Ranglijst</h2><span class="soft small" id="lbSub">met je vrienden</span></div>
-    <div id="lb"></div>
     <div id="best"></div>
     <div id="badges"></div>
     <div class="sect"><h2>Geschiedenis</h2></div>
@@ -1012,6 +1021,7 @@ body.g-rb{--bg:#090a14;--bg2:#10142a;--panel:#161c33;--panel2:#1e2747;--line:#2c
   <button data-v="up"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5M5 12l7-7 7 7"/></svg>Upgrade</button>
   <button data-v="vault"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="15" rx="2"/><circle cx="12" cy="12.5" r="3"/><path d="M3 9h3M18 9h3"/></svg>Kluis</button>
   <button data-v="rew"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18M12 8c-2-4-6-4-6-1s6 1 6 1 6 2 6-1-4-3-6 1"/></svg>Beloning<i class="dot" id="rewDot" hidden></i></button>
+  <button data-v="lb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3"/></svg>Ranglijst<i class="dot" id="lbDot" hidden>!</i></button>
 </nav>
 
 <div class="sheet" id="sheet"><div class="in" id="sheetIn"></div></div>
@@ -1895,6 +1905,7 @@ function renderTop(){
   const dailyReady = S.daily.last !== today(), wheelReady = Date.now() >= S.wheelAt + WHEEL_WAIT;
   const n = misReady + dailyReady + wheelReady;
   $('rewDot').hidden = !n; $('rewDot').textContent = n;
+  $('lbDot').hidden = !!S.lb?.name;
   $('qDaily').textContent = dailyReady ? 'klaar om te claimen' : `${S.daily.streak} dagen streak`; $('qDailyDot').hidden = !dailyReady;
   $('qWheel').textContent = wheelReady ? 'gratis draai klaar' : 'over ' + fmtWait(S.wheelAt + WHEEL_WAIT - Date.now()); $('qWheelDot').hidden = !wheelReady;
   $('qMis').textContent = `${Math.min(4, S.mis.n ?? S.mis.list.filter(m=>m.c).length)}/4 geclaimd`;
@@ -1918,6 +1929,7 @@ function packTile(P, sel, gift){
   </button>`;
 }
 function renderPacks(){
+  $('lbCall').hidden = !!S.lb?.name;
   renderPotd(); renderEvt(); renderNight();
   const hasProd = S.game === 'pkm' && EPROD.length > 0;
   if (S.shop === 'prod' && !hasProd) S.shop = 'boost';
@@ -3641,7 +3653,7 @@ async function lbLoad(){
     const r = await fetch(`${LB_URL}/scores?select=id,name,level,packs,best,best_name,best_img&order=${ord}&limit=100`, {headers:lbH()});
     if (!r.ok) throw 0; lbRows = await r.json(); lbErr = '';
   } catch { lbErr = 'De ranglijst is nu niet bereikbaar. Probeer het later opnieuw.'; }
-  if (view === 'me') renderLb();
+  if (view === 'lb') renderLb();
 }
 function renderLb(){
   const L = S.lb, tab = S.lbTab || 'level';
@@ -3650,6 +3662,8 @@ function renderLb(){
       <div class="lbf"><input id="lbName" maxlength="18" placeholder="Jouw naam" autocomplete="nickname"><button class="b-gold" id="lbJoin">${lbEdit ? 'Opslaan' : 'Meedoen'}</button></div><p class="small" id="lbMsg"></p>${lbEdit ? '<button class="lnk" id="lbCan">annuleren</button>' : ''}</div>`;
     if (lbEdit){ $('lbName').value = L.name; $('lbCan').onclick = () => { lbEdit = false; renderLb(); }; }
     $('lbJoin').onclick = lbJoin; $('lbName').onkeydown = e => { if (e.key === 'Enter') lbJoin(); };
+    if (!lbEdit && lbRows?.length) $('lb').insertAdjacentHTML('beforeend', `<div class="sect" style="margin-top:14px"><h2 style="font-size:18px">Nu bovenaan</h2></div><div class="lbl">${lbRows.slice(0, 10).map((c, k) =>
+      `<div class="lbr"><span class="lbn">${k < 3 ? ['🥇','🥈','🥉'][k] : k + 1}</span><div class="lbt"><b>${esc(c.name)}</b></div><i>${LB_TABS[S.lbTab || 'level'][1](c)}</i></div>`).join('')}</div>`);
     return;
   }
   const f = LB_TABS[tab][1];
@@ -3670,7 +3684,7 @@ async function lbJoin(){
   const t = await lbSend(true);
   if (t !== 'ok'){ L.name = old; S.lb = L; save();
     $('lbMsg').textContent = t === 'bezet' ? 'Die naam is al bezet. Kies een andere.' : t === 'naam' ? 'Kies een naam van 2 tot 18 tekens.' : 'Kon de ranglijst niet bereiken. Probeer het opnieuw.'; return; }
-  save(); toast(lbEdit ? 'Naam gewijzigd' : `Welkom op de ranglijst, ${esc(nm)}!`); lbEdit = false; lbLoad(); renderLb();
+  save(); toast(lbEdit ? 'Naam gewijzigd' : `Welkom op de ranglijst, ${esc(nm)}!`); lbEdit = false; renderTop(); lbLoad(); renderLb();
 }
 $('lb').addEventListener('click', e => {
   const b = e.target.closest('[data-lbt]'); if (b){ S.lbTab = b.dataset.lbt; save(); tick(); lbRows = null; renderLb(); lbLoad(); return; }
@@ -3678,8 +3692,8 @@ $('lb').addEventListener('click', e => {
 });
 setInterval(() => lbSend(), 120000);
 document.addEventListener('visibilitychange', () => { if (document.hidden) lbSend(); });
+function renderLbView(){ if (S.lb?.name) lbSend().then(() => lbLoad()); else lbLoad(); renderLb(); }
 function renderMe(){
-  if (S.lb?.name) lbSend().then(() => lbLoad()); renderLb();
   const vv = S.vault.reduce((s,c)=>s+c.v,0), net = r2(S.bal + vv - START);
   $('pk').innerHTML = [[`Level ${lvlOf(S.xp)}`, `${Math.round(S.xp)} XP · volgende bij ${xpFor(lvlOf(S.xp)+1)}`, 1],[S.opened,'packs geopend'],[eur0(S.spent),'uitgegeven'],[eur0(S.sold),'verkocht'],
     [S.slabs,'slabs'],[`${S.upWins}/${S.ups}`,'upgrades gewonnen'],[`${S.batWins}/${S.bats}`,'battles gewonnen'],[`<span class="${net>=0?'pos':'neg'}">${net>=0?'+':''}${eur0(net)}</span>`,'resultaat incl. bonussen']]
@@ -3749,13 +3763,13 @@ let view = 'packs';
 function go(v){
   view = v;
   document.querySelectorAll('#tabs button').forEach(x => x.setAttribute('aria-current', x.dataset.v === v));
-  ['packs','battle','up','vault','rew','me'].forEach(k => $('v-' + k).hidden = k !== v);
+  ['packs','battle','up','vault','rew','me','lb'].forEach(k => $('v-' + k).hidden = k !== v);
   renderAll(); scrollTo(0,0);
 }
 document.addEventListener('click', e => { const b = e.target.closest('[data-v],[data-go]'); if (b && !b.closest('.sheet')) go(b.dataset.v || b.dataset.go); });
 function renderAll(){
   renderTop();
-  ({packs:renderPacks, battle:renderBattle, up:renderUp, vault:renderVault, rew:renderRew, me:renderMe})[view]();
+  ({packs:renderPacks, battle:renderBattle, up:renderUp, vault:renderVault, rew:renderRew, me:renderMe, lb:renderLbView})[view]();
 }
 setInterval(() => { renderTop(); if (view === 'rew' && !wheelBusy) renderRew(); }, 30e3);
 

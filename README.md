@@ -94,3 +94,5 @@ verboden booster (de duurste van het spel, -25%, 1 per nacht) aan, en koopt die 
 **Premium collections, ex boxes en Japanse packgroottes (versie 25).** Onder "Tins & boxen" staan nu ook premium collections en ex/V boxes, met promo-kaarten waar TCGCSV ze kent (oude EX-kaarten worden niet meer verward met nieuwe ex-kaarten). Japanse packs hebben nu het echte aantal kaarten: 5 bij gewone sets, 7 bij Pokémon Card 151, 6 bij 30th Celebration en 10 bij high class packs.
 
 **Ranglijst (versie 26).** In Profiel kies je een naam en kom je op de ranglijst met je vrienden, met drie tabbladen: level, duurste kaart en aantal geopende packs. De scores staan in een gratis Supabase-project ("packkist"). Alleen naam, level, packs en duurste kaart gaan online. Elke speler krijgt op zijn toestel een geheime sleutel, zodat niemand anders zijn score kan aanpassen; namen zijn uniek.
+
+**Ranglijst in de menubalk (versie 27).** De ranglijst heeft nu een eigen knop "Ranglijst" onderaan, met een uitroepteken zolang je nog niet meedoet, en op de startpagina staat een uitnodiging "Nieuw: de ranglijst". Ook wie nog geen naam heeft, ziet wie er bovenaan staat.
