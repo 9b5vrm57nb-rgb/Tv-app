@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="nieuw" content="Het Kerstpack en Packkist Wrapped, je jaaroverzicht">
 <meta name="theme-color" content="#12072e">
 <title>Packkist</title>
 <meta name="description" content="Open Pokémon-, Magic-, Disney Lorcana-, One Piece- en Riftbound-packs, mystery packs met een draaiende rol, win kaarten en slabs met hun echte Cardmarket-waarde, verdien diamanten, draai aan het fortuinrad, battle en upgrade.">
@@ -195,6 +196,36 @@ h1,h2,h3{margin:0;line-height:1.1}
 .grbox{width:min(220px,58vw)}.grbox .slab .lab b{transition:transform .3s}.grbox .slab .lab b.pop{animation:grPop .6s cubic-bezier(.2,1.6,.4,1)}
 @keyframes grPop{0%{transform:scale(.3)}60%{transform:scale(1.8)}100%{transform:scale(1)}}
 .grrev h2{font-size:30px;margin:0}
+.fest{width:100%;display:flex;align-items:center;gap:12px;margin:0 0 14px;padding:12px 14px;border-radius:18px;text-align:left;color:#fff;position:relative;overflow:hidden;
+  background:linear-gradient(120deg,#b3001b,#e8384f 45%,#0b6e4f);box-shadow:0 8px 24px rgba(232,56,79,.4)}
+.fest::after{content:'';position:absolute;inset:0;background:radial-gradient(2px 2px at 20% 30%,#fff 50%,transparent 51%),radial-gradient(2px 2px at 70% 60%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 45% 80%,#fff 50%,transparent 51%),radial-gradient(2px 2px at 85% 20%,#fff 50%,transparent 51%);opacity:.7;animation:snowB 6s linear infinite}
+@keyframes snowB{from{background-position:0 -40px}to{background-position:0 40px}}
+.fest.ny{background:linear-gradient(120deg,#0b0f2e,#3a1a8a 50%,#c9a227)}
+.fest .fic{font-size:34px}.fest div{flex:1;display:flex;flex-direction:column;gap:1px;z-index:1}.fest b{font-size:20px;font-weight:900}.fest small{font-size:12px;opacity:.9}
+.fest i{font-style:normal;background:#fff;color:#b3001b;border-radius:999px;padding:8px 12px;font-weight:900;z-index:1}.fest.ny i{color:#3a1a8a}
+.festhd{display:flex;gap:12px;align-items:center;background:linear-gradient(120deg,#b3001b,#0b6e4f);border-radius:14px;padding:12px;margin:6px 0}.festhd.ny{background:linear-gradient(120deg,#0b0f2e,#c9a227)}
+.festhd span{font-size:40px}.festhd p{margin:0}
+.festfx{position:fixed;inset:0;z-index:70;pointer-events:none;overflow:hidden}
+.festfx i{position:absolute;top:-10px;left:var(--x);width:calc(8px * var(--s));height:calc(8px * var(--s));border-radius:50%;background:#fff;opacity:.9;animation:snowF var(--d) linear infinite;animation-delay:var(--w)}
+@keyframes snowF{to{transform:translate(30px,110vh)}}
+.festfx.ny i{top:auto;bottom:-10px;width:4px;height:4px;background:#ffd84a;box-shadow:0 0 8px #ffd84a;animation:fwUp var(--d) ease-out infinite;animation-delay:var(--w)}
+@keyframes fwUp{0%{transform:translateY(0);opacity:1}70%{opacity:1}100%{transform:translateY(-75vh) scale(6);opacity:0}}
+.wrapb{width:100%;display:flex;align-items:center;gap:12px;margin:0 0 14px;padding:12px 14px;border-radius:18px;text-align:left;color:#fff;background:linear-gradient(120deg,#1db954,#7c4dff);box-shadow:0 8px 24px rgba(29,185,84,.35)}
+.wrapb.new{animation:lbGlow 2.4s ease-in-out infinite}
+.wrapb span{font-size:32px}.wrapb div{flex:1;display:flex;flex-direction:column}.wrapb b{font-size:17px;font-weight:900}.wrapb small{font-size:12.5px;opacity:.9}
+.wrapb i{font-style:normal;background:#fff;color:#1a7a3a;border-radius:999px;padding:8px 14px;font-weight:900}
+.wrap2{position:fixed;inset:0;background:linear-gradient(160deg,var(--wc));display:flex;flex-direction:column;padding:calc(14px + env(safe-area-inset-top)) 20px 30px;color:#fff;cursor:pointer}
+.wbars{display:flex;gap:4px}.wbars i{flex:1;height:4px;border-radius:2px;background:rgba(255,255,255,.3)}.wbars i.d{background:#fff}.wbars i.a{background:linear-gradient(90deg,#fff 50%,rgba(255,255,255,.3) 50%);background-size:200% 100%;animation:wbar 6s linear forwards}
+@keyframes wbar{from{background-position:100% 0}to{background-position:0 0}}
+.wx{position:absolute;top:calc(26px + env(safe-area-inset-top));right:16px;background:rgba(0,0,0,.25);border-radius:50%;width:36px;height:36px;min-height:0;padding:0;color:#fff}
+.wsl{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:8px;animation:wIn .5s ease-out}
+@keyframes wIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+.wsl small{font-size:15px;font-weight:800;text-transform:uppercase;letter-spacing:2px;opacity:.85}.wsl h1{font:900 44px Rubik,sans-serif;margin:0;line-height:1.05}.wsl h2{font-size:26px;margin:0}
+.wsl p{font-size:17px;margin:0;max-width:320px}.wbig{font:900 72px Rubik,sans-serif;line-height:1;text-shadow:0 6px 24px rgba(0,0,0,.3)}.wbig.s{font-size:44px}.wbig svg{width:110px;height:110px}
+.wcard{width:min(190px,48vw);transform:rotate(-4deg);filter:drop-shadow(0 12px 28px rgba(0,0,0,.5))}.wcard .cimg{width:100%;border-radius:10px}
+.wlist{list-style:none;padding:0;margin:8px 0;font-size:19px;display:flex;flex-direction:column;gap:8px}
+.wtap{margin-top:30px;font-size:13px;opacity:.7;animation:fLive 1.6s infinite}
+.newsl{padding-left:0;list-style:none;display:flex;flex-direction:column;gap:10px;margin:8px 0 16px}.newsl li{background:var(--panel);border-radius:12px;padding:12px;line-height:1.35}
 .lbj{background:var(--panel);border-radius:16px;padding:14px}.lbj p{margin:6px 0}
 .lbf{display:flex;gap:8px}.lbf input{flex:1;min-width:0;font:inherit;font-size:16px;font-weight:700;min-height:44px;border-radius:14px;border:0;background:var(--panel2);color:var(--ink);padding:0 12px}
 .lbl{display:flex;flex-direction:column;gap:6px}
@@ -939,6 +970,8 @@ body.g-rb{--bg:#090a14;--bg2:#10142a;--panel:#161c33;--panel2:#1e2747;--line:#2c
   <section id="v-packs">
     <button class="freeb" id="freeB" hidden></button>
     <button class="pfeed" id="pfeed" hidden aria-label="Toppulls van je vrienden"></button>
+    <button class="fest" id="fest" hidden></button>
+    <button class="wrapb" id="wrapB" hidden><span>🎁</span><div><b>Packkist Wrapped 2026</b><small>Jouw jaar in packs, pulls en kaarten</small></div><i>Bekijk</i></button>
     <button class="potd" id="potd" hidden></button>
     <button class="evt" id="evt" hidden></button>
     <button class="night" id="night" hidden></button>
@@ -975,7 +1008,7 @@ body.g-rb{--bg:#090a14;--bg2:#10142a;--panel:#161c33;--panel2:#1e2747;--line:#2c
       <div class="sect"><h2>Mystery packs</h2><span class="soft small">1 kaart per pack</span></div>
       <div class="packs" id="packs"></div>
     </div>
-    <p class="disc"><span id="discSrc">Prijzen: Cardmarket-trendprijs via de Pokémon TCG API, elke 24 uur ververst.</span> Boosterprijzen zijn vaste richtprijzen. Verkopen levert 85% van de marktwaarde op. Slabs zijn fictieve beoordelingen. Alles is nepgeld; je wint geen echte kaarten. <b>Versie 32</b> (weekcompetitie en grading-dienst).</p>
+    <p class="disc"><span id="discSrc">Prijzen: Cardmarket-trendprijs via de Pokémon TCG API, elke 24 uur ververst.</span> Boosterprijzen zijn vaste richtprijzen. Verkopen levert 85% van de marktwaarde op. Slabs zijn fictieve beoordelingen. Alles is nepgeld; je wint geen echte kaarten. <b>Versie 33</b> (Kerstpack en Packkist Wrapped).</p>
   </section>
 
   <section id="v-battle" hidden>
@@ -1991,7 +2024,7 @@ function packTile(P, sel, gift){
 function renderPacks(){
   $('xCall').hidden = !!(S.opened || S.lb?.name || S.vault.length);
   $('lbCall').hidden = !!S.lb?.name || !$('xCall').hidden;
-  renderPotd(); renderEvt(); renderNight();
+  renderPotd(); renderEvt(); renderNight(); renderFest(); $('wrapB').hidden = !wrapOpen() || !S.opened; $('wrapB').classList.toggle('new', !S.wrapSeen);
   const hasProd = S.game === 'pkm' && EPROD.length > 0;
   if (S.shop === 'prod' && !hasProd) S.shop = 'boost';
   const m = S.shop === 'myst', pr = S.shop === 'prod';
@@ -2105,11 +2138,11 @@ function runReels(B, rows, titleHTML, labels){
 }
 
 // gratis mengelsmoes: elke kaart uit een ander mystery pack van het spel, en zo veel mogelijk uit verschillende sets
-function mixCards(B, n){
+function mixCards(B, n, boost){
   const all = PACKS.filter(inGame), seen = new Set(), out = [];
   for (let k = 0; k < n; k++){
     let raw = null;
-    for (let t = 0; t < 15; t++){ const r = drawRaw(pack(pick(all).id, 'normaal')); if (r && (!seen.has(r.set) || t === 14)){ raw = r; break; } }
+    for (let t = 0; t < 15; t++){ const r = drawRaw(pack(pick(all).id, 'normaal'), boost); if (r && (!seen.has(r.set) || t === 14)){ raw = r; break; } }
     if (!raw) continue; seen.add(raw.set); out.push(mkCard(raw, B));
   }
   return out.sort((a, b) => a.v - b.v);
@@ -3044,6 +3077,104 @@ async function potdPrep(){   // laadt het spel van vandaag op de achtergrond, zo
   const gm = potdGame(); if (LOADED[gm] || potdLoading) return;
   potdLoading = true;
   try { if (await LOADERS[gm]?.()) { setupGame(gm); renderPacks(); } } catch {} finally { potdLoading = false; }
+}
+// ---------- feestpack: Kerstpack (24-30 dec) en Nieuwjaarspack (31 dec - 6 jan) ----------
+const FEST_PRICE = 15, FEST_MAX = 5;
+const isoD = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+function festInfo(){
+  const d = window.PK_DATE || isoD(), md = d.slice(5);
+  if (!(d >= '2026-12-24' && d <= '2027-01-06')) return null;
+  const ny = md >= '12-31' || md <= '01-06', end = ny ? '2027-01-07' : '2026-12-31';
+  const F = S.fest?.day === d ? S.fest : (S.fest = {day:d, n:0});
+  return {ny, name:ny ? 'Nieuwjaarspack' : 'Kerstpack', icon:ny ? '🎆' : '🎄', left:FEST_MAX - F.n, end:new Date(end + 'T00:00:00')};
+}
+function renderFest(){
+  const F = festInfo(), el = $('fest');
+  if (!F){ el.hidden = true; return; }
+  el.hidden = false; el.classList.toggle('ny', F.ny);
+  el.innerHTML = `<span class="fic">${F.icon}</span><div><small>${F.ny ? 'Alleen rond nieuwjaar' : 'Alleen tijdens de kerstdagen'} · nog ${(ms => ms >= 864e5 ? Math.floor(ms / 864e5) + 'd ' + Math.floor(ms % 864e5 / 36e5) + 'u' : fmtWait(ms))(F.end - Date.now())}</small><b>${F.name}</b>
+    <small>5 kaarten uit alle sets · extra kans op toppers · ${F.left > 0 ? `nog ${F.left}× vandaag` : 'morgen weer'}</small></div><i>${eur(FEST_PRICE)}</i>`;
+}
+$('fest').onclick = () => festSheet();
+function festSheet(){
+  const F = festInfo(); if (!F) return;
+  $('sheetIn').innerHTML = `<div class="hd"><h2>${F.icon} ${F.name}</h2><button class="x" data-close aria-label="Sluiten">✕</button></div>
+    <div class="festhd ${F.ny ? 'ny' : ''}"><span>${F.icon}</span><p>Een feestelijke mengelsmoes: <b>5 kaarten</b> uit alle sets van ${esc(GAMES[S.game].name)}, met <b>extra kans op dure kaarten</b>. ${F.ny ? 'Met vuurwerk bij het openen!' : 'Met sneeuw bij het openen!'}</p></div>
+    <p class="soft small">Maximaal ${FEST_MAX} per dag · nog ${F.left} vandaag · alleen tot ${F.ny ? '6 januari' : '30 december'}.</p>
+    <button class="b-gold full" id="festBuy" ${F.left < 1 || S.bal < FEST_PRICE ? 'disabled' : ''}>${F.left < 1 ? 'Morgen weer' : S.bal < FEST_PRICE ? 'Niet genoeg krediet' : 'Open · ' + eur(FEST_PRICE)}</button>`;
+  $('sheet').classList.add('on');
+  $('festBuy').onclick = () => festOpen();
+}
+async function festOpen(){
+  const F = festInfo(); if (!F || F.left < 1) return toast('Vandaag geen feestpacks meer');
+  if (S.bal < FEST_PRICE) return toast('Niet genoeg krediet');
+  S.bal = r2(S.bal - FEST_PRICE); addSpend(FEST_PRICE); S.fest.n++;
+  $('sheet').classList.remove('on');
+  const B = pack(PACKS.filter(inGame)[0].id, 'normaal');
+  addOpen(1); prog('open5', 1); prog('open20', 1);
+  const cards = mixCards(B, 5, true); save(); renderTop();
+  const fx = document.createElement('div'); fx.className = 'festfx' + (F.ny ? ' ny' : ''); fx.innerHTML = Array.from({length:F.ny ? 14 : 40}, (_, k) => `<i style="--x:${Math.random() * 100}%;--d:${(F.ny ? 1.2 : 4) + Math.random() * 4}s;--w:${-Math.random() * 6}s;--s:${.5 + Math.random()}"></i>`).join('');
+  document.body.appendChild(fx);
+  if (F.ny){ let k = 0; const fw = setInterval(() => { confetti(70); tone(500 + Math.random() * 600, .15, 'triangle', .04); if (++k > 6) clearInterval(fw); }, 450); }
+  await runReels(B, cards, `${F.icon} ${F.name} · 5 kaarten`);
+  result(B, cards, FEST_PRICE, false);
+  if ($('rAgain')){ $('rAgain').textContent = festInfo()?.left > 0 ? `Nog een ${F.name} · ${eur(FEST_PRICE)}` : 'Morgen weer'; $('rAgain').disabled = !(festInfo()?.left > 0) || S.bal < FEST_PRICE; $('rAgain').onclick = () => { closeOv(); festOpen(); }; }
+  setTimeout(() => fx.remove(), 9000);
+}
+
+// ---------- Packkist Wrapped: je jaaroverzicht (24 december - 15 januari) ----------
+const wrapOpen = () => { const d = window.PK_DATE || isoD(); return d >= '2026-12-24' && d <= '2027-01-15'; };
+async function wrapData(){
+  const gs = Object.entries(S.gs || {}).filter(([g]) => GAMES[g]).sort((a, b) => b[1].o - a[1].o), fav = gs[0];
+  const vault = S.vault.reduce((t, c) => t + c.v, 0);
+  let day = null; const H = (S.vh || []).filter(h => h.d?.startsWith('2026'));
+  for (let k = 1; k < H.length; k++){ const g = H[k].v - H[k - 1].v; if (!day || g > day.g) day = {d:H[k].d, g}; }
+  let rank = null;
+  if (S.lb?.name){ try { const r = await fetch(`${LB_URL}/scores?select=id&order=level.desc,packs.desc&limit=200`, {headers:lbH()}); if (r.ok){ const L = await r.json(); const i = L.findIndex(x => x.id === S.lb.id); if (i >= 0) rank = {i:i + 1, n:L.length}; } } catch {} }
+  return {fav, gs, vault, day, rank, lv:lvlOf(S.xp), trades:Object.keys(S.trDone || {}).length};
+}
+async function showWrapped(){
+  document.querySelectorAll('.festfx').forEach(e => e.remove());
+  const W = await wrapData(), nf = new Intl.DateTimeFormat('nl-BE', {day:'numeric', month:'long'});
+  const big = (t, sub) => `<div class="wbig">${t}</div>${sub ? `<p>${sub}</p>` : ''}`;
+  const slides = [
+    {c:'#7c4dff,#ff4fa3', h:`<small>Packkist</small><h1>Jouw 2026</h1><p>Een jaar vol scheuren, trekken en verzamelen. Klaar?</p><span class="wtap">Tik om verder te gaan</span>`},
+    {c:'#ff9a3c,#ff4fa3', h:`<small>Je opende</small>${big((S.opened || 0).toLocaleString('nl-BE'), 'packs')}<p>${S.opened > 500 ? 'Je vingers moeten pijn doen van al dat scheuren!' : S.opened > 100 ? 'Een echte verzamelaar.' : 'Elke pack telt!'}</p>`},
+    ...(W.fav && W.fav[1].o ? [{c:'#0f4c81,#58d3ff', h:`<small>Je favoriete spel</small>${big(`<svg><use href="#${GAMES[W.fav[0]].icon}"/></svg>`, '')}<h2>${esc(GAMES[W.fav[0]].name)}</h2><p>${W.fav[1].o.toLocaleString('nl-BE')} packs · ${W.gs.filter(g => g[1].o).length} spellen geprobeerd</p>`}] : []),
+    ...(S.best ? [{c:'#c9a227,#7a1f1f', h:`<small>Je beste pull van het jaar</small><div class="wcard">${cardEl({...S.best, s:S.best.s})}</div><h2>${esc(S.best.n)}</h2><div class="wbig s">${eur(S.best.v)}</div>`}] : []),
+    {c:'#0b6e4f,#9be15d', h:`<small>Je verzameling</small>${big(S.vault.length.toLocaleString('nl-BE'), 'kaarten in je kluis')}<p>${(S.dex?.length || 0).toLocaleString('nl-BE')} verschillende kaarten · ${S.slabs || 0} slabs${S.g10 ? ' · een PSA 10!' : ''}</p><p>Samen waard: <b>${eur(W.vault)}</b></p>`},
+    {c:'#5b2a86,#ff7ad9', h:`<small>Het geld</small><p>Uitgegeven aan packs</p>${big(eur(S.spent || 0))}<p>Verdiend met verkopen: <b>${eur(S.sold || 0)}</b></p>`},
+    ...(W.day && W.day.g > 0 ? [{c:'#1d3fbf,#ffcb05', h:`<small>Je geluksdag</small>${big(nf.format(new Date(W.day.d + 'T12:00:00')))}<p>Op die dag steeg je verzamelwaarde met <b>${eur(W.day.g)}</b>.</p>`}] : []),
+    {c:'#212121,#c9a227', h:`<small>Bijzondere momenten</small><ul class="wlist"><li>Level <b>${W.lv}</b></li>${S.god ? `<li><b>${S.god}</b> god pack${S.god > 1 ? 's' : ''} 🎰</li>` : ''}${S.nightBuys ? `<li><b>${S.nightBuys}</b>× op de nachtmarkt 🏮</li>` : ''}${S.tins ? `<li><b>${S.tins}</b> tins en boxen</li>` : ''}${W.trades ? `<li><b>${W.trades}</b> ruil${W.trades > 1 ? 's' : ''} met vrienden 🤝</li>` : ''}${(S.badges || []).length ? `<li><b>${S.badges.length}</b> badge${S.badges.length > 1 ? 's' : ''} 🏅</li>` : ''}${W.rank ? `<li>Plek <b>${W.rank.i}</b> van ${W.rank.n} op de ranglijst 🏆</li>` : ''}</ul>`},
+    {c:'#ff4fa3,#7c4dff', h:`<small>Tot volgend jaar!</small><h1>Bedankt voor 2026</h1><p>Op naar nog meer toppers in 2027.</p><button class="b-gold" id="wShare">Deel je jaar</button><button class="b-ghost" id="wClose" style="margin-top:8px">Sluiten</button>`}];
+  let k = 0;
+  const ov = $('ov'); ov.classList.add('on'); ov.classList.remove('gold'); document.body.style.overflow = 'hidden';
+  const draw = () => {
+    const sl = slides[k];
+    ov.innerHTML = `<div class="wrap2" style="--wc:${sl.c}"><div class="wbars">${slides.map((_, i) => `<i class="${i < k ? 'd' : i === k ? 'a' : ''}"></i>`).join('')}</div>
+      <button class="wx" id="wX" aria-label="Sluiten">✕</button><div class="wsl">${sl.h}</div></div>`;
+    $('wX').onclick = e => { e.stopPropagation(); closeOv(); };
+    if ($('wClose')) $('wClose').onclick = e => { e.stopPropagation(); closeOv(); };
+    if ($('wShare')) $('wShare').onclick = e => { e.stopPropagation();
+      const txt = `Mijn Packkist 2026: ${S.opened || 0} packs geopend${S.best ? `, beste pull ${S.best.n} (${eur(S.best.v)})` : ''}, ${S.vault.length} kaarten in mijn kluis${W.rank ? `, plek ${W.rank.i} op de ranglijst` : ''}! https://9b5vrm57nb-rgb.github.io/packkist/pokepacks/`;
+      if (navigator.share) navigator.share({text:txt}).catch(() => {}); else navigator.clipboard?.writeText(txt).then(() => toast('Gekopieerd!')); };
+    if (k === slides.length - 1) confetti(160); else tone(520 + k * 40, .08, 'sine', .03);
+  };
+  ov.onclick = e => { if (e.target.closest('button')) return; if (k < slides.length - 1){ k++; draw(); } };
+  draw(); S.wrapSeen = 1; save();
+}
+$('wrapB').onclick = () => showWrapped();
+
+// ---------- wat is er nieuw (na een update, één keer) ----------
+const NEWS = {33:['🎄 Het <b>Kerstpack</b>: 5 kaarten uit alle sets met extra kans op toppers en sneeuw bij het openen. Vanaf 31 december wordt het het Nieuwjaarspack met vuurwerk.', '🎁 <b>Packkist Wrapped 2026</b>: je jaaroverzicht met je beste pull, favoriete spel en geluksdag. Deel het met je vrienden!']};
+function whatsNew(){
+  const v = myVer(), seen = S.seenVer || 0; S.seenVer = v; save();
+  if (!seen || !NEWS[v] || seen >= v || !S.opened) return;
+  setTimeout(() => {
+    $('sheetIn').innerHTML = `<div class="hd"><h2>Nieuw in Packkist</h2><button class="x" data-close aria-label="Sluiten">✕</button></div>
+      <ul class="newsl">${NEWS[v].map(t => `<li>${t}</li>`).join('')}</ul><button class="b-gold full" data-close>Top!</button>`;
+    $('sheet').classList.add('on');
+  }, 1200);
 }
 function renderPotd(){
   const P = potdInfo(), el = $('potd');
@@ -4103,9 +4234,9 @@ async function checkUpdate(){
   if (Date.now() - updLast < 20000) return; updLast = Date.now();
   try {
     const r = await fetch(location.pathname + '?u=' + Date.now(), {cache:'no-store'}); if (!r.ok) return;
-    const v = +((await r.text()).match(/<b>Versie (\d+)<\/b>/)?.[1] || 0);
+    const html = await r.text(), v = +(html.match(/<b>Versie (\d+)<\/b>/)?.[1] || 0), nw = html.match(/<meta name="nieuw" content="([^"]*)"/)?.[1];
     if (v > myVer() && v !== updSeen){
-      $('updTxt').textContent = `Nieuwe update staat klaar (versie ${v}). Je voortgang blijft bewaard.`;
+      $('updTxt').textContent = nw ? `Nieuwe versie: ${nw.replace(/&amp;/g, '&')}! Tik op vernieuwen.` : `Nieuwe update staat klaar (versie ${v}). Je voortgang blijft bewaard.`;
       $('upd').classList.add('on'); $('upd').dataset.nv = v;
     }
   } catch {}
@@ -4137,6 +4268,7 @@ setTimeout(checkUpdate, 8000);
   $('load').remove();
   renderAll();
   if (S.daily.last !== today()) setTimeout(() => toast('Je dagbonus staat klaar!'), 900);
+  whatsNew();
 })();
 }
 </script>
