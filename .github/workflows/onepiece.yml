@@ -27,11 +27,12 @@ jobs:
           python pokepacks/palworld.py pokepacks/palworld.json
           python pokepacks/starwars.py pokepacks/starwars.json
           python pokepacks/dragonball.py pokepacks/dragonball.json
+          python pokepacks/pokemonen.py pokepacks/pokemonen.json
       - name: Opslaan
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add pokepacks/onepiece.json pokepacks/riftbound.json pokepacks/pokemonjp.json pokepacks/funko.json pokepacks/palworld.json pokepacks/starwars.json pokepacks/dragonball.json
+          git add pokepacks/onepiece.json pokepacks/riftbound.json pokepacks/pokemonjp.json pokepacks/funko.json pokepacks/palworld.json pokepacks/starwars.json pokepacks/dragonball.json pokepacks/pokemonen.json
           git diff --cached --quiet && exit 0
           git commit -m "Kaartprijzen bijgewerkt"
           git push
