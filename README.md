@@ -102,3 +102,5 @@ verboden booster (de duurste van het spel, -25%, 1 per nacht) aan, en koopt die 
 **Gratis packs na elkaar (versie 29).** Heb je meerdere gratis packs (van je level of het rad), dan opent één tik ze allemaal: na elk pack telt een balk af ("Volgende gratis pack over 3…") en gaat het volgende vanzelf open. Met "Stop" pauzeer je; "Houden"/"In mijn verzameling" gaat meteen door.
 
 **Mengelsmoes (versie 30).** Gratis packs (van je level of het rad) zijn nu een mengelsmoes: 5 kaarten, elk uit een ander mystery pack van het spel en zo veel mogelijk uit verschillende sets, alles door elkaar.
+
+**Ruilen en live toppulls (versie 31).** De knop onderaan heet nu "Vrienden", met drie tabbladen: Ranglijst, Ruilen en Toppulls. Bij Ruilen bied je een kaart aan met een code van 6 tekens; een vriend vult de code in en biedt een kaart terug, en als jij accepteert wisselen de kaarten vanzelf van kluis (kaarten in een ruil zijn vergrendeld). Kaarten vanaf €200 en PSA 10-slabs verschijnen in de live balk op de startpagina en bij Toppulls (48 uur). Alles via het Supabase-project, met de geheime sleutel per speler.
