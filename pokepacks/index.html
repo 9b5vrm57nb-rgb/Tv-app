@@ -220,6 +220,16 @@ h1,h2,h3{margin:0;line-height:1.1}
   background:linear-gradient(120deg,#b3001b,#e8384f 45%,#0b6e4f);box-shadow:0 8px 24px rgba(232,56,79,.4)}
 .fest::after{content:'';position:absolute;inset:0;background:radial-gradient(2px 2px at 20% 30%,#fff 50%,transparent 51%),radial-gradient(2px 2px at 70% 60%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 45% 80%,#fff 50%,transparent 51%),radial-gradient(2px 2px at 85% 20%,#fff 50%,transparent 51%);opacity:.7;animation:snowB 6s linear infinite}
 @keyframes snowB{from{background-position:0 -40px}to{background-position:0 40px}}
+.fest.chal{background:linear-gradient(120deg,#3a1a8a,#7a3cff 50%,#ff8a3c);box-shadow:0 8px 24px rgba(122,60,255,.4)}.fest.chal i{color:#3a1a8a}.fest.chal.done i{background:rgba(255,255,255,.25);color:#fff}
+.chlist .lbr.me{box-shadow:inset 0 0 0 2px var(--yellow)}
+.ledg{background:var(--panel);border-radius:18px;padding:14px;margin:12px 0}.ledg h3{margin:0 0 8px}
+.ledk{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}.ledk div{background:var(--panel2);border-radius:12px;padding:8px;text-align:center}.ledk b{display:block;font-size:17px}.ledk span{font-size:11px;color:var(--soft)}
+.ledc{display:flex;align-items:flex-end;gap:3px;height:90px;margin:10px 0 2px}.ledc div{flex:1;display:flex;gap:1px;align-items:flex-end;height:100%}
+.ledc i{flex:1;border-radius:3px 3px 0 0;min-height:2px;background:#ff5a7a}.ledc i.v{background:#2fe0a0}.ledx{display:flex;justify-content:space-between;font-size:10px;color:var(--soft)}
+.ledl{display:flex;gap:12px;font-size:11px;color:var(--soft)}.ledl i{display:inline-block;width:9px;height:9px;border-radius:2px;background:#ff5a7a;margin-right:4px}.ledl i.v{background:#2fe0a0}
+.wh{position:absolute;top:4px;right:4px;z-index:3;width:28px;height:28px;min-height:0;padding:0;border-radius:50%;background:rgba(0,0,0,.55);font-size:15px;line-height:28px}
+.ag>div{position:relative}.wishrow{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}.wishrow div{position:relative;flex:none;width:62px}.wishrow img{width:100%;border-radius:4px;display:block}
+.wishrow button{position:absolute;top:-4px;right:-4px;width:22px;height:22px;min-height:0;padding:0;border-radius:50%;font-size:11px;background:#000}
 .fest.xcal{background:linear-gradient(120deg,#0b6e4f,#1d9a6c 45%,#c9a227);box-shadow:0 8px 24px rgba(29,154,108,.4)}.fest.xcal i{color:#0b6e4f}
 .xchc{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;margin:10px 0}.xchc img{width:100%;border-radius:3px;display:block}
 .fest.ny{background:linear-gradient(120deg,#0b0f2e,#3a1a8a 50%,#c9a227)}
@@ -1116,6 +1126,7 @@ body.g-rb{--bg:#090a14;--bg2:#10142a;--panel:#161c33;--panel2:#1e2747;--line:#2c
     <button class="dropb" id="dropB" hidden></button>
     <button class="happy" id="happy" hidden></button>
     <button class="fest" id="fest" hidden></button>
+    <button class="fest chal" id="chal" hidden></button>
     <button class="fest xcal" id="xcal" hidden></button>
     <button class="wrapb" id="wrapB" hidden><span>🎁</span><div><b>Packkist Wrapped 2026</b><small>Jouw jaar in packs, pulls en kaarten</small></div><i>Bekijk</i></button>
     <button class="potd" id="potd" hidden></button>
@@ -1241,6 +1252,7 @@ body.g-rb{--bg:#090a14;--bg2:#10142a;--panel:#161c33;--panel2:#1e2747;--line:#2c
     <div class="sect"><h2>Profiel</h2></div>
     <div class="kpis" id="pk"></div>
     <div id="best"></div>
+    <div id="ledger" hidden></div>
     <div id="badges"></div>
     <div class="sect"><h2>Geschiedenis</h2></div>
     <div class="list" id="hist"></div>
@@ -1577,6 +1589,7 @@ function addEur(v){ S.bal = r2(S.bal + v); bump('bal'); }
 function addDia(n){ S.dia += n; bump('dia'); }
 // diamanten voor goede pulls: Episch 3, Legendarisch 10
 function hitDia(cards){
+  try { pulled(cards); } catch {}
   const d = cards.reduce((t, c) => t + (c.t >= 4 ? 10 : c.t >= 3 ? 3 : 0), 0);
   if (d){ addDia(d); setTimeout(() => toast(`+${d} ${GEM} voor je hits`), 1200); }
 }
@@ -1997,7 +2010,7 @@ function addXP(x){
   }
 }
 function addSpend(v){
-  S.dFrac += v; const d = Math.floor(S.dFrac / 2); if (d){ S.dFrac -= d * 2; addDia(d); }   // 1 diamant per €2 uitgegeven
+  ledAdd('s', v);  S.dFrac += v; const d = Math.floor(S.dFrac / 2); if (d){ S.dFrac -= d * 2; addDia(d); }   // 1 diamant per €2 uitgegeven
   addXP(v); S.spent = r2(S.spent + v); prog('spend50', v);
 }
 
@@ -2250,7 +2263,7 @@ function renderPacks(){
   $('pushCall').hidden = !pushOffer();
   $('noodCall').hidden = !noodNodig();
   $('lbCall').hidden = !!S.lb?.name || !$('xCall').hidden;
-  renderPotd(); renderEvt(); renderNight(); renderFest(); renderXcal(); renderHappy(); renderDrop(); setTimeout(renderCarou, 0); $('wrapB').hidden = !wrapOpen() || !S.opened; $('wrapB').classList.toggle('new', !S.wrapSeen);
+  renderPotd(); renderEvt(); renderNight(); renderFest(); renderXcal(); renderChal(); chalLoad(); renderHappy(); renderDrop(); setTimeout(renderCarou, 0); $('wrapB').hidden = !wrapOpen() || !S.opened; $('wrapB').classList.toggle('new', !S.wrapSeen);
   const hasProd = S.game === 'pkm' && EPROD.length > 0;
   if (S.shop === 'prod' && !hasProd) S.shop = 'boost';
   const m = S.shop === 'myst', pr = S.shop === 'prod';
@@ -3414,6 +3427,129 @@ async function festOpen(){
   setTimeout(() => fx.remove(), 9000);
 }
 
+// ---------- nieuw vanaf 1 januari 2027: dagelijkse uitdaging, verlanglijst en uitgavenoverzicht ----------
+const NY27 = () => (window.PK_DATE || isoD()) >= '2027-01-01';
+// uitgavenoverzicht: per dag wat je uitgaf (s) en welke waarde je trok (v); wordt al bijgehouden voor het zichtbaar wordt
+function ledAdd(k, v){
+  if (!(v > 0)) return; const d = isoD(), L = S.led ||= {};
+  (L[d] ||= {s:0, v:0})[k] = r2((L[d][k] || 0) + v);
+  const ks = Object.keys(L).sort(); while (ks.length > 120) delete L[ks.shift()];
+}
+function pulled(cards){
+  ledAdd('v', cards.reduce((t, c) => t + (c.v || 0), 0));
+  if (NY27()) wishCheck(cards);
+}
+function renderLedger(){
+  const el = $('ledger'); if (!NY27()){ el.hidden = true; return; }
+  el.hidden = false;
+  const L = S.led || {}, days = Object.keys(L).sort(), T = isoD(), P = S.ledP || '7';
+  const back = n => { const d = new Date(T + 'T12:00:00'); d.setDate(d.getDate() - n); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+  const from = P === '1' ? T : P === '7' ? back(6) : P === '30' ? back(29) : '0000';
+  const sel = days.filter(d => d >= from), sp = r2(sel.reduce((t, d) => t + (L[d].s || 0), 0)), va = r2(sel.reduce((t, d) => t + (L[d].v || 0), 0)), net = r2(va - sp);
+  const last = Array.from({length:14}, (_, k) => back(13 - k)), mx = Math.max(1, ...last.map(d => Math.max(L[d]?.s || 0, L[d]?.v || 0)));
+  const bestP = [...S.hist].sort((a, b) => (b.val - b.cost) - (a.val - a.cost))[0];
+  el.innerHTML = `<div class="ledg"><h3>💶 Uitgavenoverzicht</h3>
+    <div class="seg" style="--n:4;margin:0">${[['1','Vandaag'],['7','7 dagen'],['30','30 dagen'],['all','Totaal']].map(([k, t]) => `<button data-ledp="${k}" aria-pressed="${k === P}">${t}</button>`).join('')}</div>
+    <div class="ledk"><div><b>${eur0(sp)}</b><span>uitgegeven</span></div><div><b>${eur0(va)}</b><span>getrokken waarde</span></div><div><b class="${net >= 0 ? 'pos' : 'neg'}">${net >= 0 ? '+' + eur0(net) : '−' + eur0(-net)}</b><span>${net >= 0 ? 'in de plus' : 'in de min'}</span></div></div>
+    <div class="ledc">${last.map(d => `<div title="${d}"><i style="height:${(L[d]?.s || 0) / mx * 100}%"></i><i class="v" style="height:${(L[d]?.v || 0) / mx * 100}%"></i></div>`).join('')}</div>
+    <div class="ledx"><span>${new Date(last[0] + 'T12:00:00').toLocaleDateString('nl-BE', {day:'numeric', month:'short'})}</span><span>vandaag</span></div>
+    <div class="ledl"><span><i></i>uitgegeven</span><span><i class="v"></i>getrokken waarde</span></div>
+    ${bestP && bestP.val > bestP.cost ? `<p class="soft small" style="margin:10px 0 0">Beste pack van je laatste ${S.hist.length}: <b>${esc(bestP.p)}</b> · ${esc(bestP.top)} · <span class="pos">+${eur0(bestP.val - bestP.cost)}</span></p>` : ''}
+    ${days.length ? `<p class="soft small" style="margin:6px 0 0">Bijgehouden sinds ${new Date(days[0] + 'T12:00:00').toLocaleDateString('nl-BE', {day:'numeric', month:'long'})}. Getrokken waarde = wat je kaarten waard waren toen je ze trok.</p>` : ''}</div>`;
+}
+$('ledger').addEventListener('click', e => { const b = e.target.closest('[data-ledp]'); if (b){ S.ledP = b.dataset.ledp; save(); tick(); renderLedger(); } });
+
+// dagelijkse uitdaging: elke dag opent iedereen gratis een pack uit dezelfde Pokémon-set; de hoogste waarde wint
+const CHAL_DIA = 50;
+function chalSet(){
+  const L = BOOSTERS.filter(B => B.era === 'en' && B.price > 0 && B.price <= 12 && POOL.some(c => c.set === bset(B))).sort((a, b) => a.id < b.id ? -1 : 1);
+  if (!L.length) return null;
+  let h = 0; for (const ch of 'packkist-' + isoD()) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+  return L[h % L.length];
+}
+let CHAL = [], CHALY = null, chalT = 0;
+async function chalLoad(force){
+  if (!NY27() || (!force && Date.now() - chalT < 60000)) return; chalT = Date.now();
+  try { const r = await fetch(`${LB_URL}/daily?select=player,name,value,best,img,set_name,created_at&day=eq.${isoD()}&order=value.desc,created_at.asc&limit=50`, {headers:lbH()}); if (r.ok) CHAL = await r.json(); } catch {}
+  try { const y = new Date(isoD() + 'T12:00:00'); y.setDate(y.getDate() - 1); const yd = y.getFullYear() + '-' + String(y.getMonth() + 1).padStart(2, '0') + '-' + String(y.getDate()).padStart(2, '0');
+    const r = await fetch(`${LB_URL}/daily?select=player,name,value,best,set_name&day=eq.${yd}&order=value.desc,created_at.asc&limit=1`, {headers:lbH()});
+    if (r.ok){ CHALY = (await r.json())[0] || null;
+      if (CHALY && S.lb?.id && CHALY.player === S.lb.id && !(S.chalWon ||= {})[yd]){ S.chalWon[yd] = 1; addDia(CHAL_DIA); (S.badges ||= []).push({g:'pkm', t:'🎯 Uitdaging gewonnen', wk:weekNum()}); save();
+        setTimeout(() => { toast(`🏆 Je won de uitdaging van gisteren! +${CHAL_DIA} ${GEM} en een badge`); fanfare(3); confetti(140); }, 1500); } } } catch {}
+  renderChal(); if ($('sheet').classList.contains('on') && $('chalList')) chalSheet();
+}
+const chalDone = () => S.chal?.day === isoD();
+function renderChal(){
+  const el = $('chal'); if (!NY27() || S.game !== 'pkm'){ el.hidden = true; return; }
+  const B = chalSet(); if (!B){ el.hidden = true; return; }
+  el.hidden = false; el.classList.toggle('done', chalDone());
+  const top = CHAL[0], me = S.lb?.id ? CHAL.findIndex(x => x.player === S.lb.id) : -1;
+  el.innerHTML = `<span class="fic">🎯</span><div><small>Dagelijkse uitdaging · iedereen dezelfde set</small><b>${esc(B.name)}</b>
+    <small>${chalDone() ? (me >= 0 ? `Jij staat ${me + 1}e van ${CHAL.length} · ${eur(+CHAL[me].value)}` : `Jij trok ${eur(S.chal.v)}`) : 'Open je gratis pack'}${top ? ` · #1 ${esc(top.name)} ${eur0(+top.value)}` : ''}</small></div><i>${chalDone() ? 'Gedaan' : 'Gratis'}</i>`;
+}
+$('chal').onclick = () => { chalSheet(); chalLoad(true); };
+function chalSheet(){
+  const B = chalSet(); if (!B) return;
+  const me = S.lb?.id;
+  $('sheetIn').innerHTML = `<div class="hd"><h2>🎯 Dagelijkse uitdaging</h2><button class="x" data-close aria-label="Sluiten">✕</button></div>
+    <div style="display:flex;gap:14px;align-items:center"><div style="width:90px;flex:none">${bstHTML(B)}</div>
+      <p class="small" style="margin:0">Elke dag opent iedereen <b>gratis één ${esc(B.name)}-pack</b>. Wie er de meeste waarde uit haalt, wint de dag: <b>${CHAL_DIA} ${GEM}</b> en een badge. Om middernacht begint een nieuwe uitdaging.</p></div>
+    ${!S.lb?.name ? `<p class="small" style="margin:12px 0 0">Doe mee met de ranglijst bij Vrienden om in de daglijst te komen.</p>` : ''}
+    <button class="b-gold full" id="chalGo" style="margin:14px 0" ${chalDone() ? 'disabled' : ''}>${chalDone() ? `Gedaan: je trok ${eur(S.chal.v)}` : 'Open je gratis pack'}</button>
+    <h3 style="margin:6px 0">Daglijst van vandaag</h3>
+    <div class="lbl chlist" id="chalList">${CHAL.length ? CHAL.map((x, k) => `<div class="lbr ${x.player === me ? 'me' : ''}"><span class="lbn">${['🥇','🥈','🥉'][k] || k + 1}</span>${x.img ? `<img src="${esc(x.img)}" alt="" loading="lazy" onerror="this.remove()">` : ''}
+      <div class="lbt"><b>${esc(x.name)}</b><span class="soft small">beste kaart: ${esc(x.best || '–')}</span></div><i>${eur(+x.value)}</i></div>`).join('') : '<p class="soft small">Nog niemand vandaag. Jij eerst?</p>'}</div>
+    ${CHALY ? `<p class="soft small" style="margin:12px 0 0">🏆 Gisteren won <b>${esc(CHALY.name)}</b> met ${eur(+CHALY.value)} (${esc(CHALY.set_name || '')}).</p>` : ''}`;
+  $('sheet').classList.add('on');
+  $('chalGo').onclick = () => chalOpen();
+}
+function chalOpen(){
+  const B = chalSet(); if (!B || chalDone()) return;
+  S.chal = {day:isoD(), v:0, open:1}; save();
+  $('sheet').classList.remove('on');
+  addOpen(1); prog('open5'); prog('open20');
+  const cards = genBooster(B); cards.cost = 0; cards.chal = 1;   // eerlijk: geen happy hour of andere voordelen
+  for (const c of cards){ c.t = tierOf(c.v, B.price); const im = new Image(); im.src = hires(c.s); }
+  save(); renderTop();
+  tearScreen(B, cards);
+}
+async function chalSubmit(B, cards){
+  const tot = r2(cards.reduce((t, c) => t + c.v, 0)), best = cards.reduce((a, b) => b.v > a.v ? b : a);
+  S.chal = {day:isoD(), v:tot}; save();
+  if (S.lb?.name){ try { await rpc('submit_daily', {...me(), p_value:tot, p_best:best.n, p_img:/^https:\/\//.test(best.s || '') ? best.s : null, p_set:B.name}); } catch {} chalLoad(true); }
+  renderChal();
+}
+
+// verlanglijst: ❤️ bij een kaart; trekt een vriend hem, dan krijg je een melding
+let WISHK = new Map(), wishT = 0, WHITS = [];
+async function wishLoad(){
+  if (!NY27() || !S.lb?.name || Date.now() - wishT < 120000) return; wishT = Date.now();
+  try { const r = await fetch(`${LB_URL}/wishes?select=card,player&limit=2000`, {headers:lbH()}); if (r.ok){ WISHK = new Map(); for (const w of await r.json()) if (w.player !== S.lb.id) WISHK.set(w.card, (WISHK.get(w.card) || 0) + 1); } } catch {}
+}
+function wishCheck(cards){
+  if (!S.lb?.name || !WISHK.size) return;
+  const seen = new Set();
+  for (const c of cards) if (WISHK.has(c.i) && !seen.has(c.i)){ seen.add(c.i); rpc('wish_hit', {...me(), p_card:c.i, p_value:r2(c.v)}).catch(() => {}); }
+}
+const isWish = i => !!(S.wish || {})[i];
+async function wishToggle(c){
+  const W = S.wish ||= {}, on = !W[c.i];
+  if (on){ if (Object.keys(W).length >= 60) return toast('Je verlanglijst is vol (60 kaarten)'); W[c.i] = {n:c.n, s:c.s, ...(c.gm ? {gm:c.gm} : {})}; } else delete W[c.i];
+  save(); toast(on ? `❤️ ${c.n} staat op je verlanglijst` : `${c.n} van je verlanglijst gehaald`);
+  if (S.lb?.name) rpc('save_wish', {...me(), p_card:c.i, p_name:c.n, p_img:/^https:\/\//.test(c.s || '') ? c.s : null, p_gm:c.gm || 'pkm', p_on:on}).catch(() => {});
+  else if (on) setTimeout(() => toast('Doe mee met de ranglijst bij Vrienden om een melding te krijgen als een vriend hem trekt'), 1800);
+}
+function wishHTML(){
+  if (!NY27()) return '';
+  const W = Object.entries(S.wish || {}), H = WHITS;
+  return `<div class="sect" style="margin-top:0"><h2 style="font-size:18px">❤️ Verlanglijst</h2></div>
+    ${H.length ? H.map(h => `<div class="trow hot"><p><b>${esc(h.finder_name)}</b> trok <b>${esc(h.name)}</b> van je verlanglijst · ${agoT(h.created_at)}</p>
+      <div class="trp" style="justify-content:center">${trMini({n:h.name, s:h.img || '', v:+h.value || 0, t:3}, 'heeft ' + esc(h.finder_name))}</div>
+      <div class="trb"><button class="b-gold full" data-wask="${h.id}">Vraag om te ruilen</button></div></div>`).join('') : ''}
+    ${W.length ? `<div class="wishrow">${W.map(([i, w]) => `<div>${w.s ? `<img src="${esc(w.s)}" alt="${esc(w.n)}" loading="lazy">` : `<span class="small">${esc(w.n)}</span>`}<button data-wdel="${esc(i)}" aria-label="Verwijderen">✕</button></div>`).join('')}</div>` : ''}
+    <p class="soft small" style="margin:6px 0 14px">${W.length ? `${W.length} kaart${W.length > 1 ? 'en' : ''}. ` : ''}Tik op ♡ bij een kaart in een album om hem toe te voegen. Trekt een vriend hem, dan krijg je een melding.</p>`;
+}
+
 // ---------- Kerstkalender-pack: echte kerstkaarten uit de Pokémon Holiday Calendars, alleen 24, 25 en 26 december ----------
 // [productId, naam, waarde in euro, jaar] · de kerst-Pikachu van 2022 is de topper
 const HCAL = [[283301,"Pikachu",44.56,2022],[283285,"Abomasnow",0.52,2022],[283287,"Delibird",1.63,2022],[283289,"Ice Rider Calyrex V",0.87,2022],[283290,"Ice Rider Calyrex VMAX",1.94,2022],[283291,"Lapras",4.36,2022],[283292,"Beartic",0.6,2022],[283298,"Eiscue V",1.2,2022],[514441,"Glaceon V",2.34,2023],[514442,"Glaceon VMAX",4.88,2023],[514443,"Cryogonal",0.22,2023],[514444,"Snom",2.15,2023],[514445,"Stantler",0.33,2023],[514446,"Pikachu",2.49,2023],[514447,"Alolan Vulpix V",1.71,2023],[514448,"Glastrier",0.47,2023],[565431,"Chien-Pao ex",1.18,2024],[565434,"Iron Bundle",1.22,2024],[565437,"Pikachu ex",9.49,2024],[565438,"Cetoddle",0.92,2024],[565439,"Frigibax",1.31,2024],[565448,"Vanilluxe",1.09,2024],[565449,"Snorunt",2.61,2024],[579994,"Eiscue ex",0.98,2024],[650941,"Delibird",0.31,2025],[650942,"Pikachu",3.31,2025],[650951,"Eevee",1.98,2025],[650957,"Vanillish",4.15,2025],[650958,"Crabominable",1.92,2025],[650959,"Cryogonal",0.19,2025],[650960,"Glaceon ex",1.55,2025],[650961,"Articuno",0.52,2025]];
@@ -3713,7 +3849,7 @@ setTimeout(() => dropLoad(true), 2000);
 
 // ---------- wat is er nieuw (na een update, één keer) ----------
 const DROP_NEWS = ['🔥 <b>Gelimiteerde drop</b>: één keer per maand (de 15e om 20:00) een speciaal pack met maar 50 stuks voor iedereen samen. 5 kaarten plus een gegarandeerde topkaart, max 2 per speler. Op is op!'];
-const SP_NEWS = ['🏆 <b>Gelukkig nieuwjaar! De seizoenspas heeft nu 100 trappen</b>. Punten: pack +5, dagbonus +10, missie +10 (elk maximaal 4× per dag), ruil +15, grader +10. Op trap 50 en 75 wachten grote beloningen, op trap 100 de topkaart.'];
+const SP_NEWS = ['🏆 <b>Gelukkig nieuwjaar! De seizoenspas heeft nu 100 trappen</b>. Punten: pack +5, dagbonus +10, missie +10 (elk maximaal 4× per dag), ruil +15, grader +10. Op trap 50 en 75 wachten grote beloningen, op trap 100 de topkaart.', '🎯 <b>Dagelijkse uitdaging</b>: elke dag opent iedereen gratis een pack uit dezelfde Pokémon-set. Wie de meeste waarde trekt, wint 50 diamanten en een badge. Je vindt hem bovenaan bij de packs.', '❤️ <b>Verlanglijst</b>: tik op ♡ bij een kaart in een album. Trekt een vriend die kaart, dan krijg je een melding en kun je meteen vragen om te ruilen.', '💶 <b>Uitgavenoverzicht</b>: in je profiel zie je wat je vandaag, deze week en in totaal uitgaf, tegenover de waarde die je trok.'];
 const LATE_NEWS = ['🔨 <b>Veilinghuis</b> (Vrienden → Veiling): zet een kaart op de veiling en laat je vrienden tegen elkaar opbieden.', '📦 <b>Verzegeld beleggen</b>: bewaar booster boxes, tins en ETB\'s verzegeld in je kluisbox; de waarde volgt de echte marktprijs.', '⚡ <b>Happy hour</b>: elke dag 30 minuten dubbele kans op toppers, op een verrassend moment. Met meldingen krijg je een seintje.', '🎨 <b>Eigen stijl</b> (Profiel): koop kaarthoesjes, een profielrand en een openanimatie met je diamanten.'];
 const NEWS = {48:['🎁 <b>Kerstkalender-pack</b>: alleen op 24, 25 en 26 december! Echte kerstkaarten uit de Pokémon Holiday Calendars, met een kans op de kerst-Pikachu. Je vindt het bovenaan bij de packs.'], 47:['🤝 <b>Ruilen in de app</b>: bied een kaart aan een vriend aan. Die krijgt meteen een melding en ziet bovenaan een balk "… wil met je ruilen". Geen codes meer kopiëren en plakken.'], 49:['🔥 <b>Legendarische kaarten</b>: de beroemdste kaarten hebben een gouden label in de winkel: de Base Set Charizard, Gold Star Charizard, de kristallen Lugia, Gengar ex, Latias & Latios en The One Ring. In de Base Set zit zelfs een piepkleine kans op een 1st Edition Charizard PSA 10 van €386.000.', '🏆 <b>Hall of Fame</b>: bij Vrienden → Toppulls staan de grootste pulls ooit, voor altijd bewaard.'], 45:['💶 <b>Je budget altijd in beeld</b>: de kop van elk venster blijft bovenaan staan als je scrolt. Zo zie je ook bij de booster boxes en bundels altijd hoeveel geld en diamanten je nog hebt.'], 43:['💍 <b>The One Ring</b>: in Magic zit The One Ring in de Lord of the Rings-booster, in 5 versies tot €1.026. En de echte genummerde <b>1/1</b> (€1.840.000) kan je ook trekken, met een kans van 1 op 1.000.000.'], 42:['💶 <b>Je saldo bij elk pack</b>: in elk venster (boosters, tins, ETB\'s, boxen) zie je rechtsboven hoeveel geld en diamanten je nog hebt.'], 39:['🔍 <b>Zoeken in je kluis</b>: typ een naam, filter op zeldzaamheid of waarde, en "Alles selecteren" pakt alleen wat je ziet. Tik op een kaart en daarna op de afbeelding om hem groot en scherp te bekijken.'], 38:['⚡ <b>Performance update</b>: de app start sneller en werkt deels offline, en is zuiniger met je batterij.', '🎬 <b>Meer spanning bij het openen</b>: bij een topper trilt de kaart, wordt het donker en draait hij in slow motion om, met nieuwe geluiden en trillingen.', '✨ <b>Kantel-effect</b>: zet het aan in Profiel en de holo-glans beweegt mee als je je telefoon kantelt.'], 36:['✨ <b>Nieuwe lay-out</b>: de acties staan in een schuifbalk bovenaan, je ziet je packs sneller, de menubalk is ruimer (Upgrade zit nu in de kluis) en de beloningen staan in een handigere volgorde.'], 33:['🔔 <b>Meldingen op je telefoon</b>: zet ze aan in Profiel en krijg een seintje bij elke nieuwe versie.'], 34:['💰 <b>Meer lijn in je geld</b>: bij elk pack zie je hoeveel procent je gemiddeld terugkrijgt, je krijgt een waarschuwing bij grote uitgaven, een pack kost nooit meer dan de duurste kaart erin plus €1000, en er is een spaarpot (€1 per uur) en een noodfonds als je blut bent.'], 35:['🏆 <b>Seizoenspas</b>: verdien punten met packs, je dagbonus en missies, en claim bij Beloning 50 trappen met beloningen tot een gegarandeerde topkaart.', '👤 <b>Profiel van vrienden</b>: tik bij Vrienden op een naam en bekijk hun vitrine, badges en beste pull.', '📲 <b>Persoonlijke meldingen</b>: een seintje bij een ruilvoorstel, als je kaart terug is van de grader en als iemand je inhaalt in de weekcompetitie.', '🎄 Het <b>Kerstpack</b>: 5 kaarten uit alle sets met extra kans op toppers en sneeuw bij het openen. Vanaf 31 december wordt het het Nieuwjaarspack met vuurwerk.', '🎁 <b>Packkist Wrapped 2026</b>: je jaaroverzicht met je beste pull, favoriete spel en geluksdag. Deel het met je vrienden!']};
 function whatsNew(){
@@ -3909,6 +4045,7 @@ async function tiltAsk(){   // iPhone vraagt eerst toestemming voor de bewegings
     S.tilt = true; save(); tiltBound = false; if (tiltDeck) tiltOn(tiltDeck); toast('Kantel-effect staat aan: kantel je telefoon bij een holo-kaart'); renderMe(); } catch { toast('Je toestel ondersteunt dit niet'); }
 }
 function boosterSummary(B, cards){
+  if (cards.chal) chalSubmit(B, cards);
   const now = Date.now();
   for (const c of cards){ c.u = S.uid++; c.at = now; c.pack = B.name; c.g = c.one && c.g || null; c.raw = c.v; addDex(c.i); recordBest(c, B.name); }
   const best = cards.reduce((a,b) => b.v > a.v ? b : a); hitDia(cards);
@@ -4012,6 +4149,8 @@ function renderAlbum(){
       <span class="soft small">${nx ? `Bij ${nx[0] * 100}%: ${nx[1]} ◆${nx[2] ? ' + ' + eur(nx[2]) : ''}` : 'Compleet!'}</span></div></button>`; }).join('');
 }
 $('vAlbum').addEventListener('click', e => { const b = e.target.closest('[data-alb]'); if (b){ albumFilter = 'all'; albumSheet(b.dataset.alb); } });
+$('sheetIn').addEventListener('click', e => { const b = e.target.closest('[data-wtog]'); if (!b) return; e.stopPropagation();
+  const c = POOL.find(x => x.i === b.dataset.wtog); if (!c) return; wishToggle(c); b.textContent = isWish(c.i) ? '❤️' : '♡'; });
 function albumSheet(id){
   const A = albums(true).find(a => a.id === id), own = ownMap();
   const cards = [...SETCARDS[id]].sort((a,b) => { const x = cnum(a), y = cnum(b); return x[0].localeCompare(y[0]) || x[1] - y[1]; });
@@ -4021,7 +4160,7 @@ function albumSheet(id){
     <div class="soft small">${have} van ${cards.length} kaarten · nog ${miss.length} nodig (samen ${eur0(miss.reduce((s,c)=>s+c.p,0))})</div>
     <div class="pbar"><i style="width:${have / cards.length * 100}%"></i></div>
     <div class="seg" style="--n:3">${[['all','Alles'],['have','Heb ik'],['miss','Mis ik']].map(([k, t]) => `<button data-af="${k}" data-as="${id}" aria-pressed="${k === albumFilter}">${t}</button>`).join('')}</div>
-    <div class="ag">${list.map(c => `<div class="${own[ownKey(c)] ? '' : 'miss'}">${imgEl(c)}<span class="no">${esc(c.cn || c.i.slice(c.i.lastIndexOf('-') + 1))}</span>${own[ownKey(c)] > 1 ? `<span class="cnt">×${own[ownKey(c)]}</span>` : ''}<span class="tagv">${eur(c.p)}</span></div>`).join('')}</div>`;
+    <div class="ag">${list.map(c => `<div class="${own[ownKey(c)] ? '' : 'miss'}">${NY27() ? `<button class="wh" data-wtog="${esc(c.i)}" aria-label="Verlanglijst">${isWish(c.i) ? '❤️' : '♡'}</button>` : ''}${imgEl(c)}<span class="no">${esc(c.cn || c.i.slice(c.i.lastIndexOf('-') + 1))}</span>${own[ownKey(c)] > 1 ? `<span class="cnt">×${own[ownKey(c)]}</span>` : ''}<span class="tagv">${eur(c.p)}</span></div>`).join('')}</div>`;
   $('sheet').classList.add('on');
 }
 
@@ -4791,7 +4930,7 @@ const trCard = c => ({i:c.i, n:c.n, s:c.s, v:c.v, raw:c.raw, g:c.g, set:c.set, t
 const trPending = () => TR.some(t => t.mine && t.status === 'answered');
 async function trSync(){
   if (!S.lb?.name || trBusy) return; trBusy = true;
-  try { TR = await rpc('my_trades', me()) || []; INC = await rpc('incoming_trades', me()).catch(() => null) || []; } catch { trBusy = false; return; }
+  try { TR = await rpc('my_trades', me()) || []; INC = await rpc('incoming_trades', me()).catch(() => null) || []; if (NY27()){ WHITS = await rpc('my_wish_hits', me()).catch(() => null) || []; wishLoad(); } } catch { trBusy = false; return; }
   let ch = false; S.trDone ||= {};
   for (const t of TR){
     const mine = S.vault.find(c => c.tr === t.code);
@@ -4814,6 +4953,7 @@ function renderTrBar(){
   const ans = TR.filter(t => t.mine && t.status === 'answered'), onTr = view === 'lb' && (S.ftab || 'lb') === 'tr';
   let txt = '';
   if (INC.length) txt = INC.length > 1 ? `🤝 ${INC.length} vrienden willen met je ruilen` : `🤝 ${esc(INC[0].a_name)} wil met je ruilen: ${esc(INC[0].a_card?.n || 'een kaart')}`;
+  else if (NY27() && WHITS.some(h => !(S.whSeen || []).includes(h.id))){ const h = WHITS.find(h => !(S.whSeen || []).includes(h.id)); txt = `❤️ ${esc(h.finder_name)} trok ${esc(h.name)} van je verlanglijst`; }
   else if (ans.length) txt = ans.length > 1 ? `🤝 Je kreeg ${ans.length} ruilvoorstellen` : `🤝 ${esc(ans[0].b_name)} biedt ${esc(ans[0].b_card?.n || 'een kaart')} voor jouw ${esc(ans[0].a_card?.n || 'kaart')}`;
   $('trBar').hidden = !txt || onTr; if (txt) $('trBarTxt').innerHTML = txt;
 }
@@ -4845,7 +4985,8 @@ const TRST = {open:'wacht op een bod', answered:'bod ontvangen', accepted:'gerui
 function renderTrades(){
   if (!S.lb?.name){ $('fTr').innerHTML = needName(); return; }
   const act = TR.filter(t => t.status === 'open' || t.status === 'answered'), old = TR.filter(t => !act.includes(t)).slice(0, 8);
-  $('fTr').innerHTML = `${INC.length ? `<div class="sect" style="margin-top:0"><h2 style="font-size:18px">🤝 Voor jou</h2></div>` + INC.map(t => `<div class="trow hot"><p><b>${esc(t.a_name)}</b> wil met je ruilen</p>
+  if (WHITS.length){ S.whSeen = WHITS.map(h => h.id).slice(0, 50); save(); }
+  $('fTr').innerHTML = wishHTML() + `${INC.length ? `<div class="sect" style="margin-top:0"><h2 style="font-size:18px">🤝 Voor jou</h2></div>` + INC.map(t => `<div class="trow hot"><p><b>${esc(t.a_name)}</b> wil met je ruilen${t.want ? ` en vraagt jouw <b>${esc(t.want.n)}</b>` : ''}</p>
       <div class="trp" style="justify-content:center">${trMini(t.a_card, 'krijg je als je ruilt')}</div>
       <div class="trb"><button class="b-gold" data-trbid="${t.code}">Kaart terug bieden</button><button class="b-ghost" data-trrej="${t.code}">Nee, bedankt</button></div></div>`).join('') : ''}
     <p class="soft" style="margin:${INC.length ? '14px' : '0'} 0 12px">Bied een kaart aan een vriend aan. Die krijgt een melding, kiest een kaart om terug te bieden, en als jij akkoord gaat, wisselen de kaarten vanzelf van kluis.</p>
@@ -4862,8 +5003,9 @@ function renderTrades(){
   $('trNew').onclick = () => trPicker('Welke kaart bied je aan?', c => setTimeout(() => trWho(c), 50));
   $('trLook').onclick = trLook; $('trCode').onkeydown = e => { if (e.key === 'Enter') trLook(); };
 }
+let trWant = null, trWantN = '';
 function trPicker(title, cb){
-  const L = S.vault.filter(c => canPick(c)).sort((a, b) => b.v - a.v).slice(0, 240);
+  const L = S.vault.filter(c => canPick(c)).sort((a, b) => (trWant ? (b.i === trWant) - (a.i === trWant) || (b.n === trWantN) - (a.n === trWantN) : 0) || b.v - a.v).slice(0, 240); trWant = null;
   $('sheetIn').innerHTML = `<div class="hd"><h2>${title}</h2><button class="x" data-close aria-label="Sluiten">✕</button></div>
     <p class="soft small">Kaarten uit alle spellen. Verzamelkaarten, vitrinekaarten en kaarten die al in een ruil zitten kun je niet ruilen.</p>
     <div class="vg">${L.length ? L.map(c => `<button class="vc" data-tpick="${c.u}" style="--tc:${tc(c.t)}">${cardEl(c)}<span class="tagv">${eur0(c.v)}</span></button>`).join('') : '<div class="empty" style="grid-column:1/-1">Geen kaarten om te ruilen.</div>'}</div>`;
@@ -4884,12 +5026,13 @@ async function trLook(){
 function trOpen(code, t){
   $('sheetIn').innerHTML = `<div class="hd"><h2>${esc(t.a_name)} biedt aan</h2><button class="x" data-close aria-label="Sluiten">✕</button></div>
     <div class="trp" style="justify-content:center">${trMini(t.a_card, 'wordt van jou als je ruilt')}</div>
+    ${t.want ? `<p class="small" style="text-align:center;margin:10px 0 0">${esc(t.a_name)} vraagt jouw <b>${esc(t.want.n)}</b>. Die staat vooraan als je een kaart kiest.</p>` : ''}
     <button class="b-gold full" id="trBid" style="margin-top:14px">Kies een kaart om terug te bieden</button>`;
   $('sheet').classList.add('on');
-  $('trBid').onclick = () => trPicker(`Wat bied je ${esc(t.a_name)} aan?`, async c => {
+  $('trBid').onclick = () => { if (t.want){ trWant = t.want.i; trWantN = t.want.n; } trPicker(`Wat bied je ${esc(t.a_name)} aan?`, async c => {
     let r = null; try { r = await rpc('answer_trade', {p_code:code, ...me(), p_card:trCard(c)}); } catch {}
     if (r !== 'ok') return toast(r === 'bezet' ? 'Iemand anders was je net voor.' : r === 'prive' ? 'Dit voorstel is voor iemand anders.' : 'Bieden lukte niet. Probeer het opnieuw.');
-    c.tr = code; save(); if ($('trCode')) $('trCode').value = ''; toast(`Bod verstuurd! ${esc(t.a_name)} moet nog akkoord gaan.`); trSync(); });
+    c.tr = code; save(); if ($('trCode')) $('trCode').value = ''; toast(`Bod verstuurd! ${esc(t.a_name)} moet nog akkoord gaan.`); trSync(); }); };
 }
 function trShare(code){
   const txt = `Ruil met mij in Packkist! Open Vrienden → Ruilen en vul deze code in: ${code}\nhttps://9b5vrm57nb-rgb.github.io/packkist/pokepacks/`;
@@ -4898,6 +5041,12 @@ function trShare(code){
 }
 $('fTr').addEventListener('click', async e => {
   const sh = e.target.closest('[data-trshare]'); if (sh) return trShare(sh.dataset.trshare);
+  const wd = e.target.closest('[data-wdel]'); if (wd){ const w = (S.wish || {})[wd.dataset.wdel]; if (w) wishToggle({i:wd.dataset.wdel, n:w.n, s:w.s, gm:w.gm}); return renderTrades(); }
+  const wa = e.target.closest('[data-wask]');
+  if (wa){ const h = WHITS.find(x => String(x.id) === wa.dataset.wask); if (!h) return;
+    return trPicker(`Wat bied je ${esc(h.finder_name)} aan voor ${esc(h.name)}?`, async c => {
+      try { const code = await rpc('create_trade', {...me(), p_card:trCard(c), p_target:h.finder, p_want:{i:h.card, n:h.name, s:h.img || ''}}); if (!code) throw 0;
+        c.tr = code; save(); toast(`Gevraagd! ${esc(h.finder_name)} krijgt een melding.`); trSync(); } catch { toast('Dat lukte niet. Probeer het opnieuw.'); } }); }
   const bid = e.target.closest('[data-trbid]'); if (bid){ const t = INC.find(x => x.code === bid.dataset.trbid); if (t) trOpen(t.code, t); return; }
   const rej = e.target.closest('[data-trrej]');
   if (rej){ try { await rpc('reject_trade', {p_code:rej.dataset.trrej, ...me()}); toast('Voorstel afgeslagen'); } catch { return toast('Dat lukte niet. Probeer het opnieuw.'); } return trSync(); }
@@ -4915,7 +5064,7 @@ setTimeout(trSync, 3000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) trSync(); });
 
 function renderMe(){
-  renderPush(); renderStyle();
+  renderPush(); renderStyle(); renderLedger();
   const vv = S.vault.reduce((s,c)=>s+c.v,0), net = r2(S.bal + vv - START);
   $('pk').innerHTML = [[`Level ${lvlOf(S.xp)}`, `${Math.round(S.xp)} XP · volgende bij ${xpFor(lvlOf(S.xp)+1)}`, 1],[S.opened,'packs geopend'],[eur0(S.spent),'uitgegeven'],[eur0(S.sold),'verkocht'],
     [S.slabs,'slabs'],[`${S.upWins}/${S.ups}`,'upgrades gewonnen'],[`${S.batWins}/${S.bats}`,'battles gewonnen'],[`<span class="${net>=0?'pos':'neg'}">${net>=0?'+':''}${eur0(net)}</span>`,'resultaat incl. bonussen']]
