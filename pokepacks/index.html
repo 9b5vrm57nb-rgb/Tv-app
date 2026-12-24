@@ -10,7 +10,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Packkist">
 <meta name="theme-color" content="#12072e">
-<meta name="nieuw" content="Performance update">
+<meta name="nieuw" content="Zoeken en filteren in je kluis">
 <meta name="theme-color" content="#12072e">
 <title>Packkist</title>
 <meta name="description" content="Open Pokémon-, Magic-, Disney Lorcana-, One Piece- en Riftbound-packs, mystery packs met een draaiende rol, win kaarten en slabs met hun echte Cardmarket-waarde, verdien diamanten, draai aan het fortuinrad, battle en upgrade.">
@@ -325,6 +325,19 @@ h1,h2,h3{margin:0;line-height:1.1}
 #vk{grid-template-columns:repeat(3,1fr);gap:6px}#vk .kpi{padding:8px 10px}#vk .kpi b{font-size:18px}#vk .kpi span{font-size:11px;line-height:1.2}
 .stickbuy{position:sticky;bottom:0;z-index:3;background:linear-gradient(180deg,transparent,var(--bg,#12072e) 22%);padding:16px 0 6px;margin:8px 0 0}
 .sect{margin-top:22px}
+.vfind{display:flex;flex-direction:column;gap:8px;margin:12px 0 6px}
+.vsearch{position:relative}.vsearch input{width:100%;font:inherit;font-weight:700;min-height:46px;border-radius:14px;border:0;background:var(--panel2);color:var(--ink);padding:0 42px 0 40px;
+  background-image:radial-gradient(circle at 19px 21px,transparent 6px,var(--soft) 6.5px 8px,transparent 8.5px);-webkit-appearance:none;appearance:none}
+.vsearch input::-webkit-search-cancel-button{display:none}.vsearch::after{content:'';position:absolute;left:24px;top:27px;width:7px;height:2px;background:var(--soft);transform:rotate(45deg)}
+.vsearch button{position:absolute;right:6px;top:6px;min-height:34px;width:34px;padding:0;border-radius:50%;background:rgba(255,255,255,.1)}
+.vfil{display:grid;grid-template-columns:1fr 1fr;gap:8px}.vfil select{min-width:0;font:inherit;font-weight:700;min-height:42px;border-radius:12px;border:0;background:var(--panel2);color:var(--ink);padding:0 8px}
+.vcount{min-height:0}
+.zoomable{background:none;padding:0;min-height:0;position:relative;cursor:zoom-in}.zoomhint{display:block;font-size:11px;color:var(--soft);text-align:center;margin-top:6px;font-weight:700}
+.zoomov{position:fixed;inset:0;z-index:90;background:rgba(8,3,24,.92);backdrop-filter:blur(6px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px;opacity:0;transition:opacity .22s;perspective:900px}
+.zoomov.on{opacity:1}.zoomov small{color:var(--soft)}
+.zcard{width:min(88vw,430px,calc((100vh - 200px) * .716));border-radius:4.5%/3.2%;box-shadow:0 0 50px 6px var(--tc),0 20px 60px rgba(0,0,0,.6);transition:transform .12s ease-out;position:relative;overflow:hidden}
+.zcard .cimg,.zcard .slab{width:100%;display:block}
+.zinfo{display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center}.zinfo b{font-size:20px}.zinfo span{color:var(--soft);font-size:13px}.zinfo i{font-style:normal;font-weight:900;font-size:24px;color:var(--yellow)}
 .lbj{background:var(--panel);border-radius:16px;padding:14px}.lbj p{margin:6px 0}
 .lbf{display:flex;gap:8px}.lbf input{flex:1;min-width:0;font:inherit;font-size:16px;font-weight:700;min-height:44px;border-radius:14px;border:0;background:var(--panel2);color:var(--ink);padding:0 12px}
 .lbl{display:flex;flex-direction:column;gap:6px}
@@ -1122,7 +1135,7 @@ body.g-rb{--bg:#090a14;--bg2:#10142a;--panel:#161c33;--panel2:#1e2747;--line:#2c
       <div class="sect"><h2>Mystery packs</h2><span class="soft small">1 kaart per pack</span></div>
       <div class="packs" id="packs"></div>
     </div>
-    <p class="disc"><span id="discSrc">Prijzen: Cardmarket-trendprijs via de Pokémon TCG API, elke 24 uur ververst.</span> Boosterprijzen zijn vaste richtprijzen. Verkopen levert 85% van de marktwaarde op. Slabs zijn fictieve beoordelingen. Alles is nepgeld; je wint geen echte kaarten. <b>Versie 38</b> (performance update).</p>
+    <p class="disc"><span id="discSrc">Prijzen: Cardmarket-trendprijs via de Pokémon TCG API, elke 24 uur ververst.</span> Boosterprijzen zijn vaste richtprijzen. Verkopen levert 85% van de marktwaarde op. Slabs zijn fictieve beoordelingen. Alles is nepgeld; je wint geen echte kaarten. <b>Versie 39</b> (zoeken in je kluis).</p>
   </section>
 
   <section id="v-battle" hidden>
@@ -1159,6 +1172,9 @@ body.g-rb{--bg:#090a14;--bg2:#10142a;--panel:#161c33;--panel2:#1e2747;--line:#2c
     <div id="grwrap"></div>
     <div id="vitr"></div>
     <div class="kpis" id="vk"></div>
+    <div class="vfind"><div class="vsearch"><input id="vq" type="search" placeholder="Zoek een kaart…" autocomplete="off" enterkeyhint="search"><button id="vqx" aria-label="Wissen" hidden>✕</button></div>
+      <div class="vfil"><select id="vrar" aria-label="Zeldzaamheid"></select><select id="vval" aria-label="Waarde"><option value="">Waarde</option><option value="1">vanaf €1</option><option value="10">vanaf €10</option><option value="50">vanaf €50</option><option value="200">vanaf €200</option><option value="slab">Alleen slabs</option></select></div>
+      <div class="vcount soft small" id="vcount"></div></div>
     <div class="vt"><select id="vsort" aria-label="Sorteren"><option value="v">Hoogste waarde</option><option value="t">Nieuwste</option><option value="s">Slabs eerst</option><option value="a">Naam</option></select><select id="vset" aria-label="Kaartset"></select>
       <button class="b-ghost" id="vmode">Selecteren</button><button class="b-ghost" id="vselAll">Alles selecteren</button>
       <button class="b-ghost" id="vselLow" hidden>Onder €1</button><button class="b-ghost" id="vselDup" hidden>Dubbelen</button></div>
@@ -3601,7 +3617,7 @@ setTimeout(() => dropLoad(true), 2000);
 const DROP_NEWS = ['🔥 <b>Gelimiteerde drop</b>: één keer per maand (de 15e om 20:00) een speciaal pack met maar 50 stuks voor iedereen samen. 5 kaarten plus een gegarandeerde topkaart, max 2 per speler. Op is op!'];
 const SP_NEWS = ['🏆 <b>Gelukkig nieuwjaar! De seizoenspas heeft nu 100 trappen</b>. Punten: pack +5, dagbonus +10, missie +10 (elk maximaal 4× per dag), ruil +15, grader +10. Op trap 50 en 75 wachten grote beloningen, op trap 100 de topkaart.'];
 const LATE_NEWS = ['🔨 <b>Veilinghuis</b> (Vrienden → Veiling): zet een kaart op de veiling en laat je vrienden tegen elkaar opbieden.', '📦 <b>Verzegeld beleggen</b>: bewaar booster boxes, tins en ETB\'s verzegeld in je kluisbox; de waarde volgt de echte marktprijs.', '⚡ <b>Happy hour</b>: elke dag 30 minuten dubbele kans op toppers, op een verrassend moment. Met meldingen krijg je een seintje.', '🎨 <b>Eigen stijl</b> (Profiel): koop kaarthoesjes, een profielrand en een openanimatie met je diamanten.'];
-const NEWS = {38:['⚡ <b>Performance update</b>: de app start sneller en werkt deels offline, en is zuiniger met je batterij.', '🎬 <b>Meer spanning bij het openen</b>: bij een topper trilt de kaart, wordt het donker en draait hij in slow motion om, met nieuwe geluiden en trillingen.', '✨ <b>Kantel-effect</b>: zet het aan in Profiel en de holo-glans beweegt mee als je je telefoon kantelt.'], 36:['✨ <b>Nieuwe lay-out</b>: de acties staan in een schuifbalk bovenaan, je ziet je packs sneller, de menubalk is ruimer (Upgrade zit nu in de kluis) en de beloningen staan in een handigere volgorde.'], 33:['🔔 <b>Meldingen op je telefoon</b>: zet ze aan in Profiel en krijg een seintje bij elke nieuwe versie.'], 34:['💰 <b>Meer lijn in je geld</b>: bij elk pack zie je hoeveel procent je gemiddeld terugkrijgt, je krijgt een waarschuwing bij grote uitgaven, een pack kost nooit meer dan de duurste kaart erin plus €1000, en er is een spaarpot (€1 per uur) en een noodfonds als je blut bent.'], 35:['🏆 <b>Seizoenspas</b>: verdien punten met packs, je dagbonus en missies, en claim bij Beloning 50 trappen met beloningen tot een gegarandeerde topkaart.', '👤 <b>Profiel van vrienden</b>: tik bij Vrienden op een naam en bekijk hun vitrine, badges en beste pull.', '📲 <b>Persoonlijke meldingen</b>: een seintje bij een ruilvoorstel, als je kaart terug is van de grader en als iemand je inhaalt in de weekcompetitie.', '🎄 Het <b>Kerstpack</b>: 5 kaarten uit alle sets met extra kans op toppers en sneeuw bij het openen. Vanaf 31 december wordt het het Nieuwjaarspack met vuurwerk.', '🎁 <b>Packkist Wrapped 2026</b>: je jaaroverzicht met je beste pull, favoriete spel en geluksdag. Deel het met je vrienden!']};
+const NEWS = {39:['🔍 <b>Zoeken in je kluis</b>: typ een naam, filter op zeldzaamheid of waarde, en "Alles selecteren" pakt alleen wat je ziet. Tik op een kaart en daarna op de afbeelding om hem groot en scherp te bekijken.'], 38:['⚡ <b>Performance update</b>: de app start sneller en werkt deels offline, en is zuiniger met je batterij.', '🎬 <b>Meer spanning bij het openen</b>: bij een topper trilt de kaart, wordt het donker en draait hij in slow motion om, met nieuwe geluiden en trillingen.', '✨ <b>Kantel-effect</b>: zet het aan in Profiel en de holo-glans beweegt mee als je je telefoon kantelt.'], 36:['✨ <b>Nieuwe lay-out</b>: de acties staan in een schuifbalk bovenaan, je ziet je packs sneller, de menubalk is ruimer (Upgrade zit nu in de kluis) en de beloningen staan in een handigere volgorde.'], 33:['🔔 <b>Meldingen op je telefoon</b>: zet ze aan in Profiel en krijg een seintje bij elke nieuwe versie.'], 34:['💰 <b>Meer lijn in je geld</b>: bij elk pack zie je hoeveel procent je gemiddeld terugkrijgt, je krijgt een waarschuwing bij grote uitgaven, een pack kost nooit meer dan de duurste kaart erin plus €1000, en er is een spaarpot (€1 per uur) en een noodfonds als je blut bent.'], 35:['🏆 <b>Seizoenspas</b>: verdien punten met packs, je dagbonus en missies, en claim bij Beloning 50 trappen met beloningen tot een gegarandeerde topkaart.', '👤 <b>Profiel van vrienden</b>: tik bij Vrienden op een naam en bekijk hun vitrine, badges en beste pull.', '📲 <b>Persoonlijke meldingen</b>: een seintje bij een ruilvoorstel, als je kaart terug is van de grader en als iemand je inhaalt in de weekcompetitie.', '🎄 Het <b>Kerstpack</b>: 5 kaarten uit alle sets met extra kans op toppers en sneeuw bij het openen. Vanaf 31 december wordt het het Nieuwjaarspack met vuurwerk.', '🎁 <b>Packkist Wrapped 2026</b>: je jaaroverzicht met je beste pull, favoriete spel en geluksdag. Deel het met je vrienden!']};
 function whatsNew(){
   const v = myVer(), seen = S.seenVer || 0; S.seenVer = v; save();
   const items = Object.keys(NEWS).map(Number).filter(k => k > seen && k <= v).sort((a, b) => b - a).flatMap(k => NEWS[k]);
@@ -4025,13 +4041,24 @@ function renderVault(){
   $('vset').innerHTML = `<option value="">Alle sets (${mine.length})</option>` + Object.keys(cnt).map(k => [k, setName(k) || k]).sort((x, y) => x[1].localeCompare(y[1]))
     .map(([k, nm]) => `<option value="${esc(k)}" ${k === fs ? 'selected' : ''}>${esc(nm)} (${cnt[k]})</option>`).join('');
   $('vset').hidden = Object.keys(cnt).length < 2 && !fs;
-  const a = mine.filter(c => !fs || csetOf(c) === fs).sort(so === 'v' ? (x,y)=>y.v-x.v : so === 'a' ? (x,y)=>x.n.localeCompare(y.n) : so === 's' ? (x,y)=>(!!y.g - !!x.g) || y.v-x.v : (x,y)=>y.at-x.at);
-  const tot = a.reduce((s,c)=>s+c.v,0), all = S.vault.reduce((s,c)=>s+c.v,0);
+  const q = ($('vq').value || '').trim().toLowerCase(), fr = S.vrar || '', fv = S.vval || '';
+  const inSet = mine.filter(c => !fs || csetOf(c) === fs), rc = {};
+  const crar = c => c.r || BYID.get(c.i)?.r || '';
+  for (const c of inSet){ const r = crar(c); if (r) rc[r] = (rc[r] || 0) + 1; }
+  if (fr && !rc[fr]) S.vrar = '';
+  $('vrar').innerHTML = `<option value="">Zeldzaamheid</option>` + Object.entries(rc).sort((x, y) => y[1] - x[1]).map(([r, n]) => `<option value="${esc(r)}" ${r === S.vrar ? 'selected' : ''}>${esc(r)} (${n})</option>`).join('');
+  $('vval').value = fv; $('vqx').hidden = !q;
+  const a = inSet.filter(c => (!q || c.n.toLowerCase().includes(q) || (setName(csetOf(c)) || '').toLowerCase().includes(q))
+      && (!S.vrar || crar(c) === S.vrar) && (!fv || (fv === 'slab' ? !!c.g : c.v >= +fv))).sort(so === 'v' ? (x,y)=>y.v-x.v : so === 'a' ? (x,y)=>x.n.localeCompare(y.n) : so === 's' ? (x,y)=>(!!y.g - !!x.g) || y.v-x.v : (x,y)=>y.at-x.at);
+  const tot = a.reduce((s,c)=>s+c.v,0), all = S.vault.reduce((s,c)=>s+c.v,0); vShown = a;
+  const filt = !!(q || S.vrar || fv);
+  $('vcount').innerHTML = filt ? `${a.length} van ${inSet.length} kaarten · <button class="lnk" id="vclr">filters wissen</button>` : '';
+  if ($('vclr')) $('vclr').onclick = () => { $('vq').value = ''; S.vrar = ''; S.vval = ''; save(); renderVault(); };
   $('dexTxt').textContent = `${GAMES[S.game].name}-kaarten`;
   renderInv(); renderGrading(); renderVitr();
   $('vk').innerHTML = `<div class="kpi"><b>${a.length}</b><span>kaarten · ${a.filter(c=>c.g).length} slabs</span></div><div class="kpi"><b>${eur0(tot)}</b><span>waarde ${esc(fs ? setName(fs) || fs : GAMES[S.game].name)}</span></div><div class="kpi hl"><b>${eur0(all + S.bal)}</b><span>totaal vermogen (alle spellen)</span></div>`;
   $('vg').innerHTML = a.length ? a.map(c => `<button class="vc ${sel.has(c.u)?'sel':''}" data-u="${c.u}" style="--tc:${tc(c.t)}" aria-label="${esc(c.n)} ${eur(c.v)}">${cardEl(c)}${c.lk ? '<span class="lkb">Verzamel</span>' : c.gr ? '<span class="lkb trb">Bij grader</span>' : c.au ? '<span class="lkb trb">In veiling</span>' : c.tr ? '<span class="lkb trb">In ruil</span>' : isVit(c.u) ? '<span class="lkb vit">Vitrine</span>' : ''}<span class="tagv">${eur0(c.v)}</span></button>`).join('')
-    : `<div class="empty" style="grid-column:1/-1">Je kluis is leeg. Rip een pack!</div>`;
+    : `<div class="empty" style="grid-column:1/-1">${mine.length ? 'Geen kaarten gevonden met deze zoekopdracht of filters.' : 'Je kluis is leeg. Rip een pack!'}</div>`;
   $('vmode').textContent = selMode ? 'Klaar' : 'Selecteren';
   $('vselLow').hidden = !selMode; $('vselDup').hidden = !selMode;
   const sellable = a.filter(canPick), allOn = selMode && sellable.length > 0 && sellable.every(c => sel.has(c.u));
@@ -4043,13 +4070,19 @@ function renderVault(){
 $('vg').addEventListener('click', e => { const b = e.target.closest('[data-u]'); if (!b) return; const u = +b.dataset.u;
   if (selMode){ if (S.vault.find(c => c.u === u)?.lk) return toast('Verzamelkaarten kun je niet verkopen'); if (isVit(u)) return toast('Deze kaart staat in je vitrine en blijft bewaard'); if (isTr(u)) return toast('Deze kaart zit in een ruil of is bij de grader'); sel.has(u) ? sel.delete(u) : sel.add(u); tick(); renderVault(); } else cardSheet(u); });
 $('vsort').onchange = renderVault;
+let vShown = [], vqT = null;
+$('vq').oninput = () => { clearTimeout(vqT); vqT = setTimeout(renderVault, 180); };
+$('vq').onkeydown = e => { if (e.key === 'Enter') e.target.blur(); };
+$('vqx').onclick = () => { $('vq').value = ''; renderVault(); $('vq').focus(); };
+$('vrar').onchange = e => { S.vrar = e.target.value; sel.clear(); save(); renderVault(); };
+$('vval').onchange = e => { S.vval = e.target.value; sel.clear(); save(); renderVault(); };
 $('vmode').onclick = () => { selMode = !selMode; if (!selMode) sel.clear(); renderVault(); };
 $('vset').onchange = e => { (S.vset ||= {})[S.game] = e.target.value; sel.clear(); save(); renderVault(); };
 $('vselAll').onclick = () => {
-  const fs = (S.vset || {})[S.game] || '', all = S.vault.filter(c => inGame(c) && canPick(c) && (!fs || csetOf(c) === fs));
+  const all = vShown.filter(canPick);   // alles wat je nu ziet (set, zoekopdracht en filters)
   if (selMode && all.every(c => sel.has(c.u))) sel.clear(); else { selMode = true; all.forEach(c => sel.add(c.u)); }
   tick(); renderVault(); };
-$('vselLow').onclick = () => { const fs = (S.vset || {})[S.game] || ''; albumSafe(S.vault.filter(c => inGame(c) && c.v < 1 && !c.g && canPick(c) && (!fs || csetOf(c) === fs))).forEach(c => sel.add(c.u)); renderVault(); };
+$('vselLow').onclick = () => { albumSafe(vShown.filter(c => c.v < 1 && !c.g && canPick(c))).forEach(c => sel.add(c.u)); renderVault(); };
 $('vselDup').onclick = () => { const seen = new Set(); const fs = (S.vset || {})[S.game] || ''; S.vault.filter(c => inGame(c) && !c.g && !c.lk && (!fs || csetOf(c) === fs)).sort((a,b) => b.v - a.v).forEach(c => { if (seen.has(c.i)){ if (!isVit(c.u)) sel.add(c.u); } else seen.add(c.i); }); renderVault(); };
 $('vSeg').addEventListener('click', e => { const b = e.target.closest('[data-vs]'); if (!b) return; S.vtab = b.dataset.vs; save(); tick(); renderVault(); });
 $('vclear').onclick = () => { sel.clear(); renderVault(); };
@@ -4064,7 +4097,7 @@ function cardSheet(u){
   const c = S.vault.find(x => x.u === u); if (!c) return;
   $('sheetIn').innerHTML = `<div class="hd"><h2>${esc(c.n)}</h2><button class="x" data-close aria-label="Sluiten">✕</button></div>
     <div style="display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap">
-      <div class="wc" style="--tc:${tc(c.t)};width:min(200px,50vw);animation:none">${cardEl(c)}</div>
+      <button class="wc zoomable" data-zoom="${u}" style="--tc:${tc(c.t)};width:min(200px,50vw);animation:none" aria-label="Groot bekijken">${cardEl(c)}<span class="zoomhint">🔍 Tik om groot te bekijken</span></button>
       <div style="flex:1 1 160px"><div class="wv" style="font-size:36px">${eur(c.v)}</div>
         <div class="soft small">${esc(setName(c.set))} · uit ${esc(c.pack || '')}${c.g ? ` · slab ${c.g} (losse kaart ${eur(c.raw)})` : ''}</div>
         <div style="display:flex;flex-direction:column;gap:8px;margin-top:14px">
@@ -4078,6 +4111,24 @@ function cardSheet(u){
     ${c.g ? '' : `<p class="soft small">De grader beoordeelt je kaart en maakt er een slab van: cijfer 6 (×0,8), 7 (×0,95), 8 (×1,2), 9 (×1,7) of 10 (×3,5). Zolang de kaart weg is, kun je hem niet verkopen of ruilen. Een PSA 10 komt in de toppulls van je vrienden.</p>`}`;
   $('sheet').classList.add('on');
 }
+// ---------- kaart groot bekijken (scherpe foto, holo-glans volgt je vinger of je telefoon) ----------
+function cardZoom(c){
+  const big = {...c, s:hires(c.s)};
+  const z = document.createElement('div'); z.className = 'zoomov';
+  const rr = c.r || BYID.get(c.i)?.r || '';
+  z.innerHTML = `<div class="zcard ${c.rev || !plain(rr) || c.t >= 3 ? 'holo' : ''}" style="--tc:${tc(c.t || 0)}">${cardEl(big)}</div>
+    <div class="zinfo"><b>${esc(c.n)}</b><span>${esc(rr)}${c.g ? ` · slab ${c.g}` : ''} · ${esc(setName(csetOf(c)) || '')}</span><i>${eur(c.v)}</i></div><small>Tik ergens om te sluiten</small>`;
+  document.body.appendChild(z); requestAnimationFrame(() => z.classList.add('on'));
+  const card = z.querySelector('.zcard');
+  const tilt = (x, y) => { card.style.setProperty('--mx', (x * 100) + '%'); card.style.setProperty('--my', (y * 100) + '%'); card.style.transform = `rotateY(${(x - .5) * 22}deg) rotateX(${(.5 - y) * 22}deg)`; };
+  z.addEventListener('pointermove', e => { const r = card.getBoundingClientRect(); tilt(Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)), Math.min(1, Math.max(0, (e.clientY - r.top) / r.height))); });
+  const ori = e => { if (e.gamma == null) return; tilt(.5 + Math.max(-30, Math.min(30, e.gamma)) / 60, .5 + Math.max(-30, Math.min(30, (e.beta || 0) - 45)) / 60); };
+  if (S.tilt) addEventListener('deviceorientation', ori);
+  z.onclick = () => { removeEventListener('deviceorientation', ori); z.classList.remove('on'); setTimeout(() => z.remove(), 250); };
+  tone(880, .06, 'sine', .04);
+}
+document.addEventListener('click', e => { const b = e.target.closest('[data-zoom]'); if (!b) return; const c = S.vault.find(x => x.u === +b.dataset.zoom); if (c) cardZoom(c); });
+
 // ---------- vitrine: je 6 mooiste kaarten per spel bovenaan de kluis ----------
 const VIT_MAX = 6;
 const isVit = u => Object.values(S.vitr || {}).some(L => L.includes(u));
