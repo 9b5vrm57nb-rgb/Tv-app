@@ -10,7 +10,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Packkist">
 <meta name="theme-color" content="#12072e">
-<meta name="nieuw" content="Je budget altijd in beeld">
+<meta name="nieuw" content="Legendarische kaarten en Hall of Fame">
 <meta name="theme-color" content="#12072e">
 <title>Packkist</title>
 <meta name="description" content="Open Pokémon-, Magic-, Disney Lorcana-, One Piece- en Riftbound-packs, mystery packs met een draaiende rol, win kaarten en slabs met hun echte Cardmarket-waarde, verdien diamanten, draai aan het fortuinrad, battle en upgrade.">
@@ -346,6 +346,10 @@ h1,h2,h3{margin:0;line-height:1.1}
 .lbj{background:var(--panel);border-radius:16px;padding:14px}.lbj p{margin:6px 0}
 .lbf{display:flex;gap:8px}.lbf input{flex:1;min-width:0;font:inherit;font-size:16px;font-weight:700;min-height:44px;border-radius:14px;border:0;background:var(--panel2);color:var(--ink);padding:0 12px}
 .lbl{display:flex;flex-direction:column;gap:6px}
+.fame{margin-bottom:6px}.fame h3{margin:0 0 2px;font-size:20px}.fame p{margin:0 0 10px}
+.fame .lbr.top3{background:linear-gradient(90deg,rgba(255,216,74,.14),var(--panel) 60%)}
+.fame .lbr.legend{background:linear-gradient(90deg,rgba(255,216,74,.35),rgba(201,150,44,.12));border:2px solid var(--yellow);box-shadow:0 0 16px rgba(255,200,60,.45)}
+.fame .lbr img{width:38px}
 .lbr{display:flex;align-items:center;gap:10px;background:var(--panel);border-radius:14px;padding:8px 12px}
 .lbr.me{background:linear-gradient(90deg,rgba(255,79,163,.35),rgba(160,44,255,.35));box-shadow:inset 0 0 0 2px var(--pink)}
 .lbr .lbn{width:28px;text-align:center;font-weight:900;font-size:16px}
@@ -1146,7 +1150,7 @@ body.g-rb{--bg:#090a14;--bg2:#10142a;--panel:#161c33;--panel2:#1e2747;--line:#2c
       <div class="sect"><h2>Mystery packs</h2><span class="soft small">1 kaart per pack</span></div>
       <div class="packs" id="packs"></div>
     </div>
-    <p class="disc"><span id="discSrc">Prijzen: Cardmarket-trendprijs via de Pokémon TCG API, elke 24 uur ververst.</span> Boosterprijzen zijn vaste richtprijzen. Verkopen levert 85% van de marktwaarde op. Slabs zijn fictieve beoordelingen. Alles is nepgeld; je wint geen echte kaarten. <b>Versie 45</b> (je budget altijd in beeld).</p>
+    <p class="disc"><span id="discSrc">Prijzen: Cardmarket-trendprijs via de Pokémon TCG API, elke 24 uur ververst.</span> Boosterprijzen zijn vaste richtprijzen. Verkopen levert 85% van de marktwaarde op. Slabs zijn fictieve beoordelingen. Alles is nepgeld; je wint geen echte kaarten. <b>Versie 46</b> (legendarische kaarten en Hall of Fame).</p>
   </section>
 
   <section id="v-battle" hidden>
@@ -2510,20 +2514,32 @@ const BOOSTERS = [
 ];
 const bset = B => B.set || B.id;
 // beroemde kaarten: in de winkel en in het pack-venster tonen waar ze in zitten
-const CHASE = {ltr:{n:'The One Ring', ico:'💍', txt:'De beroemdste kaart uit Magic zit in dit pack, in meerdere versies.',
-  one:{i:'93de9042-cc62-4ade-8d8d-68fdbc84bfae', v:1840000, odds:1e-6, r:'Serialized 1/1',
-    txt:'En de echte genummerde 1/1: daarvan bestaat er maar één ter wereld (in 2023 verkocht voor 2 miljoen dollar). Kans: 1 op 1.000.000 packs.'}}};
-// de genummerde 1/1 als kaartobject
-const oneCard = (set, o) => ({gm:'mtg', i:o.i, n:CHASE[set].n + ' · 1/1', s:mimg(o.i), r:o.r, set, v:o.v, rev:true, slot:'h', one:1});
-const chaseOf = B => B.gm === 'mtg' && CHASE[bset(B)] || null;
+const CHASE = {
+  ltr:{n:'The One Ring', ico:'💍', txt:'De beroemdste kaart uit Magic zit in dit pack, in meerdere versies.',
+    one:{i:'93de9042-cc62-4ade-8d8d-68fdbc84bfae', lab:'1/1', v:1840000, odds:1e-6, r:'Serialized 1/1', kans:'1 op 1.000.000',
+      kop:'De echte 1/1', txt:'De echte genummerde 1/1: daarvan bestaat er maar één ter wereld (in 2023 verkocht voor 2 miljoen dollar).'}},
+  'E-BSS':{n:'Charizard', ico:'🔥', txt:'De bekendste Pokémonkaart ooit: de holo Charizard uit de allereerste Base Set.',
+    one:{lab:'1st Edition PSA 10', v:386000, odds:2e-6, r:'1st Edition', g:10, kans:'1 op 500.000',
+      kop:'1st Edition · PSA 10', txt:'De heilige graal: een perfecte 1st Edition Charizard met cijfer 10. In 2022 werd er een verkocht voor 420.000 dollar.'}},
+  'E-DF':{n:'Charizard Star', ico:'⭐', txt:'Gold Star Charizard: een van de zeldzaamste en duurste Pokémonkaarten die er bestaan.'},
+  'E-AQ':{n:'Lugia', ico:'💎', txt:'De kristallen Lugia uit Aquapolis, de droomkaart van elke e-Reader-verzamelaar.'},
+  'E-RG':{n:'Gengar ex', ico:'👻', txt:'De Gengar ex uit FireRed & LeafGreen: klein in oplage, groot in prijs.'},
+  'E-SM9':{n:'Latias & Latios GX', ico:'🐉', txt:'De alternate art van Latias & Latios: een van de mooiste en duurste kaarten van de Sun & Moon-reeks.'}};
+const chaseOf = B => CHASE[bset(B)] || null;
+const chaseVers = B => { const ch = chaseOf(B); return ch ? POOL.filter(c => c.set === bset(B) && c.n === ch.n && (c.gm || 'pkm') === (B.gm || 'pkm')).sort((a, b) => a.p - b.p) : []; };
+// de onmogelijke versie als kaartobject (1/1, PSA 10 ...)
+function oneCard(B){
+  const ch = chaseOf(B), o = ch.one, base = chaseVers(B).at(-1) || {};
+  return {...(B.gm ? {gm:B.gm} : {}), i:o.i || base.i, n:ch.n + ' · ' + o.lab, s:o.i ? mimg(o.i) : base.s, r:o.r, set:bset(B), v:o.v, rev:true, slot:'h', one:1, ...(o.g ? {g:o.g} : {})};
+}
 function chaseHTML(B){
   const ch = chaseOf(B); if (!ch) return '';
-  const v = POOL.filter(c => c.gm === 'mtg' && c.set === bset(B) && c.n === ch.n).sort((a, b) => a.p - b.p);
+  const v = chaseVers(B);
   if (!v.length) return '';
   const o = ch.one;
-  return `<div class="chase1"><h3>${ch.ico} ${esc(ch.n)} zit in dit pack</h3><p class="small soft">${esc(ch.txt)} ${v.length} versie${v.length > 1 ? 's' : ''}, van ${eur0(v[0].p)} tot ${eur0(v.at(-1).p)}.</p>
+  return `<div class="chase1"><h3>${ch.ico} ${esc(ch.n)} zit in dit pack</h3><p class="small soft">${esc(ch.txt)} ${v.length > 1 ? `${v.length} versies, van ${eur0(v[0].p)} tot ${eur0(v.at(-1).p)}.` : `Waarde: ${eur0(v[0].p)}.`}</p>
     <div class="chase">${v.map(c => `<div>${imgEl(c)}<span class="tagv">${eur0(c.p)}</span></div>`).join('')}</div>
-    ${o ? `<div class="one1"><div class="one1i">${imgEl({s:mimg(o.i), n:ch.n + ' 1/1'})}</div><div><b>De echte 1/1</b><p class="small soft">${esc(o.txt)}</p><span class="wv">${eur0(o.v)}</span></div></div>` : ''}</div>`;
+    ${o ? `<div class="one1"><div class="one1i">${o.g ? cardEl({...v.at(-1), g:o.g}) : imgEl({s:o.i ? mimg(o.i) : v.at(-1).s, n:ch.n})}</div><div><b>${esc(o.kop)}</b><p class="small soft">${esc(o.txt)} Kans: ${o.kans} packs.</p><span class="wv">${eur0(o.v)}</span></div></div>` : ''}</div>`;
 }
 const ERA = {sv:'Scarlet & Violet', swsh:'Sword & Shield', wotc:'Vintage', play:'Play Booster', draft:'Draft Booster', vint:'Vintage', coll:'Collector Booster', lor:'Booster', op:'Booster', rb:'Booster', jp:'Japans pack', en:'Pokémon-booster', fk:'Mystery box', pw:'Booster', swu:'Star Wars: Unlimited', swd:'Star Wars: Destiny', db:'Booster'};
 const MCOUNT = {play:14, draft:15, vint:15, coll:15, lor:12, op:12, rb:14, fk:3, pw:10, swu:16, swd:5, db:12};
@@ -2574,8 +2590,6 @@ function genMtg(B){
     for (let k=0;k<3;k++) add(P(d.U), 0, 'u');
     R() < .33 ? add(anyR([.7, .2, .08]), 1, 'f') : add(P(d.C), 0, 'c');
     add(rm(.125, .03), 0, 'h');
-    const o = CHASE[bset(B)]?.one;   // de genummerde 1/1: heel zeldzaam, vervangt de rare
-    if (o && (window.PK_RING || R() < o.odds)) out[out.length - 1] = oneCard(bset(B), o);
   } else if (B.era === 'vint'){
     for (let k=0;k<11;k++) add(P(d.C), 0, 'c');
     for (let k=0;k<3;k++) add(P(d.U), 0, 'u');
@@ -2955,8 +2969,11 @@ function godPack(B){
   return out;
 }
 const rollPack = B => { if (window.PK_GOD || Math.random() < GOD_RATE) return godPack(B);
-  const a = genBooster(B); if (!happyOn()) return a;   // happy hour: het beste van twee packs
-  const b = genBooster(B), sum = p => p.reduce((t, c) => t + c.v, 0); return sum(b) > sum(a) ? b : a; };
+  let a = genBooster(B);
+  if (happyOn()){ const b = genBooster(B), sum = p => p.reduce((t, c) => t + c.v, 0); if (sum(b) > sum(a)) a = b; }   // happy hour: het beste van twee packs
+  const o = chaseOf(B)?.one;   // de onmogelijke versie van een legendarische kaart vervangt de beste kaart
+  if (o && a.length && (window.PK_RING || Math.random() < o.odds)){ const k = a.reduce((m, c, j) => c.v > a[m].v ? j : m, 0); a[k] = oneCard(B); }
+  return a; };
 function godAlarm(done){
   const ov = $('ov'); ov.classList.add('gold');
   ov.innerHTML = `<div class="god"><div class="siren"></div><div class="siren b"></div><h1>GOD PACK!</h1><p>Elke kaart in dit pack is een hit</p><small>1 op ${Math.round(1 / GOD_RATE).toLocaleString('nl-NL')}</small></div>`;
@@ -3644,7 +3661,7 @@ setTimeout(() => dropLoad(true), 2000);
 const DROP_NEWS = ['🔥 <b>Gelimiteerde drop</b>: één keer per maand (de 15e om 20:00) een speciaal pack met maar 50 stuks voor iedereen samen. 5 kaarten plus een gegarandeerde topkaart, max 2 per speler. Op is op!'];
 const SP_NEWS = ['🏆 <b>Gelukkig nieuwjaar! De seizoenspas heeft nu 100 trappen</b>. Punten: pack +5, dagbonus +10, missie +10 (elk maximaal 4× per dag), ruil +15, grader +10. Op trap 50 en 75 wachten grote beloningen, op trap 100 de topkaart.'];
 const LATE_NEWS = ['🔨 <b>Veilinghuis</b> (Vrienden → Veiling): zet een kaart op de veiling en laat je vrienden tegen elkaar opbieden.', '📦 <b>Verzegeld beleggen</b>: bewaar booster boxes, tins en ETB\'s verzegeld in je kluisbox; de waarde volgt de echte marktprijs.', '⚡ <b>Happy hour</b>: elke dag 30 minuten dubbele kans op toppers, op een verrassend moment. Met meldingen krijg je een seintje.', '🎨 <b>Eigen stijl</b> (Profiel): koop kaarthoesjes, een profielrand en een openanimatie met je diamanten.'];
-const NEWS = {45:['💶 <b>Je budget altijd in beeld</b>: de kop van elk venster blijft bovenaan staan als je scrolt. Zo zie je ook bij de booster boxes en bundels altijd hoeveel geld en diamanten je nog hebt.'], 43:['💍 <b>The One Ring</b>: in Magic zit The One Ring in de Lord of the Rings-booster, in 5 versies tot €1.026. En de echte genummerde <b>1/1</b> (€1.840.000) kan je ook trekken, met een kans van 1 op 1.000.000.'], 42:['💶 <b>Je saldo bij elk pack</b>: in elk venster (boosters, tins, ETB\'s, boxen) zie je rechtsboven hoeveel geld en diamanten je nog hebt.'], 39:['🔍 <b>Zoeken in je kluis</b>: typ een naam, filter op zeldzaamheid of waarde, en "Alles selecteren" pakt alleen wat je ziet. Tik op een kaart en daarna op de afbeelding om hem groot en scherp te bekijken.'], 38:['⚡ <b>Performance update</b>: de app start sneller en werkt deels offline, en is zuiniger met je batterij.', '🎬 <b>Meer spanning bij het openen</b>: bij een topper trilt de kaart, wordt het donker en draait hij in slow motion om, met nieuwe geluiden en trillingen.', '✨ <b>Kantel-effect</b>: zet het aan in Profiel en de holo-glans beweegt mee als je je telefoon kantelt.'], 36:['✨ <b>Nieuwe lay-out</b>: de acties staan in een schuifbalk bovenaan, je ziet je packs sneller, de menubalk is ruimer (Upgrade zit nu in de kluis) en de beloningen staan in een handigere volgorde.'], 33:['🔔 <b>Meldingen op je telefoon</b>: zet ze aan in Profiel en krijg een seintje bij elke nieuwe versie.'], 34:['💰 <b>Meer lijn in je geld</b>: bij elk pack zie je hoeveel procent je gemiddeld terugkrijgt, je krijgt een waarschuwing bij grote uitgaven, een pack kost nooit meer dan de duurste kaart erin plus €1000, en er is een spaarpot (€1 per uur) en een noodfonds als je blut bent.'], 35:['🏆 <b>Seizoenspas</b>: verdien punten met packs, je dagbonus en missies, en claim bij Beloning 50 trappen met beloningen tot een gegarandeerde topkaart.', '👤 <b>Profiel van vrienden</b>: tik bij Vrienden op een naam en bekijk hun vitrine, badges en beste pull.', '📲 <b>Persoonlijke meldingen</b>: een seintje bij een ruilvoorstel, als je kaart terug is van de grader en als iemand je inhaalt in de weekcompetitie.', '🎄 Het <b>Kerstpack</b>: 5 kaarten uit alle sets met extra kans op toppers en sneeuw bij het openen. Vanaf 31 december wordt het het Nieuwjaarspack met vuurwerk.', '🎁 <b>Packkist Wrapped 2026</b>: je jaaroverzicht met je beste pull, favoriete spel en geluksdag. Deel het met je vrienden!']};
+const NEWS = {46:['🔥 <b>Legendarische kaarten</b>: de beroemdste kaarten hebben een gouden label in de winkel: de Base Set Charizard, Gold Star Charizard, de kristallen Lugia, Gengar ex, Latias & Latios en The One Ring. In de Base Set zit zelfs een piepkleine kans op een 1st Edition Charizard PSA 10 van €386.000.', '🏆 <b>Hall of Fame</b>: bij Vrienden → Toppulls staan de grootste pulls ooit, voor altijd bewaard.'], 45:['💶 <b>Je budget altijd in beeld</b>: de kop van elk venster blijft bovenaan staan als je scrolt. Zo zie je ook bij de booster boxes en bundels altijd hoeveel geld en diamanten je nog hebt.'], 43:['💍 <b>The One Ring</b>: in Magic zit The One Ring in de Lord of the Rings-booster, in 5 versies tot €1.026. En de echte genummerde <b>1/1</b> (€1.840.000) kan je ook trekken, met een kans van 1 op 1.000.000.'], 42:['💶 <b>Je saldo bij elk pack</b>: in elk venster (boosters, tins, ETB\'s, boxen) zie je rechtsboven hoeveel geld en diamanten je nog hebt.'], 39:['🔍 <b>Zoeken in je kluis</b>: typ een naam, filter op zeldzaamheid of waarde, en "Alles selecteren" pakt alleen wat je ziet. Tik op een kaart en daarna op de afbeelding om hem groot en scherp te bekijken.'], 38:['⚡ <b>Performance update</b>: de app start sneller en werkt deels offline, en is zuiniger met je batterij.', '🎬 <b>Meer spanning bij het openen</b>: bij een topper trilt de kaart, wordt het donker en draait hij in slow motion om, met nieuwe geluiden en trillingen.', '✨ <b>Kantel-effect</b>: zet het aan in Profiel en de holo-glans beweegt mee als je je telefoon kantelt.'], 36:['✨ <b>Nieuwe lay-out</b>: de acties staan in een schuifbalk bovenaan, je ziet je packs sneller, de menubalk is ruimer (Upgrade zit nu in de kluis) en de beloningen staan in een handigere volgorde.'], 33:['🔔 <b>Meldingen op je telefoon</b>: zet ze aan in Profiel en krijg een seintje bij elke nieuwe versie.'], 34:['💰 <b>Meer lijn in je geld</b>: bij elk pack zie je hoeveel procent je gemiddeld terugkrijgt, je krijgt een waarschuwing bij grote uitgaven, een pack kost nooit meer dan de duurste kaart erin plus €1000, en er is een spaarpot (€1 per uur) en een noodfonds als je blut bent.'], 35:['🏆 <b>Seizoenspas</b>: verdien punten met packs, je dagbonus en missies, en claim bij Beloning 50 trappen met beloningen tot een gegarandeerde topkaart.', '👤 <b>Profiel van vrienden</b>: tik bij Vrienden op een naam en bekijk hun vitrine, badges en beste pull.', '📲 <b>Persoonlijke meldingen</b>: een seintje bij een ruilvoorstel, als je kaart terug is van de grader en als iemand je inhaalt in de weekcompetitie.', '🎄 Het <b>Kerstpack</b>: 5 kaarten uit alle sets met extra kans op toppers en sneeuw bij het openen. Vanaf 31 december wordt het het Nieuwjaarspack met vuurwerk.', '🎁 <b>Packkist Wrapped 2026</b>: je jaaroverzicht met je beste pull, favoriete spel en geluksdag. Deel het met je vrienden!']};
 function whatsNew(){
   const v = myVer(), seen = S.seenVer || 0; S.seenVer = v; save();
   const items = Object.keys(NEWS).map(Number).filter(k => k > seen && k <= v).sort((a, b) => b - a).flatMap(k => NEWS[k]);
@@ -3839,7 +3856,7 @@ async function tiltAsk(){   // iPhone vraagt eerst toestemming voor de bewegings
 }
 function boosterSummary(B, cards){
   const now = Date.now();
-  for (const c of cards){ c.u = S.uid++; c.at = now; c.pack = B.name; c.g = null; c.raw = c.v; addDex(c.i); recordBest(c, B.name); }
+  for (const c of cards){ c.u = S.uid++; c.at = now; c.pack = B.name; c.g = c.one && c.g || null; c.raw = c.v; addDex(c.i); recordBest(c, B.name); }
   const best = cards.reduce((a,b) => b.v > a.v ? b : a); hitDia(cards);
   if (best.t >= 3 || !plain(best.r)) prog('hit'); if (best.v >= 10) prog('big10');
   if (best.v >= 1) { S.feed.unshift({n:best.n, s:best.s, v:best.v, t:best.t, g:null, gm:best.gm}); S.feed = S.feed.slice(0, 20); }
@@ -3896,7 +3913,7 @@ function quickOpen(id){
 }
 function boxSummary(B, all, cost, n){
   const now = Date.now();
-  for (const c of all){ c.u = S.uid++; c.at = now; c.pack = B.name; c.g = null; c.raw = c.v; addDex(c.i); recordBest(c, B.name); }
+  for (const c of all){ c.u = S.uid++; c.at = now; c.pack = B.name; c.g = c.one && c.g || null; c.raw = c.v; addDex(c.i); recordBest(c, B.name); }
   const sorted = [...all].sort((a,b) => b.v - a.v), best = sorted[0]; hitDia(all);
   if (sorted.some(c => c.t >= 3 || !plain(c.r))) prog('hit'); if (best.v >= 10) prog('big10');
   for (const c of sorted.slice(0, 3).reverse()) if (c.v >= 1) S.feed.unshift({n:c.n, s:c.s, v:c.v, t:c.t, g:null, gm:c.gm});
@@ -4665,17 +4682,19 @@ document.addEventListener('click', e => { const b = e.target.closest('[data-ft2]
 const agoT = t => { const m = Math.max(1, Math.round((Date.now() - new Date(t)) / 60000)); return m < 60 ? m + ' min geleden' : m < 1440 ? Math.round(m / 60) + ' uur geleden' : Math.round(m / 1440) + ' dag' + (m >= 2880 ? 'en' : '') + ' geleden'; };
 
 // ---------- live pull-feed: alleen speciale pulls (vanaf €200 of PSA 10) ----------
-const FEED_MIN = 200; let feedQ = [], feedRows = [], feedTm = null;
+const FEED_MIN = 200; let feedQ = [], feedRows = [], feedTm = null, fameRows = [];
 function feedReport(c){ if (!S.lb?.name || !(c.v >= FEED_MIN || c.g === 10)) return; feedQ.push(c); clearTimeout(feedTm); feedTm = setTimeout(feedFlush, 1500); }
 async function feedFlush(){
   while (feedQ.length){ const c = feedQ.shift();
-    try { await rpc('report_pull', {...me(), p_card:c.n, p_img:/^https:\/\//.test(c.s || '') ? c.s : null, p_value:Math.min(100000, r2(c.v)), p_grade:c.g === 10 ? 10 : null, p_game:gmOf(c)}); } catch {} }
+    try { await rpc('report_pull', {...me(), p_card:c.n, p_img:/^https:\/\//.test(c.s || '') ? c.s : null, p_value:Math.min(2000000, r2(c.v)), p_grade:c.g === 10 ? 10 : null, p_game:gmOf(c)}); } catch {} }
   feedLoad();
 }
 async function feedLoad(){
   try { const since = new Date(Date.now() - 48 * 3600e3).toISOString();
     const r = await fetch(`${LB_URL}/pulls?select=name,card,img,value,grade,game,created_at&created_at=gt.${since}&order=created_at.desc&limit=25`, {headers:lbH()});
-    if (r.ok) feedRows = await r.json(); } catch {}
+    if (r.ok) feedRows = await r.json();
+    const f = await fetch(`${LB_URL}/fame?select=name,card,img,value,grade,game,created_at&order=value.desc&limit=100`, {headers:lbH()});
+    if (f.ok){ const seen = new Set(); fameRows = (await f.json()).filter(x => { const k = x.name + '|' + x.card; return !seen.has(k) && seen.add(k); }).slice(0, 10); } } catch {}
   renderFeed(); if (view === 'lb' && (S.ftab || 'lb') === 'pl') renderFeedList();
 }
 const feedItem = f => `<span class="fi">${f.img ? `<img src="${esc(f.img)}" alt="" onerror="this.remove()">` : ''}<span><b>${esc(f.name)}</b> trok <b>${esc(f.card)}</b>${f.grade === 10 ? ' <em>PSA 10</em>' : ''} · <i>${eur(+f.value)}</i></span></span>`;
@@ -4685,8 +4704,18 @@ function renderFeed(){
   const row = L.map(feedItem).join('<span class="fsep">✦</span>');
   $('pfeed').innerHTML = `<span class="flive">LIVE</span><div class="fwin"><div class="ftrack" style="--d:${8 + L.length * 5}s">${row}<span class="fsep">✦</span>${row}<span class="fsep">✦</span></div></div>`;
 }
+// Hall of Fame: de 10 beste pulls ooit (elke kaart één keer per speler), voor altijd bewaard
+const fameLegend = f => /1\/1|PSA 10/.test(f.card) || f.grade === 10;
+function fameHTML(){
+  if (!fameRows.length) return '';
+  const M = ['🥇', '🥈', '🥉'];
+  return `<div class="fame"><h3>🏆 Hall of Fame</h3><p class="soft small">De grootste pulls ooit, voor altijd bewaard.</p>
+    <div class="lbl">${fameRows.map((f, k) => `<div class="lbr ${fameLegend(f) ? 'legend' : k < 3 ? 'top3' : ''}"><span class="lbn">${M[k] || '#' + (k + 1)}</span>${f.img ? `<img src="${esc(f.img)}" alt="" loading="lazy" onerror="this.remove()">` : ''}
+      <div class="lbt"><b>${esc(f.name)}</b><span class="soft small">${esc(f.card)}${f.grade === 10 && !/PSA 10/.test(f.card) ? ' · PSA 10' : ''} · ${new Date(f.created_at).toLocaleDateString('nl-BE', {day:'numeric', month:'short', year:'numeric'})}</span></div><i>${eur0(+f.value)}</i></div>`).join('')}</div></div>
+    <h3 style="margin:16px 0 4px">🔥 Laatste 48 uur</h3>`;
+}
 function renderFeedList(){
-  $('fPl').innerHTML = `<p class="soft" style="margin:0 0 12px">Hier verschijnen de echte toppers van iedereen op de ranglijst: kaarten vanaf ${eur(FEED_MIN)} en PSA 10-slabs, van de laatste 48 uur.</p>` +
+  $('fPl').innerHTML = fameHTML() + `<p class="soft" style="margin:0 0 12px">Hier verschijnen de echte toppers van iedereen op de ranglijst: kaarten vanaf ${eur(FEED_MIN)} en PSA 10-slabs, van de laatste 48 uur.</p>` +
     (feedRows.length ? `<div class="lbl">${feedRows.map(f => `<div class="lbr">${f.img ? `<img src="${esc(f.img)}" alt="" loading="lazy" onerror="this.remove()">` : '<span class="lbn">🔥</span>'}
       <div class="lbt"><b>${esc(f.name)}</b><span class="soft small">${esc(f.card)}${f.grade === 10 ? ' · PSA 10' : ''} · ${agoT(f.created_at)}</span></div><i>${eur(+f.value)}</i></div>`).join('')}</div>`
       : '<p class="soft small">Nog geen toppulls in de laatste 48 uur. Trek jij de eerste?</p>');
