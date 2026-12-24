@@ -170,18 +170,20 @@ def main(out):
         for p in prods:
             nm = p['name']
             soort = ('etb' if re.search(r'Elite Trainer Box', nm) else 'mini' if re.search(r'Mini Tin', nm) else 'tin' if re.search(r'\bTin\b', nm)
-                     else 'prem' if re.search(r'Premium Collection', nm) else 'box' if re.search(r'\b(?:ex|EX|GX|V|VMAX|VSTAR)\s+(?:Collection\s+)?Box\b', nm) else None)
+                     else 'bbox' if re.search(r'Booster Box$', nm) and not re.search(r'Half|Mini|Enhanced|Pokemon Center', nm) else 'prem' if re.search(r'Premium Collection', nm) else 'box' if re.search(r'\b(?:ex|EX|GX|V|VMAX|VSTAR)\s+(?:Collection\s+)?Box\b', nm) else None)
             if not soort or WEG.search(nm) or not p.get('imageCount'):
                 continue
             q = pr.get(p['productId'], {})
             v = q.get('Normal') or (max(q.values()) if q else 0)
-            if not v or v > 1500:
+            if not v or v > (25000 if soort == 'bbox' else 1500):
                 continue
             ed, t = tekst(p)
             if ed.get('Number'):
                 continue
-            n = aantal(t, {'etb': 9, 'tin': 4, 'mini': 2, 'prem': 6, 'box': 4}[soort])
-            if not 1 <= n <= 16:
+            n = aantal(t, {'etb': 9, 'tin': 4, 'mini': 2, 'prem': 6, 'box': 4, 'bbox': 36}[soort])
+            if soort == 'bbox' and not 18 <= n <= 36:
+                n = 36
+            if not 1 <= n <= 36:
                 continue
             d = g['publishedOn'][:10] if eigen else datum(p['productId'])
             if eigen and eigen in sid_sets:
