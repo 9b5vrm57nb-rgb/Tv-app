@@ -655,6 +655,9 @@ h1,h2,h3{margin:0;line-height:1.1}
 .prod{display:grid;grid-template-columns:96px 1fr auto;gap:12px;align-items:center;background:var(--panel);border-radius:16px;padding:10px;margin-bottom:8px}
 .prod b{display:block;font-size:16px}
 .prod button{min-height:46px;padding:0 12px;font-size:15px}
+.chb{position:absolute;top:8px;left:8px;white-space:nowrap;font-family:system-ui,sans-serif;z-index:6;background:linear-gradient(135deg,#ffe58a,#c9962c);color:#3a2400;font-weight:900;font-size:11px;border-radius:99px;padding:2px 8px;box-shadow:0 0 12px rgba(255,200,60,.6)}
+.chase1{margin:14px 0 4px;padding:12px;border-radius:16px;background:linear-gradient(135deg,rgba(255,216,74,.16),rgba(201,150,44,.06));border:1px solid rgba(255,216,74,.4)}
+.chase1 h3{margin:0 0 4px;color:var(--yellow)}.chase1 p{margin:0 0 8px}
 .sbadge{position:absolute;top:8px;right:8px;z-index:6;background:var(--green);color:#00331a;font-weight:900;font-size:12px;border-radius:99px;padding:2px 8px;box-shadow:0 2px 6px rgba(0,0,0,.4)}
 .sealed{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px;margin-bottom:6px}
 .sealed .bt{width:110px;flex:none}
@@ -2508,6 +2511,16 @@ const BOOSTERS = [
   {gm:'lor', id:'l14', set:'14', name:'Hyperia City', year:2026, price:4.5, era:'lor', c:['#d17a2f','#1a1a5a']},
 ];
 const bset = B => B.set || B.id;
+// beroemde kaarten: in de winkel en in het pack-venster tonen waar ze in zitten
+const CHASE = {ltr:{n:'The One Ring', ico:'💍', txt:'De beroemdste kaart uit Magic zit in dit pack, in meerdere versies. De echte genummerde 1-van-1 bestaat maar één keer ter wereld en zit er niet in.'}};
+const chaseOf = B => B.gm === 'mtg' && CHASE[bset(B)] || null;
+function chaseHTML(B){
+  const ch = chaseOf(B); if (!ch) return '';
+  const v = POOL.filter(c => c.gm === 'mtg' && c.set === bset(B) && c.n === ch.n).sort((a, b) => a.p - b.p);
+  if (!v.length) return '';
+  return `<div class="chase1"><h3>${ch.ico} ${esc(ch.n)} zit in dit pack</h3><p class="small soft">${esc(ch.txt)} ${v.length} versie${v.length > 1 ? 's' : ''}, van ${eur0(v[0].p)} tot ${eur0(v.at(-1).p)}.</p>
+    <div class="chase">${v.map(c => `<div>${imgEl(c)}<span class="tagv">${eur0(c.p)}</span></div>`).join('')}</div></div>`;
+}
 const ERA = {sv:'Scarlet & Violet', swsh:'Sword & Shield', wotc:'Vintage', play:'Play Booster', draft:'Draft Booster', vint:'Vintage', coll:'Collector Booster', lor:'Booster', op:'Booster', rb:'Booster', jp:'Japans pack', en:'Pokémon-booster', fk:'Mystery box', pw:'Booster', swu:'Star Wars: Unlimited', swd:'Star Wars: Destiny', db:'Booster'};
 const MCOUNT = {play:14, draft:15, vint:15, coll:15, lor:12, op:12, rb:14, fk:3, pw:10, swu:16, swd:5, db:12};
 // kans per pack (benadering van echte pull rates)
@@ -3193,7 +3206,7 @@ function renderBoosters(){
   if (intl){ const n = {}; for (const B of BOOSTERS) if (!B.gm && !B.jp) n[bg(B)] = (n[bg(B)] || 0) + 1;
     $('eraSel').innerHTML = `<option value="">Alle sets (${Object.values(n).reduce((a, b) => a + b, 0)})</option>` + Object.keys(EGRP).filter(k => n[k]).map(k => `<option value="${k}" ${k === eg ? 'selected' : ''}>${EGRPT[k]} (${n[k]})</option>`).join(''); }
   $('boosters').innerHTML = BOOSTERS.filter(B => inGame(B) && (!pk || sp.is(B) === jpOn) && (!eg || bg(B) === eg) && POOL.some(c => c.set === bset(B))).sort((a, b) => pk && (jpOn || sp.newest || intl) ? (b.date || b.year + '') .localeCompare(a.date || a.year + '') : 0).map(B => { const d = bdata(B), n = S.sealed[B.id]?.n;
-    return `<button class="bt" data-b="${B.id}" style="position:relative">${n ? `<span class="sbadge">${n} ongeopend</span>` : ''}${bstHTML(B)}<h3>${esc(B.name)}</h3><div class="bp"><span class="era">${B.year}</span><b>${bprice(B) < B.price ? `<s class="soft" style="font-size:.7em">${eur(B.price)}</s> ` : ''}${eur(bprice(B))}</b></div>${evTag(B, bprice(B))}</button>`; }).join('');
+    return `<button class="bt" data-b="${B.id}" style="position:relative">${n ? `<span class="sbadge">${n} ongeopend</span>` : ''}${chaseOf(B) ? `<span class="chb">${chaseOf(B).ico} ${esc(chaseOf(B).n)}</span>` : ''}${bstHTML(B)}<h3>${esc(B.name)}</h3><div class="bp"><span class="era">${B.year}</span><b>${bprice(B) < B.price ? `<s class="soft" style="font-size:.7em">${eur(B.price)}</s> ` : ''}${eur(bprice(B))}</b></div>${evTag(B, bprice(B))}</button>`; }).join('');
 }
 $('boosters').addEventListener('click', e => { const b = e.target.closest('[data-b]'); if (b) boosterSheet(b.dataset.b); });
 // twee soorten boosters binnen één spel: Pokémon internationaal/Japans, Star Wars Unlimited/Destiny
@@ -3245,6 +3258,7 @@ function boosterSheet(id){
       <div><div class="soft small">${esc(ERA[B.era])} · ${B.year}</div><div class="wv" style="font-size:34px;margin:4px 0">${eur(B.price)}</div>
         <div class="small">Inhoud: ${slots}.</div>
         <div class="small soft" style="margin-top:6px">Gemiddelde waarde per pack ≈ ${eur(d.ev)}</div>${evTag(B, bprice(B))}${B.mkt ? `<div class="small soft" style="margin-top:4px">Marktprijs van een verzegeld pack: ${eur(B.mkt)}. In Packkist kost een pack nooit meer dan de duurste kaart erin (${eur(d.top[0]?.p || 0)}) plus €${PRICE_ROOM}.</div>` : ''}</div></div>
+    ${chaseHTML(B)}
     <div class="sect" style="margin:14px 0 4px"><h3>Topkaarten</h3></div>
     <div class="chase">${d.top.map(c => `<div>${imgEl(c)}<span class="tagv">${eur0(c.p)}</span></div>`).join('')}</div>
     <h3>Kansen per pack</h3>
