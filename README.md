@@ -129,7 +129,7 @@ verboden booster (de duurste van het spel, -25%, 1 per nacht) aan, en koopt die 
 
 **Dragon Ball verwijderd (versie 41).** Ook Dragon Ball Super (eveneens van Bandai, met een watermerk op de foto's) zit niet meer in Packkist. Kaarten en ongeopende packs worden uitbetaald tegen de volledige waarde, gratis packs worden Pokémon-packs; wie nog spullen van beide spellen had, krijgt één samengevoegde uitleg. De beurt van Dragon Ball bij het pack van de dag en het weekevent gaat naar Star Wars. `dragonball.py` en `dragonball.json` zijn weg.
 
-**Saldo bij elk pack (versie 42).** Een geopend venster (booster, tin, ETB, box…) bedekt de bovenbalk; daarom toont de kop van elk venster rechtsboven je saldo en diamanten. Het wordt automatisch toegevoegd aan elke venster-kop (`.wal`) en ververst samen met de bovenbalk.
+**Saldo bij elk pack (versie 42).** Een geopend venster (booster, tin, ETB, box…) bedekt de bovenbalk; daarom toont de kop van elk venster rechtsboven je saldo en diamanten. Het wordt automatisch toegevoegd aan elke venster-kop (`.wal`) en ververst samen met de bovenbalk. De kop van een venster blijft vast bovenaan staan als je scrolt (bv. naar de booster boxes), zodat je saldo altijd zichtbaar is.
 
 **The One Ring.** Beroemde kaarten staan in `CHASE` (nu: The One Ring in Lord of the Rings). Hun booster krijgt in de winkel een gouden label, en het pack-venster toont een blok "💍 The One Ring zit in dit pack" met de afbeelding en prijs van elke versie die je kunt trekken (de genummerde 1-van-1 telt niet mee).
 Een `CHASE`-kaart kan een `one` hebben: de genummerde 1/1 (The One Ring, €1.840.000) die in de draft-booster de rare vervangt met een kans van 1 op 1.000.000 (`window.PK_RING` forceert hem om te testen). Versie 43.
