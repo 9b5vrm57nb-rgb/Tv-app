@@ -10,7 +10,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Packkist">
 <meta name="theme-color" content="#12072e">
-<meta name="nieuw" content="Ruilen in de app">
+<meta name="nieuw" content="Kerstkalender-pack">
 <meta name="theme-color" content="#12072e">
 <title>Packkist</title>
 <meta name="description" content="Open Pokémon-, Magic-, Disney Lorcana-, One Piece- en Riftbound-packs, mystery packs met een draaiende rol, win kaarten en slabs met hun echte Cardmarket-waarde, verdien diamanten, draai aan het fortuinrad, battle en upgrade.">
@@ -220,6 +220,8 @@ h1,h2,h3{margin:0;line-height:1.1}
   background:linear-gradient(120deg,#b3001b,#e8384f 45%,#0b6e4f);box-shadow:0 8px 24px rgba(232,56,79,.4)}
 .fest::after{content:'';position:absolute;inset:0;background:radial-gradient(2px 2px at 20% 30%,#fff 50%,transparent 51%),radial-gradient(2px 2px at 70% 60%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 45% 80%,#fff 50%,transparent 51%),radial-gradient(2px 2px at 85% 20%,#fff 50%,transparent 51%);opacity:.7;animation:snowB 6s linear infinite}
 @keyframes snowB{from{background-position:0 -40px}to{background-position:0 40px}}
+.fest.xcal{background:linear-gradient(120deg,#0b6e4f,#1d9a6c 45%,#c9a227);box-shadow:0 8px 24px rgba(29,154,108,.4)}.fest.xcal i{color:#0b6e4f}
+.xchc{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;margin:10px 0}.xchc img{width:100%;border-radius:3px;display:block}
 .fest.ny{background:linear-gradient(120deg,#0b0f2e,#3a1a8a 50%,#c9a227)}
 .fest .fic{font-size:34px}.fest div{flex:1;display:flex;flex-direction:column;gap:1px;z-index:1}.fest b{font-size:20px;font-weight:900}.fest small{font-size:12px;opacity:.9}
 .fest i{font-style:normal;background:#fff;color:#b3001b;border-radius:999px;padding:8px 12px;font-weight:900;z-index:1}.fest.ny i{color:#3a1a8a}
@@ -1110,6 +1112,7 @@ body.g-rb{--bg:#090a14;--bg2:#10142a;--panel:#161c33;--panel2:#1e2747;--line:#2c
     <button class="dropb" id="dropB" hidden></button>
     <button class="happy" id="happy" hidden></button>
     <button class="fest" id="fest" hidden></button>
+    <button class="fest xcal" id="xcal" hidden></button>
     <button class="wrapb" id="wrapB" hidden><span>🎁</span><div><b>Packkist Wrapped 2026</b><small>Jouw jaar in packs, pulls en kaarten</small></div><i>Bekijk</i></button>
     <button class="potd" id="potd" hidden></button>
     <button class="evt" id="evt" hidden></button>
@@ -1151,7 +1154,7 @@ body.g-rb{--bg:#090a14;--bg2:#10142a;--panel:#161c33;--panel2:#1e2747;--line:#2c
       <div class="sect"><h2>Mystery packs</h2><span class="soft small">1 kaart per pack</span></div>
       <div class="packs" id="packs"></div>
     </div>
-    <p class="disc"><span id="discSrc">Prijzen: Cardmarket-trendprijs via de Pokémon TCG API, elke 24 uur ververst.</span> Boosterprijzen zijn vaste richtprijzen. Verkopen levert 85% van de marktwaarde op. Slabs zijn fictieve beoordelingen. Alles is nepgeld; je wint geen echte kaarten. <b>Versie 47</b> (ruilen in de app).</p>
+    <p class="disc"><span id="discSrc">Prijzen: Cardmarket-trendprijs via de Pokémon TCG API, elke 24 uur ververst.</span> Boosterprijzen zijn vaste richtprijzen. Verkopen levert 85% van de marktwaarde op. Slabs zijn fictieve beoordelingen. Alles is nepgeld; je wint geen echte kaarten. <b>Versie 48</b> (Kerstkalender-pack).</p>
   </section>
 
   <section id="v-battle" hidden>
@@ -1478,7 +1481,7 @@ const FAB = /^(Mickey Mouse|Minnie Mouse|Donald Duck|Daisy Duck|Goofy|Pluto)\b/;
 const OSETS = {'OP-PR':'One Piece-promo\'s'};   // wordt gevuld bij het laden
 const RSETS = {'RB-PR':'Riftbound-promo\'s'};   // wordt gevuld bij het laden
 const FSETS = {}, WSETS = {}, XSETS = {}, YSETS = {};   // worden gevuld bij het laden
-const setName = id => YSETS[id] || XSETS[id] || WSETS[id] || FSETS[id] || JSETS[id] || ESETS[id] || SETS[id] || MSETS[id] || LSETS[id] || LPROMO[id] || OSETS[id] || RSETS[id] || '';
+const setName = id => id === 'HCAL' ? 'Holiday Calendar' : YSETS[id] || XSETS[id] || WSETS[id] || FSETS[id] || JSETS[id] || ESETS[id] || SETS[id] || MSETS[id] || LSETS[id] || LPROMO[id] || OSETS[id] || RSETS[id] || '';
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -2243,7 +2246,7 @@ function renderPacks(){
   $('pushCall').hidden = !pushOffer();
   $('noodCall').hidden = !noodNodig();
   $('lbCall').hidden = !!S.lb?.name || !$('xCall').hidden;
-  renderPotd(); renderEvt(); renderNight(); renderFest(); renderHappy(); renderDrop(); setTimeout(renderCarou, 0); $('wrapB').hidden = !wrapOpen() || !S.opened; $('wrapB').classList.toggle('new', !S.wrapSeen);
+  renderPotd(); renderEvt(); renderNight(); renderFest(); renderXcal(); renderHappy(); renderDrop(); setTimeout(renderCarou, 0); $('wrapB').hidden = !wrapOpen() || !S.opened; $('wrapB').classList.toggle('new', !S.wrapSeen);
   const hasProd = S.game === 'pkm' && EPROD.length > 0;
   if (S.shop === 'prod' && !hasProd) S.shop = 'boost';
   const m = S.shop === 'myst', pr = S.shop === 'prod';
@@ -3394,6 +3397,52 @@ async function festOpen(){
   setTimeout(() => fx.remove(), 9000);
 }
 
+// ---------- Kerstkalender-pack: echte kerstkaarten uit de Pokémon Holiday Calendars, alleen 24, 25 en 26 december ----------
+// [productId, naam, waarde in euro, jaar] · de kerst-Pikachu van 2022 is de topper
+const HCAL = [[283301,"Pikachu",44.56,2022],[283285,"Abomasnow",0.52,2022],[283287,"Delibird",1.63,2022],[283289,"Ice Rider Calyrex V",0.87,2022],[283290,"Ice Rider Calyrex VMAX",1.94,2022],[283291,"Lapras",4.36,2022],[283292,"Beartic",0.6,2022],[283298,"Eiscue V",1.2,2022],[514441,"Glaceon V",2.34,2023],[514442,"Glaceon VMAX",4.88,2023],[514443,"Cryogonal",0.22,2023],[514444,"Snom",2.15,2023],[514445,"Stantler",0.33,2023],[514446,"Pikachu",2.49,2023],[514447,"Alolan Vulpix V",1.71,2023],[514448,"Glastrier",0.47,2023],[565431,"Chien-Pao ex",1.18,2024],[565434,"Iron Bundle",1.22,2024],[565437,"Pikachu ex",9.49,2024],[565438,"Cetoddle",0.92,2024],[565439,"Frigibax",1.31,2024],[565448,"Vanilluxe",1.09,2024],[565449,"Snorunt",2.61,2024],[579994,"Eiscue ex",0.98,2024],[650941,"Delibird",0.31,2025],[650942,"Pikachu",3.31,2025],[650951,"Eevee",1.98,2025],[650957,"Vanillish",4.15,2025],[650958,"Crabominable",1.92,2025],[650959,"Cryogonal",0.19,2025],[650960,"Glaceon ex",1.55,2025],[650961,"Articuno",0.52,2025]];
+const XCAL_PRICE = 7.5, XCAL_N = 3, XCAL_TOP = 1 / 40;
+const xcalOn = () => { const d = window.PK_DATE || isoD(); return d >= '2026-12-24' && d <= '2026-12-26'; };
+function renderXcal(){
+  const el = $('xcal'); if (!xcalOn()){ el.hidden = true; return; }
+  const end = new Date('2026-12-27T00:00:00');
+  el.hidden = false;
+  el.innerHTML = `<span class="fic">🎁</span><div><small>Alleen 24, 25 en 26 december · nog ${(ms => ms >= 864e5 ? Math.floor(ms / 864e5) + 'd ' + Math.floor(ms % 864e5 / 36e5) + 'u' : fmtWait(ms))(end - Date.now())}</small><b>Kerstkalender-pack</b>
+    <small>${XCAL_N} echte kerstkaarten van Pokémon · kans op de kerst-Pikachu</small></div><i>${eur(XCAL_PRICE)}</i>`;
+}
+$('xcal').onclick = () => xcalSheet();
+function xcalSheet(){
+  if (!xcalOn()) return;
+  const top = HCAL[0];
+  $('sheetIn').innerHTML = `<div class="hd"><h2>🎁 Kerstkalender-pack</h2><button class="x" data-close aria-label="Sluiten">✕</button></div>
+    <div class="festhd"><span>🎄</span><p>Echte kerstkaarten uit de officiële Pokémon <b>Holiday Calendars</b> (2022-2025), met de feestelijke sneeuwvlokstempel. <b>${XCAL_N} kaarten</b> per pack, en een kans van 1 op ${Math.round(1 / XCAL_TOP)} per kaart op de <b>kerst-Pikachu</b> (${eur(top[2])}).</p></div>
+    <p class="soft small">Deze ${HCAL.length} kaarten zijn alleen op 24, 25 en 26 december te krijgen, nergens anders in Packkist.</p>
+    <div class="xchc">${HCAL.map(c => `<img src="${esc(oimg(c[0]))}" alt="${esc(c[1])}" loading="lazy">`).join('')}</div>
+    <button class="b-gold full" id="xcalBuy" ${S.bal < XCAL_PRICE ? 'disabled' : ''}>${S.bal < XCAL_PRICE ? 'Niet genoeg krediet' : 'Open · ' + eur(XCAL_PRICE)}</button>`;
+  $('sheet').classList.add('on');
+  $('xcalBuy').onclick = () => xcalOpen();
+}
+function xcalCard(c){ return {i:'hc' + c[0], n:c[1], s:oimg(c[0]), raw:c[2], v:c[2], g:null, set:'HCAL', r:'Holiday Calendar ' + c[3], rev:true, t:tierOf(c[2], XCAL_PRICE / XCAL_N)}; }
+async function xcalOpen(){
+  if (!xcalOn()) return toast('Het Kerstkalender-pack is voorbij');
+  if (S.bal < XCAL_PRICE) return toast('Niet genoeg krediet');
+  S.bal = r2(S.bal - XCAL_PRICE); addSpend(XCAL_PRICE);
+  $('sheet').classList.remove('on');
+  const base = pack(PACKS.filter(p => !p.gm)[0].id, 'normaal'), B = {...base, P:{...base.P, name:'Kerstkalender-pack'}, price:XCAL_PRICE};
+  addOpen(1); prog('open5', 1); prog('open20', 1);
+  const rest = HCAL.slice(1), cards = [];
+  for (let k = 0; k < XCAL_N; k++){
+    if (!cards.some(c => c.i === 'hc' + HCAL[0][0]) && (window.PK_XMAS || Math.random() < XCAL_TOP)) cards.push(xcalCard(HCAL[0]));
+    else { let c; do c = pick(rest); while (cards.some(x => x.i === 'hc' + c[0])); cards.push(xcalCard(c)); }
+  }
+  cards.sort((a, b) => a.v - b.v); save(); renderTop();
+  const fx = document.createElement('div'); fx.className = 'festfx'; fx.innerHTML = Array.from({length:40}, () => `<i style="--x:${Math.random() * 100}%;--d:${4 + Math.random() * 4}s;--w:${-Math.random() * 6}s;--s:${.5 + Math.random()}"></i>`).join('');
+  document.body.appendChild(fx);
+  await runReels(B, cards, `🎁 Kerstkalender-pack · ${XCAL_N} kerstkaarten`);
+  result(B, cards, XCAL_PRICE / XCAL_N, false);
+  if ($('rAgain')){ $('rAgain').textContent = `Nog een Kerstkalender-pack · ${eur(XCAL_PRICE)}`; $('rAgain').disabled = !xcalOn() || S.bal < XCAL_PRICE; $('rAgain').onclick = () => { closeOv(); xcalOpen(); }; }
+  setTimeout(() => fx.remove(), 9000);
+}
+
 // ---------- Packkist Wrapped: je jaaroverzicht (24 december - 15 januari) ----------
 const wrapOpen = () => { const d = window.PK_DATE || isoD(); return d >= '2026-12-24' && d <= '2027-01-15'; };
 async function wrapData(){
@@ -3649,7 +3698,7 @@ setTimeout(() => dropLoad(true), 2000);
 const DROP_NEWS = ['🔥 <b>Gelimiteerde drop</b>: één keer per maand (de 15e om 20:00) een speciaal pack met maar 50 stuks voor iedereen samen. 5 kaarten plus een gegarandeerde topkaart, max 2 per speler. Op is op!'];
 const SP_NEWS = ['🏆 <b>Gelukkig nieuwjaar! De seizoenspas heeft nu 100 trappen</b>. Punten: pack +5, dagbonus +10, missie +10 (elk maximaal 4× per dag), ruil +15, grader +10. Op trap 50 en 75 wachten grote beloningen, op trap 100 de topkaart.'];
 const LATE_NEWS = ['🔨 <b>Veilinghuis</b> (Vrienden → Veiling): zet een kaart op de veiling en laat je vrienden tegen elkaar opbieden.', '📦 <b>Verzegeld beleggen</b>: bewaar booster boxes, tins en ETB\'s verzegeld in je kluisbox; de waarde volgt de echte marktprijs.', '⚡ <b>Happy hour</b>: elke dag 30 minuten dubbele kans op toppers, op een verrassend moment. Met meldingen krijg je een seintje.', '🎨 <b>Eigen stijl</b> (Profiel): koop kaarthoesjes, een profielrand en een openanimatie met je diamanten.'];
-const NEWS = {47:['🤝 <b>Ruilen in de app</b>: bied een kaart aan een vriend aan. Die krijgt meteen een melding en ziet bovenaan een balk "… wil met je ruilen". Geen codes meer kopiëren en plakken.'], 45:['💶 <b>Je budget altijd in beeld</b>: de kop van elk venster blijft bovenaan staan als je scrolt. Zo zie je ook bij de booster boxes en bundels altijd hoeveel geld en diamanten je nog hebt.'], 43:['💍 <b>The One Ring</b>: in Magic zit The One Ring in de Lord of the Rings-booster, in 5 versies tot €1.026. En de echte genummerde <b>1/1</b> (€1.840.000) kan je ook trekken, met een kans van 1 op 1.000.000.'], 42:['💶 <b>Je saldo bij elk pack</b>: in elk venster (boosters, tins, ETB\'s, boxen) zie je rechtsboven hoeveel geld en diamanten je nog hebt.'], 39:['🔍 <b>Zoeken in je kluis</b>: typ een naam, filter op zeldzaamheid of waarde, en "Alles selecteren" pakt alleen wat je ziet. Tik op een kaart en daarna op de afbeelding om hem groot en scherp te bekijken.'], 38:['⚡ <b>Performance update</b>: de app start sneller en werkt deels offline, en is zuiniger met je batterij.', '🎬 <b>Meer spanning bij het openen</b>: bij een topper trilt de kaart, wordt het donker en draait hij in slow motion om, met nieuwe geluiden en trillingen.', '✨ <b>Kantel-effect</b>: zet het aan in Profiel en de holo-glans beweegt mee als je je telefoon kantelt.'], 36:['✨ <b>Nieuwe lay-out</b>: de acties staan in een schuifbalk bovenaan, je ziet je packs sneller, de menubalk is ruimer (Upgrade zit nu in de kluis) en de beloningen staan in een handigere volgorde.'], 33:['🔔 <b>Meldingen op je telefoon</b>: zet ze aan in Profiel en krijg een seintje bij elke nieuwe versie.'], 34:['💰 <b>Meer lijn in je geld</b>: bij elk pack zie je hoeveel procent je gemiddeld terugkrijgt, je krijgt een waarschuwing bij grote uitgaven, een pack kost nooit meer dan de duurste kaart erin plus €1000, en er is een spaarpot (€1 per uur) en een noodfonds als je blut bent.'], 35:['🏆 <b>Seizoenspas</b>: verdien punten met packs, je dagbonus en missies, en claim bij Beloning 50 trappen met beloningen tot een gegarandeerde topkaart.', '👤 <b>Profiel van vrienden</b>: tik bij Vrienden op een naam en bekijk hun vitrine, badges en beste pull.', '📲 <b>Persoonlijke meldingen</b>: een seintje bij een ruilvoorstel, als je kaart terug is van de grader en als iemand je inhaalt in de weekcompetitie.', '🎄 Het <b>Kerstpack</b>: 5 kaarten uit alle sets met extra kans op toppers en sneeuw bij het openen. Vanaf 31 december wordt het het Nieuwjaarspack met vuurwerk.', '🎁 <b>Packkist Wrapped 2026</b>: je jaaroverzicht met je beste pull, favoriete spel en geluksdag. Deel het met je vrienden!']};
+const NEWS = {48:['🎁 <b>Kerstkalender-pack</b>: alleen op 24, 25 en 26 december! Echte kerstkaarten uit de Pokémon Holiday Calendars, met een kans op de kerst-Pikachu. Je vindt het bovenaan bij de packs.'], 47:['🤝 <b>Ruilen in de app</b>: bied een kaart aan een vriend aan. Die krijgt meteen een melding en ziet bovenaan een balk "… wil met je ruilen". Geen codes meer kopiëren en plakken.'], 45:['💶 <b>Je budget altijd in beeld</b>: de kop van elk venster blijft bovenaan staan als je scrolt. Zo zie je ook bij de booster boxes en bundels altijd hoeveel geld en diamanten je nog hebt.'], 43:['💍 <b>The One Ring</b>: in Magic zit The One Ring in de Lord of the Rings-booster, in 5 versies tot €1.026. En de echte genummerde <b>1/1</b> (€1.840.000) kan je ook trekken, met een kans van 1 op 1.000.000.'], 42:['💶 <b>Je saldo bij elk pack</b>: in elk venster (boosters, tins, ETB\'s, boxen) zie je rechtsboven hoeveel geld en diamanten je nog hebt.'], 39:['🔍 <b>Zoeken in je kluis</b>: typ een naam, filter op zeldzaamheid of waarde, en "Alles selecteren" pakt alleen wat je ziet. Tik op een kaart en daarna op de afbeelding om hem groot en scherp te bekijken.'], 38:['⚡ <b>Performance update</b>: de app start sneller en werkt deels offline, en is zuiniger met je batterij.', '🎬 <b>Meer spanning bij het openen</b>: bij een topper trilt de kaart, wordt het donker en draait hij in slow motion om, met nieuwe geluiden en trillingen.', '✨ <b>Kantel-effect</b>: zet het aan in Profiel en de holo-glans beweegt mee als je je telefoon kantelt.'], 36:['✨ <b>Nieuwe lay-out</b>: de acties staan in een schuifbalk bovenaan, je ziet je packs sneller, de menubalk is ruimer (Upgrade zit nu in de kluis) en de beloningen staan in een handigere volgorde.'], 33:['🔔 <b>Meldingen op je telefoon</b>: zet ze aan in Profiel en krijg een seintje bij elke nieuwe versie.'], 34:['💰 <b>Meer lijn in je geld</b>: bij elk pack zie je hoeveel procent je gemiddeld terugkrijgt, je krijgt een waarschuwing bij grote uitgaven, een pack kost nooit meer dan de duurste kaart erin plus €1000, en er is een spaarpot (€1 per uur) en een noodfonds als je blut bent.'], 35:['🏆 <b>Seizoenspas</b>: verdien punten met packs, je dagbonus en missies, en claim bij Beloning 50 trappen met beloningen tot een gegarandeerde topkaart.', '👤 <b>Profiel van vrienden</b>: tik bij Vrienden op een naam en bekijk hun vitrine, badges en beste pull.', '📲 <b>Persoonlijke meldingen</b>: een seintje bij een ruilvoorstel, als je kaart terug is van de grader en als iemand je inhaalt in de weekcompetitie.', '🎄 Het <b>Kerstpack</b>: 5 kaarten uit alle sets met extra kans op toppers en sneeuw bij het openen. Vanaf 31 december wordt het het Nieuwjaarspack met vuurwerk.', '🎁 <b>Packkist Wrapped 2026</b>: je jaaroverzicht met je beste pull, favoriete spel en geluksdag. Deel het met je vrienden!']};
 function whatsNew(){
   const v = myVer(), seen = S.seenVer || 0; S.seenVer = v; save();
   const items = Object.keys(NEWS).map(Number).filter(k => k > seen && k <= v).sort((a, b) => b - a).flatMap(k => NEWS[k]);
