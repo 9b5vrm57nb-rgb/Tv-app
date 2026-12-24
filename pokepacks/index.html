@@ -10,7 +10,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Packkist">
 <meta name="theme-color" content="#12072e">
-<meta name="nieuw" content="Geen inzoomen meer bij dubbel tikken">
+<meta name="nieuw" content="De seizoenspas heeft nu 100 trappen">
 <meta name="theme-color" content="#12072e">
 <title>Packkist</title>
 <meta name="description" content="Open Pokémon-, Magic-, Disney Lorcana-, One Piece- en Riftbound-packs, mystery packs met een draaiende rol, win kaarten en slabs met hun echte Cardmarket-waarde, verdien diamanten, draai aan het fortuinrad, battle en upgrade.">
@@ -1108,7 +1108,7 @@ body.g-rb{--bg:#090a14;--bg2:#10142a;--panel:#161c33;--panel2:#1e2747;--line:#2c
       <div class="sect"><h2>Mystery packs</h2><span class="soft small">1 kaart per pack</span></div>
       <div class="packs" id="packs"></div>
     </div>
-    <p class="disc"><span id="discSrc">Prijzen: Cardmarket-trendprijs via de Pokémon TCG API, elke 24 uur ververst.</span> Boosterprijzen zijn vaste richtprijzen. Verkopen levert 85% van de marktwaarde op. Slabs zijn fictieve beoordelingen. Alles is nepgeld; je wint geen echte kaarten. <b>Versie 37</b> (geen zoom bij dubbel tikken).</p>
+    <p class="disc"><span id="discSrc">Prijzen: Cardmarket-trendprijs via de Pokémon TCG API, elke 24 uur ververst.</span> Boosterprijzen zijn vaste richtprijzen. Verkopen levert 85% van de marktwaarde op. Slabs zijn fictieve beoordelingen. Alles is nepgeld; je wint geen echte kaarten. <b>Versie 38</b> (seizoenspas met 100 trappen).</p>
   </section>
 
   <section id="v-battle" hidden>
@@ -1974,17 +1974,20 @@ function GS(gm = S.game){
 function wkState(){ const w = weekNum(); if (S.wk?.w !== w) S.wk = {w, best:0, bn:'', bi:null, packs:0}; return S.wk; }
 const wkLeft = () => { const d = new Date(); d.setHours(24, 0, 0, 0); while (d.getDay() !== 1) d.setDate(d.getDate() + 1); const ms = d - Date.now(), dd = Math.floor(ms / 864e5); return dd >= 1 ? `${dd}d ${Math.floor(ms % 864e5 / 36e5)}u` : fmtWait(ms); };
 // seizoenspas: punten voor packs, dagbonus, missies, ruilen en graderen; 50 trappen met beloningen
-const SEASON = {id:'s1', name:'Seizoen 1', start:'2026-12-24', end:'2027-03-31', per:100, tiers:50};
+const SEASON = {id:'s1', name:'Seizoen 1', start:'2026-12-24', end:'2027-03-31', per:100, tiers:100};
+const SP_CAP = {dag:4, mis:4};   // dagbonus en missies: maximaal 4 keer punten per dag
+function spCapped(k){ const d = isoD(), P = spState(); if (P.cd !== d){ P.cd = d; P.cn = {}; } P.cn ||= {}; if ((P.cn[k] || 0) >= SP_CAP[k]) return true; P.cn[k] = (P.cn[k] || 0) + 1; return false; }
 function spState(){ if (S.sp?.s !== SEASON.id) S.sp = {s:SEASON.id, pts:0, cl:[]}; return S.sp; }
 const spLive = () => { const d = window.PK_DATE || isoD(); return d >= SEASON.start && d <= SEASON.end; };
 function spAdd(p){ if (!spLive()) return; const P = spState(), before = Math.floor(P.pts / SEASON.per); P.pts += p; const after = Math.min(SEASON.tiers, Math.floor(P.pts / SEASON.per));
   if (after > before && before < SEASON.tiers) setTimeout(() => toast(`Seizoenspas: trap ${after} bereikt! Claim je beloning bij Beloning.`), 700); }
 function spReward(k){
   if (k === SEASON.tiers) return {t:'Gegarandeerde topkaart + badge', i:'👑', top:1, badge:'Seizoen 1 voltooid'};
-  if (k === 25) return {t:'€50 + badge', i:'🏅', e:50, badge:'Seizoen 1 halverwege'};
+  if (k === 50) return {t:'€50 + badge', i:'🏅', e:50, badge:'Seizoen 1 halverwege'};
+  if (k === 75) return {t:'€75 + 3 mengelsmoes-packs', i:'🏆', e:75, mix:3};
   if (k % 10 === 0) return {t:'2 mengelsmoes-packs', i:'🎲', mix:2};
   if (k % 5 === 0) return {t:'Mengelsmoes-pack', i:'🎲', mix:1};
-  return k % 2 ? {t:`${10 + k * 2} diamanten`, i:'💎', d:10 + k * 2} : {t:eur(5 + k), i:'💶', e:5 + k};
+  return k % 2 ? {t:`${10 + k} diamanten`, i:'💎', d:10 + k} : {t:eur(4 + Math.round(k / 2)), i:'💶', e:4 + Math.round(k / 2)};
 }
 const spClaimable = () => { if (!spLive() && !S.sp) return []; const P = spState(), got = Math.min(SEASON.tiers, Math.floor(P.pts / SEASON.per)); return Array.from({length:got}, (_, i) => i + 1).filter(k => !P.cl.includes(k)); };
 function spClaim(k){
@@ -2005,14 +2008,14 @@ function renderSeason(){
   const P = spState(), lvl = Math.min(SEASON.tiers, Math.floor(P.pts / SEASON.per)), cur = P.pts % SEASON.per, cl = spClaimable();
   const days = Math.max(0, Math.ceil((new Date(SEASON.end + 'T23:59:59') - Date.now()) / 864e5));
   el.innerHTML = `<div class="spass"><div class="sph"><div><b>${SEASON.name}</b><span>Trap ${lvl} van ${SEASON.tiers} · nog ${days} dagen</span></div>${cl.length ? `<button class="b-gold" id="spAll">Claim ${cl.length}</button>` : ''}</div>
-    <div class="spbar"><i style="width:${lvl >= SEASON.tiers ? 100 : cur / SEASON.per * 100}%"></i></div><small class="soft">${lvl >= SEASON.tiers ? 'Alle trappen gehaald!' : `${cur}/${SEASON.per} punten naar trap ${lvl + 1}`} · pack +10 · dagbonus +30 · missie +20 · ruil +25 · grader +15</small>
+    <div class="spbar"><i style="width:${lvl >= SEASON.tiers ? 100 : cur / SEASON.per * 100}%"></i></div><small class="soft">${lvl >= SEASON.tiers ? 'Alle trappen gehaald!' : `${cur}/${SEASON.per} punten naar trap ${lvl + 1}`} · pack +5 · dagbonus +10 · missie +10 (elk max 4× per dag) · ruil +15 · grader +10</small>
     <div class="sptrack" id="spTrack">${Array.from({length:SEASON.tiers}, (_, i) => { const k = i + 1, R = spReward(k), got = P.cl.includes(k), can = !got && lvl >= k;
       return `<button class="spt ${got ? 'got' : can ? 'can' : ''} ${R.top || R.badge ? 'big' : ''}" data-sp="${k}"><small>${k}</small><span>${R.i}</span><em>${esc(R.t)}</em>${got ? '<u>✓</u>' : can ? '<u>Claim</u>' : ''}</button>`; }).join('')}</div></div>`;
   if ($('spAll')) $('spAll').onclick = () => cl.forEach(spClaim);
   requestAnimationFrame(() => { const t = $('spTrack'), b = t?.querySelector(`[data-sp="${Math.max(1, Math.min(SEASON.tiers, (cl[0] || lvl + 1)))}"]`); if (t && b) t.scrollLeft = b.offsetLeft - 20; });
 }
 document.addEventListener('click', e => { const b = e.target.closest('[data-sp]'); if (b && b.classList.contains('can')) spClaim(+b.dataset.sp); });
-function addOpen(n){ spAdd(10 * n); wkState().packs += n; S.opened += n; GS().o += n; if (S.game === evGame()) evState().o += n; }
+function addOpen(n){ spAdd(5 * n); wkState().packs += n; S.opened += n; GS().o += n; if (S.game === evGame()) evState().o += n; }
 // ---------- weekevent: elke week een ander spel in de spotlight ----------
 const EV_OFF = .1, EV_TIERS = [{n:10, e:10, d:50}, {n:25, e:25, d:100}, {n:50, e:50, d:250, pack:true}];
 const weekNum = () => Math.floor((new Date(today() + 'T12:00:00') - new Date('2026-01-05T12:00:00')) / (7 * 864e5));   // 5 jan 2026 is een maandag
@@ -3510,7 +3513,7 @@ document.addEventListener('click', e => { const b = e.target.closest('[data-cos]
 
 // ---------- wat is er nieuw (na een update, één keer) ----------
 const LATE_NEWS = ['🔨 <b>Veilinghuis</b> (Vrienden → Veiling): zet een kaart op de veiling en laat je vrienden tegen elkaar opbieden.', '📦 <b>Verzegeld beleggen</b>: bewaar booster boxes, tins en ETB\'s verzegeld in je kluisbox; de waarde volgt de echte marktprijs.', '⚡ <b>Happy hour</b>: elke dag 30 minuten dubbele kans op toppers, op een verrassend moment. Met meldingen krijg je een seintje.', '🎨 <b>Eigen stijl</b> (Profiel): koop kaarthoesjes, een profielrand en een openanimatie met je diamanten.'];
-const NEWS = {36:['✨ <b>Nieuwe lay-out</b>: de acties staan in een schuifbalk bovenaan, je ziet je packs sneller, de menubalk is ruimer (Upgrade zit nu in de kluis) en de beloningen staan in een handigere volgorde.'], 33:['🔔 <b>Meldingen op je telefoon</b>: zet ze aan in Profiel en krijg een seintje bij elke nieuwe versie.'], 34:['💰 <b>Meer lijn in je geld</b>: bij elk pack zie je hoeveel procent je gemiddeld terugkrijgt, je krijgt een waarschuwing bij grote uitgaven, een pack kost nooit meer dan de duurste kaart erin plus €1000, en er is een spaarpot (€1 per uur) en een noodfonds als je blut bent.'], 35:['🏆 <b>Seizoenspas</b>: verdien punten met packs, je dagbonus en missies, en claim bij Beloning 50 trappen met beloningen tot een gegarandeerde topkaart.', '👤 <b>Profiel van vrienden</b>: tik bij Vrienden op een naam en bekijk hun vitrine, badges en beste pull.', '📲 <b>Persoonlijke meldingen</b>: een seintje bij een ruilvoorstel, als je kaart terug is van de grader en als iemand je inhaalt in de weekcompetitie.', '🎄 Het <b>Kerstpack</b>: 5 kaarten uit alle sets met extra kans op toppers en sneeuw bij het openen. Vanaf 31 december wordt het het Nieuwjaarspack met vuurwerk.', '🎁 <b>Packkist Wrapped 2026</b>: je jaaroverzicht met je beste pull, favoriete spel en geluksdag. Deel het met je vrienden!']};
+const NEWS = {38:['🏆 <b>Seizoenspas: nu 100 trappen</b>. Punten: pack +5, dagbonus +10, missie +10 (elk maximaal 4× per dag), ruil +15, grader +10. Op trap 50 en 75 wachten grote beloningen, op trap 100 de topkaart.'], 36:['✨ <b>Nieuwe lay-out</b>: de acties staan in een schuifbalk bovenaan, je ziet je packs sneller, de menubalk is ruimer (Upgrade zit nu in de kluis) en de beloningen staan in een handigere volgorde.'], 33:['🔔 <b>Meldingen op je telefoon</b>: zet ze aan in Profiel en krijg een seintje bij elke nieuwe versie.'], 34:['💰 <b>Meer lijn in je geld</b>: bij elk pack zie je hoeveel procent je gemiddeld terugkrijgt, je krijgt een waarschuwing bij grote uitgaven, een pack kost nooit meer dan de duurste kaart erin plus €1000, en er is een spaarpot (€1 per uur) en een noodfonds als je blut bent.'], 35:['🏆 <b>Seizoenspas</b>: verdien punten met packs, je dagbonus en missies, en claim bij Beloning 100 trappen met beloningen tot een gegarandeerde topkaart.', '👤 <b>Profiel van vrienden</b>: tik bij Vrienden op een naam en bekijk hun vitrine, badges en beste pull.', '📲 <b>Persoonlijke meldingen</b>: een seintje bij een ruilvoorstel, als je kaart terug is van de grader en als iemand je inhaalt in de weekcompetitie.', '🎄 Het <b>Kerstpack</b>: 5 kaarten uit alle sets met extra kans op toppers en sneeuw bij het openen. Vanaf 31 december wordt het het Nieuwjaarspack met vuurwerk.', '🎁 <b>Packkist Wrapped 2026</b>: je jaaroverzicht met je beste pull, favoriete spel en geluksdag. Deel het met je vrienden!']};
 function whatsNew(){
   const v = myVer(), seen = S.seenVer || 0; S.seenVer = v; save();
   const items = Object.keys(NEWS).map(Number).filter(k => k > seen && k <= v).sort((a, b) => b - a).flatMap(k => NEWS[k]);
@@ -4035,7 +4038,7 @@ function vaultAction(act, u){
   if (act.startsWith('grade-')){
     const o = GSPEED[act.slice(6)]; if (!o || c.g || c.gr || c.tr) return;
     if (S.dia < o.d) return toast('Niet genoeg diamanten');
-    S.dia -= o.d; c.gr = {until:Date.now() + o.h * 36e5, sp:act.slice(6)}; prog('grade'); spAdd(15); save(); renderAll();
+    S.dia -= o.d; c.gr = {until:Date.now() + o.h * 36e5, sp:act.slice(6)}; prog('grade'); spAdd(10); save(); renderAll();
     if (S.lb?.name) rpc('schedule_note', {...me(), p_at:new Date(c.gr.until).toISOString(), p_title:'🔍 Terug van de grader!', p_body:`${c.n.slice(0, 60)} heeft een cijfer gekregen. Kom kijken of het een 10 is!`, p_tag:'gr-' + c.u}).catch(() => {});
     $('sheet').classList.remove('on'); toast(`${esc(c.n)} is onderweg naar de grader. Terug over ${o.h === 1 ? '1 uur' : o.h + ' uur'}.`); coin();
     return;
@@ -4223,7 +4226,7 @@ $('dailyClaim').onclick = () => {
   if (S.daily.last === today()) return;
   S.daily.streak = S.daily.last === yesterday() ? S.daily.streak + 1 : 1; S.daily.last = today();
   const [e, d] = STREAK[(S.daily.streak - 1) % 7];
-  addEur(e); addDia(d); spAdd(30); checkAch(); save(); renderAll(); fanfare(3); confetti(100);
+  addEur(e); addDia(d); if (!spCapped('dag')) spAdd(10); checkAch(); save(); renderAll(); fanfare(3); confetti(100);
   toast(`Dag ${S.daily.streak}: +€${e} en +${d} ${GEM}`);
 };
 $('dbuy').addEventListener('click', e => { const b = e.target.closest('[data-db]'); if (!b) return; const x = DBUY[+b.dataset.db];
@@ -4234,7 +4237,7 @@ $('dshop').addEventListener('click', e => { const b = e.target.closest('[data-sh
   if (s.b){ S.boost += s.b; fanfare(3); toast(`Geluksboost actief voor ${S.boost} packs`); }
   save(); renderAll(); });
 $('ms').addEventListener('click', e => { const b = e.target.closest('[data-claim]'); if (!b) return; const m = S.mis.list[+b.dataset.claim], d = MISSIONS.find(x=>x.id===m.id);
-  if (m.c || m.p < d.n) return; m.c = true; if (d.e) addEur(d.e); addDia(d.d); spAdd(20); fanfare(2); confetti(50); toast(`${d.e ? '+€'+d.e+' en ' : ''}+${d.d} ${GEM}`);
+  if (m.c || m.p < d.n) return; m.c = true; if (d.e) addEur(d.e); addDia(d.d); if (!spCapped('mis')) spAdd(10); fanfare(2); confetti(50); toast(`${d.e ? '+€'+d.e+' en ' : ''}+${d.d} ${GEM}`);
   S.mis.n = (S.mis.n ?? S.mis.list.filter(x => x.c).length - 1) + 1;
   // meteen een nieuwe missie in de plaats, een andere dan de missies die er al staan
   const busy = new Set(S.mis.list.map(x => x.id)), cand = MISSIONS.filter(x => !busy.has(x.id));
@@ -4508,7 +4511,7 @@ async function trSync(){
       S.trDone[t.code] = 1; if (mine) S.vault = S.vault.filter(c => c !== mine);
       const g = t.mine ? t.b_card : t.a_card, who = t.mine ? t.b_name : t.a_name;
       const nc = {...g, u:S.uid++, at:Date.now(), pack:'Ruil met ' + who}; delete nc.tr; delete nc.lk;
-      S.vault.unshift(nc); addDex(nc.i); ch = true; spAdd(25);
+      S.vault.unshift(nc); addDex(nc.i); ch = true; spAdd(15);
       toast(`Ruil gelukt! Je kreeg ${esc(nc.n)} van ${esc(who)}`); fanfare(3); confetti(140);
     } else if ((t.status === 'declined' || t.status === 'cancelled') && mine){ delete mine.tr; ch = true; }
   }
