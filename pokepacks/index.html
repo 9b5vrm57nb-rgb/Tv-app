@@ -4180,7 +4180,13 @@ $('vselAll').onclick = () => {
   const all = vShown.filter(canPick);   // alles wat je nu ziet (set, zoekopdracht en filters)
   if (selMode && all.every(c => sel.has(c.u))) sel.clear(); else { selMode = true; all.forEach(c => sel.add(c.u)); }
   tick(); renderVault(); };
-$('vselLow').onclick = () => { albumSafe(vShown.filter(c => c.v < 1 && !c.g && canPick(c))).forEach(c => sel.add(c.u)); renderVault(); };
+$('vselLow').onclick = () => {   // alle zichtbare kaarten onder €1 (geen slabs, vitrine, ruil, grader of veiling)
+  const L = vShown.filter(c => c.v < 1 && !c.g && canPick(c));
+  if (!L.length) return toast('Geen kaarten onder €1 om te selecteren');
+  const dup = new Set(albumSafe(L).map(c => c.u)), only = L.filter(c => !dup.has(c.u)).length;
+  L.forEach(c => sel.add(c.u)); renderVault();
+  toast(`${L.length} kaart${L.length > 1 ? 'en' : ''} onder €1 geselecteerd${S.keepAlbum && only ? ` · ${only} daarvan ${only > 1 ? 'zijn' : 'is'} je enige exemplaar voor je album` : ''}`);
+};
 $('vselDup').onclick = () => { const seen = new Set(); const fs = (S.vset || {})[S.game] || ''; S.vault.filter(c => inGame(c) && !c.g && !c.lk && (!fs || csetOf(c) === fs)).sort((a,b) => b.v - a.v).forEach(c => { if (seen.has(c.i)){ if (!isVit(c.u)) sel.add(c.u); } else seen.add(c.i); }); renderVault(); };
 $('vSeg').addEventListener('click', e => { const b = e.target.closest('[data-vs]'); if (!b) return; S.vtab = b.dataset.vs; save(); tick(); renderVault(); });
 $('vclear').onclick = () => { sel.clear(); renderVault(); };
