@@ -10,7 +10,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Packkist">
 <meta name="theme-color" content="#12072e">
-<meta name="nieuw" content="One Piece is verwijderd">
+<meta name="nieuw" content="Dragon Ball is verwijderd">
 <meta name="theme-color" content="#12072e">
 <title>Packkist</title>
 <meta name="description" content="Open Pokémon-, Magic-, Disney Lorcana-, One Piece- en Riftbound-packs, mystery packs met een draaiende rol, win kaarten en slabs met hun echte Cardmarket-waarde, verdien diamanten, draai aan het fortuinrad, battle en upgrade.">
@@ -1135,7 +1135,7 @@ body.g-rb{--bg:#090a14;--bg2:#10142a;--panel:#161c33;--panel2:#1e2747;--line:#2c
       <div class="sect"><h2>Mystery packs</h2><span class="soft small">1 kaart per pack</span></div>
       <div class="packs" id="packs"></div>
     </div>
-    <p class="disc"><span id="discSrc">Prijzen: Cardmarket-trendprijs via de Pokémon TCG API, elke 24 uur ververst.</span> Boosterprijzen zijn vaste richtprijzen. Verkopen levert 85% van de marktwaarde op. Slabs zijn fictieve beoordelingen. Alles is nepgeld; je wint geen echte kaarten. <b>Versie 40</b> (One Piece verwijderd).</p>
+    <p class="disc"><span id="discSrc">Prijzen: Cardmarket-trendprijs via de Pokémon TCG API, elke 24 uur ververst.</span> Boosterprijzen zijn vaste richtprijzen. Verkopen levert 85% van de marktwaarde op. Slabs zijn fictieve beoordelingen. Alles is nepgeld; je wint geen echte kaarten. <b>Versie 41</b> (Dragon Ball verwijderd).</p>
   </section>
 
   <section id="v-battle" hidden>
@@ -1453,9 +1453,6 @@ const GAMES = {
   sw:{name:'Star Wars', sub:'Unlimited en Destiny', icon:'saber', rivals:['Premiejager Dax','Smokkelaar Vira','Sith-leerling Kor','Rebellenpiloot Ana','Admiraal Thane','Jedi-wachter Sol'],
     hero:['Een sterrenstelsel vol packs!','Koop echte Star Wars: Unlimited- en Destiny-boosters, scheur ze open en ontdek wat je kaarten echt waard zijn.'],
     src:'Prijzen: TCGplayer-marktprijs (omgerekend naar euro) via TCGCSV, dagelijks ververst.', rev:'Foil', def:'x-holo', theme:'#05060d', load:'Echte marktprijzen via TCGplayer.'},
-  db:{name:'Dragon Ball Super', sub:'Fusion World', icon:'orb', rivals:['Krijger Kael','Saiyan-prins Raz','Namekiaan Pom','Androïde 31','Toernooivechter Mai','God van Vernietiging Bix'],
-    hero:['Laat je kracht los!','Koop echte Dragon Ball Super Fusion World-boosters, scheur ze open en jaag op alt-arts en secret rares.'],
-    src:'Prijzen: TCGplayer-marktprijs (omgerekend naar euro) via TCGCSV, dagelijks ververst.', rev:'Holo', def:'y-ki', theme:'#0a1240', load:'Echte marktprijzen via TCGplayer.'},
 };
 const gmOf = x => (x && x.gm) || 'pkm';
 const inGame = x => gmOf(x) === S.game;
@@ -1878,7 +1875,7 @@ async function loadDb(onProg){
     return true;
   } catch { return false; }
 }
-const LOADERS = {mtg:loadMtg, lor:loadLor, rb:loadRb, fk:loadFk, pw:loadPw, sw:loadSw, db:loadDb};
+const LOADERS = {mtg:loadMtg, lor:loadLor, rb:loadRb, fk:loadFk, pw:loadPw, sw:loadSw};
 const RVAR = /[aog]/;
 const OVAR = /[amst]/;
 const LBIG = /Enchanted|Epic|Iconic/;
@@ -2063,7 +2060,7 @@ function addOpen(n){ spAdd(spPts('pack') * n); wkState().packs += n; S.opened +=
 // ---------- weekevent: elke week een ander spel in de spotlight ----------
 const EV_OFF = .1, EV_TIERS = [{n:10, e:10, d:50}, {n:25, e:25, d:100}, {n:50, e:50, d:250, pack:true}];
 const weekNum = () => Math.floor((new Date(today() + 'T12:00:00') - new Date('2026-01-05T12:00:00')) / (7 * 864e5));   // 5 jan 2026 is een maandag
-const ROT = ['pkm','mtg','lor','op','rb','fk','pw','sw','db'], rotG = g => GAMES[g] ? g : 'rb';   // One Piece is weg: zijn beurt gaat naar Riftbound
+const ROT = ['pkm','mtg','lor','op','rb','fk','pw','sw','db'], rotG = g => GAMES[g] ? g : g === 'db' ? 'sw' : 'rb';   // One Piece en Dragon Ball zijn weg: hun beurt gaat naar Riftbound en Star Wars
 const evGame = () => { const K = ROT; return rotG(K[((weekNum() * 2 + 1) % K.length + K.length) % K.length]); };
 function evState(){ const wk = weekNum(); if (S.ev?.wk !== wk) S.ev = {wk, gm:evGame(), o:0, cl:[]}; return S.ev; }
 const evWait = () => { const ms = evEnd() - Date.now(), d = Math.floor(ms / 864e5); return d >= 1 ? `${d}d ${Math.floor(ms % 864e5 / 36e5)}u` : fmtWait(ms); };
@@ -4868,19 +4865,25 @@ document.addEventListener('dblclick', e => e.preventDefault(), {passive:false});
 
 // One Piece is verwijderd: kaarten, ongeopende packs en gratis packs worden eenmalig uitbetaald tegen de volledige waarde
 function opPayout(){
-  const cards = S.vault.filter(c => gmOf(c) === 'op'), sealed = Object.entries(S.sealed || {}).filter(([id]) => /^o[A-Z]/.test(id));
-  const free = freeList().filter(f => /^o-/.test(f.id));
+  const R = [gonePayout('op', 'One Piece', /^o[A-Z]/, /^o-/), gonePayout('db', 'Dragon Ball', /^dbs-/, /^y-/)].filter(Boolean);
+  if (!R.length) return;
+  const names = R.map(r => r.NAME).join(' en '), tot = r2(R.reduce((t, r) => t + r.tot, 0));
+  setTimeout(() => { $('sheetIn').innerHTML = `<div class="hd"><h2>${names} ${R.length > 1 ? 'zijn' : 'is'} verwijderd</h2><button class="x" data-close aria-label="Sluiten">✕</button></div>
+    <p>${names} ${R.length > 1 ? 'zitten' : 'zit'} niet meer in Packkist. Je verliest niets:</p><ul class="newsl">${R.map(r => r.items).join('')}</ul>
+    ${tot ? `<p>Samen kreeg je <b>${eur(tot)}</b> bij je saldo.</p>` : ''}<button class="b-gold full" data-close>Oké</button>`; $('sheet').classList.add('on'); }, 1500);
+}
+function gonePayout(gm, NAME, sealedRe, freeRe){
+  const cards = S.vault.filter(c => gmOf(c) === gm), sealed = Object.entries(S.sealed || {}).filter(([id]) => sealedRe.test(id));
+  const free = freeList().filter(f => freeRe.test(f.id));
   if (!cards.length && !sealed.length && !free.length) return;
   const ce = cards.reduce((t, c) => t + (c.v || 0), 0), se = sealed.reduce((t, [, v]) => t + (v.n || 0) * (v.c || 0), 0), tot = r2(ce + se);
-  S.vault = S.vault.filter(c => gmOf(c) !== 'op');
+  S.vault = S.vault.filter(c => gmOf(c) !== gm);
   for (const [id] of sealed) delete S.sealed[id];
   for (const f of free) f.id = pick(PACKS.filter(p => !p.gm)).id;   // gratis packs worden Pokémon-packs
-  if (S.vitr) delete S.vitr.op;
+  if (S.vitr) delete S.vitr[gm];
   if (tot) addEur(tot);
   save();
-  setTimeout(() => { $('sheetIn').innerHTML = `<div class="hd"><h2>One Piece is verwijderd</h2><button class="x" data-close aria-label="Sluiten">✕</button></div>
-    <p>One Piece zit niet meer in Packkist. Je verliest niets:</p><ul class="newsl">${cards.length ? `<li>Je <b>${cards.length} One Piece-kaarten</b> zijn uitbetaald tegen de volledige waarde: <b>${eur(ce)}</b>.</li>` : ''}${sealed.length ? `<li>Je <b>ongeopende One Piece-packs</b> zijn terugbetaald: <b>${eur(se)}</b>.</li>` : ''}${free.length ? `<li>Je <b>${free.length} gratis One Piece-pack${free.length > 1 ? 's' : ''}</b> ${free.length > 1 ? 'zijn' : 'is'} omgezet in gratis Pokémon-packs.</li>` : ''}</ul>
-    ${tot ? `<p>Samen kreeg je <b>${eur(tot)}</b> bij je saldo.</p>` : ''}<button class="b-gold full" data-close>Oké</button>`; $('sheet').classList.add('on'); }, 1500);
+  return {NAME, tot, items:`${cards.length ? `<li>Je <b>${cards.length} ${NAME}-kaart${cards.length > 1 ? 'en' : ''}</b> ${cards.length > 1 ? 'zijn' : 'is'} uitbetaald tegen de volledige waarde: <b>${eur(ce)}</b>.</li>` : ''}${sealed.length ? `<li>Je <b>ongeopende ${NAME}-packs</b> zijn terugbetaald: <b>${eur(se)}</b>.</li>` : ''}${free.length ? `<li>Je <b>${free.length} gratis ${NAME}-pack${free.length > 1 ? 's' : ''}</b> ${free.length > 1 ? 'zijn omgezet in gratis Pokémon-packs' : 'is omgezet in een gratis Pokémon-pack'}.</li>` : ''}`};
 }
 
 // ---------- start ----------
