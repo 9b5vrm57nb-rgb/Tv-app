@@ -3277,8 +3277,8 @@ async function potdPrep(){   // laadt het spel van vandaag op de achtergrond, zo
 }
 // ---------- feestpack: Kerstpack (24-30 dec) en Nieuwjaarspack (31 dec - 6 jan) ----------
 const FEST_PRICE = 15, FEST_MAX = 5;
-// veilinghuis, verzegeld beleggen, happy hour en eigen stijl gaan live op 28 januari 2027
-const LATE = () => (window.PK_DATE || isoD()) >= '2027-01-28';
+// veilinghuis, verzegeld beleggen, happy hour en eigen stijl gaan live op 8 januari 2027
+const LATE = () => (window.PK_DATE || isoD()) >= '2027-01-08';
 const isoD = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
 function festInfo(){
   const d = window.PK_DATE || isoD(), md = d.slice(5);
