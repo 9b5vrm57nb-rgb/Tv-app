@@ -10,7 +10,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Packkist">
 <meta name="theme-color" content="#12072e">
-<meta name="nieuw" content="Geen inzoomen meer bij dubbel tikken">
+<meta name="nieuw" content="Performance update">
 <meta name="theme-color" content="#12072e">
 <title>Packkist</title>
 <meta name="description" content="Open Pokémon-, Magic-, Disney Lorcana-, One Piece- en Riftbound-packs, mystery packs met een draaiende rol, win kaarten en slabs met hun echte Cardmarket-waarde, verdien diamanten, draai aan het fortuinrad, battle en upgrade.">
@@ -670,6 +670,14 @@ h1,h2,h3{margin:0;line-height:1.1}
 .sc.out{opacity:0;pointer-events:none}
 .sc .fp{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.3,1.4,.5,1)}
 .sc .fp.down{transform:rotateY(180deg)}
+.sc .fp.slowflip{transition:transform 1.25s cubic-bezier(.15,.9,.25,1.15)}
+.sc .fp:not(.down) .fr{transform:rotateX(var(--ty,0deg)) rotateY(var(--tx,0deg));transition:transform .15s ease-out}
+.sc.tease .fp{animation:teaseShake .12s linear infinite}
+.sc.tease3 .bk{box-shadow:0 0 26px 8px #b25cff}.sc.tease4 .bk{box-shadow:0 0 34px 12px #ffd000,0 0 70px 24px #ff2e88}
+@keyframes teaseShake{0%,100%{transform:rotateY(180deg) translate(0,0)}25%{transform:rotateY(180deg) translate(-3px,1px) rotate(-1deg)}75%{transform:rotateY(180deg) translate(3px,-1px) rotate(1deg)}}
+.slowmo::before{content:'';position:fixed;inset:0;background:radial-gradient(circle at 50% 45%,transparent 25%,rgba(0,0,0,.65) 75%);pointer-events:none;z-index:1;animation:slowIn .4s ease-out}
+@keyframes slowIn{from{opacity:0}to{opacity:1}}
+.teasetxt{animation:fLive .5s infinite;color:var(--yellow)}
 .sc .fr,.sc .bk{position:absolute;inset:0;border-radius:4.5%/3.2%;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 10px 30px rgba(0,0,0,.5)}
 .sc .fr{background:#ddd}
 .sc .fr img,.sc .fr .cb{width:100%;height:100%;object-fit:cover;border-radius:0;aspect-ratio:auto}
@@ -1114,7 +1122,7 @@ body.g-rb{--bg:#090a14;--bg2:#10142a;--panel:#161c33;--panel2:#1e2747;--line:#2c
       <div class="sect"><h2>Mystery packs</h2><span class="soft small">1 kaart per pack</span></div>
       <div class="packs" id="packs"></div>
     </div>
-    <p class="disc"><span id="discSrc">Prijzen: Cardmarket-trendprijs via de Pokémon TCG API, elke 24 uur ververst.</span> Boosterprijzen zijn vaste richtprijzen. Verkopen levert 85% van de marktwaarde op. Slabs zijn fictieve beoordelingen. Alles is nepgeld; je wint geen echte kaarten. <b>Versie 37</b> (geen zoom bij dubbel tikken).</p>
+    <p class="disc"><span id="discSrc">Prijzen: Cardmarket-trendprijs via de Pokémon TCG API, elke 24 uur ververst.</span> Boosterprijzen zijn vaste richtprijzen. Verkopen levert 85% van de marktwaarde op. Slabs zijn fictieve beoordelingen. Alles is nepgeld; je wint geen echte kaarten. <b>Versie 38</b> (performance update).</p>
   </section>
 
   <section id="v-battle" hidden>
@@ -1199,7 +1207,8 @@ body.g-rb{--bg:#090a14;--bg2:#10142a;--panel:#161c33;--panel2:#1e2747;--line:#2c
     <div class="list" id="hist"></div>
     <div class="sect"><h2>Instellingen</h2></div>
     <div class="sw"><span>Geluid</span><button id="sSound"></button></div>
-    <div class="sw"><span>Snel draaien</span><button id="sFast"></button></div>
+    <div class="sw"><span>Snel draaien (geen spanning bij toppers)</span><button id="sFast"></button></div>
+    <div class="sw"><span>Kantel-effect bij holo-kaarten (bewegingssensor)</span><button id="sTilt"></button></div>
     <div class="sw"><span>Auto-verkoop kaarten onder</span><button id="sAuto"></button></div>
     <div class="sw"><span>Album beschermen: bulk en auto-verkoop verkopen alleen dubbelen</span><button id="sAlbum"></button></div>
     <div id="styleWrap"></div>
@@ -1231,6 +1240,10 @@ body.g-rb{--bg:#090a14;--bg2:#10142a;--panel:#161c33;--panel2:#1e2747;--line:#2c
 <div class="toast" id="toast"></div>
 
 <script>
+// timers slapen als de app niet in beeld is (scheelt batterij); bij terugkeer wordt alles meteen bijgewerkt
+{ const si = window.setInterval.bind(window); window.setInterval = (fn, ms, ...a) => si(() => { if (!document.hidden) fn(...a); }, ms, ...a); }
+// slimme cache (service worker): de app start sneller en werkt deels offline
+if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
 {
 const API = 'https://api.pokemontcg.io/v2';
 const DAY = 864e5, RTP = .90, START = 100, START_DIA = 50;
@@ -1512,6 +1525,12 @@ function fanfare(tier){
   notes.forEach((f,i) => tone(f, .28, 'triangle', .08, i * .085));
 }
 const buzz = ms => { try { navigator.vibrate?.(ms); } catch {} };
+// spanning opbouwen (stijgende toon) en een diepe klap bij een topper
+function riser(d = .9){ if (!S.sound) return; try { AC ||= new (window.AudioContext || window.webkitAudioContext)(); const o = AC.createOscillator(), g = AC.createGain(), t = AC.currentTime;
+  o.type = 'sawtooth'; o.frequency.setValueAtTime(180, t); o.frequency.exponentialRampToValueAtTime(1400, t + d); g.gain.setValueAtTime(.001, t); g.gain.exponentialRampToValueAtTime(.05, t + d * .9); g.gain.exponentialRampToValueAtTime(.0001, t + d + .05);
+  o.connect(g).connect(AC.destination); o.start(t); o.stop(t + d + .06); } catch {} }
+function impact(){ tone(70, .5, 'sine', .25); tone(140, .25, 'triangle', .08); [1047, 1319, 1568, 2093, 2637].forEach((f, k) => tone(f, .35, 'sine', .05, .12 + k * .06)); }
+function shimmer(){ [1568, 2093, 2637, 3136].forEach((f, k) => tone(f, .18, 'sine', .035, k * .05)); }
 const fx = $('fx'), cx = fx.getContext('2d'); let parts = [];
 function confetti(n, colors = ['#ff2e88','#19e3ff','#ffd000','#3dff8f','#b25cff','#fff']){
   fx.width = innerWidth; fx.height = innerHeight; const start = !parts.length;
@@ -1926,7 +1945,7 @@ function tierOf(v, price){ let k = 0; while (k < 5 && v >= EDGES[k+1]*price) k++
 const tc = t => TIERS[t][1];
 const gradeOf = g => GRADES.find(x => x.g === g);
 
-function imgEl(c){ return c.s ? `<img class="cimg" src="${esc(c.s)}" alt="${esc(c.n)}" loading="lazy" ${c.s2 ? ` data-b="${esc(c.s2)}"` : ''} onerror="if(this.dataset.b){this.src=this.dataset.b;this.dataset.b=''}else this.outerHTML='<div class=cb>'+this.alt+'</div>'">` : `<div class="cb">${esc(c.n)}</div>`; }
+function imgEl(c){ return c.s ? `<img class="cimg" src="${esc(c.s)}" alt="${esc(c.n)}" loading="lazy" decoding="async" ${c.s2 ? ` data-b="${esc(c.s2)}"` : ''} onerror="if(this.dataset.b){this.src=this.dataset.b;this.dataset.b=''}else this.outerHTML='<div class=cb>'+this.alt+'</div>'">` : `<div class="cb">${esc(c.n)}</div>`; }
 function cardEl(c){
   if (!c.g) return imgEl(c);
   const G = gradeOf(c.g);
@@ -3582,7 +3601,7 @@ setTimeout(() => dropLoad(true), 2000);
 const DROP_NEWS = ['🔥 <b>Gelimiteerde drop</b>: één keer per maand (de 15e om 20:00) een speciaal pack met maar 50 stuks voor iedereen samen. 5 kaarten plus een gegarandeerde topkaart, max 2 per speler. Op is op!'];
 const SP_NEWS = ['🏆 <b>Gelukkig nieuwjaar! De seizoenspas heeft nu 100 trappen</b>. Punten: pack +5, dagbonus +10, missie +10 (elk maximaal 4× per dag), ruil +15, grader +10. Op trap 50 en 75 wachten grote beloningen, op trap 100 de topkaart.'];
 const LATE_NEWS = ['🔨 <b>Veilinghuis</b> (Vrienden → Veiling): zet een kaart op de veiling en laat je vrienden tegen elkaar opbieden.', '📦 <b>Verzegeld beleggen</b>: bewaar booster boxes, tins en ETB\'s verzegeld in je kluisbox; de waarde volgt de echte marktprijs.', '⚡ <b>Happy hour</b>: elke dag 30 minuten dubbele kans op toppers, op een verrassend moment. Met meldingen krijg je een seintje.', '🎨 <b>Eigen stijl</b> (Profiel): koop kaarthoesjes, een profielrand en een openanimatie met je diamanten.'];
-const NEWS = {36:['✨ <b>Nieuwe lay-out</b>: de acties staan in een schuifbalk bovenaan, je ziet je packs sneller, de menubalk is ruimer (Upgrade zit nu in de kluis) en de beloningen staan in een handigere volgorde.'], 33:['🔔 <b>Meldingen op je telefoon</b>: zet ze aan in Profiel en krijg een seintje bij elke nieuwe versie.'], 34:['💰 <b>Meer lijn in je geld</b>: bij elk pack zie je hoeveel procent je gemiddeld terugkrijgt, je krijgt een waarschuwing bij grote uitgaven, een pack kost nooit meer dan de duurste kaart erin plus €1000, en er is een spaarpot (€1 per uur) en een noodfonds als je blut bent.'], 35:['🏆 <b>Seizoenspas</b>: verdien punten met packs, je dagbonus en missies, en claim bij Beloning 50 trappen met beloningen tot een gegarandeerde topkaart.', '👤 <b>Profiel van vrienden</b>: tik bij Vrienden op een naam en bekijk hun vitrine, badges en beste pull.', '📲 <b>Persoonlijke meldingen</b>: een seintje bij een ruilvoorstel, als je kaart terug is van de grader en als iemand je inhaalt in de weekcompetitie.', '🎄 Het <b>Kerstpack</b>: 5 kaarten uit alle sets met extra kans op toppers en sneeuw bij het openen. Vanaf 31 december wordt het het Nieuwjaarspack met vuurwerk.', '🎁 <b>Packkist Wrapped 2026</b>: je jaaroverzicht met je beste pull, favoriete spel en geluksdag. Deel het met je vrienden!']};
+const NEWS = {38:['⚡ <b>Performance update</b>: de app start sneller en werkt deels offline, en is zuiniger met je batterij.', '🎬 <b>Meer spanning bij het openen</b>: bij een topper trilt de kaart, wordt het donker en draait hij in slow motion om, met nieuwe geluiden en trillingen.', '✨ <b>Kantel-effect</b>: zet het aan in Profiel en de holo-glans beweegt mee als je je telefoon kantelt.'], 36:['✨ <b>Nieuwe lay-out</b>: de acties staan in een schuifbalk bovenaan, je ziet je packs sneller, de menubalk is ruimer (Upgrade zit nu in de kluis) en de beloningen staan in een handigere volgorde.'], 33:['🔔 <b>Meldingen op je telefoon</b>: zet ze aan in Profiel en krijg een seintje bij elke nieuwe versie.'], 34:['💰 <b>Meer lijn in je geld</b>: bij elk pack zie je hoeveel procent je gemiddeld terugkrijgt, je krijgt een waarschuwing bij grote uitgaven, een pack kost nooit meer dan de duurste kaart erin plus €1000, en er is een spaarpot (€1 per uur) en een noodfonds als je blut bent.'], 35:['🏆 <b>Seizoenspas</b>: verdien punten met packs, je dagbonus en missies, en claim bij Beloning 50 trappen met beloningen tot een gegarandeerde topkaart.', '👤 <b>Profiel van vrienden</b>: tik bij Vrienden op een naam en bekijk hun vitrine, badges en beste pull.', '📲 <b>Persoonlijke meldingen</b>: een seintje bij een ruilvoorstel, als je kaart terug is van de grader en als iemand je inhaalt in de weekcompetitie.', '🎄 Het <b>Kerstpack</b>: 5 kaarten uit alle sets met extra kans op toppers en sneeuw bij het openen. Vanaf 31 december wordt het het Nieuwjaarspack met vuurwerk.', '🎁 <b>Packkist Wrapped 2026</b>: je jaaroverzicht met je beste pull, favoriete spel en geluksdag. Deel het met je vrienden!']};
 function whatsNew(){
   const v = myVer(), seen = S.seenVer || 0; S.seenVer = v; save();
   const items = Object.keys(NEWS).map(Number).filter(k => k > seen && k <= v).sort((a, b) => b - a).flatMap(k => NEWS[k]);
@@ -3714,14 +3733,28 @@ function stackScreen(B, cards){
   };
   const reveal = () => {
     const c = cards[i]; shown = i + 1;
-    if (c.t >= 2 || !plain(c.r)){ fanfare(Math.max(1, c.t)); buzz(c.t >= 4 ? [80,60,200] : 50); }
+    if (c.t >= 4){ impact(); buzz([40, 40, 40, 40, 300]); }
+    else if (c.t >= 3){ shimmer(); buzz([60, 50, 160]); }
+    if (c.t >= 2 || !plain(c.r)){ fanfare(Math.max(1, c.t)); if (c.t < 3) buzz(50); }
     else tone(500 + i*40, .06, 'triangle', .05);
     if (c.t >= 4) { confetti(220); ov.classList.add('gold'); setTimeout(() => ov.classList.remove('gold'), 1000); }
     else if (c.t >= 3) confetti(90);
     cap();
   };
-  const flip = () => { els[i].querySelector('.fp').classList.remove('down'); reveal(); };
+  let teasing = false;
+  const flip = () => {
+    if (teasing) return; const c = cards[i], el = els[i], fp = el.querySelector('.fp');
+    if ((c.t >= 3 || window.PK_TEASE) && !S.fast){   // er komt een topper aan: even spanning, dan in slow motion omdraaien
+      teasing = true; const big = c.t >= 4 || window.PK_TEASE === 4;
+      el.classList.add('tease', big ? 'tease4' : 'tease3'); ov.classList.add('slowmo'); riser(big ? 1.1 : .6); buzz(big ? [30, 90, 30, 90, 30, 90] : [30, 80, 30]);
+      $('scap').innerHTML = `<b class="teasetxt">${big ? 'Er komt iets groots aan…' : 'Ooh, wat is dit?'}</b>`;
+      setTimeout(() => { el.classList.remove('tease', 'tease3', 'tease4'); fp.classList.add('slowflip'); fp.classList.remove('down'); reveal();
+        setTimeout(() => { fp.classList.remove('slowflip'); ov.classList.remove('slowmo'); teasing = false; }, big ? 1300 : 900); }, big ? 1150 : 650);
+      return;
+    }
+    fp.classList.remove('down'); reveal(); };
   const next = dir => {
+    if (teasing) return;
     const fp = els[i].querySelector('.fp');
     if (fp.classList.contains('down')) return flip();
     const el = els[i], c = cards[i];
@@ -3730,9 +3763,13 @@ function stackScreen(B, cards){
     tick();
     i++;
     if (i >= N) return setTimeout(() => boosterSummary(B, cards), 350);
-    if (!els[i].querySelector('.fp').classList.contains('down')) reveal(); else cap();
+    arrive();
   };
-  reveal();
+  // een topper komt eerst omgedraaid tevoorschijn en onthult zich dan met spanning (ook bij spellen waar de kaarten open liggen)
+  const arrive = () => { const fp = els[i].querySelector('.fp'), c = cards[i];
+    if ((c.t >= 3 || window.PK_TEASE) && !S.fast && !fp.classList.contains('down')){ fp.style.transition = 'none'; fp.classList.add('down'); void fp.offsetWidth; fp.style.transition = ''; cap(); setTimeout(flip, 380); return; }
+    if (!fp.classList.contains('down')) reveal(); else cap(); };
+  arrive();
   let sx = null, dx = 0;
   deck.addEventListener('pointermove', e => { const r = deck.getBoundingClientRect(); deck.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 100) + '%'); deck.style.setProperty('--my', ((e.clientY - r.top) / r.height * 100) + '%');
     if (sx == null || i >= N) return; dx = e.clientX - sx; els[i].style.transition = 'none'; els[i].style.transform = `translate(${dx}px,0) rotate(${dx/18}deg)`; });
@@ -3741,6 +3778,21 @@ function stackScreen(B, cards){
     if (Math.abs(dx) > 60) next(Math.sign(dx)); else { els[i].style.transform = ''; if (Math.abs(dx) < 10) next(-1); } };
   deck.addEventListener('pointerup', end); deck.addEventListener('pointercancel', () => { sx = null; if (i < N){ els[i].style.transition = ''; els[i].style.transform = ''; } });
   $('skipAll').onclick = () => boosterSummary(B, cards);
+  tiltOn(deck);
+}
+// kantel-effect: de holo-glans en de kaart bewegen mee als je je telefoon kantelt (of met je vinger over de kaart)
+let tiltDeck = null, tiltBound = false;
+function tiltOn(deck){
+  tiltDeck = deck;
+  if (tiltBound || S.tilt === false) return; tiltBound = true;
+  addEventListener('deviceorientation', e => { const d = tiltDeck; if (!d?.isConnected || e.gamma == null) return;
+    const gx = Math.max(-30, Math.min(30, e.gamma)), gy = Math.max(-30, Math.min(30, (e.beta || 0) - 45));
+    d.style.setProperty('--mx', (50 + gx * 1.6) + '%'); d.style.setProperty('--my', (50 + gy * 1.6) + '%');
+    d.style.setProperty('--tx', (gx / 3) + 'deg'); d.style.setProperty('--ty', (-gy / 3) + 'deg'); });
+}
+async function tiltAsk(){   // iPhone vraagt eerst toestemming voor de bewegingssensor
+  try { if (typeof DeviceOrientationEvent !== 'undefined' && DeviceOrientationEvent.requestPermission){ const r = await DeviceOrientationEvent.requestPermission(); if (r !== 'granted') return toast('Geen toegang tot de bewegingssensor'); }
+    S.tilt = true; save(); tiltBound = false; if (tiltDeck) tiltOn(tiltDeck); toast('Kantel-effect staat aan: kantel je telefoon bij een holo-kaart'); renderMe(); } catch { toast('Je toestel ondersteunt dit niet'); }
 }
 function boosterSummary(B, cards){
   const now = Date.now();
@@ -4670,11 +4722,13 @@ function renderMe(){
   $('badges').innerHTML = S.badges?.length ? `<div class="sect"><h2>Eventbadges</h2></div><div class="bdg">${S.badges.map(b => `<span><svg><use href="#${GAMES[b.g]?.icon || 'ball'}"/></svg>${esc(b.t)}<small>week van ${new Date(new Date('2026-01-05T12:00:00').getTime() + b.wk * 7 * 864e5).toLocaleDateString('nl-NL', {day:'numeric', month:'short', year:'numeric'})}</small></span>`).join('')}</div>` : '';
   $('sSound').textContent = S.sound ? 'Aan' : 'Uit';
   $('sFast').textContent = S.fast ? 'Aan' : 'Uit';
+  $('sTilt').textContent = S.tilt ? 'Aan' : 'Uit';
   $('sAuto').textContent = S.auto ? eur(S.auto) : 'Uit';
   $('sAlbum').textContent = S.keepAlbum ? 'Aan' : 'Uit';
 }
 $('sSound').onclick = () => { S.sound = !S.sound; save(); renderMe(); tick(); };
 $('sFast').onclick = () => { S.fast = !S.fast; save(); renderMe(); };
+$('sTilt').onclick = () => { if (S.tilt){ S.tilt = false; save(); renderMe(); toast('Kantel-effect staat uit'); } else tiltAsk(); };
 $('sAlbum').onclick = () => { S.keepAlbum = !S.keepAlbum; save(); renderMe(); };
 $('sAuto').onclick = () => { S.auto = AUTO[(AUTO.indexOf(S.auto) + 1) % AUTO.length]; save(); renderMe(); };
 $('reset').onclick = () => { const b = $('reset');
