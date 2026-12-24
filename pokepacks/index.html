@@ -10,7 +10,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Packkist">
 <meta name="theme-color" content="#12072e">
-<meta name="nieuw" content="Het Kerstpack, Packkist Wrapped, de seizoenspas en profielen van vrienden">
+<meta name="nieuw" content="Nieuwe lay-out voor Packkist">
 <meta name="theme-color" content="#12072e">
 <title>Packkist</title>
 <meta name="description" content="Open Pokémon-, Magic-, Disney Lorcana-, One Piece- en Riftbound-packs, mystery packs met een draaiende rol, win kaarten en slabs met hun echte Cardmarket-waarde, verdien diamanten, draai aan het fortuinrad, battle en upgrade.">
@@ -69,8 +69,8 @@ h1,h2,h3{margin:0;line-height:1.1}
 @keyframes bump{40%{transform:scale(1.18)}}
 
 /* onderbalk */
-.tabs{position:fixed;left:0;right:0;bottom:0;z-index:10;background:rgba(18,7,46,.96);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(6,1fr);padding-bottom:env(safe-area-inset-bottom)}
-.tabs button{background:none;border-radius:0;min-height:66px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11px;font-weight:700;color:var(--soft);position:relative;padding:0}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:10;background:rgba(18,7,46,.96);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding-bottom:env(safe-area-inset-bottom)}
+.tabs button{background:none;border-radius:0;min-height:66px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:12px;font-weight:700;color:var(--soft);position:relative;padding:0}
 .tabs button svg{width:25px;height:25px}
 .tabs button[aria-current=true]{color:#fff}
 .tabs button[aria-current=true] svg{color:var(--pink);filter:drop-shadow(0 0 6px var(--pink))}
@@ -293,6 +293,30 @@ h1,h2,h3{margin:0;line-height:1.1}
 .fx-sterren i{background:#fff;box-shadow:0 0 8px #fff}.fx-goud i{background:#ffd84a;box-shadow:0 0 8px #ffd84a}
 .fx-bliksem i{top:0;width:3px;height:100%;border-radius:0;background:linear-gradient(#fff,#ffd84a);opacity:0;animation:flash var(--d) steps(2) infinite;animation-delay:var(--w)}
 @keyframes flash{0%{opacity:0}50%{opacity:.85}}
+/* ---- lay-out versie 36 ---- */
+.carou{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px 4px;padding:0 16px 2px;scrollbar-width:none;scroll-padding:0 16px}
+.carou::-webkit-scrollbar{display:none}
+.carou>*{flex:0 0 86%;scroll-snap-align:start;margin:0!important;min-height:112px;max-height:150px;overflow:hidden;padding:10px 12px!important;border-radius:16px!important}
+.carou.one>*{flex-basis:100%}
+.carou>* b{font-size:16px!important;line-height:1.15}.carou>* small,.carou>* span:not(.lbi):not(.fic):not(.hic):not(.go){font-size:12px!important;line-height:1.25}
+.carou .potd .pm{width:62px!important}.carou .lbi,.carou .fic,.carou .hic{font-size:28px!important}
+.carou .go,.carou>* > i{padding:6px 10px!important;font-size:12.5px!important}
+.cdots{display:flex;justify-content:center;gap:6px;margin:6px 0 10px;min-height:6px}.cdots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.25);transition:.2s}.cdots i.on{width:16px;border-radius:3px;background:var(--yellow)}
+.pfeed{padding:4px 8px;margin-bottom:10px}.pfeed .fi{font-size:12px}
+.quick{margin-top:4px}
+.bt h3{min-height:2.3em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.bt .evb{margin-top:0}
+.bfilt{display:flex;gap:8px;align-items:stretch;margin:0 0 12px}.bfilt .seg{margin:0;flex:0 0 auto;--n:2}.bfilt .seg button{padding:0 12px;min-height:40px;font-size:13.5px}
+.bfilt .erasel{margin:0;flex:1;min-width:0;font-size:14px;min-height:50px}
+.bfilt .seg[hidden]+.erasel{flex:1}
+#shopSeg button{font-size:14px;min-height:40px}
+.vitr{padding:8px}.vglass{grid-template-columns:repeat(6,1fr)!important;gap:5px!important;padding:8px 6px!important}.vglass::before{display:none}
+.vsl span{font-size:10px!important}.vem i{font-size:18px!important}
+.vitr .vhd{flex-direction:column;align-items:stretch;gap:8px}.vitr .vhd>div:first-child{display:flex;align-items:baseline;gap:8px}
+.vbt{display:grid!important;grid-template-columns:repeat(4,1fr);gap:6px}.vbt button{min-height:34px;padding:0 6px;font-size:12.5px}
+#vk{grid-template-columns:repeat(3,1fr);gap:6px}#vk .kpi{padding:8px 10px}#vk .kpi b{font-size:18px}#vk .kpi span{font-size:11px;line-height:1.2}
+.stickbuy{position:sticky;bottom:0;z-index:3;background:linear-gradient(180deg,transparent,var(--bg,#12072e) 22%);padding:16px 0 6px;margin:8px 0 0}
+.sect{margin-top:22px}
 .lbj{background:var(--panel);border-radius:16px;padding:14px}.lbj p{margin:6px 0}
 .lbf{display:flex;gap:8px}.lbf input{flex:1;min-width:0;font:inherit;font-size:16px;font-weight:700;min-height:44px;border-radius:14px;border:0;background:var(--panel2);color:var(--ink);padding:0 12px}
 .lbl{display:flex;flex-direction:column;gap:6px}
@@ -412,7 +436,7 @@ h1,h2,h3{margin:0;line-height:1.1}
 .gauge .mid b{font-size:42px;font-weight:900;display:block;line-height:1}
 
 /* beloningen */
-.wheelbox{position:relative;width:min(330px,86vw);aspect-ratio:1;margin:8px auto}
+.wheelbox{position:relative;width:min(260px,68vw);aspect-ratio:1;margin:8px auto}
 .wheelbox svg{width:100%;height:100%;filter:drop-shadow(0 0 22px rgba(255,46,136,.5))}
 #wheelG{transform-origin:100px 100px}
 .wheelbox .pin{position:absolute;left:50%;top:-8px;margin-left:-14px;border:14px solid transparent;border-top:26px solid #fff;filter:drop-shadow(0 2px 3px rgba(0,0,0,.5));z-index:2}
@@ -557,7 +581,7 @@ h1,h2,h3{margin:0;line-height:1.1}
 @keyframes spin{to{transform:rotate(360deg)}}
 .load .pb{width:min(280px,80vw);height:12px;background:var(--panel);border-radius:9px;overflow:hidden}
 .load .pb i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--pink),var(--yellow),var(--cyan));transition:width .3s}
-.toast{position:fixed;left:50%;top:calc(66px + env(safe-area-inset-top));transform:translate(-50%,-20px);background:#fff;color:#12072e;font-weight:800;padding:12px 18px;border-radius:16px;z-index:70;opacity:0;transition:.3s;pointer-events:none;max-width:90vw;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.toast{position:fixed;left:50%;top:auto;bottom:calc(84px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:#fff;color:#12072e;font-weight:800;padding:12px 18px;border-radius:16px;z-index:70;opacity:0;transition:.3s;pointer-events:none;max-width:90vw;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.4)}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 #fx{position:fixed;inset:0;pointer-events:none;z-index:80}
 
@@ -1037,6 +1061,7 @@ body.g-rb{--bg:#090a14;--bg2:#10142a;--panel:#161c33;--panel2:#1e2747;--line:#2c
   <section id="v-packs">
     <button class="freeb" id="freeB" hidden></button>
     <button class="pfeed" id="pfeed" hidden aria-label="Toppulls van je vrienden"></button>
+    <div class="carou" id="carou">
     <button class="happy" id="happy" hidden></button>
     <button class="fest" id="fest" hidden></button>
     <button class="wrapb" id="wrapB" hidden><span>🎁</span><div><b>Packkist Wrapped 2026</b><small>Jouw jaar in packs, pulls en kaarten</small></div><i>Bekijk</i></button>
@@ -1047,7 +1072,9 @@ body.g-rb{--bg:#090a14;--bg2:#10142a;--panel:#161c33;--panel2:#1e2747;--line:#2c
     <button class="lbcall pcall" id="pushCall" hidden><span class="lbi">🔔</span><div><b>Meldingen aanzetten</b><span>Krijg een seintje op je telefoon als er een nieuwe versie van Packkist is.</span></div><span class="go">Aanzetten</span></button>
     <button class="lbcall xcall" id="xCall" hidden><span class="lbi">📲</span><div><b>Al eerder gespeeld?</b><span>Zet je voortgang over van je browser of een ander toestel met een overzetcode.</span></div><span class="go">Overzetten</span></button>
     <button class="lbcall" id="lbCall" data-go="lb" hidden><span class="lbi">🏆</span><div><b>Nieuw: de ranglijst</b><span>Kies een naam en speel tegen je vrienden: level, duurste kaart en packs.</span></div><span class="go">Doe mee</span></button>
-    <div class="hero">
+    </div>
+    <div class="cdots" id="cdots"></div>
+    <div class="hero" hidden>
       <svg class="ball"><use data-gi href="#ball"/></svg>
       <h1 id="herot">Rip je eerste pack!</h1>
       <p id="herop">Koop echte boosters, scheur ze zelf open en ontdek wat je kaarten op Cardmarket waard zijn.</p>
@@ -1058,12 +1085,12 @@ body.g-rb{--bg:#090a14;--bg2:#10142a;--panel:#161c33;--panel2:#1e2747;--line:#2c
       <button class="qk b" data-go="rew"><b>Fortuinrad</b><span id="qWheel">klaar</span><i class="dot" id="qWheelDot" hidden>!</i></button>
       <button class="qk c" data-go="rew"><b>Missies</b><span id="qMis">0/4</span><i class="dot" id="qMisDot" hidden>!</i></button>
     </div>
-    <div class="seg" id="shopSeg" style="--n:2;margin-top:14px"><button data-shop2="boost">Echte boosters</button><button data-shop2="prod" hidden>Tins &amp; boxen</button><button data-shop2="myst">Mystery packs</button></div>
+    <div class="seg" id="shopSeg" style="--n:2;margin-top:14px"><button data-shop2="boost">Boosters</button><button data-shop2="prod" hidden>Boxen</button><button data-shop2="myst">Mystery</button></div>
     <div id="feedwrap" hidden><div class="sect"><h2>Jouw laatste pulls</h2></div><div class="feed" id="feed"></div></div>
     <div id="boostBox">
       <div class="sect"><h2>Boosters</h2><span class="soft small" id="boostSub">10 kaarten per pack · scheur zelf open</span></div>
-      <div class="seg" id="jpSeg" style="--n:2;margin:0 0 12px" hidden><button data-jp="0"></button><button data-jp="1"></button></div>
-      <select id="eraSel" class="erasel" aria-label="Tijdperk" hidden></select>
+      <div class="bfilt"><div class="seg" id="jpSeg" style="--n:2" hidden><button data-jp="0"></button><button data-jp="1"></button></div>
+      <select id="eraSel" class="erasel" aria-label="Tijdperk" hidden></select></div>
       <div id="sealedWrap" hidden><div class="sect" style="margin-top:4px"><h2>Ongeopend</h2><span class="soft small">uit je boxen</span></div><div class="sealed" id="sealed"></div></div>
       <div class="bgrid" id="boosters"></div>
     </div>
@@ -1078,7 +1105,7 @@ body.g-rb{--bg:#090a14;--bg2:#10142a;--panel:#161c33;--panel2:#1e2747;--line:#2c
       <div class="sect"><h2>Mystery packs</h2><span class="soft small">1 kaart per pack</span></div>
       <div class="packs" id="packs"></div>
     </div>
-    <p class="disc"><span id="discSrc">Prijzen: Cardmarket-trendprijs via de Pokémon TCG API, elke 24 uur ververst.</span> Boosterprijzen zijn vaste richtprijzen. Verkopen levert 85% van de marktwaarde op. Slabs zijn fictieve beoordelingen. Alles is nepgeld; je wint geen echte kaarten. <b>Versie 35</b> (Kerstpack, Wrapped, seizoenspas en vriendenprofielen).</p>
+    <p class="disc"><span id="discSrc">Prijzen: Cardmarket-trendprijs via de Pokémon TCG API, elke 24 uur ververst.</span> Boosterprijzen zijn vaste richtprijzen. Verkopen levert 85% van de marktwaarde op. Slabs zijn fictieve beoordelingen. Alles is nepgeld; je wint geen echte kaarten. <b>Versie 36</b> (nieuwe lay-out).</p>
   </section>
 
   <section id="v-battle" hidden>
@@ -1125,22 +1152,22 @@ body.g-rb{--bg:#090a14;--bg2:#10142a;--panel:#161c33;--panel2:#1e2747;--line:#2c
 
   <section id="v-rew" hidden>
     <div id="season"></div>
+    <div class="sect"><h2>Dagelijkse streak</h2><span class="soft small" id="streakTxt"></span></div>
+    <div class="days" id="days"></div>
+    <button class="b-green" id="dailyClaim" style="width:100%;min-height:54px">Claim</button>
+    <div class="sect"><h2>Spaarpot</h2><span class="soft small">€1 per uur, maximaal €20</span></div>
+    <div class="pot" id="pot"></div>
+    <div class="sect"><h2>Missies van vandaag</h2><span class="soft small">geclaimd = meteen een nieuwe</span></div>
+    <div class="ms" id="ms"></div>
     <div class="sect"><h2>Fortuinrad</h2><span class="soft small" id="wheelTxt"></span></div>
     <div class="wheelbox"><div class="pin"></div><svg viewBox="0 0 200 200"><g id="wheelG"></g></svg><div class="hub"></div></div>
     <button class="b-gold full" id="wFree" style="width:100%">Gratis draai</button>
     <div class="wpay" id="wPay"></div>
     <button class="b-gold full" id="wPack" style="width:100%;margin-top:10px" hidden></button>
-    <div class="sect"><h2>Spaarpot</h2><span class="soft small">€1 per uur, maximaal €20</span></div>
-    <div class="pot" id="pot"></div>
-    <div class="sect"><h2>Dagelijkse streak</h2><span class="soft small" id="streakTxt"></span></div>
-    <div class="days" id="days"></div>
-    <button class="b-green" id="dailyClaim" style="width:100%;min-height:54px">Claim</button>
     <div class="sect"><h2>Diamanten kopen</h2><span class="soft small">met je krediet</span></div>
     <div class="shop" id="dbuy"></div>
     <div class="sect"><h2>Diamantwinkel</h2><span class="soft small">extra krediet ophalen</span></div>
     <div class="shop" id="dshop"></div>
-    <div class="sect"><h2>Missies van vandaag</h2><span class="soft small">geclaimd = meteen een nieuwe</span></div>
-    <div class="ms" id="ms"></div>
     <div class="sect"><h2>Prestaties</h2><span class="soft small" id="achTxt"></span></div>
     <div class="ach" id="ach"></div>
   </section>
@@ -1184,7 +1211,6 @@ body.g-rb{--bg:#090a14;--bg2:#10142a;--panel:#161c33;--panel2:#1e2747;--line:#2c
 <nav class="tabs" id="tabs">
   <button data-v="packs" aria-current="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M5 7h14M9 12h6"/></svg>Packs</button>
   <button data-v="battle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20 14 10M14 4h6v6M20 20 10 10M10 4H4v6"/></svg>Battle</button>
-  <button data-v="up"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5M5 12l7-7 7 7"/></svg>Upgrade</button>
   <button data-v="vault"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="15" rx="2"/><circle cx="12" cy="12.5" r="3"/><path d="M3 9h3M18 9h3"/></svg>Kluis</button>
   <button data-v="rew"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18M12 8c-2-4-6-4-6-1s6 1 6 1 6 2 6-1-4-3-6 1"/></svg>Beloning<i class="dot" id="rewDot" hidden></i></button>
   <button data-v="lb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3"/></svg>Vrienden<i class="dot" id="lbDot" hidden>!</i></button>
@@ -1569,6 +1595,7 @@ const ERN = {C:'Common', U:'Uncommon', R:'Rare', H:'Holo Rare', D:'Double Rare',
 const ECOL = [['#1d3fbf','#ffcb05'],['#c8102e','#ffd84a'],['#0b6e4f','#9be15d'],['#5b2a86','#ff7ad9'],['#0f4c81','#58d3ff'],['#7a1f1f','#ff9a3c'],['#212121','#c9a227'],['#00796b','#ffe082']];
 const eGrp = y => y >= 2023 ? 'sv' : y >= 2020 ? 'swsh' : y >= 2017 ? 'sm' : y >= 2011 ? 'xy' : 'old';
 const EGRP = {sv:'Scarlet & Violet en Mega', swsh:'Sword & Shield', sm:'Sun & Moon', xy:'XY en Black & White', old:'Vintage (voor 2011)'};
+const EGRPT = {sv:'SV & Mega', swsh:'Sword & Shield', sm:'Sun & Moon', xy:'XY & B/W', old:'Vintage'};
 const EGRPS = {sv:'SV &amp; MEGA', swsh:'SWORD &amp; SHIELD', sm:'SUN &amp; MOON', xy:'XY &amp; B/W', old:'VINTAGE'};
 const eur92 = usd => Math.max(1, Math.round(usd * .92 * 2) / 2);
 async function loadEn(){
@@ -2138,12 +2165,19 @@ function packTile(P, sel, gift){
     ${locked ? `<div class="lock"><div><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Level ${P.lvl}</div></div>` : ''}
   </button>`;
 }
+function renderCarou(){
+  const el = $('carou'), vis = [...el.children].filter(c => !c.hidden);
+  el.hidden = !vis.length; el.classList.toggle('one', vis.length === 1);
+  const i = Math.round(el.scrollLeft / Math.max(1, el.clientWidth * .86));
+  $('cdots').innerHTML = vis.length > 1 ? vis.map((_, k) => `<i class="${k === Math.min(i, vis.length - 1) ? 'on' : ''}"></i>`).join('') : '';
+}
+$('carou').addEventListener('scroll', () => requestAnimationFrame(renderCarou), {passive:true});
 function renderPacks(){
   $('xCall').hidden = !!(S.opened || S.lb?.name || S.vault.length);
   $('pushCall').hidden = !pushOffer();
   $('noodCall').hidden = !noodNodig();
   $('lbCall').hidden = !!S.lb?.name || !$('xCall').hidden;
-  renderPotd(); renderEvt(); renderNight(); renderFest(); renderHappy(); $('wrapB').hidden = !wrapOpen() || !S.opened; $('wrapB').classList.toggle('new', !S.wrapSeen);
+  renderPotd(); renderEvt(); renderNight(); renderFest(); renderHappy(); setTimeout(renderCarou, 0); $('wrapB').hidden = !wrapOpen() || !S.opened; $('wrapB').classList.toggle('new', !S.wrapSeen);
   const hasProd = S.game === 'pkm' && EPROD.length > 0;
   if (S.shop === 'prod' && !hasProd) S.shop = 'boost';
   const m = S.shop === 'myst', pr = S.shop === 'prod';
@@ -2783,7 +2817,7 @@ function bdata(B){
   return d;
 }
 const evPct = (B, price) => { const d = BD[B.id]; return d && price ? Math.round(d.ev / price * 100) : null; };
-const evCls = p => p >= 80 ? 'g' : p >= 50 ? 'o' : 'r';
+const evCls = p => p >= 70 ? 'g' : p >= 40 ? 'o' : 'r';
 const evTag = (B, price) => { const p = evPct(B, price); return p == null ? '' : `<span class="evb ${evCls(p)}">gem. ${p}% terug</span>`; };
 function bdata0(B){
   if (BD[B.id]) return BD[B.id];
@@ -3097,13 +3131,13 @@ function renderBoosters(){
   const intl = S.game === 'pkm' && !jpOn, eg = intl ? S.eraf || '' : '', bg = B => eGrp(B.era === 'wotc' ? 1999 : B.date ? +B.date.slice(0, 4) : B.year);
   $('eraSel').hidden = !intl;
   if (intl){ const n = {}; for (const B of BOOSTERS) if (!B.gm && !B.jp) n[bg(B)] = (n[bg(B)] || 0) + 1;
-    $('eraSel').innerHTML = `<option value="">Alle tijdperken (${Object.values(n).reduce((a, b) => a + b, 0)})</option>` + Object.keys(EGRP).filter(k => n[k]).map(k => `<option value="${k}" ${k === eg ? 'selected' : ''}>${EGRP[k]} (${n[k]})</option>`).join(''); }
+    $('eraSel').innerHTML = `<option value="">Alle sets (${Object.values(n).reduce((a, b) => a + b, 0)})</option>` + Object.keys(EGRP).filter(k => n[k]).map(k => `<option value="${k}" ${k === eg ? 'selected' : ''}>${EGRPT[k]} (${n[k]})</option>`).join(''); }
   $('boosters').innerHTML = BOOSTERS.filter(B => inGame(B) && (!pk || sp.is(B) === jpOn) && (!eg || bg(B) === eg) && POOL.some(c => c.set === bset(B))).sort((a, b) => pk && (jpOn || sp.newest || intl) ? (b.date || b.year + '') .localeCompare(a.date || a.year + '') : 0).map(B => { const d = bdata(B), n = S.sealed[B.id]?.n;
-    return `<button class="bt" data-b="${B.id}" style="position:relative">${n ? `<span class="sbadge">${n} ongeopend</span>` : ''}${bstHTML(B)}<h3>${esc(B.name)}</h3><div class="bp"><span class="era">${B.year}</span><b>${bprice(B) < B.price ? `<s class="soft" style="font-size:.7em">${eur(B.price)}</s> ` : ''}${eur(bprice(B))}</b></div><span class="soft small">Top ${eur0(d.top[0]?.p || 0)}${B.mkt ? ` · markt ${eur0(B.mkt)}` : ''}</span>${evTag(B, bprice(B))}</button>`; }).join('');
+    return `<button class="bt" data-b="${B.id}" style="position:relative">${n ? `<span class="sbadge">${n} ongeopend</span>` : ''}${bstHTML(B)}<h3>${esc(B.name)}</h3><div class="bp"><span class="era">${B.year}</span><b>${bprice(B) < B.price ? `<s class="soft" style="font-size:.7em">${eur(B.price)}</s> ` : ''}${eur(bprice(B))}</b></div>${evTag(B, bprice(B))}</button>`; }).join('');
 }
 $('boosters').addEventListener('click', e => { const b = e.target.closest('[data-b]'); if (b) boosterSheet(b.dataset.b); });
 // twee soorten boosters binnen één spel: Pokémon internationaal/Japans, Star Wars Unlimited/Destiny
-const SPLIT = {pkm:{key:'jp', a:'Internationaal', b:'Japans 🇯🇵', is:B => !!B.jp, subA:'10 kaarten per pack · scheur zelf open', subB:'5 kaarten per pack (151: 7, high class: 10) · Japans'},
+const SPLIT = {pkm:{key:'jp', a:'Engels', b:'Japans 🇯🇵', is:B => !!B.jp, subA:'10 kaarten per pack · scheur zelf open', subB:'5 kaarten per pack (151: 7, high class: 10) · Japans'},
   sw:{key:'swd', a:'Unlimited', b:'Destiny', is:B => B.era === 'swd', newest:true, subA:'16 kaarten per pack · scheur zelf open', subB:'5 kaarten per pack · 2016–2019'}};
 $('eraSel').onchange = e => { S.eraf = e.target.value; save(); renderBoosters(); };
 $('jpSeg').addEventListener('click', e => { const b = e.target.closest('[data-jp]'); if (!b) return; S[SPLIT[S.game].key] = b.dataset.jp === '1'; save(); tick(); renderBoosters(); });
@@ -3157,7 +3191,7 @@ function boosterSheet(id){
     <div class="odds">${odds.map(([r, w]) => `<div><i style="background:${SPECIAL.has(r) || /Secret|Rainbow|Gallery|Vault|Hyper|Borderless|Enchanted|Iconic|Manga|Treasure|SP-kaart|Signature|Overnumbered|Alternate Art|Special Art|Mega Ultra|Shiny Super|Master Ball|Chase|Super Special|Soul|Special Rare|Showcase|Hyperspace Foil|Super Alternate|Gold Leader|Secret/.test(r) ? 'var(--t4)' : /Ultra|VMAX|VSTAR|Double|ACE|Radiant|Amazing|Mythic|Foil|Epic|Legendary|Parallel|Showcase|Art Rare|Super Rare|Triple|Shiny|Limited|Legendary|Hyperspace|Alternate Art|Alt-art|Leader/.test(r) ? 'var(--t3)' : 'var(--t2)'}"></i><span>${esc(r)}</span><b>${w >= 1 ? 'elk pack' : ago(0, w)}</b></div>`).join('')}</div>
     ${S.sealed[B.id]?.n ? `<div class="boostline" style="flex-wrap:wrap"><b>${S.sealed[B.id].n} ongeopende packs</b><span class="soft small">uit je boxen</span></div>
       <div class="buy"><button class="b-green" data-bseal="${B.id}">Scheur 1 open</button><button class="b-cyan" data-bquick="${B.id}">Open alle ${S.sealed[B.id].n} snel</button></div>` : ''}
-    <div class="buy" style="grid-template-columns:1fr"><button class="b-pink" data-bbuy="${B.id}" ${S.bal < bprice(B) ? 'disabled' : ''}>Koop 1 pack en open · ${eur(bprice(B))}${bprice(B) < B.price ? ' (weekevent)' : ''}</button>
+    <div class="buy stickbuy" style="grid-template-columns:1fr"><button class="b-pink" data-bbuy="${B.id}" ${S.bal < bprice(B) ? 'disabled' : ''}>Koop 1 pack en open · ${eur(bprice(B))}${bprice(B) < B.price ? ' (weekevent)' : ''}</button>
       <button class="b-dia" data-dbbuy="${B.id}" ${S.dia < diaCost(bprice(B)) ? 'disabled' : ''}>Of met diamanten · ${dia(diaCost(bprice(B)))}</button></div>
     <p class="dnote">Je hebt ${dia(S.dia)} · ${DIA_RATE} ${GEM} per euro</p>
     <div class="sect" style="margin:16px 0 8px"><h3>Boxen en bundels</h3><span class="soft small">goedkoper per pack</span></div>
@@ -3473,7 +3507,7 @@ document.addEventListener('click', e => { const b = e.target.closest('[data-cos]
 
 // ---------- wat is er nieuw (na een update, één keer) ----------
 const LATE_NEWS = ['🔨 <b>Veilinghuis</b> (Vrienden → Veiling): zet een kaart op de veiling en laat je vrienden tegen elkaar opbieden.', '📦 <b>Verzegeld beleggen</b>: bewaar booster boxes, tins en ETB\'s verzegeld in je kluisbox; de waarde volgt de echte marktprijs.', '⚡ <b>Happy hour</b>: elke dag 30 minuten dubbele kans op toppers, op een verrassend moment. Met meldingen krijg je een seintje.', '🎨 <b>Eigen stijl</b> (Profiel): koop kaarthoesjes, een profielrand en een openanimatie met je diamanten.'];
-const NEWS = {33:['🔔 <b>Meldingen op je telefoon</b>: zet ze aan in Profiel en krijg een seintje bij elke nieuwe versie.'], 34:['💰 <b>Meer lijn in je geld</b>: bij elk pack zie je hoeveel procent je gemiddeld terugkrijgt, je krijgt een waarschuwing bij grote uitgaven, een pack kost nooit meer dan de duurste kaart erin plus €1000, en er is een spaarpot (€1 per uur) en een noodfonds als je blut bent.'], 35:['🏆 <b>Seizoenspas</b>: verdien punten met packs, je dagbonus en missies, en claim bij Beloning 50 trappen met beloningen tot een gegarandeerde topkaart.', '👤 <b>Profiel van vrienden</b>: tik bij Vrienden op een naam en bekijk hun vitrine, badges en beste pull.', '📲 <b>Persoonlijke meldingen</b>: een seintje bij een ruilvoorstel, als je kaart terug is van de grader en als iemand je inhaalt in de weekcompetitie.', '🎄 Het <b>Kerstpack</b>: 5 kaarten uit alle sets met extra kans op toppers en sneeuw bij het openen. Vanaf 31 december wordt het het Nieuwjaarspack met vuurwerk.', '🎁 <b>Packkist Wrapped 2026</b>: je jaaroverzicht met je beste pull, favoriete spel en geluksdag. Deel het met je vrienden!']};
+const NEWS = {36:['✨ <b>Nieuwe lay-out</b>: de acties staan in een schuifbalk bovenaan, je ziet je packs sneller, de menubalk is ruimer (Upgrade zit nu in de kluis) en de beloningen staan in een handigere volgorde.'], 33:['🔔 <b>Meldingen op je telefoon</b>: zet ze aan in Profiel en krijg een seintje bij elke nieuwe versie.'], 34:['💰 <b>Meer lijn in je geld</b>: bij elk pack zie je hoeveel procent je gemiddeld terugkrijgt, je krijgt een waarschuwing bij grote uitgaven, een pack kost nooit meer dan de duurste kaart erin plus €1000, en er is een spaarpot (€1 per uur) en een noodfonds als je blut bent.'], 35:['🏆 <b>Seizoenspas</b>: verdien punten met packs, je dagbonus en missies, en claim bij Beloning 50 trappen met beloningen tot een gegarandeerde topkaart.', '👤 <b>Profiel van vrienden</b>: tik bij Vrienden op een naam en bekijk hun vitrine, badges en beste pull.', '📲 <b>Persoonlijke meldingen</b>: een seintje bij een ruilvoorstel, als je kaart terug is van de grader en als iemand je inhaalt in de weekcompetitie.', '🎄 Het <b>Kerstpack</b>: 5 kaarten uit alle sets met extra kans op toppers en sneeuw bij het openen. Vanaf 31 december wordt het het Nieuwjaarspack met vuurwerk.', '🎁 <b>Packkist Wrapped 2026</b>: je jaaroverzicht met je beste pull, favoriete spel en geluksdag. Deel het met je vrienden!']};
 function whatsNew(){
   const v = myVer(), seen = S.seenVer || 0; S.seenVer = v; save();
   const items = Object.keys(NEWS).map(Number).filter(k => k > seen && k <= v).sort((a, b) => b - a).flatMap(k => NEWS[k]);
@@ -3961,7 +3995,7 @@ function renderVitr(){
   const L = vitList(), cs = L.map(u => S.vault.find(c => c.u === u)), tot = cs.reduce((s, c) => s + c.v, 0), has = S.vault.some(inGame);
   if (!has){ $('vitr').innerHTML = ''; return; }
   $('vitr').innerHTML = `<div class="vitr"><div class="vhd"><div><b>Vitrine</b><span>${L.length ? `${L.length}/${VIT_MAX} · ${eur(tot)}` : 'Zet hier je mooiste kaarten neer'}</span></div>
-      <div class="vbt"><button data-vpick>Kiezen</button><button data-vauto>Duurste</button><button data-vshow ${L.length ? '' : 'disabled'}>Toon</button></div></div>
+      <div class="vbt"><button data-vpick>Kiezen</button><button data-vauto>Duurste</button><button data-vshow ${L.length ? '' : 'disabled'}>Toon</button><button data-go="up">Upgrade</button></div></div>
     <div class="vglass">${[...Array(VIT_MAX)].map((_, k) => { const c = cs[k];
       return c ? `<button class="vsl" data-vu="${c.u}" style="--tc:${tc(c.t)}"><div class="vcd">${cardEl(c)}</div><span>${eur0(c.v)}</span></button>`
         : `<button class="vsl vem" data-vpick aria-label="Kaart kiezen"><i>+</i></button>`; }).join('')}</div></div>`;
