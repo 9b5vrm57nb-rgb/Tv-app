@@ -1272,6 +1272,8 @@ body.g-rb{--bg:#090a14;--bg2:#10142a;--panel:#161c33;--panel2:#1e2747;--line:#2c
     <div id="styleWrap"></div>
     <div class="sect" id="pushSect"><h2>Meldingen</h2></div>
     <div class="xfer" id="pushBox"></div>
+    <div class="sect" id="cloudSect"><h2>☁️ Cloud-backup</h2></div>
+    <div class="xfer" id="cloudBox"></div>
     <div class="sect" id="xferSect"><h2>Voortgang overzetten</h2></div>
     <div class="xfer">
       <p class="soft small" style="margin:0 0 10px">Zet je Packkist op je beginscherm, of speel je op een ander toestel? Die app heeft zijn eigen geheugen. Maak hier een code en vul die daar in: je geld, diamanten, kluis, level en ranglijstnaam gaan mee.</p>
@@ -1532,6 +1534,7 @@ const fresh = () => ({bal:START, dia:START_DIA, xp:0, vault:[], uid:1, opened:0,
   best:null, hist:[], feed:[], dex:[], wheelAt:0, daily:{last:'', streak:0}, mis:{day:'', list:[]}, ach:{}, sound:true, fast:false, thrill:{},
   boost:0, auto:0, deal:{day:'', n:0}, dFrac:0, rounds:1, bpack:'brons', shop:'boost', sealed:{}, albumRew:{}, keepAlbum:true, vtab:'cards', qty:1, game:'pkm'});
 let S = store.get('pk3', null);
+let BOOT_SAVED = S?.savedAt || 0;   // tijdstip van de voortgang zoals ze bij het opstarten was (de app bewaart bij het starten meteen opnieuw)
 const LS_SAVED = S ? (S.savedAt || -1) : 0;   // laatste gelukte opslag in localStorage; -1 = bewaard door een oudere versie (dan blijft die gelden), 0 = niets meer (dan de reservekopie)
 if (!S){ // overstap vanaf vorige versie: kluis en level blijven, krediet minstens €100
   const o = store.get('pk2', null); S = fresh();
@@ -4995,6 +4998,72 @@ function pushResave(){ if (pushCan() && Notification.permission === 'granted' &&
   if (sub) fetch(LB_URL + '/rpc/save_push', {method:'POST', headers:lbH(), body:JSON.stringify({p_sub:sub.toJSON(), p_id:S.lb?.id || null, p_secret:S.lb?.key || null})}).catch(() => {}); }).catch(() => {}); }
 pushResave();
 // ---------- voortgang overzetten (bv. naar de app op je beginscherm) ----------
+// ---------- cloud-backup: je voortgang automatisch op de server (laatste 3 versies + 1 per dag, 7 dagen) ----------
+const CL_EVERY = 10 * 60 * 1000;
+let CLOUD = store.get('pk-cloud', null) || {at:0, t:0}, CLIST = null, clBusy = false;
+const devName = () => { const u = navigator.userAgent; return /iPad/.test(u) ? 'iPad' : /iPhone/.test(u) ? 'iPhone' : /Android/.test(u) ? 'Android' : /Mac/.test(u) ? 'Mac' : 'Computer'; };
+const whenT = t => { const d = new Date(t), td = new Date(), y = new Date(Date.now() - 864e5), hm = d.toLocaleTimeString('nl-BE', {hour:'2-digit', minute:'2-digit'});
+  return d.toDateString() === td.toDateString() ? 'vandaag ' + hm : d.toDateString() === y.toDateString() ? 'gisteren ' + hm : d.toLocaleDateString('nl-BE', {day:'numeric', month:'short'}) + ' ' + hm; };
+async function cloudUp(force){
+  if (!S.lb?.id || clBusy) return false;
+  if (!force && CLOUD.at && CLOUD.at === S.savedAt) return true;   // niets veranderd sinds de vorige backup
+  clBusy = true;
+  try { const at = S.savedAt || Date.now(), data = await gz(JSON.stringify(S));
+    const r = await rpc('cloud_save', {...me(), p_data:data, p_saved:at, p_device:devName(), p_bal:r2(S.bal), p_cards:S.vault.length, p_level:lvlOf(S.xp)});
+    if (r === 'ok'){ CLOUD = {at, t:Date.now()}; store.set('pk-cloud', CLOUD); CLIST = null; clBusy = false; renderCloud(); return true; }
+  } catch {}
+  clBusy = false; return false;
+}
+async function cloudList(){ try { const L = await rpc('cloud_list', me()); if (Array.isArray(L)) CLIST = L; } catch {} return CLIST; }
+async function cloudRestore(id, lb){
+  const auth = lb ? {p_id:lb.id, p_secret:lb.key} : me();
+  let obj = null; try { const d = await rpc('cloud_get', {...auth, p_save:id}); obj = d ? JSON.parse(await ungz(d)) : null; } catch {}
+  if (!obj || typeof obj.bal !== 'number' || !Array.isArray(obj.vault)) return toast('Die backup kon niet geladen worden. Probeer het opnieuw.');
+  S = obj; S.savedAt = Date.now(); store.set('pk3', S); await idb.set('pk3', S);
+  CLOUD = {at:S.savedAt, t:Date.now()}; store.set('pk-cloud', CLOUD);
+  toast('Voortgang teruggezet uit de cloud!'); setTimeout(() => location.reload(), 700);
+}
+// bij het opstarten: staat er in de cloud een nieuwere voortgang dan op dit toestel?
+async function cloudCheck(){
+  if (!S.lb?.id) return;
+  const L = await cloudList(); const n = L?.[0];
+  if (n && new Date(n.saved_at).getTime() > BOOT_SAVED + 60000 && CLOUD.skip !== n.id) return cloudOffer(n);
+  cloudUp();
+}
+function cloudOffer(n, lb){
+  $('sheetIn').innerHTML = `<div class="hd"><h2>☁️ Nieuwere voortgang gevonden</h2><button class="x" data-close aria-label="Sluiten">✕</button></div>
+    <p class="soft">In de cloud staat een voortgang van <b>${whenT(n.saved_at)}</b>${n.device ? ` (${esc(n.device)})` : ''}: level ${n.level}, ${n.cards} kaarten, ${eur(+n.bal)}.</p>
+    ${lb ? '' : `<p class="soft small">Op dit toestel: level ${lvlOf(S.xp)}, ${S.vault.length} kaarten, ${eur(S.bal)}.</p>`}
+    <button class="b-gold full" id="clYes">Terugzetten</button>${lb ? '' : '<button class="b-ghost full" id="clNo" style="margin-top:8px">Nee, deze houden</button>'}`;
+  $('sheet').classList.add('on');
+  $('clYes').onclick = () => { $('clYes').disabled = true; $('clYes').textContent = 'Even geduld…'; cloudRestore(n.id, lb); };
+  if ($('clNo')) $('clNo').onclick = () => { CLOUD.skip = n.id; store.set('pk-cloud', CLOUD); $('sheet').classList.remove('on'); cloudUp(true); };
+}
+// herstelcode: op een nieuw toestel je account terugvinden en de laatste backup ophalen
+const cloudCode = () => 'PKR-' + btoa(JSON.stringify({i:S.lb.id, k:S.lb.key, n:S.lb.name || ''})).replace(/=+$/, '');
+async function cloudFromCode(v){
+  let c = null; try { c = JSON.parse(atob(v.trim().slice(4))); } catch {}
+  if (!c?.i || !c?.k) return $('xMsg').textContent = 'Deze herstelcode klopt niet.';
+  const lb = {id:c.i, key:c.k, name:c.n};
+  let L = null; try { L = await rpc('cloud_list', {p_id:lb.id, p_secret:lb.key}); } catch {}
+  if (!Array.isArray(L) || !L.length) return $('xMsg').textContent = 'Geen cloud-backup gevonden voor deze code.';
+  $('xMsg').textContent = ''; cloudOffer(L[0], lb);
+}
+function renderCloud(){
+  const el = $('cloudBox'); if (!el) return;
+  if (!S.lb?.id){ el.innerHTML = '<p class="soft small" style="margin:0">Kies eerst een naam bij Vrienden: daarna wordt je voortgang automatisch in de cloud bewaard.</p>'; return; }
+  el.innerHTML = `<p class="soft small" style="margin:0 0 10px">Je voortgang wordt elke 10 minuten en bij het sluiten van de app automatisch bewaard. ${CLOUD.t ? `Laatste backup: <b>${whenT(CLOUD.t)}</b>.` : 'Nog geen backup.'}</p>
+    <div class="lbf"><button class="b-gold" id="clNow">Nu bewaren</button><button class="b-ghost" id="clVers">Versies</button><button class="b-ghost" id="clCode">Herstelcode</button></div>
+    <div id="clOut"></div>`;
+  $('clNow').onclick = async () => { $('clNow').disabled = true; $('clNow').textContent = 'Bezig…'; save(); const ok = await cloudUp(true); toast(ok ? '☁️ Bewaard in de cloud' : 'Bewaren lukte niet. Controleer je internet.'); renderCloud(); };
+  $('clCode').onclick = () => { $('clOut').innerHTML = `<p class="small" style="margin:10px 0 4px">Bewaar deze code goed (bv. in Notities). Op een nieuw toestel plak je hem bij <b>Voortgang overzetten</b>. Deel hem met niemand: wie hem heeft, kan je voortgang ophalen.</p><textarea readonly style="width:100%;height:70px;font-size:12px">${esc(cloudCode())}</textarea>`; };
+  $('clVers').onclick = async () => { $('clOut').innerHTML = '<p class="soft small">Laden…</p>'; const L = await cloudList();
+    $('clOut').innerHTML = L?.length ? `<div class="lbl" style="margin-top:10px">${L.map(v => `<div class="lbr"><div class="lbt"><b>${whenT(v.saved_at)}</b><span class="soft small">${esc(v.device || '')} · level ${v.level} · ${v.cards} kaarten · ${eur(+v.bal)}</span></div><button class="b-ghost" data-clres="${v.id}" style="padding:6px 10px;font-size:13px">Terugzetten</button></div>`).join('')}</div>` : '<p class="soft small">Nog geen versies.</p>';
+    $('clOut').querySelectorAll('[data-clres]').forEach(b => b.onclick = () => { if (!b.classList.contains('sure')){ b.classList.add('sure'); b.textContent = 'Zeker? Tik opnieuw'; return; } b.disabled = true; cloudRestore(+b.dataset.clres); }); };
+}
+setInterval(() => cloudUp(), CL_EVERY);
+document.addEventListener('visibilitychange', () => { if (document.hidden) cloudUp(); });
+setTimeout(cloudCheck, 6000);
 async function gz(str){ const buf = await new Response(new Blob([str]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer();
   const u = new Uint8Array(buf); let b = ''; for (let i = 0; i < u.length; i += 0x8000) b += String.fromCharCode(...u.subarray(i, i + 0x8000)); return btoa(b); }
 async function ungz(b64){ const u = Uint8Array.from(atob(b64), c => c.charCodeAt(0));
@@ -5016,6 +5085,7 @@ $('xGo').onclick = async () => {
   const v = $('xIn').value.trim(); if (!v) return $('xMsg').textContent = 'Vul een code in of plak de tekst.';
   $('xMsg').textContent = 'Even geduld…';
   let txt = v;
+  if (/^PKR-/i.test(v)) return cloudFromCode(v);
   if (!/^PK[01]:/.test(v)){
     try { const r = await fetch(LB_URL + '/rpc/get_transfer', {method:'POST', headers:lbH(), body:JSON.stringify({p_code:v})}); txt = r.ok ? await r.json() : null; } catch { txt = null; }
     if (!txt) return $('xMsg').textContent = 'Deze code bestaat niet of is verlopen (24 uur). Maak een nieuwe code.';
@@ -5258,7 +5328,7 @@ setTimeout(trSync, 3000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) trSync(); });
 
 function renderMe(){
-  renderPush(); renderStyle(); renderLedger();
+  renderPush(); renderStyle(); renderLedger(); renderCloud();
   const vv = S.vault.reduce((s,c)=>s+c.v,0), net = r2(S.bal + vv - START);
   $('pk').innerHTML = [[`Level ${lvlOf(S.xp)}`, `${Math.round(S.xp)} XP · volgende bij ${xpFor(lvlOf(S.xp)+1)}`, 1],[S.opened,'packs geopend'],[eur0(S.spent),'uitgegeven'],[eur0(S.sold),'verkocht'],
     [S.slabs,'slabs'],[`${S.upWins}/${S.ups}`,'upgrades gewonnen'],[`${S.batWins}/${S.bats}`,'battles gewonnen'],[`<span class="${net>=0?'pos':'neg'}">${net>=0?'+':''}${eur0(net)}</span>`,'resultaat incl. bonussen']]
@@ -5394,7 +5464,7 @@ function gonePayout(gm, NAME, sealedRe, freeRe, W = [NAME + '-kaart', NAME + '-k
   // is de reservekopie nieuwer dan wat localStorage nog kon bewaren? Dan die gebruiken.
   try { const bk = await idb.get('pk3');
     if (bk && typeof bk.bal === 'number' && Array.isArray(bk.vault) && LS_SAVED >= 0 && (bk.savedAt || 0) > LS_SAVED + 2000){
-      S = Object.assign(fresh(), bk); store.set('pk3', S); setTimeout(() => toast('Je laatste voortgang is teruggezet uit de reservekopie'), 3500); }
+      S = Object.assign(fresh(), bk); BOOT_SAVED = bk.savedAt || 0; store.set('pk3', S); setTimeout(() => toast('Je laatste voortgang is teruggezet uit de reservekopie'), 3500); }
     else if (!bk) backup();
   } catch {}
   const ok = await loadPool();
