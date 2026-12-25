@@ -1519,12 +1519,20 @@ const pick = a => a[Math.floor(Math.random() * a.length)];
 const wpick = (a, key = 'w') => { let x = Math.random() * a.reduce((s,o)=>s+o[key],0); for (const o of a){ x -= o[key]; if (x <= 0) return o; } return a[a.length-1]; };
 const store = {
   get(k, d){ try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch { return d; } },
-  set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
+  set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch { return false; } }
 };
+// IndexedDB: veel meer ruimte dan localStorage (Safari geeft een site maar ±5 MB). Voor de kaartcaches en een reservekopie van je voortgang.
+const idb = (() => { let dbp = null;
+  const db = () => dbp ||= new Promise((res, rej) => { const r = indexedDB.open('packkist', 1); r.onupgradeneeded = () => r.result.createObjectStore('kv'); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); });
+  const tx = (mode, fn) => db().then(d => new Promise((res, rej) => { const t = d.transaction('kv', mode), q = fn(t.objectStore('kv')); t.oncomplete = () => res(q?.result); t.onerror = () => rej(t.error); t.onabort = () => rej(t.error); }));
+  return {get: k => tx('readonly', st => st.get(k)).catch(() => undefined), set: (k, v) => tx('readwrite', st => st.put(v, k)).catch(() => {})}; })();
+// de kaartcaches stonden vroeger in localStorage en namen daar de ruimte van je voortgang in
+try { Object.keys(localStorage).filter(k => /^(mt-c|lc-c|pk-c-)/.test(k)).forEach(k => localStorage.removeItem(k)); } catch {}
 const fresh = () => ({bal:START, dia:START_DIA, xp:0, vault:[], uid:1, opened:0, spent:0, sold:0, ups:0, upWins:0, bats:0, batWins:0, slabs:0, g10:false,
   best:null, hist:[], feed:[], dex:[], wheelAt:0, daily:{last:'', streak:0}, mis:{day:'', list:[]}, ach:{}, sound:true, fast:false, thrill:{},
   boost:0, auto:0, deal:{day:'', n:0}, dFrac:0, rounds:1, bpack:'brons', shop:'boost', sealed:{}, albumRew:{}, keepAlbum:true, vtab:'cards', qty:1, game:'pkm'});
 let S = store.get('pk3', null);
+const LS_SAVED = S ? (S.savedAt || -1) : 0;   // laatste gelukte opslag in localStorage; -1 = bewaard door een oudere versie (dan blijft die gelden), 0 = niets meer (dan de reservekopie)
 if (!S){ // overstap vanaf vorige versie: kluis en level blijven, krediet minstens €100
   const o = store.get('pk2', null); S = fresh();
   if (o) Object.assign(S, {xp:o.xp||0, vault:(o.vault||[]).map(c => ({...c, g:null, raw:c.v})), uid:o.uid||1, opened:o.opened||0, spent:o.spent||0,
@@ -1546,7 +1554,16 @@ function snapVal(){
   if (H.length && H[H.length - 1].d === d) H[H.length - 1] = e; else H.push(e);
   if (H.length > 400) H.splice(0, H.length - 400);
 }
-const save = () => { snapVal(); store.set('pk3', S); };
+let bkT = null, saveWarnAt = 0;
+const backup = () => { clearTimeout(bkT); bkT = null; idb.set('pk3', S); };
+const save = () => { snapVal(); S.savedAt = Date.now();
+  let ok = store.set('pk3', S);
+  if (!ok){ try { Object.keys(localStorage).filter(k => /^(mt-|lc-|pk-)/.test(k)).forEach(k => localStorage.removeItem(k)); } catch {} ok = store.set('pk3', S); }
+  if (!ok){ backup(); if (Date.now() - saveWarnAt > 120000){ saveWarnAt = Date.now(); setTimeout(() => toast('⚠️ De gewone opslag van je toestel is vol. Je voortgang wordt in de reservekopie bewaard.'), 0); } }
+  else if (!bkT) bkT = setTimeout(backup, 1500);
+};
+addEventListener('pagehide', () => { if (bkT) backup(); });
+document.addEventListener('visibilitychange', () => { if (document.hidden && bkT) backup(); });
 
 let POOL = [], MP = [], BYID = new Map(), PK = {};
 let PSETS = new Set(), PSN = -1;   // welke sets kaarten hebben, bijgewerkt als POOL groeit
@@ -1631,7 +1648,7 @@ function priceOf(c){
 }
 function revOf(c, p){ const r = c.cardmarket?.prices?.reverseHoloTrend; return r2(Math.max(.05, r || p * 1.3)); }
 async function fetchSet(id){
-  const cached = store.get('pk-c-' + id, null);
+  const cached = await idb.get('pk-c-' + id);
   if (cached && Date.now() - cached.t < DAY) return cached.c;
   const out = [];
   for (let page = 1; page < 6; page++){
@@ -1641,7 +1658,7 @@ async function fetchSet(id){
     for (const c of j.data){ const p = Math.max(.02, priceOf(c)); out.push([c.id, c.name, c.images?.small || '', p, c.rarity || 'Common', revOf(c, p)]); }
     if (page * 250 >= j.totalCount) break;
   }
-  store.set('pk-c-' + id, {t:Date.now(), c:out});
+  idb.set('pk-c-' + id, {t:Date.now(), c:out});
   return out;
 }
 // ---------- Pokémon Japan via TCGCSV (dagelijks bestand naast de app) ----------
@@ -1710,7 +1727,7 @@ const mimg = (id, size = 'small') => `https://cards.scryfall.io/${size}/front/${
 const RNAME = {common:'Common', uncommon:'Uncommon', rare:'Rare', mythic:'Mythic Rare', special:'Special', bonus:'Special'};
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 async function fetchMtg(id){
-  const cached = store.get('mt-c2-' + id, null);
+  const cached = await idb.get('mt-c2-' + id);
   if (cached && Date.now() - cached.t < 3 * DAY) return cached.c;
   const out = [];
   let url = `${SCRY}/cards/search?q=${encodeURIComponent('e:' + id + ' game:paper')}&unique=prints&order=set`;
@@ -1741,7 +1758,7 @@ async function fetchMtg(id){
     url = j.has_more ? j.next_page : null;
     if (url) await sleep(110);
   }
-  store.set('mt-c2-' + id, {t:Date.now(), c:out});
+  idb.set('mt-c2-' + id, {t:Date.now(), c:out});
   return out;
 }
 async function loadMtg(onProg){
@@ -1755,7 +1772,7 @@ async function loadMtg(onProg){
 // ---------- Lorcana via Lorcast ----------
 const limg = (id, size = 'small') => `https://cards.lorcast.io/card/digital/${size}/${id}.avif`;
 async function fetchLor(code){
-  const cached = store.get('lc-c1-' + code, null);
+  const cached = await idb.get('lc-c1-' + code);
   if (cached && Date.now() - cached.t < 3 * DAY) return cached.c;
   const r = await fetch(`https://api.lorcast.com/v0/sets/${encodeURIComponent(code)}/cards`, {headers:{Accept:'application/json'}});
   if (!r.ok) throw new Error(r.status);
@@ -1775,7 +1792,7 @@ async function fetchLor(code){
     if (LPROMO[code]) fl += 'p';
     out.push([c.id, c.version ? c.name + ' – ' + c.version : c.name, p, pf, String(c.rarity || 'Common').replace('Super_rare', 'Super Rare'), fl, c.collector_number]);
   }
-  store.set('lc-c1-' + code, {t:Date.now(), c:out});
+  idb.set('lc-c1-' + code, {t:Date.now(), c:out});
   return out;
 }
 async function loadLor(onProg){
@@ -4991,7 +5008,7 @@ $('xGo').onclick = async () => {
   if (!b.dataset.s){ b.dataset.s = 1; b.textContent = 'Zeker? Tik nogmaals';
     $('xMsg').innerHTML = `Gevonden: level ${lvlOf(obj.xp || 0)}, ${obj.vault.length} kaarten, ${eur(obj.bal)}. <b>Dit vervangt de voortgang op dit toestel.</b>`;
     setTimeout(() => { delete b.dataset.s; b.textContent = 'Overzetten'; }, 8000); return; }
-  S = obj; store.set('pk3', S);
+  S = obj; S.savedAt = Date.now(); store.set('pk3', S); idb.set('pk3', S);
   toast('Voortgang overgezet!'); setTimeout(() => location.reload(), 600);
 };
 async function wkClaim(){
@@ -5205,6 +5222,17 @@ $('fTr').addEventListener('click', async e => {
   } catch { return toast('Dat lukte niet. Probeer het opnieuw.'); }
   trSync();
 });
+// cadeaus van de beheerder (bv. een terugbetaling na een fout): eenmalig ophalen
+async function giftClaim(){
+  if (!S.lb?.id) return;
+  let L = []; try { L = await rpc('claim_gifts', me()); } catch { return; }
+  if (!Array.isArray(L) || !L.length) return;
+  for (const g of L){ if (+g.eur) addEur(+g.eur); if (+g.dia) addDia(+g.dia); }
+  save(); renderTop();
+  const e = L.reduce((t, g) => t + (+g.eur || 0), 0), d = L.reduce((t, g) => t + (+g.dia || 0), 0);
+  setTimeout(() => { toast(`🎁 ${L[0].reason || 'Cadeau'}: ${[e ? eur(e) : '', d ? d + ' ' + GEM : ''].filter(Boolean).join(' en ')} bijgeschreven`); confetti(160); fanfare(3); }, 1500);
+}
+setTimeout(giftClaim, 4000);
 setInterval(() => { if (S.lb?.name) trSync(); oneSync(); oneBidsSync(); }, 20000);
 oneLoad(); setTimeout(oneSync, 3000); setTimeout(oneBidsSync, 3500);
 setTimeout(trSync, 3000);
@@ -5344,6 +5372,12 @@ function gonePayout(gm, NAME, sealedRe, freeRe, W = [NAME + '-kaart', NAME + '-k
 
 // ---------- start ----------
 (async () => {
+  // is de reservekopie nieuwer dan wat localStorage nog kon bewaren? Dan die gebruiken.
+  try { const bk = await idb.get('pk3');
+    if (bk && typeof bk.bal === 'number' && Array.isArray(bk.vault) && LS_SAVED >= 0 && (bk.savedAt || 0) > LS_SAVED + 2000){
+      S = Object.assign(fresh(), bk); store.set('pk3', S); setTimeout(() => toast('Je laatste voortgang is teruggezet uit de reservekopie'), 3500); }
+    else if (!bk) backup();
+  } catch {}
   const ok = await loadPool();
   if (!ok || !POOL.length){
     $('loadtxt').textContent = 'Kon de kaartprijzen niet ophalen. Controleer je internet.';
