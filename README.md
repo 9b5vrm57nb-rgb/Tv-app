@@ -151,3 +151,6 @@ Een `CHASE`-kaart kan een `one` hebben: de genummerde 1/1 (The One Ring, €1.84
 - *Verlanglijst*: ♡ bij een kaart in een album (`S.wish`, tabel `wishes` via `save_wish`). Trekt een vriend die kaart, dan roept de app `wish_hit` aan, wat een melding geeft en een rij in `wish_hits`. In Vrienden → Ruilen staat de verlanglijst met "Vraag om te ruilen": dat maakt een gericht ruilvoorstel met `p_want` (de gevraagde kaart staat dan vooraan bij het terugbieden). De groene balk bovenaan toont nieuwe hits.
 - *Uitgavenoverzicht*: in het profiel, per dag uitgegeven (`addSpend`) tegenover getrokken waarde (`hitDia` → `pulled`), bewaard in `S.led` (wordt nu al bijgehouden), met keuze vandaag/7/30 dagen/totaal en een staafgrafiek van 14 dagen.
 De nieuwjaarspop-up (`SP_NEWS`) vermeldt ze.
+
+
+**Grote nieuwjaarsupdate (versie 51, 1 januari 2027 om 12:00).** Alle uitgestelde functies hangen aan één tijdsgrens `GO_LIVE()` (`GO_TS` = 1 januari 2027 12:00 Brussel; met `window.PK_DATE` te testen): `SP100`, `NY27`, `LATE` en `DROP_LIVE` volgen die allemaal. Bij de eerste start daarna toont de app één pop-up "De grote nieuwjaarsupdate" met `SP_NEWS`, `LATE_NEWS`, `DROP_NEWS` en `ONE_NEWS` (`S.jan1Seen`). De eerste drop loopt van 1 januari 12:00 tot 4 januari 12:00; `plan_drops` slaat een maand over waarin al een drop staat, en happy hour-meldingen starten pas na de grens.
