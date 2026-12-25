@@ -679,7 +679,10 @@ h1,h2,h3{margin:0;line-height:1.1}
 .prod button{min-height:46px;padding:0 12px;font-size:15px}
 .chb{position:absolute;top:8px;left:8px;white-space:nowrap;font-family:system-ui,sans-serif;z-index:6;background:linear-gradient(135deg,#ffe58a,#c9962c);color:#3a2400;font-weight:900;font-size:11px;border-radius:99px;padding:2px 8px;box-shadow:0 0 12px rgba(255,200,60,.6)}
 .chase1{margin:14px 0 4px;padding:12px;border-radius:16px;background:linear-gradient(135deg,rgba(255,216,74,.16),rgba(201,150,44,.06));border:1px solid rgba(255,216,74,.4)}
-.oneSt{margin:6px 0 0;color:#ffd84a}
+.oneSt{margin:6px 0 0;color:#ffd84a}.oneSt .obid{display:block;margin-top:8px;padding:8px 12px;font-size:14px}
+.hunt{margin-bottom:16px}.hunt .lbt .obbt{display:flex;gap:6px;margin-top:6px}.hunt .obbt button{padding:6px 10px;font-size:13px}
+.obin{display:grid;gap:8px;margin-bottom:10px}.obrow{display:grid;gap:2px;padding:12px;border-radius:14px;background:linear-gradient(90deg,rgba(47,158,90,.35),var(--panel));border:2px solid #2f9e5a}
+.obrow .obbt{display:flex;gap:8px;margin-top:8px}.obrow .obbt button{flex:1;padding:10px}
 .one1{display:flex;gap:12px;align-items:center;margin-top:10px;padding:10px;border-radius:12px;background:rgba(0,0,0,.25);border:1px dashed rgba(255,216,74,.5)}
 .one1i{width:90px;flex:none;border-radius:6px;overflow:hidden;box-shadow:0 0 18px rgba(255,200,60,.7)}.one1i img{width:100%;display:block}
 .one1 b{color:var(--yellow)}.one1 p{margin:2px 0 4px}.one1 .wv{font-size:22px}
@@ -2539,12 +2542,22 @@ const bset = B => B.set || B.id;
 const CHASE = {
   ltr:{n:'The One Ring', ico:'💍', txt:'De beroemdste kaart uit Magic zit in dit pack, in meerdere versies.',
     one:{i:'93de9042-cc62-4ade-8d8d-68fdbc84bfae', lab:'1/1', v:1840000, odds:1e-6, r:'Serialized 1/1', kans:'1 op 1.000.000',
-      kop:'De echte 1/1', txt:'De echte genummerde 1/1: daarvan bestaat er maar één ter wereld (in 2023 verkocht voor 2 miljoen dollar).'}},
+      kop:'De echte 1/1', txt:'De echte genummerde 1/1: daarvan bestaat er maar één ter wereld (in 2023 verkocht voor 2 miljoen dollar).', pk:'Lord of the Rings', img:'https://cards.scryfall.io/small/front/9/3/93de9042-cc62-4ade-8d8d-68fdbc84bfae.jpg'}},
   'E-BSS':{n:'Charizard', ico:'🔥', txt:'De bekendste Pokémonkaart ooit: de holo Charizard uit de allereerste Base Set.',
     one:{lab:'1st Edition PSA 10', v:386000, odds:2e-6, r:'1st Edition', g:10, kans:'1 op 500.000',
-      kop:'1st Edition · PSA 10', txt:'De heilige graal: een perfecte 1st Edition Charizard met cijfer 10. In 2022 werd er een verkocht voor 420.000 dollar.'}},
-  'E-DF':{n:'Charizard Star', ico:'⭐', txt:'Gold Star Charizard: een van de zeldzaamste en duurste Pokémonkaarten die er bestaan.'},
-  'E-AQ':{n:'Lugia', ico:'💎', txt:'De kristallen Lugia uit Aquapolis, de droomkaart van elke e-Reader-verzamelaar.'},
+      kop:'1st Edition · PSA 10', txt:'De heilige graal: een perfecte 1st Edition Charizard met cijfer 10. In 2022 werd er een verkocht voor 420.000 dollar.', pk:'Base Set', img:'https://tcgplayer-cdn.tcgplayer.com/product/106999_200w.jpg'}},
+  'E-DF':{n:'Charizard Star', ico:'⭐', txt:'Gold Star Charizard: een van de zeldzaamste en duurste Pokémonkaarten die er bestaan.',
+    one:{lab:'PSA 10', v:150000, odds:3e-6, r:'Gold Star', g:10, kans:'1 op 333.000', pk:'Dragon Frontiers', img:'https://tcgplayer-cdn.tcgplayer.com/product/84198_200w.jpg',
+      kop:'Gold Star · PSA 10', txt:'Een perfecte Gold Star Charizard met cijfer 10: zelfs zonder slab is hij al een fortuin waard.'}},
+  'E-AQ':{n:'Lugia', ico:'💎', txt:'De kristallen Lugia uit Aquapolis, de droomkaart van elke e-Reader-verzamelaar.',
+    one:{lab:'PSA 10', v:60000, odds:4e-6, r:'Crystal', g:10, kans:'1 op 250.000', pk:'Aquapolis', img:'https://tcgplayer-cdn.tcgplayer.com/product/86905_200w.jpg',
+      kop:'Kristallen Lugia · PSA 10', txt:'De kristallen Lugia in perfecte staat, met cijfer 10.'}},
+  '3ed':{n:'Underground Sea', ico:'🌊', txt:'De duurste kaart uit Revised: een van de originele dual lands uit 1994.',
+    one:{lab:'PSA 10', v:25000, odds:4e-6, r:'Rare', g:10, kans:'1 op 250.000', pk:'Revised Edition', img:'https://cards.scryfall.io/small/front/1/f/1f35877c-e66c-4ef0-842a-f68cd233ae4b.jpg',
+      kop:'Revised · PSA 10', txt:'Een Underground Sea met cijfer 10: van een kaart uit 1994 zijn er bijna geen in perfecte staat.'}},
+  '1':{n:'Elsa – Spirit of Winter', ico:'❄️', txt:'De Enchanted Elsa uit de allereerste Lorcana-set: de bekendste Lorcana-kaart.',
+    one:{lab:'Enchanted PSA 10', v:8000, odds:5e-6, r:'Enchanted', g:10, kans:'1 op 200.000', pk:'The First Chapter', img:'https://cards.lorcast.io/card/digital/small/crd_cbc18e77d7ec4d50bf19650a9a559686.avif',
+      kop:'Enchanted · PSA 10', txt:'De Enchanted Elsa in perfecte staat, met cijfer 10.'}},
   'E-RG':{n:'Gengar ex', ico:'👻', txt:'De Gengar ex uit FireRed & LeafGreen: klein in oplage, groot in prijs.'},
   'E-SM9':{n:'Latias & Latios GX', ico:'🐉', txt:'De alternate art van Latias & Latios: een van de mooiste en duurste kaarten van de Sun & Moon-reeks.'}};
 const chaseOf = B => CHASE[bset(B)] || null;
@@ -2568,7 +2581,84 @@ async function oneSync(){
       if (ch) save(); } } catch {}
   oneBusy = false; await oneLoad(); document.querySelectorAll('.oneSt').forEach(e => e.outerHTML = oneStHTML(e.dataset.k)); }
 function oneStHTML(k){ const o = ONES?.[k];
-  return `<p class="oneSt small" data-k="${esc(k)}">${o ? `🔒 In bezit van <b>${esc(o.owner === S.lb?.id ? 'jou' : o.owner_name || 'een speler')}</b>. Er bestaat er maar één: zolang hij niet verkocht wordt, zit hij in geen enkel pack.` : ONES ? '✨ Nog niet getrokken: hij zit nog in de packs. Er bestaat er maar één.' : ''}</p>`; }
+  return `<p class="oneSt small" data-k="${esc(k)}">${o ? `🔒 In bezit van <b>${esc(o.owner === S.lb?.id ? 'jou' : o.owner_name || 'een speler')}</b>. Er bestaat er maar één: zolang hij niet verkocht wordt, zit hij in geen enkel pack.${o.owner !== S.lb?.id && S.lb?.id ? ` <button class="b-ghost obid" data-obid="${esc(k)}">💰 Doe een bod</button>` : ''}` : ONES ? '✨ Nog niet getrokken: hij zit nog in de packs. Er bestaat er maar één.' : ''}</p>`; }
+// biedingen op een 1/1 van iemand anders: het geld staat apart tot de eigenaar antwoordt
+let OBIDS = [], obBusy = false;
+const oneLabel = k => { const ch = CHASE[k]; return ch?.one ? ch.n + ' · ' + ch.one.lab : k; };
+async function oneBidsSync(){
+  if (!S.lb?.id || obBusy) return; obBusy = true;
+  try { const L = await rpc('my_one_bids', me()); if (Array.isArray(L)) OBIDS = L; } catch { obBusy = false; return; }
+  S.oneEsc ||= {}; S.oneGot ||= {}; let ch = false;
+  for (const b of OBIDS.filter(b => b.mine && (b.status === 'accepted' || b.status === 'done') && b.card && !S.oneGot[b.id])){
+    S.oneGot[b.id] = 1; delete S.oneEsc[b.key];
+    const nc = {...b.card, one:1, u:S.uid++, at:Date.now(), pack:'Gekocht van ' + (b.owner_name || 'een speler')}; delete nc.tr; delete nc.lk; delete nc.au; delete nc.oneNew;
+    S.vault.unshift(nc); addDex(nc.i); ch = true; toast(`💍 ${esc(b.owner_name || 'De eigenaar')} aanvaardde je bod: ${esc(nc.n)} is van jou!`); fanfare(3); confetti(160);
+  }
+  for (const k of Object.keys(S.oneEsc)) if (!OBIDS.some(b => b.mine && b.key === k && (b.status === 'pending' || b.status === 'accepted'))){
+    const b = OBIDS.find(b => b.mine && b.key === k); addEur(S.oneEsc[k]);
+    toast(`${b?.status === 'declined' ? `${esc(b.owner_name || 'De eigenaar')} weigerde je bod op ${esc(oneLabel(k))}` : `Je bod op ${esc(oneLabel(k))} is vervallen`}. Je krijgt ${eur(S.oneEsc[k])} terug.`);
+    delete S.oneEsc[k]; ch = true; }
+  if (ch){ save(); oneSync(); renderTop(); }
+  obBusy = false; renderTrBar(); if (view === 'lb' && (S.ftab || 'lb') === 'pl') renderFeedList();
+}
+function oneBidSheet(k){
+  const o = ONES?.[k], ch = CHASE[k]; if (!o || !ch?.one || o.owner === S.lb?.id) return;
+  const old = S.oneEsc?.[k] || 0, sug = Math.max(old ? old + 1000 : 0, Math.round(ch.one.v * .5));
+  $('sheetIn').innerHTML = `<div class="hd"><h2>💰 Bod op ${esc(oneLabel(k))}</h2><button class="x" data-close aria-label="Sluiten">✕</button></div>
+    <div class="one1" style="margin-top:0"><div class="one1i"><img src="${esc(ch.one.img)}" alt="" style="width:100%;border-radius:8px"></div><div><b>In bezit van ${esc(o.owner_name || 'een speler')}</b><p class="small soft">Waarde: ${eur0(ch.one.v)}. ${esc(o.owner_name || 'De eigenaar')} krijgt een melding en kiest of hij verkoopt.</p></div></div>
+    <p class="small soft" style="margin:12px 0 6px">Je bod (je hebt ${eur(S.bal + old)}${old ? `, waarvan ${eur(old)} al in je vorige bod zit` : ''}). Het geld staat apart tot er geantwoord wordt; bij een weigering of na 3 dagen krijg je het terug.</p>
+    <input id="obAmt" type="number" inputmode="numeric" min="1" step="1" value="${Math.min(sug, Math.floor(S.bal + old))}" style="width:100%;font-size:22px;padding:10px;border-radius:12px;border:0;background:var(--panel);color:inherit">
+    <button class="b-gold" id="obGo" style="width:100%;margin-top:10px">Bod versturen</button>`;
+  $('sheet').classList.add('on');
+  $('obGo').onclick = async () => {
+    const amt = Math.round(+$('obAmt').value || 0), old = S.oneEsc?.[k] || 0;
+    if (amt < 1) return toast('Vul een bedrag in');
+    if (amt > S.bal + old) return toast(`Zoveel geld heb je niet: je hebt ${eur(S.bal + old)}`);
+    $('obGo').disabled = true;
+    try { const r = await rpc('one_bid', {...me(), p_key:k, p_amount:amt, p_label:oneLabel(k)});
+      if (r !== 'ok') { $('obGo').disabled = false; return toast(r === 'vrij' ? 'Die 1/1 is net vrijgekomen: hij zit weer in de packs!' : r === 'eigen' ? 'Die is al van jou' : 'Dat lukte niet. Probeer het opnieuw.'); }
+      (S.oneEsc ||= {})[k] = amt; addEur(old - amt); save(); renderTop(); $('sheet').classList.remove('on');
+      toast(`Bod van ${eur0(amt)} verstuurd! ${esc(o.owner_name || 'De eigenaar')} krijgt een melding.`); oneBidsSync();
+    } catch { $('obGo').disabled = false; toast('Dat lukte niet. Probeer het opnieuw.'); } };
+}
+async function oneAnswer(id, ok){
+  const b = OBIDS.find(b => b.id === id && !b.mine && b.status === 'pending'); if (!b) return;
+  let c = null;
+  if (ok){
+    c = S.vault.find(c => c.one && c.set === b.key);
+    if (!c) return toast('Je hebt die kaart niet meer');
+    if (c.au) return toast('Die kaart staat in de veiling. Haal hem er eerst uit.');
+    if (c.tr) return toast('Die kaart staat in een ruil. Annuleer die eerst.');
+  }
+  try { const r = await rpc('one_answer', {...me(), p_bid:id, p_ok:ok, p_card:c ? trCard(c) : null});
+    if (r !== 'ok') return toast(r === 'weg' ? 'Je hebt die 1/1 niet meer' : 'Dat bod is niet meer geldig'), oneBidsSync();
+    if (ok){ for (const L of Object.values(S.vitr || {})) { const j = L.indexOf(c.u); if (j >= 0) L.splice(j, 1); }
+      S.vault = S.vault.filter(x => x !== c); addEur(+b.amount); S.sold = r2((S.sold || 0) + +b.amount); save(); renderAll(); coin(); confetti(120);
+      toast(`💰 ${esc(c.n)} verkocht aan ${esc(b.bidder_name)} voor ${eur0(+b.amount)}!`); oneSync(); }
+    else toast('Bod geweigerd');
+    oneBidsSync();
+  } catch { toast('Dat lukte niet. Probeer het opnieuw.'); }
+}
+async function oneCancel(id){ try { await rpc('one_cancel', {...me(), p_bid:id}); } catch {} oneBidsSync(); }
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-obid],[data-oacc],[data-orej],[data-ocan]'); if (!t) return;
+  if (t.dataset.obid) oneBidSheet(t.dataset.obid);
+  else if (t.dataset.oacc){ if (!t.classList.contains('sure')){ t.classList.add('sure'); t.textContent = 'Zeker? Tik opnieuw'; return; } oneAnswer(+t.dataset.oacc, true); }
+  else if (t.dataset.orej) oneAnswer(+t.dataset.orej, false);
+  else if (t.dataset.ocan) oneCancel(+t.dataset.ocan);
+});
+// overzicht van alle 1/1's: wie heeft wat, welke zijn nog vrij
+function oneHuntHTML(){
+  const K = Object.keys(CHASE).filter(k => CHASE[k].one).sort((a, b) => CHASE[b].one.v - CHASE[a].one.v); if (!K.length) return '';
+  const inc = OBIDS.filter(b => !b.mine && b.status === 'pending'), mineB = OBIDS.filter(b => b.mine && b.status === 'pending');
+  return `<div class="fame hunt"><h3>💍 Jacht op de 1/1</h3><p class="soft small">Van elke 1/1 bestaat er maar één. Is hij vrij, dan kan je hem trekken; heeft iemand hem, dan kan je een bod doen.</p>
+    ${inc.length ? `<div class="obin">${inc.map(b => `<div class="obrow"><b>💰 ${esc(b.bidder_name || 'Iemand')} biedt ${eur0(+b.amount)}</b><span class="soft small">voor jouw ${esc(b.label || oneLabel(b.key))}</span>
+      <div class="obbt"><button class="b-gold" data-oacc="${b.id}">Verkopen</button><button class="b-ghost" data-orej="${b.id}">Weigeren</button></div></div>`).join('')}</div>` : ''}
+    <div class="lbl">${K.map(k => { const ch = CHASE[k], o = ONES?.[k], my = mineB.find(b => b.key === k), me_ = o && o.owner === S.lb?.id;
+      return `<div class="lbr ${o ? 'legend' : ''}"><img src="${esc(ch.one.img)}" alt="" loading="lazy" onerror="this.remove()">
+        <div class="lbt"><b>${esc(ch.n)} · ${esc(ch.one.lab)}</b><span class="soft small">${o ? `🔒 ${me_ ? '<b>Van jou</b>' : 'Van ' + esc(o.owner_name || 'een speler')}` : ONES ? `✨ Nog vrij · ${esc(ch.one.pk)}, ${ch.one.kans}` : esc(ch.one.pk)}${my ? ` · jouw bod: ${eur0(+my.amount)}` : ''}</span>
+        ${o && !me_ && S.lb?.id ? `<span class="obbt">${my ? `<button class="b-ghost" data-obid="${esc(k)}">Bod verhogen</button><button class="b-ghost" data-ocan="${my.id}">Intrekken</button>` : `<button class="b-ghost" data-obid="${esc(k)}">💰 Doe een bod</button>`}</span>` : ''}</div><i>${eur0(ch.one.v)}</i></div>`; }).join('')}</div></div>`;
+}
 function chaseHTML(B){
   const ch = chaseOf(B); if (!ch) return '';
   const v = chaseVers(B);
@@ -4932,7 +5022,7 @@ function fameHTML(){
     <h3 style="margin:16px 0 4px">🔥 Laatste 48 uur</h3>`;
 }
 function renderFeedList(){
-  $('fPl').innerHTML = fameHTML() + `<p class="soft" style="margin:0 0 12px">Hier verschijnen de echte toppers van iedereen op de ranglijst: kaarten vanaf ${eur(FEED_MIN)} en PSA 10-slabs, van de laatste 48 uur.</p>` +
+  $('fPl').innerHTML = oneHuntHTML() + fameHTML() + `<p class="soft" style="margin:0 0 12px">Hier verschijnen de echte toppers van iedereen op de ranglijst: kaarten vanaf ${eur(FEED_MIN)} en PSA 10-slabs, van de laatste 48 uur.</p>` +
     (feedRows.length ? `<div class="lbl">${feedRows.map(f => `<div class="lbr">${f.img ? `<img src="${esc(f.img)}" alt="" loading="lazy" onerror="this.remove()">` : '<span class="lbn">🔥</span>'}
       <div class="lbt"><b>${esc(f.name)}</b><span class="soft small">${esc(f.card)}${f.grade === 10 ? ' · PSA 10' : ''} · ${agoT(f.created_at)}</span></div><i>${eur(+f.value)}</i></div>`).join('')}</div>`
       : '<p class="soft small">Nog geen toppulls in de laatste 48 uur. Trek jij de eerste?</p>');
@@ -4944,7 +5034,7 @@ setInterval(feedLoad, 60000); setTimeout(feedLoad, 4000);
 let TR = [], INC = [], trBusy = false;
 const me = () => ({p_id:S.lb.id, p_secret:S.lb.key});
 async function rpc(fn, body){ const r = await fetch(LB_URL + '/rpc/' + fn, {method:'POST', headers:lbH(), body:JSON.stringify(body)}); if (!r.ok) throw new Error(r.status); return r.json(); }
-const trCard = c => ({i:c.i, n:c.n, s:c.s, v:c.v, raw:c.raw, g:c.g, set:c.set, t:c.t, r:c.r || '', rev:!!c.rev, ...(c.gm ? {gm:c.gm} : {})});
+const trCard = c => ({i:c.i, n:c.n, s:c.s, v:c.v, raw:c.raw, g:c.g, set:c.set, t:c.t, r:c.r || '', rev:!!c.rev, ...(c.gm ? {gm:c.gm} : {}), ...(c.one ? {one:1} : {})});
 const trPending = () => TR.some(t => t.mine && t.status === 'answered');
 async function trSync(){
   if (!S.lb?.name || trBusy) return; trBusy = true;
@@ -4969,13 +5059,16 @@ async function trSync(){
 // balk bovenaan: iemand wil met je ruilen, of iemand deed een bod op jouw kaart
 function renderTrBar(){
   const ans = TR.filter(t => t.mine && t.status === 'answered'), onTr = view === 'lb' && (S.ftab || 'lb') === 'tr';
-  let txt = '';
+  let txt = ''; trBarTab = 'tr';
+  const ob = OBIDS.filter(b => !b.mine && b.status === 'pending');
+  if (ob.length && !(view === 'lb' && (S.ftab || 'lb') === 'pl')){ trBarTab = 'pl'; txt = ob.length > 1 ? `💰 ${ob.length} biedingen op jouw 1/1` : `💰 ${esc(ob[0].bidder_name || 'Iemand')} biedt ${eur0(+ob[0].amount)} voor jouw ${esc(ob[0].label || '1/1')}`; $('trBar').hidden = false; $('trBarTxt').innerHTML = txt; return; }
   if (INC.length) txt = INC.length > 1 ? `🤝 ${INC.length} vrienden willen met je ruilen` : `🤝 ${esc(INC[0].a_name)} wil met je ruilen: ${esc(INC[0].a_card?.n || 'een kaart')}`;
   else if (NY27() && WHITS.some(h => !(S.whSeen || []).includes(h.id))){ const h = WHITS.find(h => !(S.whSeen || []).includes(h.id)); txt = `❤️ ${esc(h.finder_name)} trok ${esc(h.name)} van je verlanglijst`; }
   else if (ans.length) txt = ans.length > 1 ? `🤝 Je kreeg ${ans.length} ruilvoorstellen` : `🤝 ${esc(ans[0].b_name)} biedt ${esc(ans[0].b_card?.n || 'een kaart')} voor jouw ${esc(ans[0].a_card?.n || 'kaart')}`;
   $('trBar').hidden = !txt || onTr; if (txt) $('trBarTxt').innerHTML = txt;
 }
-$('trBar').onclick = () => { S.ftab = 'tr'; save(); go('lb'); renderTrBar(); };
+let trBarTab = 'tr';
+$('trBar').onclick = () => { S.ftab = trBarTab; save(); go('lb'); renderTrBar(); };
 let FR = [];
 async function trFriends(){
   try { const r = await fetch(`${LB_URL}/scores?select=id,name,level&order=name.asc&limit=200`, {headers:lbH()}); if (r.ok) FR = (await r.json()).filter(x => x.id !== S.lb.id && x.name); } catch {}
@@ -5077,8 +5170,8 @@ $('fTr').addEventListener('click', async e => {
   } catch { return toast('Dat lukte niet. Probeer het opnieuw.'); }
   trSync();
 });
-setInterval(() => { if (S.lb?.name) trSync(); oneSync(); }, 20000);
-oneLoad(); setTimeout(oneSync, 3000);
+setInterval(() => { if (S.lb?.name) trSync(); oneSync(); oneBidsSync(); }, 20000);
+oneLoad(); setTimeout(oneSync, 3000); setTimeout(oneBidsSync, 3500);
 setTimeout(trSync, 3000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) trSync(); });
 
