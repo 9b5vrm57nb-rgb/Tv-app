@@ -679,6 +679,7 @@ h1,h2,h3{margin:0;line-height:1.1}
 .prod button{min-height:46px;padding:0 12px;font-size:15px}
 .chb{position:absolute;top:8px;left:8px;white-space:nowrap;font-family:system-ui,sans-serif;z-index:6;background:linear-gradient(135deg,#ffe58a,#c9962c);color:#3a2400;font-weight:900;font-size:11px;border-radius:99px;padding:2px 8px;box-shadow:0 0 12px rgba(255,200,60,.6)}
 .chase1{margin:14px 0 4px;padding:12px;border-radius:16px;background:linear-gradient(135deg,rgba(255,216,74,.16),rgba(201,150,44,.06));border:1px solid rgba(255,216,74,.4)}
+.oneSt{margin:6px 0 0;color:#ffd84a}
 .one1{display:flex;gap:12px;align-items:center;margin-top:10px;padding:10px;border-radius:12px;background:rgba(0,0,0,.25);border:1px dashed rgba(255,216,74,.5)}
 .one1i{width:90px;flex:none;border-radius:6px;overflow:hidden;box-shadow:0 0 18px rgba(255,200,60,.7)}.one1i img{width:100%;display:block}
 .one1 b{color:var(--yellow)}.one1 p{margin:2px 0 4px}.one1 .wv{font-size:22px}
@@ -1599,7 +1600,7 @@ const dustOf = cs => cs.reduce((t, c) => t + Math.max(1, Math.floor(c.v * DUST))
 function dustIds(ids){
   const set = new Set(ids.filter(u => !S.vault.find(c => c.u === u)?.lk && !isVit(u) && !isTr(u))), cs = S.vault.filter(c => set.has(c.u)); if (!cs.length) return toast(ids.some(isVit) ? 'Deze kaart staat in je vitrine. Haal hem er eerst uit.' : 'Verzamelkaarten kun je niet omzetten');
   const d = dustOf(cs); S.vault = S.vault.filter(c => !set.has(c.u)); addDia(d);
-  save(); renderAll(); coin(); toast(`${cs.length} kaart${cs.length > 1 ? 'en' : ''} omgezet · +${d} ${GEM}`);
+  save(); renderAll(); coin(); oneSync(); toast(`${cs.length} kaart${cs.length > 1 ? 'en' : ''} omgezet · +${d} ${GEM}`);
 }
 // diamanten kopen met krediet (nepgeld)
 const DBUY = [{e:5, d:30, t:'Handvol'}, {e:20, d:130, t:'Zakje', x:'+8%'}, {e:50, d:350, t:'Kist', x:'+17%', hot:1}];
@@ -2474,7 +2475,7 @@ function sellIds(ids){
   if (!set.size) return toast(ids.some(isVit) ? 'Deze kaart staat in je vitrine. Haal hem er eerst uit.' : 'Verzamelkaarten kun je niet verkopen');
   S.vault = S.vault.filter(c => { if (set.has(c.u)){ got += c.v * sellR(); n++; return false; } return true; });
   got = r2(got); addEur(got); S.sold = r2(S.sold + got); prog('sell10', n);
-  save(); renderAll(); coin();
+  save(); renderAll(); coin(); oneSync();
   toast(`${n} kaart${n===1?'':'en'} verkocht · +${eur(got)}`);
 }
 
@@ -2553,6 +2554,21 @@ function oneCard(B){
   const ch = chaseOf(B), o = ch.one, base = chaseVers(B).at(-1) || {};
   return {...(B.gm ? {gm:B.gm} : {}), i:o.i || base.i, n:ch.n + ' · ' + o.lab, s:o.i ? mimg(o.i) : base.s, r:o.r, set:bset(B), v:o.v, rev:true, slot:'h', one:1, ...(o.g ? {g:o.g} : {})};
 }
+// een 1/1 bestaat maar één keer voor alle spelers samen; wie hem verkoopt, zet hem terug in de packs
+let ONES = null, oneBusy = false;
+const oneFree = k => !!(S.lb?.id && ONES && !ONES[k]);
+async function oneLoad(){ try { const r = await fetch(LB_URL + '/ones_view?select=key,owner,owner_name', {headers:lbH()}); if (r.ok){ const o = {}; for (const x of await r.json()) o[x.key] = x; ONES = o; } } catch {} }
+async function oneSync(){
+  if (!S.lb?.id || oneBusy) return; oneBusy = true;
+  try { const r = await rpc('one_sync', {...me(), p_have:[...new Set(S.vault.filter(c => c.one && c.set).map(c => c.set))]});
+    if (Array.isArray(r.held)){ const held = new Set(r.held); let ch = false;
+      for (const c of S.vault) if (c.one && c.oneNew){ ch = true;
+        if (held.has(c.set)) delete c.oneNew;
+        else { const b = chaseVers({set:c.set, gm:c.gm}).at(-1); delete c.one; delete c.oneNew; c.g = null; c.n = CHASE[c.set]?.n || c.n; if (b){ c.v = c.raw = b.p; c.s = b.s; c.i = b.i; } toast('Iemand anders was je net voor: die 1/1 is al getrokken'); } }
+      if (ch) save(); } } catch {}
+  oneBusy = false; await oneLoad(); document.querySelectorAll('.oneSt').forEach(e => e.outerHTML = oneStHTML(e.dataset.k)); }
+function oneStHTML(k){ const o = ONES?.[k];
+  return `<p class="oneSt small" data-k="${esc(k)}">${o ? `🔒 In bezit van <b>${esc(o.owner === S.lb?.id ? 'jou' : o.owner_name || 'een speler')}</b>. Er bestaat er maar één: zolang hij niet verkocht wordt, zit hij in geen enkel pack.` : ONES ? '✨ Nog niet getrokken: hij zit nog in de packs. Er bestaat er maar één.' : ''}</p>`; }
 function chaseHTML(B){
   const ch = chaseOf(B); if (!ch) return '';
   const v = chaseVers(B);
@@ -2560,7 +2576,7 @@ function chaseHTML(B){
   const o = ch.one;
   return `<div class="chase1"><h3>${ch.ico} ${esc(ch.n)} zit in dit pack</h3><p class="small soft">${esc(ch.txt)} ${v.length > 1 ? `${v.length} versies, van ${eur0(v[0].p)} tot ${eur0(v.at(-1).p)}.` : `Waarde: ${eur0(v[0].p)}.`}</p>
     <div class="chase">${v.map(c => `<div>${imgEl(c)}<span class="tagv">${eur0(c.p)}</span></div>`).join('')}</div>
-    ${o ? `<div class="one1"><div class="one1i">${o.g ? cardEl({...v.at(-1), g:o.g}) : imgEl({s:o.i ? mimg(o.i) : v.at(-1).s, n:ch.n})}</div><div><b>${esc(o.kop)}</b><p class="small soft">${esc(o.txt)} Kans: ${o.kans} packs.</p><span class="wv">${eur0(o.v)}</span></div></div>` : ''}</div>`;
+    ${o ? `<div class="one1"><div class="one1i">${o.g ? cardEl({...v.at(-1), g:o.g}) : imgEl({s:o.i ? mimg(o.i) : v.at(-1).s, n:ch.n})}</div><div><b>${esc(o.kop)}</b><p class="small soft">${esc(o.txt)} Kans: ${o.kans} packs.</p><span class="wv">${eur0(o.v)}</span>${oneStHTML(bset(B))}</div></div>` : ''}</div>`;
 }
 const ERA = {sv:'Scarlet & Violet', swsh:'Sword & Shield', wotc:'Vintage', play:'Play Booster', draft:'Draft Booster', vint:'Vintage', coll:'Collector Booster', lor:'Booster', op:'Booster', rb:'Booster', jp:'Japans pack', en:'Pokémon-booster', fk:'Mystery box', pw:'Booster', swu:'Star Wars: Unlimited', swd:'Star Wars: Destiny', db:'Booster'};
 const MCOUNT = {play:14, draft:15, vint:15, coll:15, lor:12, op:12, rb:14, fk:3, pw:10, swu:16, swd:5, db:12};
@@ -2993,7 +3009,7 @@ const rollPack = B => { if (window.PK_GOD || Math.random() < GOD_RATE) return go
   let a = genBooster(B);
   if (happyOn()){ const b = genBooster(B), sum = p => p.reduce((t, c) => t + c.v, 0); if (sum(b) > sum(a)) a = b; }   // happy hour: het beste van twee packs
   const o = chaseOf(B)?.one;   // de onmogelijke versie van een legendarische kaart vervangt de beste kaart
-  if (o && a.length && (window.PK_RING || Math.random() < o.odds)){ const k = a.reduce((m, c, j) => c.v > a[m].v ? j : m, 0); a[k] = oneCard(B); }
+  if (o && a.length && (window.PK_RING || Math.random() < o.odds) && oneFree(bset(B))){ const k = a.reduce((m, c, j) => c.v > a[m].v ? j : m, 0); a[k] = {...oneCard(B), oneNew:1}; ONES[bset(B)] = {owner:S.lb.id, owner_name:S.lb.name || 'jij'}; }
   return a; };
 function godAlarm(done){
   const ov = $('ov'); ov.classList.add('gold');
@@ -4048,6 +4064,7 @@ function boosterSummary(B, cards){
   if (cards.chal) chalSubmit(B, cards);
   const now = Date.now();
   for (const c of cards){ c.u = S.uid++; c.at = now; c.pack = B.name; c.g = c.one && c.g || null; c.raw = c.v; addDex(c.i); recordBest(c, B.name); }
+  if (cards.some(c => c.oneNew)) setTimeout(oneSync, 50);
   const best = cards.reduce((a,b) => b.v > a.v ? b : a); hitDia(cards);
   if (best.t >= 3 || !plain(best.r)) prog('hit'); if (best.v >= 10) prog('big10');
   if (best.v >= 1) { S.feed.unshift({n:best.n, s:best.s, v:best.v, t:best.t, g:null, gm:best.gm}); S.feed = S.feed.slice(0, 20); }
@@ -4105,6 +4122,7 @@ function quickOpen(id){
 function boxSummary(B, all, cost, n){
   const now = Date.now();
   for (const c of all){ c.u = S.uid++; c.at = now; c.pack = B.name; c.g = c.one && c.g || null; c.raw = c.v; addDex(c.i); recordBest(c, B.name); }
+  if (all.some(c => c.oneNew)) setTimeout(oneSync, 50);
   const sorted = [...all].sort((a,b) => b.v - a.v), best = sorted[0]; hitDia(all);
   if (sorted.some(c => c.t >= 3 || !plain(c.r))) prog('hit'); if (best.v >= 10) prog('big10');
   for (const c of sorted.slice(0, 3).reverse()) if (c.v >= 1) S.feed.unshift({n:c.n, s:c.s, v:c.v, t:c.t, g:null, gm:c.gm});
@@ -5059,7 +5077,8 @@ $('fTr').addEventListener('click', async e => {
   } catch { return toast('Dat lukte niet. Probeer het opnieuw.'); }
   trSync();
 });
-setInterval(() => { if (S.lb?.name) trSync(); }, 20000);
+setInterval(() => { if (S.lb?.name) trSync(); oneSync(); }, 20000);
+oneLoad(); setTimeout(oneSync, 3000);
 setTimeout(trSync, 3000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) trSync(); });
 
