@@ -10,7 +10,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Packkist">
 <meta name="theme-color" content="#12072e">
-<meta name="nieuw" content="Magic-packs terug">
+<meta name="nieuw" content="Cloud-backup">
 <meta name="theme-color" content="#12072e">
 <title>Packkist</title>
 <meta name="description" content="Open Pokémon-, Magic-, Disney Lorcana-, One Piece- en Riftbound-packs, mystery packs met een draaiende rol, win kaarten en slabs met hun echte Cardmarket-waarde, verdien diamanten, draai aan het fortuinrad, battle en upgrade.">
@@ -1170,7 +1170,7 @@ body.g-rb{--bg:#090a14;--bg2:#10142a;--panel:#161c33;--panel2:#1e2747;--line:#2c
       <div class="sect"><h2>Mystery packs</h2><span class="soft small">1 kaart per pack</span></div>
       <div class="packs" id="packs"></div>
     </div>
-    <p class="disc"><span id="discSrc">Prijzen: Cardmarket-trendprijs via de Pokémon TCG API, elke 24 uur ververst.</span> Boosterprijzen zijn vaste richtprijzen. Verkopen levert 85% van de marktwaarde op. Slabs zijn fictieve beoordelingen. Alles is nepgeld; je wint geen echte kaarten. <b>Versie 53</b> (Magic-packs terug).</p>
+    <p class="disc"><span id="discSrc">Prijzen: Cardmarket-trendprijs via de Pokémon TCG API, elke 24 uur ververst.</span> Boosterprijzen zijn vaste richtprijzen. Verkopen levert 85% van de marktwaarde op. Slabs zijn fictieve beoordelingen. Alles is nepgeld; je wint geen echte kaarten. <b>Versie 54</b> (cloud-backup).</p>
   </section>
 
   <section id="v-battle" hidden>
@@ -1267,6 +1267,8 @@ body.g-rb{--bg:#090a14;--bg2:#10142a;--panel:#161c33;--panel2:#1e2747;--line:#2c
     <div id="styleWrap"></div>
     <div class="sect" id="pushSect"><h2>Meldingen</h2></div>
     <div class="xfer" id="pushBox"></div>
+    <div class="sect" id="cloudSect"><h2>☁️ Cloud-backup</h2></div>
+    <div class="xfer" id="cloudBox"></div>
     <div class="sect" id="xferSect"><h2>Voortgang overzetten</h2></div>
     <div class="xfer">
       <p class="soft small" style="margin:0 0 10px">Zet je Packkist op je beginscherm, of speel je op een ander toestel? Die app heeft zijn eigen geheugen. Maak hier een code en vul die daar in: je geld, diamanten, kluis, level en ranglijstnaam gaan mee.</p>
@@ -1527,6 +1529,7 @@ const fresh = () => ({bal:START, dia:START_DIA, xp:0, vault:[], uid:1, opened:0,
   best:null, hist:[], feed:[], dex:[], wheelAt:0, daily:{last:'', streak:0}, mis:{day:'', list:[]}, ach:{}, sound:true, fast:false, thrill:{},
   boost:0, auto:0, deal:{day:'', n:0}, dFrac:0, rounds:1, bpack:'brons', shop:'boost', sealed:{}, albumRew:{}, keepAlbum:true, vtab:'cards', qty:1, game:'pkm'});
 let S = store.get('pk3', null);
+let BOOT_SAVED = S?.savedAt || 0;   // tijdstip van de voortgang zoals ze bij het opstarten was (de app bewaart bij het starten meteen opnieuw)
 const LS_SAVED = S ? (S.savedAt || -1) : 0;   // laatste gelukte opslag in localStorage; -1 = bewaard door een oudere versie (dan blijft die gelden), 0 = niets meer (dan de reservekopie)
 if (!S){ // overstap vanaf vorige versie: kluis en level blijven, krediet minstens €100
   const o = store.get('pk2', null); S = fresh();
@@ -3911,7 +3914,7 @@ setTimeout(() => dropLoad(true), 2000);
 const DROP_NEWS = ['🔥 <b>Gelimiteerde drop</b>: de eerste drop staat nu klaar (tot 4 januari), daarna elke maand de 15e om 20:00: een speciaal pack met maar 50 stuks voor iedereen samen. 5 kaarten plus een gegarandeerde topkaart, max 2 per speler. Op is op!'];
 const SP_NEWS = ['🏆 <b>Gelukkig nieuwjaar! De seizoenspas heeft nu 100 trappen</b>. Punten: pack +5, dagbonus +10, missie +10 (elk maximaal 4× per dag), ruil +15, grader +10. Op trap 50 en 75 wachten grote beloningen, op trap 100 de topkaart.', '🎯 <b>Dagelijkse uitdaging</b>: elke dag opent iedereen gratis een pack uit dezelfde Pokémon-set. Wie de meeste waarde trekt, wint 50 diamanten en een badge. Je vindt hem bovenaan bij de packs.', '❤️ <b>Verlanglijst</b>: tik op ♡ bij een kaart in een album. Trekt een vriend die kaart, dan krijg je een melding en kun je meteen vragen om te ruilen.', '💶 <b>Uitgavenoverzicht</b>: in je profiel zie je wat je vandaag, deze week en in totaal uitgaf, tegenover de waarde die je trok.'];
 const LATE_NEWS = ['🔨 <b>Veilinghuis</b> (Vrienden → Veiling): zet een kaart op de veiling en laat je vrienden tegen elkaar opbieden.', '📦 <b>Verzegeld beleggen</b>: bewaar booster boxes, tins en ETB\'s verzegeld in je kluisbox; de waarde volgt de echte marktprijs.', '⚡ <b>Happy hour</b>: elke dag 30 minuten dubbele kans op toppers, op een verrassend moment. Met meldingen krijg je een seintje.', '🎨 <b>Eigen stijl</b> (Profiel): koop kaarthoesjes, een profielrand en een openanimatie met je diamanten.'];
-const NEWS = {53:['🧙 <b>Magic-packs terug</b>: na de vorige update ontbraken er Magic-packs omdat Scryfall even te veel verzoeken kreeg. De app probeert het nu opnieuw tot alles binnen is, en bewaart de kaartlijsten veilig.'], 52:['🛟 <b>Opslag-fix</b>: met heel veel kaarten raakte de opslag van je iPhone vol, waardoor je voortgang soms niet bewaard werd. Nu staat er altijd een reservekopie klaar en waarschuwt de app als de opslag vol is.'], 51:['⚡ <b>Performance update</b>: selecteren en verkopen in je kluis en een booster box openen haperen niet meer, ook met duizenden kaarten. De kluis laadt de kaarten bij terwijl je scrolt.'], 50:['💍 <b>Echt maar één 1/1</b>: The One Ring 1/1 en de 1st Edition Charizard PSA 10 bestaan nu maar één keer voor alle spelers samen. Wie hem trekt, is de enige eigenaar, en hij zit dan in geen enkel pack meer. Verkoopt de eigenaar hem, dan komt hij terug in de packs. In het pack-venster zie je wie hem heeft.'], 48:['🎁 <b>Kerstkalender-pack</b>: alleen op 24, 25 en 26 december! Echte kerstkaarten uit de Pokémon Holiday Calendars, met een kans op de kerst-Pikachu. Je vindt het bovenaan bij de packs.'], 47:['🤝 <b>Ruilen in de app</b>: bied een kaart aan een vriend aan. Die krijgt meteen een melding en ziet bovenaan een balk "… wil met je ruilen". Geen codes meer kopiëren en plakken.'], 49:['🔥 <b>Legendarische kaarten</b>: de beroemdste kaarten hebben een gouden label in de winkel: de Base Set Charizard, Gold Star Charizard, de kristallen Lugia, Gengar ex, Latias & Latios en The One Ring. In de Base Set zit zelfs een piepkleine kans op een 1st Edition Charizard PSA 10 van €386.000.', '🏆 <b>Hall of Fame</b>: bij Vrienden → Toppulls staan de grootste pulls ooit, voor altijd bewaard.'], 45:['💶 <b>Je budget altijd in beeld</b>: de kop van elk venster blijft bovenaan staan als je scrolt. Zo zie je ook bij de booster boxes en bundels altijd hoeveel geld en diamanten je nog hebt.'], 43:['💍 <b>The One Ring</b>: in Magic zit The One Ring in de Lord of the Rings-booster, in 5 versies tot €1.026. En de echte genummerde <b>1/1</b> (€1.840.000) kan je ook trekken, met een kans van 1 op 1.000.000.'], 42:['💶 <b>Je saldo bij elk pack</b>: in elk venster (boosters, tins, ETB\'s, boxen) zie je rechtsboven hoeveel geld en diamanten je nog hebt.'], 39:['🔍 <b>Zoeken in je kluis</b>: typ een naam, filter op zeldzaamheid of waarde, en "Alles selecteren" pakt alleen wat je ziet. Tik op een kaart en daarna op de afbeelding om hem groot en scherp te bekijken.'], 38:['⚡ <b>Performance update</b>: de app start sneller en werkt deels offline, en is zuiniger met je batterij.', '🎬 <b>Meer spanning bij het openen</b>: bij een topper trilt de kaart, wordt het donker en draait hij in slow motion om, met nieuwe geluiden en trillingen.', '✨ <b>Kantel-effect</b>: zet het aan in Profiel en de holo-glans beweegt mee als je je telefoon kantelt.'], 36:['✨ <b>Nieuwe lay-out</b>: de acties staan in een schuifbalk bovenaan, je ziet je packs sneller, de menubalk is ruimer (Upgrade zit nu in de kluis) en de beloningen staan in een handigere volgorde.'], 33:['🔔 <b>Meldingen op je telefoon</b>: zet ze aan in Profiel en krijg een seintje bij elke nieuwe versie.'], 34:['💰 <b>Meer lijn in je geld</b>: bij elk pack zie je hoeveel procent je gemiddeld terugkrijgt, je krijgt een waarschuwing bij grote uitgaven, een pack kost nooit meer dan de duurste kaart erin plus €1000, en er is een spaarpot (€1 per uur) en een noodfonds als je blut bent.'], 35:['🏆 <b>Seizoenspas</b>: verdien punten met packs, je dagbonus en missies, en claim bij Beloning 50 trappen met beloningen tot een gegarandeerde topkaart.', '👤 <b>Profiel van vrienden</b>: tik bij Vrienden op een naam en bekijk hun vitrine, badges en beste pull.', '📲 <b>Persoonlijke meldingen</b>: een seintje bij een ruilvoorstel, als je kaart terug is van de grader en als iemand je inhaalt in de weekcompetitie.', '🎄 Het <b>Kerstpack</b>: 5 kaarten uit alle sets met extra kans op toppers en sneeuw bij het openen. Vanaf 31 december wordt het het Nieuwjaarspack met vuurwerk.', '🎁 <b>Packkist Wrapped 2026</b>: je jaaroverzicht met je beste pull, favoriete spel en geluksdag. Deel het met je vrienden!']};
+const NEWS = {54:['☁️ <b>Cloud-backup</b>: je voortgang wordt nu elke 10 minuten en bij het sluiten van de app automatisch op de server bewaard. In Profiel zie je de laatste backup, kun je een oudere versie terugzetten en vind je je herstelcode voor een nieuw toestel.'], 53:['🧙 <b>Magic-packs terug</b>: na de vorige update ontbraken er Magic-packs omdat Scryfall even te veel verzoeken kreeg. De app probeert het nu opnieuw tot alles binnen is, en bewaart de kaartlijsten veilig.'], 52:['🛟 <b>Opslag-fix</b>: met heel veel kaarten raakte de opslag van je iPhone vol, waardoor je voortgang soms niet bewaard werd. Nu staat er altijd een reservekopie klaar en waarschuwt de app als de opslag vol is.'], 51:['⚡ <b>Performance update</b>: selecteren en verkopen in je kluis en een booster box openen haperen niet meer, ook met duizenden kaarten. De kluis laadt de kaarten bij terwijl je scrolt.'], 50:['💍 <b>Echt maar één 1/1</b>: The One Ring 1/1 en de 1st Edition Charizard PSA 10 bestaan nu maar één keer voor alle spelers samen. Wie hem trekt, is de enige eigenaar, en hij zit dan in geen enkel pack meer. Verkoopt de eigenaar hem, dan komt hij terug in de packs. In het pack-venster zie je wie hem heeft.'], 48:['🎁 <b>Kerstkalender-pack</b>: alleen op 24, 25 en 26 december! Echte kerstkaarten uit de Pokémon Holiday Calendars, met een kans op de kerst-Pikachu. Je vindt het bovenaan bij de packs.'], 47:['🤝 <b>Ruilen in de app</b>: bied een kaart aan een vriend aan. Die krijgt meteen een melding en ziet bovenaan een balk "… wil met je ruilen". Geen codes meer kopiëren en plakken.'], 49:['🔥 <b>Legendarische kaarten</b>: de beroemdste kaarten hebben een gouden label in de winkel: de Base Set Charizard, Gold Star Charizard, de kristallen Lugia, Gengar ex, Latias & Latios en The One Ring. In de Base Set zit zelfs een piepkleine kans op een 1st Edition Charizard PSA 10 van €386.000.', '🏆 <b>Hall of Fame</b>: bij Vrienden → Toppulls staan de grootste pulls ooit, voor altijd bewaard.'], 45:['💶 <b>Je budget altijd in beeld</b>: de kop van elk venster blijft bovenaan staan als je scrolt. Zo zie je ook bij de booster boxes en bundels altijd hoeveel geld en diamanten je nog hebt.'], 43:['💍 <b>The One Ring</b>: in Magic zit The One Ring in de Lord of the Rings-booster, in 5 versies tot €1.026. En de echte genummerde <b>1/1</b> (€1.840.000) kan je ook trekken, met een kans van 1 op 1.000.000.'], 42:['💶 <b>Je saldo bij elk pack</b>: in elk venster (boosters, tins, ETB\'s, boxen) zie je rechtsboven hoeveel geld en diamanten je nog hebt.'], 39:['🔍 <b>Zoeken in je kluis</b>: typ een naam, filter op zeldzaamheid of waarde, en "Alles selecteren" pakt alleen wat je ziet. Tik op een kaart en daarna op de afbeelding om hem groot en scherp te bekijken.'], 38:['⚡ <b>Performance update</b>: de app start sneller en werkt deels offline, en is zuiniger met je batterij.', '🎬 <b>Meer spanning bij het openen</b>: bij een topper trilt de kaart, wordt het donker en draait hij in slow motion om, met nieuwe geluiden en trillingen.', '✨ <b>Kantel-effect</b>: zet het aan in Profiel en de holo-glans beweegt mee als je je telefoon kantelt.'], 36:['✨ <b>Nieuwe lay-out</b>: de acties staan in een schuifbalk bovenaan, je ziet je packs sneller, de menubalk is ruimer (Upgrade zit nu in de kluis) en de beloningen staan in een handigere volgorde.'], 33:['🔔 <b>Meldingen op je telefoon</b>: zet ze aan in Profiel en krijg een seintje bij elke nieuwe versie.'], 34:['💰 <b>Meer lijn in je geld</b>: bij elk pack zie je hoeveel procent je gemiddeld terugkrijgt, je krijgt een waarschuwing bij grote uitgaven, een pack kost nooit meer dan de duurste kaart erin plus €1000, en er is een spaarpot (€1 per uur) en een noodfonds als je blut bent.'], 35:['🏆 <b>Seizoenspas</b>: verdien punten met packs, je dagbonus en missies, en claim bij Beloning 50 trappen met beloningen tot een gegarandeerde topkaart.', '👤 <b>Profiel van vrienden</b>: tik bij Vrienden op een naam en bekijk hun vitrine, badges en beste pull.', '📲 <b>Persoonlijke meldingen</b>: een seintje bij een ruilvoorstel, als je kaart terug is van de grader en als iemand je inhaalt in de weekcompetitie.', '🎄 Het <b>Kerstpack</b>: 5 kaarten uit alle sets met extra kans op toppers en sneeuw bij het openen. Vanaf 31 december wordt het het Nieuwjaarspack met vuurwerk.', '🎁 <b>Packkist Wrapped 2026</b>: je jaaroverzicht met je beste pull, favoriete spel en geluksdag. Deel het met je vrienden!']};
 function whatsNew(){
   const v = myVer(), seen = S.seenVer || 0; S.seenVer = v; save();
   if (GO_LIVE() && !S.jan1Seen) return;   // de nieuwjaarspop-up toont alles samen
@@ -4897,6 +4900,72 @@ function pushResave(){ if (pushCan() && Notification.permission === 'granted' &&
   if (sub) fetch(LB_URL + '/rpc/save_push', {method:'POST', headers:lbH(), body:JSON.stringify({p_sub:sub.toJSON(), p_id:S.lb?.id || null, p_secret:S.lb?.key || null})}).catch(() => {}); }).catch(() => {}); }
 pushResave();
 // ---------- voortgang overzetten (bv. naar de app op je beginscherm) ----------
+// ---------- cloud-backup: je voortgang automatisch op de server (laatste 3 versies + 1 per dag, 7 dagen) ----------
+const CL_EVERY = 10 * 60 * 1000;
+let CLOUD = store.get('pk-cloud', null) || {at:0, t:0}, CLIST = null, clBusy = false;
+const devName = () => { const u = navigator.userAgent; return /iPad/.test(u) ? 'iPad' : /iPhone/.test(u) ? 'iPhone' : /Android/.test(u) ? 'Android' : /Mac/.test(u) ? 'Mac' : 'Computer'; };
+const whenT = t => { const d = new Date(t), td = new Date(), y = new Date(Date.now() - 864e5), hm = d.toLocaleTimeString('nl-BE', {hour:'2-digit', minute:'2-digit'});
+  return d.toDateString() === td.toDateString() ? 'vandaag ' + hm : d.toDateString() === y.toDateString() ? 'gisteren ' + hm : d.toLocaleDateString('nl-BE', {day:'numeric', month:'short'}) + ' ' + hm; };
+async function cloudUp(force){
+  if (!S.lb?.id || clBusy) return false;
+  if (!force && CLOUD.at && CLOUD.at === S.savedAt) return true;   // niets veranderd sinds de vorige backup
+  clBusy = true;
+  try { const at = S.savedAt || Date.now(), data = await gz(JSON.stringify(S));
+    const r = await rpc('cloud_save', {...me(), p_data:data, p_saved:at, p_device:devName(), p_bal:r2(S.bal), p_cards:S.vault.length, p_level:lvlOf(S.xp)});
+    if (r === 'ok'){ CLOUD = {at, t:Date.now()}; store.set('pk-cloud', CLOUD); CLIST = null; clBusy = false; renderCloud(); return true; }
+  } catch {}
+  clBusy = false; return false;
+}
+async function cloudList(){ try { const L = await rpc('cloud_list', me()); if (Array.isArray(L)) CLIST = L; } catch {} return CLIST; }
+async function cloudRestore(id, lb){
+  const auth = lb ? {p_id:lb.id, p_secret:lb.key} : me();
+  let obj = null; try { const d = await rpc('cloud_get', {...auth, p_save:id}); obj = d ? JSON.parse(await ungz(d)) : null; } catch {}
+  if (!obj || typeof obj.bal !== 'number' || !Array.isArray(obj.vault)) return toast('Die backup kon niet geladen worden. Probeer het opnieuw.');
+  S = obj; S.savedAt = Date.now(); store.set('pk3', S); await idb.set('pk3', S);
+  CLOUD = {at:S.savedAt, t:Date.now()}; store.set('pk-cloud', CLOUD);
+  toast('Voortgang teruggezet uit de cloud!'); setTimeout(() => location.reload(), 700);
+}
+// bij het opstarten: staat er in de cloud een nieuwere voortgang dan op dit toestel?
+async function cloudCheck(){
+  if (!S.lb?.id) return;
+  const L = await cloudList(); const n = L?.[0];
+  if (n && new Date(n.saved_at).getTime() > BOOT_SAVED + 60000 && CLOUD.skip !== n.id) return cloudOffer(n);
+  cloudUp();
+}
+function cloudOffer(n, lb){
+  $('sheetIn').innerHTML = `<div class="hd"><h2>☁️ Nieuwere voortgang gevonden</h2><button class="x" data-close aria-label="Sluiten">✕</button></div>
+    <p class="soft">In de cloud staat een voortgang van <b>${whenT(n.saved_at)}</b>${n.device ? ` (${esc(n.device)})` : ''}: level ${n.level}, ${n.cards} kaarten, ${eur(+n.bal)}.</p>
+    ${lb ? '' : `<p class="soft small">Op dit toestel: level ${lvlOf(S.xp)}, ${S.vault.length} kaarten, ${eur(S.bal)}.</p>`}
+    <button class="b-gold full" id="clYes">Terugzetten</button>${lb ? '' : '<button class="b-ghost full" id="clNo" style="margin-top:8px">Nee, deze houden</button>'}`;
+  $('sheet').classList.add('on');
+  $('clYes').onclick = () => { $('clYes').disabled = true; $('clYes').textContent = 'Even geduld…'; cloudRestore(n.id, lb); };
+  if ($('clNo')) $('clNo').onclick = () => { CLOUD.skip = n.id; store.set('pk-cloud', CLOUD); $('sheet').classList.remove('on'); cloudUp(true); };
+}
+// herstelcode: op een nieuw toestel je account terugvinden en de laatste backup ophalen
+const cloudCode = () => 'PKR-' + btoa(JSON.stringify({i:S.lb.id, k:S.lb.key, n:S.lb.name || ''})).replace(/=+$/, '');
+async function cloudFromCode(v){
+  let c = null; try { c = JSON.parse(atob(v.trim().slice(4))); } catch {}
+  if (!c?.i || !c?.k) return $('xMsg').textContent = 'Deze herstelcode klopt niet.';
+  const lb = {id:c.i, key:c.k, name:c.n};
+  let L = null; try { L = await rpc('cloud_list', {p_id:lb.id, p_secret:lb.key}); } catch {}
+  if (!Array.isArray(L) || !L.length) return $('xMsg').textContent = 'Geen cloud-backup gevonden voor deze code.';
+  $('xMsg').textContent = ''; cloudOffer(L[0], lb);
+}
+function renderCloud(){
+  const el = $('cloudBox'); if (!el) return;
+  if (!S.lb?.id){ el.innerHTML = '<p class="soft small" style="margin:0">Kies eerst een naam bij Vrienden: daarna wordt je voortgang automatisch in de cloud bewaard.</p>'; return; }
+  el.innerHTML = `<p class="soft small" style="margin:0 0 10px">Je voortgang wordt elke 10 minuten en bij het sluiten van de app automatisch bewaard. ${CLOUD.t ? `Laatste backup: <b>${whenT(CLOUD.t)}</b>.` : 'Nog geen backup.'}</p>
+    <div class="lbf"><button class="b-gold" id="clNow">Nu bewaren</button><button class="b-ghost" id="clVers">Versies</button><button class="b-ghost" id="clCode">Herstelcode</button></div>
+    <div id="clOut"></div>`;
+  $('clNow').onclick = async () => { $('clNow').disabled = true; $('clNow').textContent = 'Bezig…'; save(); const ok = await cloudUp(true); toast(ok ? '☁️ Bewaard in de cloud' : 'Bewaren lukte niet. Controleer je internet.'); renderCloud(); };
+  $('clCode').onclick = () => { $('clOut').innerHTML = `<p class="small" style="margin:10px 0 4px">Bewaar deze code goed (bv. in Notities). Op een nieuw toestel plak je hem bij <b>Voortgang overzetten</b>. Deel hem met niemand: wie hem heeft, kan je voortgang ophalen.</p><textarea readonly style="width:100%;height:70px;font-size:12px">${esc(cloudCode())}</textarea>`; };
+  $('clVers').onclick = async () => { $('clOut').innerHTML = '<p class="soft small">Laden…</p>'; const L = await cloudList();
+    $('clOut').innerHTML = L?.length ? `<div class="lbl" style="margin-top:10px">${L.map(v => `<div class="lbr"><div class="lbt"><b>${whenT(v.saved_at)}</b><span class="soft small">${esc(v.device || '')} · level ${v.level} · ${v.cards} kaarten · ${eur(+v.bal)}</span></div><button class="b-ghost" data-clres="${v.id}" style="padding:6px 10px;font-size:13px">Terugzetten</button></div>`).join('')}</div>` : '<p class="soft small">Nog geen versies.</p>';
+    $('clOut').querySelectorAll('[data-clres]').forEach(b => b.onclick = () => { if (!b.classList.contains('sure')){ b.classList.add('sure'); b.textContent = 'Zeker? Tik opnieuw'; return; } b.disabled = true; cloudRestore(+b.dataset.clres); }); };
+}
+setInterval(() => cloudUp(), CL_EVERY);
+document.addEventListener('visibilitychange', () => { if (document.hidden) cloudUp(); });
+setTimeout(cloudCheck, 6000);
 async function gz(str){ const buf = await new Response(new Blob([str]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer();
   const u = new Uint8Array(buf); let b = ''; for (let i = 0; i < u.length; i += 0x8000) b += String.fromCharCode(...u.subarray(i, i + 0x8000)); return btoa(b); }
 async function ungz(b64){ const u = Uint8Array.from(atob(b64), c => c.charCodeAt(0));
@@ -4918,6 +4987,7 @@ $('xGo').onclick = async () => {
   const v = $('xIn').value.trim(); if (!v) return $('xMsg').textContent = 'Vul een code in of plak de tekst.';
   $('xMsg').textContent = 'Even geduld…';
   let txt = v;
+  if (/^PKR-/i.test(v)) return cloudFromCode(v);
   if (!/^PK[01]:/.test(v)){
     try { const r = await fetch(LB_URL + '/rpc/get_transfer', {method:'POST', headers:lbH(), body:JSON.stringify({p_code:v})}); txt = r.ok ? await r.json() : null; } catch { txt = null; }
     if (!txt) return $('xMsg').textContent = 'Deze code bestaat niet of is verlopen (24 uur). Maak een nieuwe code.';
@@ -5157,7 +5227,7 @@ setTimeout(trSync, 3000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) trSync(); });
 
 function renderMe(){
-  renderPush(); renderStyle(); renderLedger();
+  renderPush(); renderStyle(); renderLedger(); renderCloud();
   const vv = S.vault.reduce((s,c)=>s+c.v,0), net = r2(S.bal + vv - START);
   $('pk').innerHTML = [[`Level ${lvlOf(S.xp)}`, `${Math.round(S.xp)} XP · volgende bij ${xpFor(lvlOf(S.xp)+1)}`, 1],[S.opened,'packs geopend'],[eur0(S.spent),'uitgegeven'],[eur0(S.sold),'verkocht'],
     [S.slabs,'slabs'],[`${S.upWins}/${S.ups}`,'upgrades gewonnen'],[`${S.batWins}/${S.bats}`,'battles gewonnen'],[`<span class="${net>=0?'pos':'neg'}">${net>=0?'+':''}${eur0(net)}</span>`,'resultaat incl. bonussen']]
@@ -5293,7 +5363,7 @@ function gonePayout(gm, NAME, sealedRe, freeRe, W = [NAME + '-kaart', NAME + '-k
   // is de reservekopie nieuwer dan wat localStorage nog kon bewaren? Dan die gebruiken.
   try { const bk = await idb.get('pk3');
     if (bk && typeof bk.bal === 'number' && Array.isArray(bk.vault) && LS_SAVED >= 0 && (bk.savedAt || 0) > LS_SAVED + 2000){
-      S = Object.assign(fresh(), bk); store.set('pk3', S); setTimeout(() => toast('Je laatste voortgang is teruggezet uit de reservekopie'), 3500); }
+      S = Object.assign(fresh(), bk); BOOT_SAVED = bk.savedAt || 0; store.set('pk3', S); setTimeout(() => toast('Je laatste voortgang is teruggezet uit de reservekopie'), 3500); }
     else if (!bk) backup();
   } catch {}
   const ok = await loadPool();
