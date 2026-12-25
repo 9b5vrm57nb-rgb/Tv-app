@@ -287,6 +287,7 @@ h1,h2,h3{margin:0;line-height:1.1}
 .potj .potf{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(180deg,#ffd84a,#ff9a3c);transition:height .6s}.potj b{position:relative;font-size:15px;font-weight:900;text-shadow:0 1px 3px rgba(0,0,0,.6)}
 .lbcall.ncall{background:linear-gradient(110deg,#2ee59d,#0b6e4f);color:#fff;animation:none}.lbcall.ncall .go{background:#fff;color:#0b6e4f}
 .dropb{width:100%;display:flex;align-items:center;gap:12px;margin:0 0 14px;padding:12px 14px;border-radius:18px;text-align:left;color:#fff;background:linear-gradient(120deg,#ff2d55,#ff9a3c);box-shadow:0 8px 24px rgba(255,45,85,.4);animation:lbGlow 1.8s ease-in-out infinite}
+.dropb.maand{background:linear-gradient(120deg,#5a1a9a,#c9962c);box-shadow:0 8px 24px rgba(201,150,44,.45)}.dropb.maand>i{color:#5a1a9a}
 .dropb.soon{background:linear-gradient(120deg,#3a1a8a,#ff2d55);animation:none}.dropb.out{background:linear-gradient(120deg,#444,#222);animation:none}
 .dropb .dic{font-size:30px}.dropb>div{flex:1;display:flex;flex-direction:column;gap:2px}.dropb b{font-size:18px;font-weight:900}.dropb small{font-size:12px;opacity:.92}
 .dropb>i{font-style:normal;background:#fff;color:#c8102e;border-radius:999px;padding:7px 12px;font-weight:900}
@@ -1128,6 +1129,7 @@ body.g-rb{--bg:#090a14;--bg2:#10142a;--panel:#161c33;--panel2:#1e2747;--line:#2c
     <button class="pfeed" id="pfeed" hidden aria-label="Toppulls van je vrienden"></button>
     <div class="carou" id="carou">
     <button class="dropb" id="dropB" hidden></button>
+    <button class="dropb maand" id="dropM" hidden></button>
     <button class="happy" id="happy" hidden></button>
     <button class="fest" id="fest" hidden></button>
     <button class="fest chal" id="chal" hidden></button>
@@ -3903,52 +3905,57 @@ document.addEventListener('click', e => { const b = e.target.closest('[data-cos]
 
 // ---------- gelimiteerde drop: maandelijks een pack met beperkte voorraad voor iedereen samen (vanaf 15 januari 2027) ----------
 const DROP_LIVE = () => GO_LIVE();
-let DROP = null, dropAt = 0;
+let DROP = null, DROPM = null, dropAt = 0;   // DROP = weekdrop, DROPM = maanddrop (premium)
+const DKIND = {week:{t:'Weekdrop', ico:'🔥', top:1, frac:.03, cap:250, nxt:'Volgende week een nieuwe drop.', txt:'5 kaarten + gegarandeerde topkaart', grad:'linear-gradient(120deg,#ff2d55,#ff9a3c)'},
+  maand:{t:'Maanddrop', ico:'💎', top:2, frac:.012, cap:800, nxt:'Volgende maand een nieuwe maanddrop.', txt:'5 kaarten + 2 gegarandeerde toppers met de hoogste kansen', grad:'linear-gradient(120deg,#5a1a9a,#c9962c)'}};
+const dk = D => DKIND[D?.kind] || DKIND.week;
 async function dropLoad(force){
   if (!DROP_LIVE() || (!force && Date.now() - dropAt < 15000)) return; dropAt = Date.now();
-  try { const r = await fetch(`${LB_URL}/drops?select=id,name,price,stock,sold,per_player,starts_at,ends_at&ends_at=gt.${new Date().toISOString()}&order=starts_at.asc&limit=1`, {headers:lbH()});
-    if (r.ok) DROP = (await r.json())[0] || null; } catch {}
+  try { const r = await fetch(`${LB_URL}/drops?select=id,name,kind,price,stock,sold,per_player,starts_at,ends_at&ends_at=gt.${new Date().toISOString()}&order=starts_at.asc&limit=6`, {headers:lbH()});
+    if (r.ok){ const L = await r.json(); DROP = L.find(d => (d.kind || 'week') === 'week') || null; DROPM = L.find(d => d.kind === 'maand') || null; } } catch {}
   if (view === 'packs'){ renderDrop(); renderCarou(); }
 }
-function renderDrop(){
-  const el = $('dropB'), D = DROP;
+function dropBanner(el, D){
   if (!DROP_LIVE() || !D){ el.hidden = true; return; }
-  const now = Date.now(), st = new Date(D.starts_at).getTime(), en = new Date(D.ends_at).getTime(), left = D.stock - D.sold, mine = (S.drops || {})[D.id] || 0;
+  const K = dk(D), now = Date.now(), st = new Date(D.starts_at).getTime(), left = D.stock - D.sold, mine = (S.drops || {})[D.id] || 0;
   if (now < st && st - now > 864e5){ el.hidden = true; return; }   // pas de dag zelf aankondigen
   el.hidden = false; el.classList.toggle('soon', now < st); el.classList.toggle('out', now >= st && left <= 0);
   const uur = new Date(st).toLocaleTimeString('nl-BE', {hour:'2-digit', minute:'2-digit'});
-  el.innerHTML = now < st ? `<span class="dic">⏳</span><div><small>Gelimiteerde drop</small><b>${esc(D.name)}</b><small>Start om ${uur} · maar ${D.stock} stuks voor iedereen · nog ${fmtWait(st - now)}</small></div>`
-    : left <= 0 ? `<span class="dic">🔒</span><div><small>Gelimiteerde drop</small><b>Uitverkocht!</b><small>${esc(D.name)} · alle ${D.stock} stuks zijn weg. Volgende maand een nieuwe drop.</small></div>`
-    : `<span class="dic">🔥</span><div><small>Gelimiteerde drop · ${esc(D.name)}</small><b>Nog ${left} van ${D.stock}</b><div class="dbar"><i style="width:${left / D.stock * 100}%"></i></div><small>5 kaarten + gegarandeerde topkaart · max ${D.per_player} per speler${mine ? ` (jij: ${mine})` : ''}</small></div><i>${eur(+D.price)}</i>`;
+  el.innerHTML = now < st ? `<span class="dic">⏳</span><div><small>${K.t}</small><b>${esc(D.name)}</b><small>Start om ${uur} · maar ${D.stock} stuks voor iedereen · nog ${fmtWait(st - now)}</small></div>`
+    : left <= 0 ? `<span class="dic">🔒</span><div><small>${K.t}</small><b>Uitverkocht!</b><small>${esc(D.name)} · alle ${D.stock} stuks zijn weg. ${K.nxt}</small></div>`
+    : `<span class="dic">${K.ico}</span><div><small>${esc(D.name)}</small><b>Nog ${left} van ${D.stock}</b><div class="dbar"><i style="width:${left / D.stock * 100}%"></i></div><small>${K.txt} · max ${D.per_player} per speler${mine ? ` (jij: ${mine})` : ''}</small></div><i>${eur(+D.price)}</i>`;
 }
-$('dropB').onclick = () => dropSheet();
-function dropSheet(){
-  const D = DROP; if (!D) return; const now = Date.now(), left = D.stock - D.sold;
-  if (now < new Date(D.starts_at).getTime()) return toast('De drop is nog niet begonnen. Zet meldingen aan voor een seintje!');
-  if (left <= 0) return toast('Deze drop is uitverkocht');
+function renderDrop(){ dropBanner($('dropB'), DROP); dropBanner($('dropM'), DROPM); }
+$('dropB').onclick = () => dropSheet(DROP);
+$('dropM').onclick = () => dropSheet(DROPM);
+function dropSheet(D){
+  if (!D) return; const K = dk(D), now = Date.now(), left = D.stock - D.sold;
+  if (now < new Date(D.starts_at).getTime()) return toast(`De ${K.t.toLowerCase()} is nog niet begonnen. Zet meldingen aan voor een seintje!`);
+  if (left <= 0) return toast(`Deze ${K.t.toLowerCase()} is uitverkocht`);
   if (!S.lb?.name) return toast('Kies eerst een naam bij Vrienden om mee te doen met de drop');
-  $('sheetIn').innerHTML = `<div class="hd"><h2>🔥 ${esc(D.name)}</h2><button class="x" data-close aria-label="Sluiten">✕</button></div>
-    <div class="festhd" style="background:linear-gradient(120deg,#ff2d55,#ff9a3c)"><span>🔥</span><p>Een gelimiteerd pack: <b>5 kaarten uit alle sets van ${esc(GAMES[S.game].name)}</b> met extra kans op toppers, plus <b>een gegarandeerde topkaart</b>. Er zijn er maar ${D.stock} voor iedereen samen.</p></div>
+  $('sheetIn').innerHTML = `<div class="hd"><h2>${K.ico} ${esc(D.name)}</h2><button class="x" data-close aria-label="Sluiten">✕</button></div>
+    <div class="festhd" style="background:${K.grad}"><span>${K.ico}</span><p>${D.kind === 'maand' ? `Het premium pack van de maand: <b>5 kaarten uit alle sets van ${esc(GAMES[S.game].name)}</b> met extra kans op toppers, plus <b>2 gegarandeerde toppers uit de duurste kaarten</b>. Er zijn er maar ${D.stock} voor iedereen samen.` : `Een gelimiteerd pack: <b>5 kaarten uit alle sets van ${esc(GAMES[S.game].name)}</b> met extra kans op toppers, plus <b>een gegarandeerde topkaart</b>. Er zijn er maar ${D.stock} voor iedereen samen.`}</p></div>
     <p class="soft small">Nog ${left} van ${D.stock} · maximaal ${D.per_player} per speler · eindigt over ${fmtWait(new Date(D.ends_at) - now)}</p>
     <button class="b-gold full" id="dropBuy" ${S.bal < +D.price ? 'disabled' : ''}>${S.bal < +D.price ? 'Niet genoeg krediet' : 'Kopen en openen · ' + eur(+D.price)}</button>`;
   $('sheet').classList.add('on');
-  $('dropBuy').onclick = () => dropBuy();
+  $('dropBuy').onclick = () => dropBuy(D);
 }
-async function dropBuy(){
-  const D = DROP; if (!D || S.bal < +D.price) return toast('Niet genoeg krediet');
+async function dropBuy(D){
+  if (!D || S.bal < +D.price) return toast('Niet genoeg krediet');
+  const K = dk(D);
   $('dropBuy').disabled = true; $('dropBuy').textContent = 'Even geduld…';
   let r = null; try { r = await rpc('buy_drop', {...me(), p_drop:D.id}); } catch {}
   if (r?.r !== 'ok'){ $('sheet').classList.remove('on'); dropLoad(true);
-    return toast(r?.r === 'uitverkocht' ? 'Te laat, de drop is net uitverkocht!' : r?.r === 'max' ? `Je hebt al ${D.per_player} drop-packs gekocht` : r?.r === 'voorbij' ? 'Deze drop is voorbij' : 'Kopen lukte niet. Probeer het opnieuw.'); }
+    return toast(r?.r === 'uitverkocht' ? 'Te laat, de drop is net uitverkocht!' : r?.r === 'max' ? `Je hebt al ${D.per_player} ${D.per_player === 1 ? 'pack' : 'packs'} uit deze drop gekocht` : r?.r === 'voorbij' ? 'Deze drop is voorbij' : 'Kopen lukte niet. Probeer het opnieuw.'); }
   S.bal = r2(S.bal - +D.price); addSpend(+D.price); (S.drops ||= {})[D.id] = ((S.drops || {})[D.id] || 0) + 1;
   D.sold = D.stock - r.left; $('sheet').classList.remove('on');
   const B = pack(PACKS.filter(inGame)[0].id, 'normaal');
   addOpen(1); prog('open5', 1); prog('open20', 1);
   const cards = mixCards(B, 5, true);
-  const pool = (MPG[S.game] || []).filter(c => !c.promo && c.p <= 250).sort((a, b) => b.p - a.p), top = pick(pool.slice(0, Math.max(5, Math.floor(pool.length * .03))));
-  if (top) cards.push(mkCard(top, B));
+  const pool = (MPG[S.game] || []).filter(c => !c.promo && c.p <= K.cap).sort((a, b) => b.p - a.p), best = pool.slice(0, Math.max(5, Math.floor(pool.length * K.frac)));
+  for (let k = 0; k < K.top; k++){ const top = pick(best); if (top) cards.push(mkCard(top, B)); }
   save(); renderTop();
-  await runReels(B, cards, `🔥 ${esc(D.name)} · nr ${r.nr} van ${D.stock}`);
+  await runReels(B, cards, `${K.ico} ${esc(D.name)} · nr ${r.nr} van ${D.stock}`);
   result(B, cards, +D.price, false);
   if ($('rAgain')) $('rAgain').remove();
   dropLoad(true);
@@ -3957,7 +3964,7 @@ setInterval(() => { if (DROP_LIVE() && view === 'packs'){ dropLoad(); renderDrop
 setTimeout(() => dropLoad(true), 2000);
 
 // ---------- wat is er nieuw (na een update, één keer) ----------
-const DROP_NEWS = ['🔥 <b>Gelimiteerde drop</b>: de eerste drop staat nu klaar (tot 4 januari), daarna elke maand de 15e om 20:00: een speciaal pack met maar 50 stuks voor iedereen samen. 5 kaarten plus een gegarandeerde topkaart, max 2 per speler. Op is op!'];
+const DROP_NEWS = ['🔥 <b>Weekdrop</b>: elke vrijdag om 20:00 een gelimiteerd pack met maar 50 stuks voor iedereen samen (€40, max 2 per speler): 5 kaarten plus een gegarandeerde topkaart. De eerste staat nu klaar, tot 4 januari. Op is op!', '💎 <b>Maanddrop</b>: elke maand op de 15e om 19:00 het premium pack met de hoogste kansen: 5 kaarten plus 2 gegarandeerde toppers uit de duurste kaarten. Maar 25 stuks, €150, 1 per speler.'];
 const SP_NEWS = ['🏆 <b>Gelukkig nieuwjaar! De seizoenspas heeft nu 100 trappen</b>. Punten: pack +5, dagbonus +10, missie +10 (elk maximaal 4× per dag), ruil +15, grader +10. Op trap 50 en 75 wachten grote beloningen, op trap 100 de topkaart.', '🎯 <b>Dagelijkse uitdaging</b>: elke dag opent iedereen gratis een pack uit dezelfde Pokémon-set. Wie de meeste waarde trekt, wint 50 diamanten en een badge. Je vindt hem bovenaan bij de packs.', '❤️ <b>Verlanglijst</b>: tik op ♡ bij een kaart in een album. Trekt een vriend die kaart, dan krijg je een melding en kun je meteen vragen om te ruilen.', '💶 <b>Uitgavenoverzicht</b>: in je profiel zie je wat je vandaag, deze week en in totaal uitgaf, tegenover de waarde die je trok.'];
 const LATE_NEWS = ['🔨 <b>Veilinghuis</b> (Vrienden → Veiling): zet een kaart op de veiling en laat je vrienden tegen elkaar opbieden.', '📦 <b>Verzegeld beleggen</b>: bewaar booster boxes, tins en ETB\'s verzegeld in je kluisbox; de waarde volgt de echte marktprijs.', '⚡ <b>Happy hour</b>: elke dag 30 minuten dubbele kans op toppers, op een verrassend moment. Met meldingen krijg je een seintje.', '🎨 <b>Eigen stijl</b> (Profiel): koop kaarthoesjes, een profielrand en een openanimatie met je diamanten.'];
 const ONE_NEWS = ['💍 <b>Jacht op de 1/1</b> (Vrienden → Toppulls): zes kaarten bestaan maar één keer, nu ook de Gold Star Charizard, de kristallen Lugia, Underground Sea en de Enchanted Elsa. Je ziet wie welke heeft en welke nog vrij in de packs zitten.', '💰 <b>Bieden op een 1/1</b>: heeft een vriend een 1/1 die jij wilt? Doe een bod. Je vriend krijgt een melding en kiest of hij verkoopt. Bij een weigering krijg je je geld terug.'];
