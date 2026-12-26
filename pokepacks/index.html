@@ -1093,6 +1093,25 @@ body.g-rb{--bg:#090a14;--bg2:#10142a;--panel:#161c33;--panel2:#1e2747;--line:#2c
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01s!important}}
 body.lite *,body.lite *::before,body.lite *::after{animation-duration:.001s!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.06s!important}
 body.lite #fx{display:none}
+/* draaiende kaarten bij openen */
+.spn{display:flex;flex-direction:column;align-items:center;gap:12px;width:100%;max-width:520px;margin:0 auto;padding:6px 4px 16px}
+.spg{display:grid;grid-template-columns:repeat(var(--cols,3),1fr);gap:10px;width:100%;perspective:900px}
+.spc{aspect-ratio:63/88;position:relative;cursor:pointer}
+.spc .spi{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.3,1.4,.5,1)}
+.spc.spin .spi{animation:spY .32s linear infinite;transition:none}
+.spc.spin .spf,.spc.land .spf,.spc.white .spf,.spc:not(.open) .spv{visibility:hidden}.spc.spin .spb{backface-visibility:visible;-webkit-backface-visibility:visible}   /* tijdens het draaien nooit de voorkant tonen */
+.spc.open .spi{transform:rotateY(180deg)}
+.spc .spb,.spc .spf{position:absolute;inset:0;border-radius:6%/4.3%;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
+.spc .spb{background:var(--sc,#fff);background-image:radial-gradient(circle at 50% 50%,rgba(255,255,255,.55) 0 6%,transparent 7%),repeating-linear-gradient(45deg,rgba(255,255,255,.16) 0 6px,transparent 6px 12px),repeating-linear-gradient(-45deg,rgba(255,255,255,.16) 0 6px,transparent 6px 12px);border:3px solid rgba(255,255,255,.75);box-shadow:0 0 22px 4px color-mix(in srgb,var(--sc,#fff) 70%,transparent);transition:background-color .08s}
+.spc.white .spb{--sc:#f4f4ff;box-shadow:0 0 30px 10px rgba(255,255,255,.55)}
+.spc.land .spi{animation:spLand .35s ease-out}
+.spc.hit .spb{box-shadow:0 0 30px 10px var(--sc),0 0 60px 18px color-mix(in srgb,var(--sc) 45%,transparent)}
+.spc .spf{transform:rotateY(180deg);background:#ddd}
+.spc .spf img,.spc .spf .cb{width:100%;height:100%;object-fit:cover}
+.spc .spv{position:absolute;left:50%;bottom:-8px;transform:translate(-50%,0) rotateY(180deg);backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#111c;color:#fff;font-weight:900;font-size:12px;padding:2px 7px;border-radius:999px;white-space:nowrap}
+.spcap{min-height:44px;text-align:center}
+@keyframes spY{from{transform:rotateY(0)}to{transform:rotateY(360deg)}}
+@keyframes spLand{0%{transform:scale(1.18) rotateY(-25deg)}100%{transform:scale(1) rotateY(0)}}
 </style>
 </head>
 <body>
@@ -1270,6 +1289,7 @@ body.lite #fx{display:none}
     <div class="sw"><span>Snel draaien (geen spanning bij toppers)</span><button id="sFast"></button></div>
     <div class="sw"><span>Kantel-effect bij holo-kaarten (bewegingssensor)</span><button id="sTilt"></button></div>
     <div class="sw"><span>Lichte modus: geen confetti en minder animaties (vlotter, zuiniger voor je batterij)</span><button id="sLite"></button></div>
+    <div class="sw" id="sOpenRow" hidden><span>Packs openen met draaiende kaarten (de kleur verraadt de zeldzaamheid)</span><button id="sOpen"></button></div>
     <div class="sw"><span>Auto-verkoop kaarten onder</span><button id="sAuto"></button></div>
     <div class="sw"><span>Album beschermen: bulk en auto-verkoop verkopen alleen dubbelen</span><button id="sAlbum"></button></div>
     <div id="styleWrap"></div>
@@ -4158,7 +4178,7 @@ function tearScreen(B, cards){
     rip1(); setTimeout(rip1, 60); buzz(40);
     pk.querySelector('.fl.l').classList.add('fly'); pk.querySelector('.fl.r').style.opacity = 0;
     setTimeout(() => pk.classList.add('gone'), 450);
-    setTimeout(() => cards.god ? godAlarm(() => stackScreen(B, cards)) : stackScreen(B, cards), 900);
+    setTimeout(() => cards.god ? godAlarm(() => openView(B, cards)) : openView(B, cards), 900);
   };
   pk.addEventListener('pointerdown', e => { lastX = e.clientX; pk.setPointerCapture?.(e.pointerId); enableTilt(); });
   pk.addEventListener('pointermove', e => {
@@ -4171,6 +4191,44 @@ function tearScreen(B, cards){
   $('autoTear').onclick = () => { enableTilt(); const st = p, t0 = performance.now();
     const f = now => { const k = Math.min(1, (now - t0) / 700); set(st + (1 - st) * k); if (now - lastSnd > 45){ lastSnd = now; rip1(); } if (k < 1 && !done) requestAnimationFrame(f); };
     requestAnimationFrame(f); };
+}
+// alle kaarten van het pack omgekeerd in een raster: ze draaien en flitsen door de kleuren, en vallen één voor één stil op de kleur van hun zeldzaamheid
+function spinScreen(B, cards){
+  const N = cards.length, ov = $('ov'); if (cards.god) ov.classList.add('gold', 'godp'); cosFx();
+  const COLS = ['var(--t0)', 'var(--t1)', 'var(--t2)', 'var(--t3)', 'var(--t4)'];
+  ov.innerHTML = `<div class="spn"><div class="ovtitle" style="margin:0">${esc(B.name)}</div>
+    <div class="stkhd" style="width:100%"><span id="spCnt">${N} kaarten</span><b id="spTot">${eur(0)}</b></div>
+    <div class="spg" id="spg" style="--cols:${N > 12 ? 4 : 3}">${cards.map((c, k) => `<div class="spc white" data-k="${k}"><div class="spi"><div class="spb"></div>
+      <div class="spf">${imgEl(c)}</div><span class="spv">${eur0(c.v)}</span></div></div>`).join('')}</div>
+    <div class="spcap" id="spCap"><span class="soft">Kijk goed…</span></div>
+    <div class="lbf" style="width:100%"><button class="b-ghost" id="spAll" disabled>Alles omdraaien</button><button class="b-gold" id="spNext">Verder</button></div></div>`;
+  const els = [...$('spg').children], landed = new Set(), opened = new Set(); let total = 0, cycle = null, done = false;
+  const setCol = (el, col) => el.style.setProperty('--sc', col);
+  const fast = S.fast || S.lite, t0 = fast ? 150 : 700, gap = fast ? 70 : 230;
+  const land = k => { const el = els[k], c = cards[k]; landed.add(k);
+    el.classList.remove('spin', 'white'); setCol(el, tc(c.t)); el.classList.add('land'); if (c.t >= 3) el.classList.add('hit');
+    if (c.t >= 4){ impact(); buzz([40, 40, 200]); } else if (c.t >= 3){ shimmer(); buzz(60); } else tick();
+    if (landed.size === N){ clearInterval(cycle); $('spAll').disabled = false; $('spCap').innerHTML = '<b>Tik op een kaart om hem om te draaien</b>'; } };
+  const open = k => { if (!landed.has(k) || opened.has(k)) return; const el = els[k], c = cards[k]; opened.add(k);
+    el.classList.remove('land'); el.classList.add('open'); total += c.v;
+    $('spTot').textContent = eur(total); $('spCnt').textContent = `${opened.size} van ${N} omgedraaid`;
+    $('spCap').innerHTML = `<b>${esc(c.n)}</b><span class="soft small">${esc(c.r || '')}</span><div class="v" style="color:${c.v >= 1 ? 'var(--yellow)' : '#fff'}">${eur(c.v)}</div>`;
+    if (c.t >= 4){ fanfare(4); confetti(220); ov.classList.add('gold'); setTimeout(() => ov.classList.remove('gold'), 900); }
+    else if (c.t >= 3){ fanfare(3); confetti(90); } else if (c.t >= 2) fanfare(2); else tone(520 + k * 30, .06, 'triangle', .05);
+    if (opened.size === N){ $('spAll').disabled = true; $('spNext').textContent = 'Naar het overzicht'; } };
+  const finish = () => { if (done) return; done = true; clearInterval(cycle); boosterSummary(B, cards); };
+  $('spg').addEventListener('click', e => { const el = e.target.closest('.spc'); if (el) open(+el.dataset.k); });
+  $('spAll').onclick = () => { let d = 0; els.forEach((_, k) => { if (!opened.has(k)){ setTimeout(() => open(k), d); d += fast ? 40 : 110; } }); };
+  $('spNext').onclick = () => { if (landed.size < N){ els.forEach((_, k) => landed.has(k) || land(k)); return; } finish(); };
+  if (S.lite){ els.forEach((_, k) => land(k)); return; }   // lichte modus: meteen het eindbeeld
+  // 1. even wit oplichten, 2. draaien en door de kleuren flitsen, 3. kaart per kaart stilvallen
+  setTimeout(() => {
+    if (done) return;
+    els.forEach(el => { el.classList.remove('white'); el.classList.add('spin'); });
+    cycle = setInterval(() => els.forEach((el, k) => { if (!landed.has(k)) setCol(el, COLS[Math.random() * COLS.length | 0]); }), 90);
+    riser(fast ? .4 : 1.2);
+    els.forEach((_, k) => setTimeout(() => { if (!landed.has(k) && !done) land(k); }, t0 + k * gap + (cards[k].t >= 3 && !fast ? 350 : 0)));
+  }, fast ? 120 : 650);
 }
 function stackScreen(B, cards){
   const N = cards.length, faceDown = new Set([N - 1]);
@@ -4298,6 +4356,10 @@ function boosterSummary(B, cards){
 }
 // hele voorraad in één keer openen
 const QMAX = 500;
+// draaiende kaarten bij openen: klaar, maar pas zichtbaar als SPIN_ON op true staat (window.PK_SPIN voor tests)
+const SPIN_ON = false;
+const SPIN_LIVE = () => SPIN_ON || !!window.PK_SPIN;
+const openView = (B, cards) => SPIN_LIVE() && S.openMode === 'spin' ? spinScreen(B, cards) : stackScreen(B, cards);
 function quickOpen(id){
   const B = BOOSTERS.find(b => b.id === id), sd = S.sealed[id]; if (!sd?.n) return; bdata(B);
   const n = Math.min(sd.n, QMAX), unit = sd.c;   // hoogstens 500 per keer
@@ -5439,7 +5501,7 @@ function renderMe(){
   $('hist').innerHTML = S.hist.length ? S.hist.map(h => { const d = r2(h.val - h.cost); return `<div><span>${esc(h.p)}${h.n>1 && !h.p.startsWith('Battle') ? ' ' + h.n + '×' : ''} <span class="soft">· ${esc(h.top)}</span></span><span class="${d>=0?'pos':'neg'}">${d>=0?'+':''}${eur(d)}</span></div>`; }).join('') : '<div class="soft">Nog niets geopend.</div>';
   $('badges').innerHTML = S.badges?.length ? `<div class="sect"><h2>Eventbadges</h2></div><div class="bdg">${S.badges.map(b => `<span><svg><use href="#${GAMES[b.g]?.icon || 'ball'}"/></svg>${esc(b.t)}<small>week van ${new Date(new Date('2026-01-05T12:00:00').getTime() + b.wk * 7 * 864e5).toLocaleDateString('nl-NL', {day:'numeric', month:'short', year:'numeric'})}</small></span>`).join('')}</div>` : '';
   $('sSound').textContent = S.sound ? 'Aan' : 'Uit';
-  $('sFast').textContent = S.fast ? 'Aan' : 'Uit'; $('sLite').textContent = S.lite ? 'Aan' : 'Uit';
+  $('sFast').textContent = S.fast ? 'Aan' : 'Uit'; $('sLite').textContent = S.lite ? 'Aan' : 'Uit'; $('sOpenRow').hidden = !SPIN_LIVE(); $('sOpen').textContent = S.openMode === 'spin' ? 'Aan' : 'Uit';
   $('sTilt').textContent = S.tilt ? 'Aan' : 'Uit';
   $('sAuto').textContent = S.auto ? eur(S.auto) : 'Uit';
   $('sAlbum').textContent = S.keepAlbum ? 'Aan' : 'Uit';
@@ -5448,6 +5510,7 @@ $('sSound').onclick = () => { S.sound = !S.sound; save(); renderMe(); tick(); };
 $('sFast').onclick = () => { S.fast = !S.fast; save(); renderMe(); };
 $('sLite').onclick = () => { S.lite = !S.lite; document.body.classList.toggle('lite', !!S.lite); save(); renderMe(); toast(S.lite ? 'Lichte modus staat aan' : 'Lichte modus staat uit'); };
 document.body.classList.toggle('lite', !!S.lite);
+$('sOpen').onclick = () => { S.openMode = S.openMode === 'spin' ? '' : 'spin'; save(); renderMe(); toast(S.openMode === 'spin' ? 'Packs openen met draaiende kaarten' : 'Packs openen zoals vroeger'); };
 $('sTilt').onclick = () => { if (S.tilt){ S.tilt = false; save(); renderMe(); toast('Kantel-effect staat uit'); } else tiltAsk(); };
 $('sAlbum').onclick = () => { S.keepAlbum = !S.keepAlbum; save(); renderMe(); };
 $('sAuto').onclick = () => { S.auto = AUTO[(AUTO.indexOf(S.auto) + 1) % AUTO.length]; save(); renderMe(); };
