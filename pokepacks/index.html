@@ -4193,10 +4193,10 @@ function tearScreen(B, cards){
     requestAnimationFrame(f); };
 }
 // alle kaarten van het pack omgekeerd in een raster: ze draaien en flitsen door de kleuren, en vallen één voor één stil op de kleur van hun zeldzaamheid
-function spinScreen(B, cards){
+function spinScreen(B, cards, fin){
   const N = cards.length, ov = $('ov'); if (cards.god) ov.classList.add('gold', 'godp'); cosFx();
   const COLS = ['var(--t0)', 'var(--t1)', 'var(--t2)', 'var(--t3)', 'var(--t4)'];
-  ov.innerHTML = `<div class="spn"><div class="ovtitle" style="margin:0">${esc(B.name)}</div>
+  ov.innerHTML = `<div class="spn"><div class="ovtitle" style="margin:0">${esc(fin?.title || B.name)}</div>
     <div class="stkhd" style="width:100%"><span id="spCnt">${N} kaarten</span><b id="spTot">${eur(0)}</b></div>
     <div class="spg" id="spg" style="--cols:${N > 12 ? 4 : 3}">${cards.map((c, k) => `<div class="spc white" data-k="${k}"><div class="spi"><div class="spb"></div>
       <div class="spf">${imgEl(c)}</div><span class="spv">${eur0(c.v)}</span></div></div>`).join('')}</div>
@@ -4216,7 +4216,7 @@ function spinScreen(B, cards){
     if (c.t >= 4){ fanfare(4); confetti(220); ov.classList.add('gold'); setTimeout(() => ov.classList.remove('gold'), 900); }
     else if (c.t >= 3){ fanfare(3); confetti(90); } else if (c.t >= 2) fanfare(2); else tone(520 + k * 30, .06, 'triangle', .05);
     if (opened.size === N){ $('spAll').disabled = true; $('spNext').textContent = 'Naar het overzicht'; } };
-  const finish = () => { if (done) return; done = true; clearInterval(cycle); boosterSummary(B, cards); };
+  const finish = () => { if (done) return; done = true; clearInterval(cycle); fin ? fin.done() : boosterSummary(B, cards); };
   $('spg').addEventListener('click', e => { const el = e.target.closest('.spc'); if (el) open(+el.dataset.k); });
   $('spAll').onclick = () => { let d = 0; els.forEach((_, k) => { if (!opened.has(k)){ setTimeout(() => open(k), d); d += fast ? 40 : 110; } }); };
   $('spNext').onclick = () => { if (landed.size < N){ els.forEach((_, k) => landed.has(k) || land(k)); return; } finish(); };
@@ -4357,9 +4357,10 @@ function boosterSummary(B, cards){
 // hele voorraad in één keer openen
 const QMAX = 500;
 // draaiende kaarten bij openen: klaar, maar pas zichtbaar als SPIN_ON op true staat (window.PK_SPIN voor tests)
-const SPIN_ON = false;
+const SPIN_ON = true;
 const SPIN_LIVE = () => SPIN_ON || !!window.PK_SPIN;
-const openView = (B, cards) => SPIN_LIVE() && S.openMode === 'spin' ? spinScreen(B, cards) : stackScreen(B, cards);
+const spinOn = () => SPIN_LIVE() && S.openMode !== 'tear';   // standaard aan
+const openView = (B, cards) => spinOn() ? spinScreen(B, cards) : stackScreen(B, cards);
 function quickOpen(id){
   const B = BOOSTERS.find(b => b.id === id), sd = S.sealed[id]; if (!sd?.n) return; bdata(B);
   const n = Math.min(sd.n, QMAX), unit = sd.c;   // hoogstens 500 per keer
@@ -4375,7 +4376,11 @@ function quickOpen(id){
     if (k >= n){
       FEED_MUTE = false; for (const c of [...all].sort((a, b) => b.v - a.v).slice(0, 3)) feedReport(c);
       if (gods){ S.god = (S.god || 0) + gods; fanfare(4); confetti(300); buzz([200, 100, 400]); toast(`GOD PACK! ${gods > 1 ? gods + ' packs waren' : 'Eén pack was'} helemaal hits`); }
-      return setTimeout(() => boxSummary(B, all, r2(unit * n), n, 'done'), 500);
+      const sum = () => boxSummary(B, all, r2(unit * n), n, 'done');
+      if (spinOn() && all.length > 12){   // finale: je 12 beste kaarten draaien, in willekeurige volgorde
+        const best = [...all].sort((a, b) => b.v - a.v).slice(0, 12).sort(() => Math.random() - .5);
+        return setTimeout(() => spinScreen(B, best, {title:`Je 12 beste kaarten uit ${n} packs`, done:sum}), 500); }
+      return setTimeout(sum, 500);
     }
     const now = Date.now(), batch = []; let best = null, cnt = 0;
     for (let j = 0; j < per && k < n; j++, k++, cnt++){
@@ -5501,7 +5506,7 @@ function renderMe(){
   $('hist').innerHTML = S.hist.length ? S.hist.map(h => { const d = r2(h.val - h.cost); return `<div><span>${esc(h.p)}${h.n>1 && !h.p.startsWith('Battle') ? ' ' + h.n + '×' : ''} <span class="soft">· ${esc(h.top)}</span></span><span class="${d>=0?'pos':'neg'}">${d>=0?'+':''}${eur(d)}</span></div>`; }).join('') : '<div class="soft">Nog niets geopend.</div>';
   $('badges').innerHTML = S.badges?.length ? `<div class="sect"><h2>Eventbadges</h2></div><div class="bdg">${S.badges.map(b => `<span><svg><use href="#${GAMES[b.g]?.icon || 'ball'}"/></svg>${esc(b.t)}<small>week van ${new Date(new Date('2026-01-05T12:00:00').getTime() + b.wk * 7 * 864e5).toLocaleDateString('nl-NL', {day:'numeric', month:'short', year:'numeric'})}</small></span>`).join('')}</div>` : '';
   $('sSound').textContent = S.sound ? 'Aan' : 'Uit';
-  $('sFast').textContent = S.fast ? 'Aan' : 'Uit'; $('sLite').textContent = S.lite ? 'Aan' : 'Uit'; $('sOpenRow').hidden = !SPIN_LIVE(); $('sOpen').textContent = S.openMode === 'spin' ? 'Aan' : 'Uit';
+  $('sFast').textContent = S.fast ? 'Aan' : 'Uit'; $('sLite').textContent = S.lite ? 'Aan' : 'Uit'; $('sOpenRow').hidden = !SPIN_LIVE(); $('sOpen').textContent = S.openMode !== 'tear' ? 'Aan' : 'Uit';
   $('sTilt').textContent = S.tilt ? 'Aan' : 'Uit';
   $('sAuto').textContent = S.auto ? eur(S.auto) : 'Uit';
   $('sAlbum').textContent = S.keepAlbum ? 'Aan' : 'Uit';
@@ -5510,7 +5515,7 @@ $('sSound').onclick = () => { S.sound = !S.sound; save(); renderMe(); tick(); };
 $('sFast').onclick = () => { S.fast = !S.fast; save(); renderMe(); };
 $('sLite').onclick = () => { S.lite = !S.lite; document.body.classList.toggle('lite', !!S.lite); save(); renderMe(); toast(S.lite ? 'Lichte modus staat aan' : 'Lichte modus staat uit'); };
 document.body.classList.toggle('lite', !!S.lite);
-$('sOpen').onclick = () => { S.openMode = S.openMode === 'spin' ? '' : 'spin'; save(); renderMe(); toast(S.openMode === 'spin' ? 'Packs openen met draaiende kaarten' : 'Packs openen zoals vroeger'); };
+$('sOpen').onclick = () => { S.openMode = S.openMode === 'tear' ? 'spin' : 'tear'; save(); renderMe(); toast(S.openMode !== 'tear' ? 'Packs openen met draaiende kaarten' : 'Packs openen zoals vroeger'); };
 $('sTilt').onclick = () => { if (S.tilt){ S.tilt = false; save(); renderMe(); toast('Kantel-effect staat uit'); } else tiltAsk(); };
 $('sAlbum').onclick = () => { S.keepAlbum = !S.keepAlbum; save(); renderMe(); };
 $('sAuto').onclick = () => { S.auto = AUTO[(AUTO.indexOf(S.auto) + 1) % AUTO.length]; save(); renderMe(); };
