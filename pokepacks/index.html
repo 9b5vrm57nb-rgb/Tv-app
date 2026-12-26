@@ -1094,8 +1094,10 @@ body.g-rb{--bg:#090a14;--bg2:#10142a;--panel:#161c33;--panel2:#1e2747;--line:#2c
 body.lite *,body.lite *::before,body.lite *::after{animation-duration:.001s!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.06s!important}
 body.lite #fx{display:none}
 /* draaiende kaarten bij openen */
-.spn{display:flex;flex-direction:column;align-items:center;gap:12px;width:100%;max-width:520px;margin:0 auto;padding:6px 4px 16px}
-.spg{display:grid;grid-template-columns:repeat(var(--cols,3),1fr);gap:10px;width:100%;perspective:900px}
+.spn{display:flex;flex-direction:column;align-items:center;gap:8px;width:100%;max-width:520px;margin:0 auto;padding:4px 4px 10px;min-height:100%}
+.spn>*{flex-shrink:0}
+.spact{position:sticky;bottom:0;display:flex;gap:8px;width:100%;padding:8px 0 calc(6px + env(safe-area-inset-bottom));background:linear-gradient(transparent,rgba(10,6,30,.92) 30%)}.spact button{flex:1;padding:12px 6px;font-size:14px}
+.spg{display:grid;grid-template-columns:repeat(var(--cols,3),1fr);gap:8px;width:100%;justify-content:center;perspective:900px}
 .spc{aspect-ratio:63/88;position:relative;cursor:pointer}
 .spc .spi{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.3,1.4,.5,1)}
 .spc.spin .spi{animation:spY .32s linear infinite;transition:none}
@@ -1109,7 +1111,7 @@ body.lite #fx{display:none}
 .spc .spf{transform:rotateY(180deg);background:#ddd}
 .spc .spf img,.spc .spf .cb{width:100%;height:100%;object-fit:cover}
 .spc .spv{position:absolute;left:50%;bottom:-8px;transform:translate(-50%,0) rotateY(180deg);backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#111c;color:#fff;font-weight:900;font-size:12px;padding:2px 7px;border-radius:999px;white-space:nowrap}
-.spcap{min-height:44px;text-align:center}
+.spcap{min-height:40px;text-align:center;line-height:1.2}
 @keyframes spY{from{transform:rotateY(0)}to{transform:rotateY(360deg)}}
 @keyframes spLand{0%{transform:scale(1.18) rotateY(-25deg)}100%{transform:scale(1) rotateY(0)}}
 </style>
@@ -4203,7 +4205,13 @@ function spinScreen(B, cards, fin){
     <div class="spg" id="spg" style="--cols:${N > 12 ? 4 : 3}">${cards.map((c, k) => `<div class="spc white" data-k="${k}"><div class="spi"><div class="spb"></div>
       <div class="spf">${imgEl(c)}</div><span class="spv">${eur0(c.v)}</span></div></div>`).join('')}</div>
     <div class="spcap" id="spCap"><span class="soft">Kijk goed…</span></div>
-    <div class="lbf" style="width:100%"><button class="b-ghost" id="spAll" disabled>Alles omdraaien</button><button class="b-gold" id="spNext">Verder</button></div></div>`;
+    <div class="spact"><button class="b-ghost" id="spAll" disabled>Alles omdraaien</button><button class="b-cyan" id="spSell">Verkopen · ${eur(cards.reduce((t, c) => t + c.v, 0) * sellR())}</button><button class="b-gold" id="spNext">Verder</button></div></div>`;
+  // de kaarten zo groot mogelijk maken zonder dat je hoeft te scrollen
+  const fit = () => { const g = $('spg'); if (!g) return removeEventListener('resize', fit);
+    const W = g.clientWidth, avail = innerHeight - g.getBoundingClientRect().top - 140, GAP = 8; let best = {w:0, c:3};
+    for (let c = 2; c <= 6; c++){ const rows = Math.ceil(N / c), w = Math.min((W - GAP * (c - 1)) / c, (avail - GAP * (rows - 1)) / rows * 63/88); if (w > best.w) best = {w, c}; }
+    g.style.gridTemplateColumns = `repeat(${best.c}, ${Math.max(40, Math.floor(best.w))}px)`; };
+  fit(); addEventListener('resize', fit);
   const els = [...$('spg').children], landed = new Set(), opened = new Set(); let total = 0, cycle = null, done = false;
   const setCol = (el, col) => el.style.setProperty('--sc', col);
   const fast = S.fast || S.lite, t0 = fast ? 150 : 700, gap = fast ? 70 : 230;
@@ -4222,6 +4230,8 @@ function spinScreen(B, cards, fin){
   $('spg').addEventListener('click', e => { const el = e.target.closest('.spc'); if (el) open(+el.dataset.k); });
   $('spAll').onclick = () => { let d = 0; els.forEach((_, k) => { if (!opened.has(k)){ setTimeout(() => open(k), d); d += fast ? 40 : 110; } }); };
   $('spNext').onclick = () => { if (landed.size < N){ els.forEach((_, k) => landed.has(k) || land(k)); return; } finish(); };
+  $('spSell').onclick = () => { const b = $('spSell'); if (!b.classList.contains('sure')){ b.classList.add('sure'); b.textContent = 'Zeker? Tik opnieuw'; return; }
+    finish(); setTimeout(() => { const x = $('rSell') || $('bsAll') || $('bxAll'); if (x) x.click(); }, 80); };
   if (S.lite){ els.forEach((_, k) => land(k)); return; }   // lichte modus: meteen het eindbeeld
   // 1. even wit oplichten, 2. draaien en door de kleuren flitsen, 3. kaart per kaart stilvallen
   setTimeout(() => {
