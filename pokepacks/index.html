@@ -4195,7 +4195,8 @@ function tearScreen(B, cards){
 }
 // alle kaarten van het pack omgekeerd in een raster: ze draaien en flitsen door de kleuren, en vallen één voor één stil op de kleur van hun zeldzaamheid
 function spinScreen(B, cards, fin){
-  const N = cards.length, ov = $('ov'); if (cards.god) ov.classList.add('gold', 'godp'); cosFx();
+  const N = cards.length, ov = $('ov'); ov.classList.add('on'); ov.classList.remove('gold'); document.body.style.overflow = 'hidden';   // ook tonen als er nog geen scherm open stond (mystery packs, drops)
+  if (cards.god) ov.classList.add('gold', 'godp'); cosFx();
   const COLS = ['var(--t0)', 'var(--t1)', 'var(--t2)', 'var(--t3)', 'var(--t4)'];
   ov.innerHTML = `<div class="spn"><div class="ovtitle" style="margin:0">${fin?.html || esc(fin?.title || B.name)}</div>
     <div class="stkhd" style="width:100%"><span id="spCnt">${N} kaarten</span><b id="spTot">${eur(0)}</b></div>
