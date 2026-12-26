@@ -5393,12 +5393,15 @@ $('fTr').addEventListener('click', async e => {
 // cadeaus van de beheerder (bv. een terugbetaling na een fout): eenmalig ophalen
 async function giftClaim(){
   if (!S.lb?.id) return;
-  let L = []; try { L = await rpc('claim_gifts', me()); } catch { return; }
+  let L = []; try { L = await rpc('claim_gifts2', me()); } catch { return; }
   if (!Array.isArray(L) || !L.length) return;
-  for (const g of L){ if (+g.eur) addEur(+g.eur); if (+g.dia) addDia(+g.dia); }
+  let nc = 0;
+  for (const g of L){ if (+g.eur) addEur(+g.eur); if (+g.dia) addDia(+g.dia);
+    if (Array.isArray(g.cards)) for (const c of g.cards){ if (!c?.n || typeof c.v !== 'number') continue;   // kaarten terugzetten in de kluis
+      const k = {...c, u:S.uid++, at:Date.now(), pack:'Teruggezet'}; S.vault.unshift(k); addDex(k.i); nc++; } }
   save(); renderTop();
   const e = L.reduce((t, g) => t + (+g.eur || 0), 0), d = L.reduce((t, g) => t + (+g.dia || 0), 0);
-  setTimeout(() => { toast(`🎁 ${L[0].reason || 'Cadeau'}: ${[e ? eur(e) : '', d ? d + ' ' + GEM : ''].filter(Boolean).join(' en ')} bijgeschreven`); confetti(160); fanfare(3); }, 1500);
+  setTimeout(() => { toast(nc ? `🎁 ${L[0].reason || 'Kaarten teruggezet'}: ${nc} kaart${nc > 1 ? 'en' : ''} in je kluis${e < 0 ? ` (−${eur(-e)} van je saldo)` : ''}` : `🎁 ${L[0].reason || 'Cadeau'}: ${[e ? eur(e) : '', d ? d + ' ' + GEM : ''].filter(Boolean).join(' en ')} bijgeschreven`); confetti(160); fanfare(3); }, 1500);
 }
 setTimeout(giftClaim, 4000);
 setInterval(() => { if (S.lb?.name) trSync(); oneSync(); }, 20000);
