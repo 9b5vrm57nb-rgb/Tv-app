@@ -2471,6 +2471,7 @@ $('sheet').addEventListener('click', e => {
 // ---------- de rol ----------
 function runReels(B, rows, titleHTML, labels){
   cosFx(); if (happyOn()) titleHTML += ' · ⚡ HAPPY HOUR';
+  if (spinOn() && !labels) return new Promise(done => spinScreen(B, rows, {html:titleHTML, done}));   // mystery packs, drops, feest- en kerstpacks: ook draaiende kaarten
   return new Promise(done => {
     const ov = $('ov'); ov.classList.add('on'); ov.classList.remove('gold'); document.body.style.overflow = 'hidden';
     const n = rows.length, gap = n > 4 ? 5 : 12, fit = ((innerHeight - 110 - gap * (n - 1)) / n - 8) * 63/88;
@@ -4196,7 +4197,7 @@ function tearScreen(B, cards){
 function spinScreen(B, cards, fin){
   const N = cards.length, ov = $('ov'); if (cards.god) ov.classList.add('gold', 'godp'); cosFx();
   const COLS = ['var(--t0)', 'var(--t1)', 'var(--t2)', 'var(--t3)', 'var(--t4)'];
-  ov.innerHTML = `<div class="spn"><div class="ovtitle" style="margin:0">${esc(fin?.title || B.name)}</div>
+  ov.innerHTML = `<div class="spn"><div class="ovtitle" style="margin:0">${fin?.html || esc(fin?.title || B.name)}</div>
     <div class="stkhd" style="width:100%"><span id="spCnt">${N} kaarten</span><b id="spTot">${eur(0)}</b></div>
     <div class="spg" id="spg" style="--cols:${N > 12 ? 4 : 3}">${cards.map((c, k) => `<div class="spc white" data-k="${k}"><div class="spi"><div class="spb"></div>
       <div class="spf">${imgEl(c)}</div><span class="spv">${eur0(c.v)}</span></div></div>`).join('')}</div>
